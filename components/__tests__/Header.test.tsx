@@ -135,6 +135,7 @@ describe('Header', () => {
     ['/', 'nav.routes.observatory.label', 'page'],
     ['/gallery', 'nav.routes.gallery.label', 'page'],
     ['/detail/25', 'nav.routes.gallery.label', 'true'],
+    ['/salon', 'nav.routes.salon.label', 'page'],
   ])('marks the current section on %s', (path, name, current) => {
     mockPathname.mockReturnValue(path);
     render(<Header />);
@@ -142,6 +143,16 @@ describe('Header', () => {
       'aria-current',
       current,
     );
+  });
+
+  it('lights the Salon alone on /salon, with the Observatory dark', () => {
+    // The salon belongs to the participate section, which the Observatory
+    // stands for; a page with its own header link takes the mark alone.
+    mockPathname.mockReturnValue('/salon');
+    render(<Header />);
+    expect(
+      within(primaryNav()).getByRole('link', { name: 'nav.routes.observatory.label' }),
+    ).not.toHaveAttribute('aria-current');
   });
 
   it('gives /current-cycle to Explore alone, where its panel row is', async () => {

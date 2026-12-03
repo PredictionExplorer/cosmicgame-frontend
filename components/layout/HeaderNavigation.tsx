@@ -42,8 +42,18 @@ export function routeCurrent(location: SiteLocation, id: SiteRouteId): 'page' | 
   return location.exact ? 'page' : 'true';
 }
 
+/** The routes with a direct header link; such a page lights only its own link. */
+const DIRECTLY_LINKED_ROUTES = new Set(
+  APP_HEADER_NAV.filter((item) => item.kind === 'link').map((item) => item.route),
+);
+
 function itemIsCurrent(item: HeaderLinkItem | HeaderPanelItem, location: SiteLocation): boolean {
-  return !!location.section && item.sections.includes(location.section);
+  if (!location.section || !item.sections.includes(location.section)) return false;
+  // A page with its own header link (the salon, in the participate section)
+  // lights that link alone, not the item standing for its section.
+  const routeId = location.route?.id;
+  if (!routeId || !DIRECTLY_LINKED_ROUTES.has(routeId)) return true;
+  return item.kind === 'link' && item.route === routeId;
 }
 
 /** The gap kept between an open panel and the viewport's edge. */
