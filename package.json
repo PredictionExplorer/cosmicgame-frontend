@@ -128,6 +128,9 @@
     },
     "@sentry/bundler-plugins": {
       "glob": "^14.0.6"
+    },
+    "viem": {
+      "ws": "^8.23.1"
     }
   },
   "lint-staged": {
