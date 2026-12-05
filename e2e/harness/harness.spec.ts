@@ -53,6 +53,7 @@ test('seeded history reaches the indexer and the app boots on it', async ({ page
 
   await openHome(page);
   await expect(page.getByTestId('gesture-message-chat')).toBeVisible();
+  await page.getByTestId('allocations-disclosure').locator('summary').click();
   await expect(page.getByTestId('allocation-ledger')).toBeVisible();
 });
 
@@ -150,14 +151,8 @@ test('burner wallet and dev panel drive the game from the browser', async ({ pag
   await expect(page.getByTestId('harness-panel')).toBeVisible();
   await expect(page.getByTestId('harness-cycle-index')).not.toHaveText('…', { timeout: 30_000 });
 
-  // Burner connection flips the gesture panel from its connect prompt to the form.
-  await expect(page.getByTestId('gesture-message-input').first()).toBeVisible({ timeout: 30_000 });
-
-  // Connected controls are taller than the observer preview; even that
-  // participant state must keep the complete allocation ledger in view.
-  const ledgerBox = await page.getByTestId('allocation-ledger').boundingBox();
-  expect(ledgerBox).not.toBeNull();
-  expect(ledgerBox!.y + ledgerBox!.height).toBeLessThanOrEqual(900);
+  // Once the burner connects, its submit action fits in the desktop decision dashboard.
+  await expect(page.locator('#gesture-submit')).toBeInViewport({ ratio: 1, timeout: 30_000 });
 
   const before = await readDashboard();
   await page.getByTestId('harness-persona-select').selectOption('Lyra');
