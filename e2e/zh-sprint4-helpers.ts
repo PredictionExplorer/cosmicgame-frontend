@@ -84,7 +84,7 @@ function mockTransaction(id: number, timestamp = MOCK_NOW_SECONDS - 300) {
   };
 }
 
-const roundInfo = {
+export const roundInfo = {
   RoundNum: SPRINT4_MOCK_CYCLE,
   ClaimPrizeTx: { Tx: mockTransaction(4_200) },
   MainPrize: {
@@ -132,7 +132,7 @@ const roundInfo = {
 };
 
 // The server's own field name (see get_staking_cst_actions_info).
-const anchorAction = {
+export const anchorAction = {
   CombinedStakingRecordInfo: {
     Stake: {
       Tx: mockTransaction(7_300),

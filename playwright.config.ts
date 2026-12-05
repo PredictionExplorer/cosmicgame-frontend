@@ -129,14 +129,24 @@ export default defineConfig({
   ...(harnessOnly
     ? {}
     : {
-        webServer: {
-          command: `NEXT_PUBLIC_PLAYWRIGHT_UX_SCENARIOS=1 PLAYWRIGHT=1 npm run build && PLAYWRIGHT=1 npm run start -- -p ${port}`,
-          port,
-          // CI always builds from scratch. Locally, `PLAYWRIGHT_REUSE_SERVER=1`
-          // attaches to an already-running production server so an audit sweep
-          // doesn't pay for a full rebuild on every iteration.
-          reuseExistingServer: !process.env.CI && !!process.env.PLAYWRIGHT_REUSE_SERVER,
-          timeout: 300_000,
-        },
+        webServer: [
+          ...(process.env.PLAYWRIGHT_FIXTURE_SERVER === '1'
+            ? [
+                {
+                  command: 'npx tsx e2e/fixture-server.ts',
+                  url: `${process.env.NEXT_PUBLIC_API_URL}/statistics/dashboard`,
+                },
+              ]
+            : []),
+          {
+            command: `NEXT_PUBLIC_PLAYWRIGHT_UX_SCENARIOS=1 PLAYWRIGHT=1 npm run build && PLAYWRIGHT=1 npm run start -- -p ${port}`,
+            port,
+            // CI always builds from scratch. Locally, `PLAYWRIGHT_REUSE_SERVER=1`
+            // attaches to an already-running production server so an audit sweep
+            // doesn't pay for a full rebuild on every iteration.
+            reuseExistingServer: !process.env.CI && !!process.env.PLAYWRIGHT_REUSE_SERVER,
+            timeout: 300_000,
+          },
+        ],
       }),
 });

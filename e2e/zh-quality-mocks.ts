@@ -158,6 +158,9 @@ const contribution = {
   Tx: transaction(contributionId, 1_710_000_000),
 };
 
+/** Shared records for the HTTP fixture used by server renders and unmocked browser requests. */
+export const qualityRecords = { dashboard, tokenInfo, gestureInfo, contribution };
+
 async function fulfillQualityFixture(route: Route): Promise<boolean> {
   const path = new URL(route.request().url()).pathname;
 

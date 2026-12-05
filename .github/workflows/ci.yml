@@ -103,7 +103,7 @@ jobs:
           fail_ci_if_error: true
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint-test-build
     strategy:
       fail-fast: false
@@ -113,11 +113,12 @@ jobs:
       # The harness tier has its own job below (it needs Docker, Go, and the
       # sibling repos); this job runs the mocked-API projects only.
       HARNESS_E2E: '0'
+      PLAYWRIGHT_FIXTURE_SERVER: '1'
       # The injected test wallet uses Arbitrum One; Playwright routes mock the
       # local API and RPC traffic. These are public test settings for this job.
       NEXT_PUBLIC_NETWORK: mainnet
       NEXT_PUBLIC_API_URL: http://127.0.0.1:8099/api/cosmicgame
-      NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8545
+      NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8099/rpc
       NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: cosmic-ci-local
     steps:
       - uses: actions/checkout@v4
@@ -180,7 +181,7 @@ jobs:
   # If the sibling repositories are private, add a read-scoped PAT as the
   # SIBLING_REPOS_TOKEN secret; for public repos the default token suffices.
   harness-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint-test-build
     env:
       COSMIC_CONTRACTS_DIR: ${{ github.workspace }}/.siblings/Cosmic-Signature

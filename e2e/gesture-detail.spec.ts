@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { cstGestureRecord } from './gesture-detail-fixture';
+
 test.describe('Gesture detail page', () => {
   test('gesture/1 loads without errors', async ({ page }) => {
     const response = await page.goto('/gesture/1', { waitUntil: 'networkidle' });
@@ -54,35 +56,7 @@ test.describe('Gesture detail page', () => {
     // lexicon-allow-start: mocked backend route and wire keys are sealed API contracts.
     await page.route('**/api/cosmicgame/bid/info/18482', (route) =>
       route.fulfill({
-        json: {
-          BidInfo: {
-            Tx: {
-              EvtLogId: 18482,
-              BlockNum: 467848129,
-              TxId: 5441,
-              TxHash: '0x45d7ecb96a242458dd991de97272332c0dc02fdac341af3a0cf549c4f30b0582',
-              TimeStamp: 1780045566,
-              DateTime: '2026-05-29T09:06:06Z',
-            },
-            BidderAddr: '0x76Cd6127403163a2a74Aa4b6968579DC6435034e',
-            EthPriceEth: -1e-18,
-            CstPriceEth: 411.52783099128,
-            RoundNum: 0,
-            BidType: 2,
-            CSTRewardEth: 100,
-            RWalkNFTId: -1,
-            NFTDonationTokenId: -1,
-            NFTDonationTokenAddr: '',
-            NFTTokenURI: '',
-            Message:
-              "Let's talk about the rewards system of Cosmic signature is quite different from other projects",
-            DonatedERC20TokenAddr: '',
-            DonatedERC20TokenAmount: '',
-            DonatedERC20TokenAmountEth: 0,
-          },
-          error: '',
-          status: 1,
-        },
+        json: cstGestureRecord,
       }),
     );
     // lexicon-allow-end
@@ -111,7 +85,16 @@ test.describe('Gesture detail page', () => {
     });
     // lexicon-allow-end
 
-    await page.goto('/gesture/40000', { waitUntil: 'networkidle' });
+    const response = await page.goto('/gesture/40000', { waitUntil: 'networkidle' });
+    const missingInServerHtml = await page.evaluate(
+      (source) => {
+        const document = new DOMParser().parseFromString(source, 'text/html');
+        return Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6')).some(
+          (heading) => heading.textContent === 'No gesture information found.',
+        );
+      },
+      await response!.text(),
+    );
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gesture record 40000');
     await expect(
@@ -122,8 +105,9 @@ test.describe('Gesture detail page', () => {
       '/current-cycle',
     );
     await expect(page.getByRole('heading', { name: 'Gesture record didn’t load' })).toHaveCount(0);
-    // The answer is final: it is read once, never retried.
-    expect(reads).toBe(1);
+    // The client accepts a definitive SSR miss. If the server had no answer,
+    // the browser reads once and accepts the backend’s documented 400 response.
+    expect(reads).toBe(missingInServerHtml ? 0 : 1);
   });
 
   // A malformed id is turned away before routing (proxy.ts, as /detail/abc
