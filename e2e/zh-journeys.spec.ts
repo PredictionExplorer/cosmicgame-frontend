@@ -47,8 +47,13 @@ test.describe('Sprint 8 deterministic Chinese journeys', () => {
         ':is(button, [role="button"])[aria-label^="更多信息"]:visible, :is(button, [role="button"])[aria-label^="查看“"]:visible, button[aria-label^="说明“"]:visible',
       )
       .first();
-    await openTooltip(tooltipTrigger);
-    await expect(page.getByRole('tooltip').first()).toContainText(/[\u3400-\u9fff]/);
+    // The server-rendered control can receive focus before its event handler is attached.
+    await expect(async () => {
+      await openTooltip(tooltipTrigger);
+      await expect(page.getByRole('tooltip').first()).toContainText(/[\u3400-\u9fff]/, {
+        timeout: 2_000,
+      });
+    }).toPass({ timeout: 15_000 });
     await dismissOpenTooltips(page);
 
     await page.locator('a[href="/zh/current-cycle"]:visible').first().click();

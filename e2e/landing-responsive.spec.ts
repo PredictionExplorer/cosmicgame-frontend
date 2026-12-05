@@ -144,7 +144,9 @@ test.describe('Landing responsive regressions', () => {
       expect(overflow, formatOverflowViolations('/', overflow)).toEqual([]);
 
       await testInfo.attach(`landing-${viewport.width}px`, {
-        body: await page.screenshot({ fullPage: true }),
+        // A phone's full landing page can exceed WebKit's 32,767-device-pixel
+        // capture limit on Linux. The audit measures the page in CSS pixels.
+        body: await page.screenshot({ fullPage: true, scale: 'css' }),
         contentType: 'image/png',
       });
     });
