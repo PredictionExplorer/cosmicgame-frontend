@@ -112,13 +112,13 @@ describe('<HeroArtShowcase />', () => {
     });
   });
 
-  it('paints bundled, verified artwork first, eagerly, before the collection answers', () => {
+  it('reserves early image loading for the intro while offering a bundled collection piece', () => {
     render(<HeroArtShowcase art={art} />);
 
     expect(screen.getByTestId('hero-art-showcase')).toBeInTheDocument();
     expectArtwork(23, FEATURED_LANDING_ART[0].imageSrc);
-    expect(currentImage()).toHaveAttribute('loading', 'eager');
-    expect(currentImage()).toHaveAttribute('fetchpriority', 'high');
+    expect(currentImage()).toHaveAttribute('loading', 'lazy');
+    expect(currentImage()).not.toHaveAttribute('fetchpriority', 'high');
   });
 
   it('captions the plate with a wall label: the title, then the cycle and the month', () => {

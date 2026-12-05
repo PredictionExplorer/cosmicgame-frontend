@@ -56,6 +56,22 @@
     "noscript": "实时时钟需要启用 JavaScript。应用中始终显示当前周期。",
     "durationSeparator": "，"
   },
+  "introFilm": {
+    "title": "Cosmic Signature 短片",
+    "seedTitle": "从一颗种子开始。",
+    "seedBody": "演绎周期收官时，每幅新签名作品的种子都会记录在 Arbitrum 上。",
+    "motionTitle": "三个天体，各循其轨。",
+    "motionBody": "种子设定起点，引力塑造轨迹。",
+    "signatureTitle": "运动化为艺术。",
+    "signatureBody": "三道轨迹勾勒出一幅签名作品。用同一颗种子和相同的渲染环境，就能重现它。",
+    "skip": "跳过片头",
+    "continue": "了解项目",
+    "replay": "重播短片",
+    "pause": "暂停短片",
+    "resume": "继续播放短片",
+    "play": "播放短片",
+    "filmAlt": "阳光从行星弧形的地平线升起。三个天体划出发光的轨迹，交织成一幅签名作品。"
+  },
   "artwork": {
     "previous": "上一件作品",
     "next": "下一件作品",

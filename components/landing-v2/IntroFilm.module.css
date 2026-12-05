@@ -1,0 +1,303 @@
+/* One unbroken image from the first pixel of the window to the last. The
+   normal site header follows the film in document order and becomes sticky there. */
+.screen {
+  --film-edge: max(
+    clamp(1.25rem, 4.4vw, 6rem),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  background: #080c18;
+  color: #fff;
+}
+
+.image,
+.image img,
+.video,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.image,
+.video {
+  z-index: -3;
+}
+
+.image img,
+.video {
+  object-fit: cover;
+}
+
+.video {
+  z-index: -2;
+  opacity: 0;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.shade {
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(3 6 15 / 0.43),
+      transparent 20%,
+      transparent 48%,
+      rgb(3 6 13 / 0.44) 76%,
+      rgb(2 4 10 / 0.86)
+    ),
+    linear-gradient(65deg, rgb(2 4 11 / 0.35), transparent 55%);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(clamp(1rem, 2.4vw, 2.5rem), env(safe-area-inset-top)) var(--film-edge) 0;
+}
+
+.wordmark {
+  container: film-brand / inline-size;
+  flex: 1;
+  --foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+}
+
+.skip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.42);
+  border-radius: 100vw;
+  background: rgb(4 7 14 / 0.28);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.screen[data-finished] .skip {
+  border-color: #fff;
+  background: #f7f6f3;
+  color: #10121a;
+}
+
+.skip:hover,
+.control:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.lower {
+  padding: 4rem var(--film-edge) max(clamp(2.75rem, 3vw, 3.25rem), env(safe-area-inset-bottom));
+}
+
+.story {
+  margin-bottom: clamp(1.5rem, 4.5vh, 3.25rem);
+  text-shadow: 0 2px 20px rgb(2 4 9 / 0.42);
+}
+
+.title {
+  max-width: 17em;
+  margin: 0;
+  font-family: 'Iowan Old Style', Baskerville, 'Palatino Linotype', ui-serif, Georgia, serif;
+  font-size: clamp(3.25rem, 6.65vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.title:is(:lang(zh), :lang(ja), :lang(ko)) {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.caption {
+  max-width: 47ch;
+  margin-top: clamp(0.75rem, 1.6vw, 1.3rem);
+  color: #f4f1ee;
+  font-size: clamp(1rem, 1vw + 0.35rem, 1.25rem);
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+
+.transport,
+.track {
+  display: flex;
+  align-items: center;
+}
+
+.transport {
+  gap: clamp(0.75rem, 1.65vw, 1.75rem);
+  min-height: 2.75rem;
+}
+
+.control {
+  display: grid;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+}
+
+.track {
+  flex: 1;
+  gap: 0.45rem;
+}
+
+.chapter {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.chapter::before,
+.chapter span {
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+}
+
+.chapter::before {
+  content: '';
+  background: rgb(255 255 255 / 0.32);
+}
+
+.chapter span {
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.chapter[data-position='current'] span {
+  transform: scaleX(var(--played, 0));
+}
+.chapter[data-position='past'] span {
+  transform: scaleX(1);
+}
+.chapter:hover::before {
+  background: rgb(255 255 255 / 0.65);
+}
+
+.time {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.time span {
+  padding-inline: 0.22em;
+  color: #b3b6c0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story {
+    animation: cut-in 420ms ease-out both;
+  }
+  .chapter[data-position='current'] span {
+    transition: transform 220ms linear;
+  }
+}
+
+@keyframes cut-in {
+  from {
+    transform: translateY(0.18em);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (width < 40rem) {
+  .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(3 6 15 / 0.38),
+      transparent 22%,
+      transparent 37%,
+      rgb(3 6 13 / 0.42) 56%,
+      rgb(3 6 13 / 0.62) 76%,
+      rgb(2 4 10 / 0.86)
+    );
+  }
+
+  .wordmark [data-wordmark] {
+    font-size: 1rem;
+  }
+  .wordmark > svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .masthead {
+    gap: 0.65rem;
+  }
+  .skip {
+    padding-inline: 0.8rem;
+  }
+  .title {
+    font-size: clamp(2.85rem, 11.7vw, 4.5rem);
+    max-width: 12em;
+  }
+  .story {
+    margin-bottom: 1.3rem;
+  }
+  .caption {
+    max-width: 36ch;
+  }
+}
+
+/* Long translated controls take priority over the name on narrow phones.
+   The orbit mark always fits, including when the final action is longer. */
+@container film-brand (max-width: 12.5rem) {
+  .wordmark [data-wordmark] {
+    display: none;
+  }
+}
+
+@media (max-height: 29rem) and (orientation: landscape) {
+  .masthead {
+    padding-top: 0.5rem;
+  }
+  .lower {
+    padding-top: 1rem;
+    padding-bottom: 0.4rem;
+  }
+  .story {
+    margin-bottom: 0.2rem;
+  }
+  .title {
+    font-size: clamp(2rem, 6vw, 3.75rem);
+  }
+  .caption {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    max-width: 66ch;
+  }
+}

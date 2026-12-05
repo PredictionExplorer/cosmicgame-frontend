@@ -11,6 +11,8 @@
    * slide repeated with a blank screen between).
    */
   --section-gap: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  /* Entering from the film puts the sticky header flush with the viewport. */
+  scroll-margin-top: calc(var(--header-height) - var(--sticky-offset));
   position: relative;
   background: hsl(var(--background));
   color: hsl(var(--foreground));

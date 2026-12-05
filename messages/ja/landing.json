@@ -56,6 +56,22 @@
     "noscript": "ライブの時計にはJavaScriptが必要です。アプリでは現在のサイクルをいつでも確認できます。",
     "durationSeparator": " "
   },
+  "introFilm": {
+    "title": "Cosmic Signatureの紹介映像",
+    "seedTitle": "ひとつのシードから。",
+    "seedBody": "パフォーマンス・サイクルが確定すると、新しいシグネチャーごとにシードがArbitrumに記録されます。",
+    "motionTitle": "動き出す3つの天体。",
+    "motionBody": "シードが出発点を定め、重力が軌跡を形づくります。",
+    "signatureTitle": "動きが作品に。",
+    "signatureBody": "軌跡がひとつのシグネチャーを描きます。同じシードと同じレンダリング環境で作品を再現できます。",
+    "skip": "イントロをスキップ",
+    "continue": "プロジェクトを見る",
+    "replay": "もう一度見る",
+    "pause": "映像を一時停止",
+    "resume": "映像を再開",
+    "play": "映像を再生",
+    "filmAlt": "惑星の丸い地平線から光が差します。3つの天体が描く光の軌跡が織り重なり、ひとつのシグネチャーになります。"
+  },
   "artwork": {
     "previous": "前の作品",
     "next": "次の作品",

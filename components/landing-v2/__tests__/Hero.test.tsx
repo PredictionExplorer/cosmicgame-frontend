@@ -72,7 +72,8 @@ describe('<Hero />', () => {
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     }
-    expect(container.querySelector('img')).toHaveAttribute('fetchpriority', 'high');
+    expect(container.querySelector('img')).toHaveAttribute('loading', 'lazy');
+    expect(container.querySelector('img')).not.toHaveAttribute('fetchpriority', 'high');
   });
 
   it('sets its type from the tokens alone', () => {
@@ -121,10 +122,7 @@ describe('<Hero />', () => {
     expect(text).not.toMatch(/\bwinner(?:s)?\b/i);
   });
 
-  it('keeps the LCP candidates visible at first paint (no opacity-0 wrappers)', () => {
-    // The headline, subhead and first artwork are the page's LCP candidates.
-    // If any ancestor rendered at opacity 0 (a scroll reveal), the server
-    // HTML would hide them until hydration.
+  it('keeps hero content visible when entering from the intro without JavaScript', () => {
     const { container } = render(<Hero hero={hero} />);
     const candidates = [
       screen.getByRole('heading', { level: 1 }),

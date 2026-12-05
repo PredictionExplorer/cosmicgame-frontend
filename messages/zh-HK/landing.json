@@ -56,6 +56,22 @@
     "noscript": "即時時鐘需要啟用 JavaScript。應用程式會一直顯示目前週期。",
     "durationSeparator": "，"
   },
+  "introFilm": {
+    "title": "Cosmic Signature 短片",
+    "seedTitle": "由一顆種子開始。",
+    "seedBody": "演繹週期收官時，每幅新簽名作品的種子都會記錄在 Arbitrum 上。",
+    "motionTitle": "三個天體，各循其軌。",
+    "motionBody": "種子決定起點，引力塑造軌跡。",
+    "signatureTitle": "運動化為藝術。",
+    "signatureBody": "三道軌跡勾勒出一幅簽名作品。用同一顆種子和相同的渲染環境，就能重現這幅作品。",
+    "skip": "略過片頭",
+    "continue": "了解項目",
+    "replay": "重播短片",
+    "pause": "暫停短片",
+    "resume": "繼續播放短片",
+    "play": "播放短片",
+    "filmAlt": "陽光從行星彎曲的地平線升起。三個天體劃出發光的軌跡，交織成一幅簽名作品。"
+  },
   "artwork": {
     "previous": "上一件作品",
     "next": "下一件作品",

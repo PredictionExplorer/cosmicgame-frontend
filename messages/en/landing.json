@@ -56,6 +56,22 @@
     "noscript": "The live clock needs JavaScript. The app always shows the current cycle.",
     "durationSeparator": ", "
   },
+  "introFilm": {
+    "title": "Cosmic Signature film",
+    "seedTitle": "It begins with a seed.",
+    "seedBody": "Finalizing a Performance Cycle records a seed on Arbitrum for each new Signature.",
+    "motionTitle": "Three bodies in motion.",
+    "motionBody": "Gravity shapes their paths. The seed sets their starting point.",
+    "signatureTitle": "Motion becomes art.",
+    "signatureBody": "Their paths form a Cosmic Signature. Recreate it with the same seed and renderer setup.",
+    "skip": "Skip intro",
+    "continue": "Explore the project",
+    "replay": "Replay film",
+    "pause": "Pause film",
+    "resume": "Resume film",
+    "play": "Play film",
+    "filmAlt": "Sunlight crests a planet’s curved horizon. Three bodies trace luminous, interwoven paths that form a Cosmic Signature."
+  },
   "artwork": {
     "previous": "Previous artwork",
     "next": "Next artwork",

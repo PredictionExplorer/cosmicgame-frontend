@@ -15,7 +15,7 @@ import { MOBILE_AUDIT_SAMPLE_TEXT, mockMobileAuditApi } from './mobile-audit-fix
  * 3. Fonts must stay subsetted (a full-range 352KB body font used to be
  *    preloaded on every page).
  * 4. No viewport mounts a WebGL hero: its three.js chunk was ~320KB of
- *    gzip and a GPU loop, replaced by the static atmosphere and the art.
+ *    gzip and a GPU loop. The intro film uses pre-rendered media.
  * 5. A participant profile must hold its layout while its reads arrive
  *    (measured CLS was 0.49 at 1440x900: the footer again).
  */
@@ -70,9 +70,22 @@ test.describe('LCP text paints from server HTML without JavaScript', () => {
     expect(await isHiddenByOpacity(heading)).toBe(false);
   });
 
-  test('landing hero headline and subhead are visible in the raw SSR HTML', async ({ page }) => {
+  test('landing film poster and hero copy are visible in the raw SSR HTML', async ({ page }) => {
     await page.setExtraHTTPHeaders(LANDING_HEADERS);
     await page.goto('/');
+    const intro = page.getByTestId('intro-film');
+    const poster = intro.locator('picture img');
+    await expect(poster).toHaveAttribute('fetchpriority', 'high');
+    await expect(poster).toBeInViewport();
+    expect(await isHiddenByOpacity(poster)).toBe(false);
+    const portrait = await page.evaluate(() => matchMedia('(orientation: portrait)').matches);
+    await expect(poster).toHaveJSProperty(
+      'currentSrc',
+      new URL(`/images/landing/genesis-${portrait ? 'portrait' : 'wide'}.webp`, page.url()).href,
+    );
+    await expect
+      .poll(() => poster.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     const heading = page.locator('main h1').first();
     // The lede follows the headline in the source (the grid draws the art
     // between them on phones).
@@ -228,10 +241,6 @@ test.describe('font payload stays subsetted', () => {
 });
 
 test.describe('the landing hero ships no WebGL', () => {
-  // The three.js hero (~320 KB gzip and a GPU loop that never paused) was
-  // replaced by the static atmosphere and the art itself on every viewport.
-  // This used to guard phones only, with a desktop positive control; the
-  // guard now holds on desktop too, and the control is the hero's own art.
   test('no viewport mounts a canvas or requests a three.js chunk on the landing', async ({
     page,
   }) => {
@@ -241,9 +250,9 @@ test.describe('the landing hero ships no WebGL', () => {
     });
     await page.setExtraHTTPHeaders(LANDING_HEADERS);
     await page.goto('/');
-    // Positive control: the hero rendered, with its Signature on the plate.
+    // Check the scene itself so an empty hero cannot satisfy this guard.
     await expect(page.locator('main h1').first()).toBeVisible();
-    await expect(page.getByTestId('hero-art-link').locator('img').first()).toBeVisible();
+    await expect(page.getByTestId('intro-film').locator('picture img')).toBeVisible();
     await page.waitForTimeout(1_500);
     expect(await page.locator('canvas').count()).toBe(0);
     expect(scripts.filter((url) => /three|webgl|postprocessing/i.test(url))).toEqual([]);

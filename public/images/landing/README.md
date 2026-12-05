@@ -40,3 +40,24 @@ SHA-256 checksums of these previews:
 23: 8c01836730f569568ae1a771465fe269a076322e94586ead7dce324505dabf76
 24: b444f532ef43599924737ed2fd29d7a43393a5db84c926e16a4fcb5568e083d9
 ```
+
+## Landing introduction film
+
+The silent film opens above a cloud deck at dawn. A moving camera projects an
+original painted sky and cloudscape onto a curved atmosphere and cloud layers.
+The sunrise matches the position of a body in the next shot. The camera then
+passes between the three trajectories of Signature #23 and pulls back to show
+their shape. The two matte paintings were created with ImageGen. The camera,
+geometry, lighting, timing and color treatment were authored for this film.
+
+The three paths use samples 0 through 1800 at a stride of 3 from
+`experiments/orbital-music/data/motion-23.json` in CS-Image-Generation. The
+recording replays the published seed
+`0x17d61f1c00e5d16c399a8e341e9feaea32b275e5426a4375394e74cc855affcc`.
+The strands, moving lights and cloud environment interpret the recording for
+the film. The collection below it displays the published artwork.
+
+Both cuts run for 300 frames at 24 fps. The orbit and reveal begin at 4.5 and
+8.5 seconds. Each orientation has its own camera framing and opening WebP.
+The on-screen titles and playback controls are localized in the landing
+message catalogs.

@@ -56,6 +56,22 @@
     "noscript": "Đồng hồ trực tiếp cần JavaScript. Ứng dụng luôn hiển thị chu kỳ hiện tại.",
     "durationSeparator": ", "
   },
+  "introFilm": {
+    "title": "Phim giới thiệu Cosmic Signature",
+    "seedTitle": "Khởi đầu từ một seed.",
+    "seedBody": "Khi giao dịch hoàn tất chu kỳ trình diễn, giao thức ghi seed của từng Signature mới lên Arbitrum.",
+    "motionTitle": "Ba vật thể chuyển động.",
+    "motionBody": "Seed xác định điểm xuất phát, còn lực hấp dẫn định hình quỹ đạo.",
+    "signatureTitle": "Chuyển động thành nghệ thuật.",
+    "signatureBody": "Các quỹ đạo vẽ nên một Signature. Tác phẩm có thể được tái tạo với cùng seed và cùng môi trường kết xuất.",
+    "skip": "Bỏ qua phần mở đầu",
+    "continue": "Khám phá dự án",
+    "replay": "Xem lại phim",
+    "pause": "Tạm dừng phim",
+    "resume": "Xem tiếp phim",
+    "play": "Xem phim",
+    "filmAlt": "Ánh nắng ló rạng trên đường chân trời cong của một hành tinh. Ba vật thể vạch những đường sáng đan vào nhau, tạo thành một Signature."
+  },
   "artwork": {
     "previous": "Tác phẩm trước",
     "next": "Tác phẩm tiếp theo",

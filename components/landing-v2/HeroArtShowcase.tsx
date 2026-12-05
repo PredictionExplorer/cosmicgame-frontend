@@ -65,14 +65,12 @@ function PlateLayer({
   artwork,
   alt,
   unavailableLabel,
-  priority,
   entering,
   onEntered,
 }: {
   artwork: ShowcaseArtwork;
   alt: string;
   unavailableLabel: string;
-  priority: boolean;
   entering: boolean;
   onEntered?: () => void;
 }) {
@@ -96,7 +94,6 @@ function PlateLayer({
           source={chain.source}
           alt={alt}
           sizes={PLATE_SIZES}
-          priority={priority}
           onError={chain.onError}
           onLoad={chain.onLoad}
           className="size-full object-contain"
@@ -215,7 +212,6 @@ export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
             artwork={previousArtwork}
             alt=""
             unavailableLabel={unavailableLabel}
-            priority={false}
             entering={false}
           />
         ) : null}
@@ -224,7 +220,6 @@ export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
           artwork={current}
           alt={art.artworkAlt.replace('{tokenLabel}', tokenLabel)}
           unavailableLabel={unavailableLabel}
-          priority={index === 0}
           entering={previousArtwork !== null}
           onEntered={clearPrevious}
         />
