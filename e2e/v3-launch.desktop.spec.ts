@@ -61,6 +61,7 @@ test.describe('V3 launch documentation', () => {
         'href',
         'https://cosmicsignature.com/white-paper',
       );
+      await expect(notice.getByRole('link')).toHaveAttribute('hreflang', 'en');
       await expect(
         page
           .locator(`a[href="/white-paper/cosmic-signature-white-paper-v1.0-${locale}.pdf"]`)
