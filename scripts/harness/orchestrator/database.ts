@@ -97,33 +97,43 @@ export async function startDatabase(config: HarnessConfig): Promise<void> {
     env: composeEnv(config),
     logFile: logFileFor(config, 'db'),
   });
-  // Migrations run from the host: the compose `migrate` service's goose image
-  // is not reliably pullable, and `go run` pins goose to the backend's go.mod
-  // version. Falls back to a PATH-installed goose binary when Go is absent.
+  // Resolve the backend's pinned version, then build the CLI in its own module
+  // context: the backend uses the goose library and does not pin CLI dependencies.
+  const gooseModule = 'github.com/pressly/goose/v3';
   const dbString = `postgres://rwcg:rwcg@localhost:${config.dbPort}/rwcg?sslmode=disable`;
-  const goRunGoose = await runBlocking({
-    name: 'migrate',
-    command: 'go',
-    args: [
-      'run',
-      'github.com/pressly/goose/v3/cmd/goose',
-      '-dir',
-      'db/migrations',
-      'postgres',
-      dbString,
-      'up',
-    ],
-    cwd: config.backendDir,
-    logFile: logFileFor(config, 'db'),
-  }).then(
-    () => true,
-    () => false,
+  const migrateArgs = ['-dir', 'db/migrations', 'postgres', dbString, 'up'];
+  const gooseVersion = await execFileAsync(
+    'go',
+    ['list', '-m', '-f', '{{.Version}}', gooseModule],
+    {
+      cwd: config.backendDir,
+    },
+  ).then(
+    ({ stdout }) => stdout.trim(),
+    () => undefined,
   );
+  const goRunGoose =
+    gooseVersion &&
+    (await runBlocking({
+      name: 'migrate',
+      command: 'go',
+      args: [
+        'run',
+        '-tags=no_clickhouse,no_libsql,no_mssql,no_mysql,no_sqlite3,no_vertica,no_ydb',
+        `${gooseModule}/cmd/goose@${gooseVersion}`,
+        ...migrateArgs,
+      ],
+      cwd: config.backendDir,
+      logFile: logFileFor(config, 'db'),
+    }).then(
+      () => true,
+      () => false,
+    ));
   if (!goRunGoose) {
     await runBlocking({
       name: 'migrate',
       command: 'goose',
-      args: ['-dir', 'db/migrations', 'postgres', dbString, 'up'],
+      args: migrateArgs,
       cwd: config.backendDir,
       logFile: logFileFor(config, 'db'),
     });
