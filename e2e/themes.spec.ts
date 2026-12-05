@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { SITE_THEMES, THEME_COOKIE_NAME, THEME_STORAGE_KEY } from '../lib/theme/config';
 import common from '../messages/en/common.json';
+import { introFilm } from '../messages/en/landing.json';
 
 import { mockMobileAuditApi } from './mobile-audit-fixtures';
 
@@ -265,38 +266,40 @@ test('shared cookie carries the choice across real sibling origins and back', as
   await context.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
-test('desktop ambient scene keeps its canvas through palette changes', async ({
+test('the landing intro keeps its media through palette changes', async ({
   page,
   context,
-  isMobile,
 }, testInfo) => {
-  test.skip(isMobile, 'The animated backdrop is desktop-only.');
-  const supportsWebGL = await page.evaluate(() => {
-    const context = document.createElement('canvas').getContext('webgl2');
-    const supported = context !== null;
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return supported;
-  });
-  test.skip(!supportsWebGL, 'This browser environment does not provide a WebGL2 context.');
   await context.setExtraHTTPHeaders(landingHeaders);
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const renderingErrors: string[] = [];
   page.on('pageerror', (error) => renderingErrors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error' && /shader|THREE|WebGL|hydration/i.test(message.text())) {
-      renderingErrors.push(message.text());
-    }
-  });
   await page.goto('/');
-  const canvas = page.locator('canvas');
-  await expect(canvas).toBeVisible();
-  const originalCanvas = await canvas.elementHandle();
+
+  const intro = page.getByTestId('intro-film');
+  const poster = intro.getByRole('img');
+  await expect(poster).toBeVisible();
+  const posterNode = await poster.elementHandle();
+  // Exercise the poster on every engine and the running scene wherever the
+  // film's codec is available. Changing a palette must not restart the film.
+  const supportsFilm = await page.evaluate(
+    () => document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') !== '',
+  );
+  const film = intro.locator('video');
+  if (supportsFilm) {
+    await intro.getByRole('button', { name: introFilm.play }).click();
+    await expect
+      .poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime))
+      .toBeGreaterThan(0);
+  }
+  const filmNode = supportsFilm ? await film.elementHandle() : null;
   for (const theme of SITE_THEMES) {
     await chooseTheme(page, theme);
-    expect(await originalCanvas!.evaluate((element) => element.isConnected)).toBe(true);
+    expect(await posterNode!.evaluate((element) => element.isConnected)).toBe(true);
+    if (filmNode) expect(await filmNode.evaluate((element) => element.isConnected)).toBe(true);
   }
-  await page.screenshot({ path: testInfo.outputPath('animated-ember.png') });
+  await intro.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: testInfo.outputPath('intro-ember.png') });
   expect(renderingErrors).toEqual([]);
 });
 
