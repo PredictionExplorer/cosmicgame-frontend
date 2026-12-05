@@ -13,6 +13,7 @@ import {
   awaitIndexed,
   control,
   controlStatus,
+  dashboardShowsExpiredCycle,
   dashboardShowsOpenedCycle,
   dashboardShowsUnopenedActiveCycle,
   readDashboard,
@@ -169,11 +170,23 @@ test('experimental UI submits a real gesture and receives the indexed chat messa
   test.setTimeout(8 * 60_000);
 
   await switchScenario('live');
-  await awaitCycleState(
-    'an open cycle for the experimental UI',
-    (status) => status.cycle.opened && Number(status.cycle.secondsUntilFinalization) > 0,
+  const live = await awaitCycleState(
+    'the requested live cycle for the experimental UI',
+    (status) =>
+      status.scenario === 'live' &&
+      status.phase === 'live' &&
+      status.transition.state === 'running' &&
+      status.cycle.opened,
   );
-  await awaitIndexed('the experimental cycle to reach the API', dashboardShowsOpenedCycle);
+  const cycle = Number(live.cycle.index);
+  const before = await awaitIndexed(
+    'the experimental cycle and its opening gesture to reach the API',
+    (dashboard) =>
+      dashboard.CurRoundNum === cycle &&
+      (dashboard.TsRoundStart ?? 0) > 0 &&
+      (dashboard.CurNumBids ?? 0) > 0 &&
+      dashboardShowsOpenedCycle(dashboard),
+  );
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await openExperimentalUi(page);
@@ -192,11 +205,11 @@ test('experimental UI submits a real gesture and receives the indexed chat messa
   await expect(submit).toBeVisible({ timeout: 30_000 });
   await submit.evaluate((element) => element.scrollIntoView({ block: 'center' }));
 
-  const before = await readDashboard();
   await submit.click({ timeout: 30_000 });
   await awaitIndexed(
     'the experimental UI gesture to be indexed',
-    (dashboard) => (dashboard.CurNumBids ?? 0) > (before.CurNumBids ?? 0),
+    (dashboard) =>
+      dashboard.CurRoundNum === cycle && (dashboard.CurNumBids ?? 0) > (before.CurNumBids ?? 0),
   );
 
   await expect(page.getByTestId('gesture-message-chat')).toContainText(message, {
@@ -313,14 +326,8 @@ test('endgame: finalization pays out and the next cycle opens', async ({ page })
   );
   const cycleBefore = Number(readyStatus.cycle.index);
 
-  await awaitIndexed(
-    'the API to observe the expired countdown',
-    (d) =>
-      dashboardShowsOpenedCycle(d) &&
-      (d.PrizeClaimTs ?? Infinity) <=
-        (typeof d.CurrentChainTime === 'number'
-          ? d.CurrentChainTime
-          : Math.floor(Date.now() / 1000)),
+  await awaitIndexed('the API to observe the current cycle at zero', (dashboard) =>
+    dashboardShowsExpiredCycle(dashboard, cycleBefore),
   );
   await openHome(page);
   await expect(page.getByTestId('cycle-clock')).toHaveAttribute(

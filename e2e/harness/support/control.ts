@@ -124,6 +124,16 @@ export function dashboardShowsOpenedCycle(d: DashboardShape): boolean {
   return (d.LastBidderAddr ?? ZERO_ADDRESS) !== ZERO_ADDRESS;
 }
 
+/** The dashboard's PrizeClaimTs is the remaining duration, and -1 is a read failure. */
+export function dashboardShowsExpiredCycle(d: DashboardShape, cycle: number): boolean {
+  return (
+    d.CurRoundNum === cycle &&
+    (d.TsRoundStart ?? 0) > 0 &&
+    dashboardShowsOpenedCycle(d) &&
+    d.PrizeClaimTs === 0
+  );
+}
+
 export async function readDashboard(): Promise<DashboardShape> {
   const state = requireStack();
   const [dashboardResponse, timeResponse] = await Promise.all([
