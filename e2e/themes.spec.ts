@@ -128,7 +128,14 @@ for (const host of ['app', 'landing'] as const) {
           ),
         ).toBe(true);
       }
-      const logos = page.locator('[data-brand-mark]');
+      // The film has a white title treatment; the header and footer use the selected palette.
+      if (host === 'landing') {
+        await expect(page.getByTestId('intro-film').locator('[data-brand-mark]')).toHaveCSS(
+          'background-color',
+          'rgb(255, 255, 255)',
+        );
+      }
+      const logos = page.locator('header [data-brand-mark], footer [data-brand-mark]');
       await expect(logos.first()).toBeVisible();
       const paints = await logos.evaluateAll((elements) =>
         elements.map((element) => {

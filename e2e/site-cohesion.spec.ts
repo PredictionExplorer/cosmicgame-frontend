@@ -206,8 +206,9 @@ for (const route of routes) {
     }
 
     if (!embedded) {
-      const skipLink = page.locator('a[href="#main"]');
+      const skipLink = page.getByRole('link', { name: 'Skip to main content', exact: true });
       await expect(skipLink).toHaveCount(1);
+      await expect(skipLink).toHaveAttribute('href', '#main');
       await skipLink.focus();
       await expect(skipLink).toBeVisible();
       await skipLink.press('Enter');
