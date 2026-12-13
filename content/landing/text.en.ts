@@ -39,7 +39,7 @@ export const landingTextEn = {
     steps: {
       gesture: {
         title: 'Make a gesture',
-        body: 'Take part with ETH or CST. Each gesture is recorded on-chain and enters the cycle’s Stellar Selection.',
+        body: 'Leave your mark with ETH or CST. Each gesture makes you the Last Signer and records a Stellar Selection entry on-chain.',
       },
       extend: {
         title: 'Extend the clock',
@@ -47,7 +47,7 @@ export const landingTextEn = {
       },
       finalize: {
         title: 'Finalize and allocate',
-        body: 'When the clock reaches zero, the cycle can be finalized: new Signatures are imprinted and the Cycle Reserve is allocated across the tracks below.',
+        body: 'When the clock reaches zero, the Last Signer can finalize first. Finalization imprints new Signatures and distributes the Cycle Reserve across the tracks below.',
       },
     },
     gestureCtaLabel: 'Make a gesture',
@@ -114,7 +114,7 @@ export const landingTextEn = {
     items: {
       'signature-allocation': {
         title: 'Signature Allocation',
-        body: `To the finalization caller: normally the Final Gesture participant, or any caller after the ${protocolFacts.finalGestureExclusivityHours}-hour exclusive window. Includes ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} CST in total and ${nftAllocationFacts.mainPrizeNftPhrase.en}.`,
+        body: `Whoever finalizes receives this allocation. Only the Last Signer can finalize for the first ${protocolFacts.finalGestureExclusivityHours} hours after the deadline. Includes ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} CST in total and ${nftAllocationFacts.mainPrizeNftPhrase.en}.`,
       },
       'compounding-reserve': {
         percent: '~50%',
@@ -147,11 +147,11 @@ export const landingTextEn = {
       },
       'endurance-champion': {
         title: 'Endurance Champion Allocation',
-        body: 'The participant with the longest unbroken endurance window.',
+        body: 'The participant who held the Last Signer position longest on a single gesture.',
       },
       'final-cst-gesture': {
-        title: 'Final CST Gesture Allocation',
-        body: 'The participant who made the cycle’s last CST gesture.',
+        title: 'Last CST Signer Allocation',
+        body: 'The participant who made the most recent CST gesture in the cycle. Only a CST gesture changes this role.',
       },
     },
   },
@@ -240,7 +240,7 @@ export const landingTextEn = {
       {
         question: 'What do I actually do as a participant?',
         answer:
-          'You make ETH or CST gestures that extend the stored deadline and record weighted Stellar Selection entries. A later gesture can credit Participation CST to the previous participant. You may anchor eligible NFTs or use delegated CST weight in the Cosmic Council. Participation does not guarantee an allocation.',
+          'Every gesture you make with ETH or CST makes you the Last Signer and records a weighted Stellar Selection entry. A later gesture can credit you with Participation CST. You may anchor eligible NFTs or use delegated CST weight in the Cosmic Council. Participation does not guarantee an allocation.',
       },
       {
         question: 'What is the art, technically?',
@@ -274,7 +274,7 @@ export const landingTextEn = {
       // lexicon-allow-end
       {
         question: 'Why does the Participation CST amount change?',
-        answer: `The amount grows linearly with elapsed time, at about ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST per minute at the original increment. A later gesture credits it to the previous participant. The first gesture credits none, and finalization does not settle the final participant’s additional dynamic CST.`,
+        answer: `The amount grows linearly with elapsed time, at about ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST per minute at the original increment. Each gesture after the first credits the person who was the Last Signer just before it. Finalization creates no additional Participation CST.`,
       },
       {
         question: 'How do ETH and CST gestures affect the CST Calibration Window?',

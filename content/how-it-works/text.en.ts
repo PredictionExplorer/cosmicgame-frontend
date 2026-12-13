@@ -30,7 +30,7 @@ export const howItWorksTextEn = {
   hero: {
     heading: 'How Cosmic Signature works',
     paragraph:
-      'Participants make gestures during a Performance Cycle, and every gesture shapes the cycle’s Signature. When the Cycle Finalization Time expires, the cycle can be finalized and allocations distribute across a fixed set of tracks — including the Signature Allocation, Anchor Distributions, and Protocol Guild.',
+      'Make a gesture to leave your mark on the cycle’s Signature. You become the Last Signer until someone else makes a gesture. When the clock reaches zero, the Last Signer has the first opportunity to finalize the cycle and receive the Signature Allocation.',
     primaryCtaLabel: 'Make a gesture',
     secondaryCtaLabel: 'See the live cycle',
   },
@@ -41,7 +41,7 @@ export const howItWorksTextEn = {
       {
         title: 'Dynamic Participation CST',
         description:
-          'V3 credits Participation CST to the previous participant when another gesture arrives. The amount grows linearly with elapsed time. The opening gesture credits none, and finalization does not settle the final participant’s additional dynamic CST.',
+          'While you’re the Last Signer, the Participation CST preview grows linearly over time. You receive that amount only if another gesture follows, even if you make it yourself. Neither the opening gesture nor finalization creates Participation CST.',
       },
       {
         title: 'Stellar Selection entry',
@@ -53,7 +53,7 @@ export const howItWorksTextEn = {
       },
       {
         title: 'Signature Allocation',
-        description: `The participant who made the Final Gesture may finalize the cycle and retrieve ${ethDistributionFacts.mainEthPercentage}% of the Cycle Reserve in ETH, ${cst} CST and ${nftAllocationFacts.mainPrizeNftPhrase.en}.`,
+        description: `When the clock reaches zero, the Last Signer can finalize the cycle to receive ${ethDistributionFacts.mainEthPercentage}% of the Cycle Reserve in ETH, ${cst} CST and ${nftAllocationFacts.mainPrizeNftPhrase.en}.`,
       },
     ],
   },
@@ -83,7 +83,7 @@ export const howItWorksTextEn = {
     legend: {
       gestures: 'Gestures',
       finalization: 'Finalization',
-      exclusiveWindow: `${protocolFacts.finalGestureExclusivityHours}-hour window: only the Final Gesture participant can finalize`,
+      exclusiveWindow: `${protocolFacts.finalGestureExclusivityHours}-hour window: only the Last Signer can finalize`,
       allocations: 'Allocation tracks',
     },
     phases: [
@@ -99,7 +99,7 @@ export const howItWorksTextEn = {
       },
       {
         label: 'The Cycle Finalization Time expires',
-        description: `When the countdown reaches zero, the participant who made the Final Gesture has ${protocolFacts.finalGestureExclusivityHours} hours to finalize the cycle. After that, anyone may finalize, and whoever does receives the Signature Allocation. Until finalization runs, a new gesture extends the clock and becomes the Final Gesture.`,
+        description: `When the countdown reaches zero, the Last Signer has ${protocolFacts.finalGestureExclusivityHours} hours to finalize the cycle. After that, anyone may finalize, and whoever does receives the Signature Allocation. A gesture can still extend the clock and make another participant the Last Signer until the cycle finalizes.`,
       },
       {
         label: 'The cycle finalizes',
@@ -117,7 +117,7 @@ export const howItWorksTextEn = {
   },
   payoff: {
     heading: 'Every cycle ends in a Signature',
-    body: `The Signature Allocation goes to whoever finalizes the cycle. It includes ${nftAllocationFacts.mainPrizeNftPhrase.en} and ${cst} CST in total. For ${protocolFacts.finalGestureExclusivityHours} hours after the deadline, only the Final Gesture participant can finalize. After that, any caller can finalize and receive this allocation.`,
+    body: `The Signature Allocation goes to whoever finalizes the cycle. It includes ${nftAllocationFacts.mainPrizeNftPhrase.en} and ${cst} CST in total. For ${protocolFacts.finalGestureExclusivityHours} hours after the deadline, only the Last Signer can finalize. After that, any caller can finalize and receive this allocation.`,
     linkLabel: 'View this Signature',
   },
   stepByStep: {
@@ -138,7 +138,7 @@ export const howItWorksTextEn = {
         title: 'Check the Gesture Cost',
         highlights: [
           'Check the current Gesture Cost in ETH or CST before you commit.',
-          'Check the Participation CST recipient: V3 credits the previous participant when your gesture executes, rather than promising an immediate imprint to you.',
+          'Check who will receive Participation CST. Your gesture credits whoever is the Last Signer immediately before it goes through.',
           'Make sure your wallet holds the Gesture Cost plus a little ETH for the network fee, which your wallet shows before you confirm.',
         ],
       },

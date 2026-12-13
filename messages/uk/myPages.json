@@ -123,7 +123,7 @@
       "signatureAllocation": "Розподіл Сигнатури",
       "enduranceChampion": "Чемпіон витривалості",
       "chronoWarrior": "Воїн часу",
-      "finalCstGesture": "Завершальний CST-жест",
+      "finalCstGesture": "Останній CST-підписант",
       "entry": "{title} · {count, plural, one {цикл {cycles}} few {цикли {cycles}} many {цикли {cycles}} other {цикли {cycles}}}"
     },
     "selection": {

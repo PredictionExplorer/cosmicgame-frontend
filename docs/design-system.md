@@ -700,8 +700,15 @@ Catalogs carry the text exactly as it renders; nothing transforms case. In Engli
   `i18n/__tests__/cycle-numbering.test.ts` enforces it.
 - **Named quantities, reserves, windows and roles keep their capitals**: Gesture Cost,
   Gesture Chat, Cycle Finalization Time, Cycle Reserve, Calibration Window, Signature
-  Allocation, Stellar Selection, Endurance Champion, Chrono-Warrior, the Last Gesture
-  (the role: "You hold the Last Gesture"), the Final CST Gesture.
+  Allocation, Stellar Selection, Endurance Champion, Chrono-Warrior, Last Signer and
+  Last CST Signer.
+- **A gesture is the action.** Say "Make a gesture" and "last gesture 2 minutes ago".
+  **Last Signer** names the participant who made the most recent gesture. Say
+  "You’re the Last Signer". The **Last CST Signer** made the most recent CST gesture.
+  ETH gestures leave that role unchanged. The Signature Allocation goes to
+  whoever finalizes. After the exclusive window, that can be someone else. Use the
+  allocation name on historical receipt and NFT records. Keep published links and
+  metadata keys stable.
 - **Beneficiary** names the Public Goods Vault's payee (currently Protocol Guild);
   **recipient** is the coined term for someone who receives an allocation, so it never
   names the vault's payee.
@@ -763,7 +770,7 @@ is allowed). Touch targets reach 44px below `sm`.
 | `ExplainedTerm`     | `components/ui/explain-popover` | The same trigger for a word outside the glossary: `<ExplainedTerm definition="…">ERC-20</ExplainedTerm>` (`details`, `title` optional). `announce="moreInformation"` names a figure label "More information about {label}" (the /contracts figure rows use it).                                                                                                                                                                                                                  |
 | `InfoTooltip`       | `components/ui/info-tooltip`    | One ⓘ per section or group, and where a decision depends on the explanation. Pass `label` at every new call site (the button is named "More information about {label}"; without it, just "More information"). A 16px icon under a 24px button that is itself 44px on coarse pointers (no pseudo-element pad); `className` still positions and colours the icon.                                                                                                                  |
 | `ExplainPopover`    | `components/ui/explain-popover` | The hover-and-pin card behind all three, for a custom trigger. The definition is the trigger's description through `aria-describedby` (a `hidden` copy beside it), and pinning announces `details` through a polite live region.                                                                                                                                                                                                                                                 |
-| `GLOSSARY_TERM_IDS` | `lib/glossary`                  | The 18 glossary ids and `GlossaryTermId`, server-safe: map over them in a server component with `getTranslations('glossary')`. `gesture`, `cycle`, `cycleFinalizationTime`, `calibrationWindow`, `cycleReserve`, `signatureAllocation`, `finalCstGesture`, `enduranceChampion`, `chronoWarrior`, `stellarSelection`, `anchoring`, `anchorDistribution`, `retrieve`, `imprint`, `publicGoods`, `outreachReserve`, `cosmicCouncil`, `cst`.                                         |
+| `GLOSSARY_TERM_IDS` | `lib/glossary`                  | The 19 glossary ids and `GlossaryTermId`, server-safe: map over them in a server component with `getTranslations('glossary')`. `gesture`, `lastSigner`, `cycle`, `cycleFinalizationTime`, `calibrationWindow`, `cycleReserve`, `signatureAllocation`, `finalCstGesture`, `enduranceChampion`, `chronoWarrior`, `stellarSelection`, `anchoring`, `anchorDistribution`, `retrieve`, `imprint`, `publicGoods`, `outreachReserve`, `cosmicCouncil`, `cst`.                           |
 
 `messages/<locale>/glossary.json` is the single source of the coined vocabulary's
 definitions (`terms.<id>.term`, `.short`, `.long`) in all 8 locales, aligned with
@@ -778,7 +785,7 @@ than writing another definition.
 concept appears: Gesture `PenLine`, Performance Cycle `Orbit`, Cycle Finalization Time
 `Timer`, Calibration Window `Gauge`, Cycle Reserve `Vault`, Compounding Cycle Reserve
 `RotateCcw`, allocation `Layers`, recipient `UserCheck`, Signature Allocation
-`Signature`, Final CST Gesture `Flag`, Endurance Champion `Hourglass`, Chrono-Warrior
+`Signature`, Last CST Signer `Flag`, Endurance Champion `Hourglass`, Chrono-Warrior
 `History`, Stellar Selection `Shuffle`, Anchoring `Anchor`, Anchor Distribution `Split`,
 Retrieve `ArrowDownToLine`, Imprint `Stamp`, Public Goods `Sprout`, Outreach Reserve
 `Megaphone`, Cosmic Council `Landmark`, ETH contribution `ArrowUpFromLine`, attached

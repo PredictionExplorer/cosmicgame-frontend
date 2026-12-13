@@ -10,13 +10,13 @@ The checked Arbitrum One deployment uses V3 at 0xc1b97E1b0baC86248653B18706dbC5c
 
 The Signature Allocation receives 20% of the ETH reserve, 1,000 CST in total and 3 sequential NFTs. Chrono-Warrior receives 15%; participant ETH Stellar Selection shares 5%; Anchor Distribution receives 5%; Public Goods receives 5%. Approximately half remains, with rounding and omitted-transfer exceptions.
 
-With every track present, finalization creates 26 Cosmic Signature NFTs and 27,000 fixed CST, including 3,000 CST for the Outreach Reserve. The Final CST Gesture and anchored Random Walk tracks are conditional. Three main NFTs do not create three separate CST allocations.
+With every track present, finalization creates 26 Cosmic Signature NFTs and 27,000 fixed CST, including 3,000 CST for the Outreach Reserve. The Last CST Signer made the most recent CST gesture. This track requires a CST gesture, and the Random Walk track requires an active anchor. Three main NFTs do not create three separate CST allocations.
 
-Participation CST is linear and credited to the previous participant when the next gesture executes. The first gesture creates no dynamic CST; finalization does not settle the last participant’s pending amount. Both participant ETH and NFT selections use the concurrent undiscounted, premium-free ETH base cost as weight, including CST gestures. Repeated recipients are possible.
+Participation CST is linear and credited to the previous participant when the next gesture executes. The first gesture creates no Participation CST. If no further gesture arrives, the Last Signer receives no Participation CST for the final interval. Both participant ETH and NFT selections use the concurrent undiscounted, premium-free ETH base cost as weight, including CST gestures. Repeated recipients are possible.
 
 V3 changes the CST price-decline rate, not a stored window duration. ETH attempts to increase the rate subject to a minimum-window guard; CST decreases the rate and resets its ceiling. Late prices can reach approximately five times the base cost; the premium does not increase selection weight or the following base price.
 
-The Final Gesture participant has a 48-hour exclusive finalization window after the deadline; afterwards anyone may finalize and the finalizer receives the Signature Allocation. Gestures remain possible until finalization. Each later gesture extends the stored deadline; the increment grows 1% per finalized cycle.
+The Last Signer is the participant who made the most recent gesture. The Last Signer has a 48-hour exclusive finalization window after the deadline. Afterwards anyone may finalize. The finalizer receives the Signature Allocation. Gestures remain possible until finalization. Each later gesture extends the stored deadline; the increment grows 1% per finalized cycle.
 
 Secondary ETH and attached assets have a 5-week retrieval timeout; afterwards anyone may retrieve unretrieved allocations for themselves. Each NFT can be anchored only once. For the ETH cost reduction, each Random Walk NFT can be used once.
 
@@ -71,7 +71,7 @@ Cosmic Signature is not related to the COSMIC cancer mutation database or COSMIC
 - [/my-allocations](https://app.cosmicsignature.com/my-allocations)
 - [/my-statistics](https://app.cosmicsignature.com/my-statistics)
 
-[Version 1.3 — October 21, 2026](https://cosmicsignature.com/white-paper)
+[Version 1.3.1 — December 13, 2026](https://cosmicsignature.com/white-paper)
 
 Every Cosmic Signature NFT visualizes three celestial bodies orbiting under Newtonian gravity. Its seed is recorded on-chain; an open-source renderer creates the image off-chain. Reproduction uses that seed, the matching renderer revision and configuration, and a compatible toolchain.
 
@@ -83,7 +83,9 @@ Cosmic Signature is a procedural on-chain art protocol on Arbitrum. Participants
 
 #### How does a Performance Cycle work?
 
-Each cycle opens with an ETH Calibration Window for the first gesture. That first gesture starts the Cycle Finalization Time, currently about 24 hours by default. Subsequent gestures with ETH or CST add the current time increment to the stored finalization time, with the increment starting at one hour and growing 1% per finalized cycle. When the Cycle Finalization Time expires, the participant who made the Final Gesture has an exclusive 48-hour window to finalize the cycle and retrieve the Signature Allocation; gestures remain possible until the cycle is actually finalized.
+Every gesture leaves your mark on the cycle’s Signature. The participant who made the most recent gesture is the Last Signer.
+
+Each cycle opens with an ETH Calibration Window for the first gesture. That first gesture starts the Cycle Finalization Time, currently about 24 hours by default. Subsequent gestures with ETH or CST add the current time increment to the stored finalization time, with the increment starting at one hour and growing 1% per finalized cycle. When the Cycle Finalization Time expires, the Last Signer has an exclusive 48-hour window to finalize the cycle and receive the Signature Allocation. Until someone finalizes, a new gesture can still change the Last Signer and extend the deadline.
 
 #### What types of gestures are available?
 
@@ -103,17 +105,17 @@ Each cycle begins when the first ETH gesture is made, which starts the Cycle Fin
 
 #### Can I make multiple gestures in one cycle?
 
-Yes. Each gesture records a weighted Stellar Selection entry. In V3, a later gesture credits Participation CST to the previous participant for the elapsed interval. The first gesture credits none, and finalization does not settle additional Participation CST for the final participant. Repeated gestures by the same address can credit that address.
+Yes. Each gesture records a weighted Stellar Selection entry. In V3, a later gesture credits Participation CST to the previous participant for the elapsed interval. The first gesture credits none, and finalization does not settle additional Participation CST for the Last Signer. Repeated gestures by the same address can credit that address.
 
 ### Allocations & distributions
 
 #### What is the Signature Allocation?
 
-The Signature Allocation goes to whoever finalizes the cycle. For the first 48 hours after the Cycle Finalization Time, only the participant who made the Final Gesture can finalize; after that, anyone can. It includes three sequential Cosmic Signature NFTs, a Recognition CST imprint of 1,000 CST, and 20% of the Cycle Reserve in ETH, plus any tokens or NFTs attached to participant gestures during the cycle.
+The Signature Allocation goes to whoever finalizes the cycle. For the first 48 hours after the Cycle Finalization Time, only the Last Signer can finalize; after that, anyone can. It includes three sequential Cosmic Signature NFTs, a Recognition CST imprint of 1,000 CST, and 20% of the Cycle Reserve in ETH, plus any tokens or NFTs attached to participant gestures during the cycle.
 
 #### What do I receive for each gesture?
 
-Every gesture records a weighted Stellar Selection entry and updates the cycle’s timing records. V3 Participation CST grows linearly with the time since the previous gesture, but it is credited to that previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional Participation CST for the final participant.
+Every gesture records a weighted Stellar Selection entry and updates the cycle’s timing records. V3 Participation CST grows linearly with the time since the previous gesture, but it is credited to that previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional Participation CST for the Last Signer.
 
 #### How does Stellar Selection work?
 
@@ -125,9 +127,9 @@ Both participant ETH and NFT Stellar Selections use the accumulated undiscounted
 
 #### How do I retrieve my allocation if I’m a recipient?
 
-The Final Gesture participant has 48 hours after the deadline to finalize exclusively.
+Only the Last Signer can finalize for the first 48 hours after the deadline. After that, anyone can finalize.
 
-After that, whoever finalizes receives the entire Signature Allocation: its ETH share, 1,000 CST in total, three sequential Cosmic Signature NFTs, and attached-asset beneficiary rights.
+In either case, whoever finalizes receives the entire Signature Allocation of its ETH share, 1,000 CST in total, three sequential Cosmic Signature NFTs, and attached-asset beneficiary rights.
 
 Secondary ETH and attached assets sit in the Allocations Wallet with a separate retrieval deadline, currently 5 weeks. After that deadline, anyone may retrieve an unretrieved allocation for themselves. CST and NFTs already imprinted directly to a recipient are not subject to that retrieval timeout.
 
@@ -145,7 +147,7 @@ You can receive CST tokens (ERC-20) for helping promote the protocol. The Outrea
 
 #### How many Cosmic Signature NFTs are imprinted each cycle?
 
-With every track present, a cycle imprints 26 Cosmic Signature NFTs: three for the Signature Allocation, one each for the Final CST Gesture, Endurance Champion and Chrono-Warrior, 10 for participant selection and 10 for anchored Random Walk NFT selection. The main allocation receives 1,000 CST once for all its NFTs; each other NFT allocation receives 1,000 CST. A cycle without CST gestures or active Random Walk anchors has the corresponding track skipped for that cycle.
+With every track present, a cycle imprints 26 Cosmic Signature NFTs: three for the Signature Allocation, one each for the Last CST Signer, Endurance Champion and Chrono-Warrior, 10 for participant selection and 10 for anchored Random Walk NFT selection. The main allocation receives 1,000 CST once for all its NFTs; each other NFT allocation receives 1,000 CST. A cycle without CST gestures or active Random Walk anchors has the corresponding track skipped for that cycle.
 
 #### What happens to the remaining ETH in the Cycle Reserve?
 
@@ -153,7 +155,7 @@ About half of the reserve carries into the next cycle. Integer rounding, a missi
 
 #### What happens to tokens or NFTs attached to gestures?
 
-ERC-20 tokens or ERC-721 NFTs attached to gestures are held in escrow by the Allocations Wallet contract; they do not join the ETH Cycle Reserve. After finalization, the cycle beneficiary (normally the Final Gesture participant) has exclusive priority to retrieve them. If attached assets remain unretrieved past the secondary retrieval timeout, currently 5 weeks by default, the contracts permit anyone to retrieve them for themselves.
+ERC-20 tokens or ERC-721 NFTs attached to gestures are held in escrow by the Allocations Wallet contract; they do not join the ETH Cycle Reserve. After finalization, the cycle beneficiary (normally the Last Signer) has exclusive priority to retrieve them. If attached assets remain unretrieved past the secondary retrieval timeout, currently 5 weeks by default, the contracts permit anyone to retrieve them for themselves.
 
 #### Who receives the public-goods allocation from the Cycle Reserve?
 
@@ -173,31 +175,31 @@ A Calibration Window describes a declining base cost. The opening ETH cost falls
 
 V3 computes floor(elapsed seconds × multiplier / increment in microseconds), in CST smallest units. Divide by 10^18 to express CST.
 
-At the original one-hour increment the rate is about 1 CST per minute; later increments change that rate. The next gesture credits the previous participant, the first gesture credits none, and finalization does not pay a final dynamic amount. Elapsed time alone is not a retrievable CST balance.
+At the original one-hour increment the rate is about 1 CST per minute; later increments change that rate. A new gesture credits the person who was the Last Signer immediately before it. The first gesture credits no one. If the cycle finalizes without another gesture, no one receives Participation CST for the last interval. Elapsed time alone is not a retrievable CST balance.
 
 #### What is Minimum CST Reward Protection?
 
-The minimum Participation CST argument constrains the amount credited to the previous participant. It does not promise CST to the sender unless the sender is also that participant. The app can apply this protection when your address holds the latest position; the opening ETH gesture skips the check. Cost caps are separate protections. Review the preview and recipient before confirming.
+The minimum Participation CST argument constrains the amount credited to the previous participant. It does not promise CST to the sender unless the sender is also that participant. The app can apply this protection when you’re the Last Signer. The opening ETH gesture skips the check. Cost caps are separate protections. Review the preview and recipient before confirming.
 
 #### How does each gesture change the CST Calibration Window?
 
 V3 adapts the decline rate. At divisor 100, an ETH gesture proposes rate + floor(rate / 100); it is accepted only if the resulting rate times 180 seconds does not exceed the current ceiling. A CST gesture uses rate − floor(rate / 101), then resets the ceiling to the largest of twice its premium-free CST base cost, 1 CST, and the new rate times 180 seconds. An ETH rate change applies to the full elapsed interval. The safeguard is not a waiting period between gestures.
 
-#### What is the Open-Finalization Window?
+#### When can the Last Signer finalize, and what is the Open-Finalization Window?
 
-Only the Final Gesture participant can finalize during the first 48 hours after the deadline. Thereafter any caller can finalize. The finalizer receives the full Signature Allocation, including 1,000 CST in total and three sequential Cosmic Signature NFTs. Gestures remain possible until finalization; they extend the stored deadline, which can still remain in the past.
+Only the Last Signer can finalize during the first 48 hours after the deadline. Then the Open-Finalization Window begins and anyone can finalize. The finalizer receives the full Signature Allocation, including 1,000 CST in total and three sequential Cosmic Signature NFTs. Gestures remain possible until finalization; they extend the stored deadline, which can still remain in the past.
 
 #### What is an Endurance Champion?
 
-The participant who remained the most recent gesture maker for the longest consecutive interval within a cycle (the longest gap before another gesture arrived). When the cycle finalizes, the Endurance Champion receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.
+The Endurance Champion held the Last Signer position longest on a single gesture. Each interval runs until the next gesture or finalization. Even another gesture by the same wallet starts a new interval. When the cycle finalizes, the Endurance Champion receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.
 
-#### What is the Final CST Gesture?
+#### Who is the Last CST Signer?
 
-The Final CST Gesture is the last gesture made with CST tokens during a cycle. When the cycle finalizes, the participant who made it receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.
+The Last CST Signer is the participant who made the most recent CST gesture in the cycle. An ETH gesture can change the Last Signer while leaving the Last CST Signer unchanged. At finalization, the Last CST Signer receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.
 
 #### What is a Chrono-Warrior?
 
-The participant who held the Endurance Champion position for the longest consecutive interval. Analogous to the Endurance Champion being the longest-reigning recent gesture maker, the Chrono-Warrior is the longest-reigning Endurance Champion. When the cycle finalizes, the Chrono-Warrior receives 15% of the Cycle Reserve in ETH, 1,000 CST, and one Cosmic Signature NFT.
+The Chrono-Warrior is the participant who held the Endurance Champion title for the longest continuous interval. When the cycle finalizes, the Chrono-Warrior receives 15% of the Cycle Reserve in ETH, 1,000 CST, and one Cosmic Signature NFT.
 
 #### Does the time added per gesture always stay the same?
 
@@ -364,7 +366,9 @@ Cosmic Signature 是 Arbitrum 上的程序化链上艺术协议。参与者在�
 
 #### 演绎周期如何运作？
 
-每个周期都以首笔落笔的 ETH 校准窗口开启。首笔落笔会启动周期收官倒计时，当前默认约为 24 小时。此后每笔 ETH 或 CST 落笔都会把当前时间增量加到链上收官时间；该增量初始为 1 小时，并在每个周期收官后增长 1%。倒计时结束后，收官之笔的参与者享有 48 小时的专属收官窗口，可完成周期收官并取回签名分配；在周期实际收官前，仍可继续落笔。
+每次落笔都会在本周期的签名上留下你的印记。最近一次落笔的参与者就是最后署名者。
+
+每个周期都以首笔落笔的 ETH 校准窗口开启。首笔落笔会启动周期收官倒计时，当前默认约为 24 小时。此后每笔 ETH 或 CST 落笔都会把当前时间增量加到链上收官时间；该增量初始为 1 小时，并在每个周期收官后增长 1%。倒计时归零后，最后署名者享有 48 小时的专属收官窗口，可完成周期收官并取回签名分配。在周期实际收官前，新的一笔仍可改变最后署名者并延后收官时间。
 
 #### 可以用哪些方式落笔？
 
@@ -384,17 +388,17 @@ Cosmic Signature 是 Arbitrum 上的程序化链上艺术协议。参与者在�
 
 #### 一个周期内可以多次落笔吗？
 
-可以。每笔落笔都会增加星选权重，并更新坚守记录。下一笔落笔执行时，会按间隔时长向上一笔的参与者铭刻参与 CST；不是通常向本次提交者发放。首笔不铭刻参与 CST，收官也不会结算最后一笔之后的这项累计量。
+可以。每次落笔都会增加星选权重，并更新坚守记录。若你已经是最后署名者，再次落笔时，合约会把上一笔对应的参与 CST 铭刻给你。首笔不发放参与 CST，收官也不会结算最后一笔之后的累计量。
 
 ### 分配与派发
 
 #### 什么是签名分配？
 
-签名分配归实际收官者。倒计时归零后的 48 小时内，只有收官之笔参与者可以收官；此后任何人都可收官并成为受益方。分配包括周期储备的 20% ETH、合计 1,000 CST、3 枚连续编号的 Cosmic Signature NFT，以及对该周期附加资产的取回权。
+签名分配归实际收官者。倒计时归零后的 48 小时内，只有最后署名者可以收官；此后任何人都可收官并成为受益方。分配包括周期储备的 20% ETH、合计 1,000 CST、3 枚连续编号的 Cosmic Signature NFT，以及对该周期附加资产的取回权。
 
 #### 每次落笔会带来什么？
 
-每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。
+每次落笔，你都会成为最后署名者。每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。
 
 #### 星选如何运作？
 
@@ -406,7 +410,7 @@ Cosmic Signature 是 Arbitrum 上的程序化链上艺术协议。参与者在�
 
 #### 成为获配者后，如何取回分配？
 
-获配者可通过应用与协议合约取回分配。周期收官倒计时结束后，收官之笔参与者享有 48 小时的专属时间，可完成周期收官并取回签名分配。
+获配者可通过应用与协议合约取回分配。周期收官倒计时结束后，最后署名者享有 48 小时的专属时间，可完成周期收官并取回签名分配。
 
 此后进入公开收官窗口：任何人都可发起收官交易，智能合约会把实际完成收官的人视为周期受益方——收官者将获得整份签名分配，包括 ETH 份额、1,000 CST 铭刻、Cosmic Signature NFT，以及对已附加资产的优先权。
 
@@ -426,7 +430,7 @@ Random Walk NFT 也可以锚定，但只用于取得锚定 NFT 星选资格—�
 
 #### 每个周期会铭刻多少枚 Cosmic Signature NFT？
 
-各轨道均满足条件时，收官会铭刻 26 枚 Cosmic Signature NFT：签名分配 3 枚，时之勇士、坚守冠军与 CST 收官之笔各 1 枚，参与者星选 10 枚，Random Walk NFT 锚定星选 10 枚。签名分配的 CST 合计仅为 1,000，不按其中的 NFT 枚数重复计算。没有 CST 落笔或没有已锚定 Random Walk NFT 时，相关轨道会跳过。
+各轨道均满足条件时，收官会铭刻 26 枚 Cosmic Signature NFT：签名分配 3 枚，时之勇士、坚守冠军与最后 CST 署名者各 1 枚，参与者星选 10 枚，Random Walk NFT 锚定星选 10 枚。签名分配的 CST 合计仅为 1,000，不按其中的 NFT 枚数重复计算。没有 CST 落笔或没有已锚定 Random Walk NFT 时，相关轨道会跳过。
 
 #### 周期储备中剩余的 ETH 会怎样处理？
 
@@ -434,7 +438,7 @@ Random Walk NFT 也可以锚定，但只用于取得锚定 NFT 星选资格—�
 
 #### 随落笔附加的代币或 NFT 会怎样处理？
 
-随落笔附加的 ERC-20 代币或 ERC-721 NFT 由分配钱包合约托管，不会进入 ETH 周期储备。周期收官后，周期受益方（通常为收官之笔参与者）享有优先取回权。若超出次级取回期限仍无人取回，目前默认期限为 5 周，合约将允许任何人为自己取回这些资产。
+随落笔附加的 ERC-20 代币或 ERC-721 NFT 由分配钱包合约托管，不会进入 ETH 周期储备。周期收官后，周期受益方（通常为最后署名者）享有优先取回权。若超出次级取回期限仍无人取回，目前默认期限为 5 周，合约将允许任何人为自己取回这些资产。
 
 #### 周期储备中的公共物品分配会发给谁？
 
@@ -452,33 +456,33 @@ ETH 开场基础价格在校准窗口中下降；开场后，每笔 ETH 落笔�
 
 #### 参与 CST 如何计算？
 
-V3 按经过秒数线性计算参与 CST：秒数乘以链上乘数，再除以以微秒计的周期增量，向下取整到 CST 最小单位。按原始一小时时间增量，约每分钟 1 CST；周期增量变大后，该速率会略降。下一笔落笔把计算出的全额铭刻给上一笔参与者；首笔不发放，收官也不结算最后一笔之后的累计量。
+V3 按经过秒数线性计算参与 CST：秒数乘以链上乘数，再除以周期增量的微秒数，向下取整到 CST 最小单位。按原始一小时时间增量，约每分钟 1 CST；周期增量变大后，该速率会略降。每次落笔时，合约将参与 CST 全额铭刻给落笔前的最后署名者。首笔不发放。若周期收官前无人再落笔，最后一段时间对应的参与 CST 就不会铭刻给任何人。
 
 原始一小时时间增量下的近似示例：0 秒后为 0 CST、1 秒后为 0.017 CST、60 秒后为 1 CST、1 小时后为 60 CST、1 天后为 1,440 CST。
 
 #### 什么是最低 CST 铭刻保护？
 
-这项下限约束的是本次交易向上一笔参与者铭刻的参与 CST，通常不是提交者自己收到的数量。若提交者也是上一笔参与者，下限才保护其自身的这次铭刻。其他落笔先执行时，收取对象和金额都可能改变。首笔 ETH 落笔跳过这项检查；价格上限与网络费用另行处理。
+这项下限约束的是本次交易向上一笔参与者铭刻的参与 CST，通常不是提交者自己收到的数量。若提交者正是最后署名者，下限才保护其自身的这次铭刻。其他落笔先执行时，收取对象和金额都可能改变。首笔 ETH 落笔跳过这项检查；价格上限与网络费用另行处理。
 
 #### 每笔落笔如何改变 CST 校准窗口？
 
 V3 在链上保存 CST 价格下降速率，窗口时长由上限与速率推算。按当前除数，ETH 落笔尝试将速率增加其百分之一，但必须满足最短窗口检查；CST 落笔将速率减去其 1/101。CST 落笔还会重设上限，取不含溢价的基础花费两倍、配置下限与新速率乘以 180 秒三者中的最大值。该检查不是落笔冷却期。
 
-#### 什么是公开收官窗口？
+#### 最后署名者何时可以收官？什么是公开收官窗口？
 
-周期收官倒计时结束后，收官之笔参与者享有 48 小时的专属收官时间。若未在该窗口内完成收官，任何人都可发起收官交易，智能合约会把实际收官者设为周期受益方。收官者将获得完整的签名分配，包括 ETH 份额、1,000 CST、Cosmic Signature NFT，以及对已附加资产的优先权。因此，收官之笔参与者应在专属窗口结束前完成收官。即使该参与者离开，公开收官机制也能让协议继续运行。
+倒计时归零后的 48 小时内，只有最后署名者可以收官。此后进入公开收官窗口，任何人都可以收官。实际收官者获得整份签名分配，包括 ETH 份额、合计 1,000 CST、3 枚连续编号的 Cosmic Signature NFT 和附加资产的优先取回权。收官前仍可落笔。新的一笔会延后链上的收官时间，更新后的时间仍可能已过。
 
 #### 什么是坚守冠军？
 
-一个周期内，保持“最近一笔落笔者”身份时间最长的参与者，即下一笔落笔出现前拥有最长连续间隔的人，会成为坚守冠军。周期收官时，坚守冠军将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。
+一个周期内，单次担任最后署名者时间最长的参与者就是坚守冠军。每段时间从一次落笔算起，到下一次落笔或周期收官为止。即使是同一钱包再次落笔，也会开始一段新的计时。周期收官时，坚守冠军将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。
 
-#### 什么是 CST 收官之笔？
+#### 谁是最后 CST 署名者？
 
-CST 收官之笔是一个周期中最后一笔使用 CST 完成的落笔。周期收官时，完成该笔落笔的参与者将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。
+最后 CST 署名者是本周期内最近一次使用 CST 落笔的参与者。之后若有人用 ETH 落笔，最后署名者可能改变，最后 CST 署名者仍然不变。周期收官时，最后 CST 署名者将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。若本周期没有 CST 落笔，则跳过这条分配轨道。
 
 #### 什么是时之勇士？
 
-时之勇士是在坚守冠军位置上连续保持最久的参与者。坚守冠军对应保持"最近一笔落笔者"身份最久的人，时之勇士则对应保持坚守冠军身份最久的人。周期收官时，时之勇士将获得周期储备中 15% 的 ETH、1,000 CST 与 1 枚 Cosmic Signature NFT。
+时之勇士是连续担任坚守冠军最久的参与者。坚守冠军看的是单次担任最后署名者的时长，时之勇士看的是这项纪录保持了多久。周期收官时，时之勇士将获得周期储备中 15% 的 ETH、1,000 CST 与 1 枚 Cosmic Signature NFT。
 
 #### 每笔落笔增加的时间始终相同吗？
 
@@ -645,7 +649,9 @@ Cosmic Signature 是 Arbitrum 上的程序化鏈上藝術協議。參與者在�
 
 #### 演繹週期如何運作？
 
-每個週期都以首筆落筆的 ETH 校準窗口開啟。首筆落筆會啟動週期收官倒數，目前預設約為 24 小時。此後每筆 ETH 或 CST 落筆都會把目前時間增量加到鏈上收官時間；該增量初始為 1 小時，並在每個週期收官後增長 1%。倒數結束後，收官之筆的參與者享有 48 小時的專屬收官窗口，可完成週期收官並取回簽名分配；在週期實際收官前，仍可繼續落筆。
+每次落筆都會在這個週期的簽名上留下你的印記。最近一次落筆的參與者就是最後署名者。
+
+每個週期都以首筆落筆的 ETH 校準窗口開啟。首筆落筆會啟動週期收官倒數，目前預設約為 24 小時。此後每筆 ETH 或 CST 落筆都會把目前時間增量加到鏈上收官時間；該增量初始為 1 小時，並在每個週期收官後增長 1%。倒數歸零後，最後署名者享有 48 小時的專屬收官窗口，可完成週期收官並取回簽名分配。在週期實際收官前，新的一筆仍可改變最後署名者並延後收官時間。
 
 #### 可以用哪些方式落筆？
 
@@ -665,17 +671,17 @@ Cosmic Signature 是 Arbitrum 上的程序化鏈上藝術協議。參與者在�
 
 #### 一個週期內可以多次落筆嗎？
 
-可以。每筆落筆都會增加星選權重，並更新堅守紀錄。下一筆執行時，會依間隔時長向上一筆的參與者銘刻參與 CST，通常不是發給這次提交者。首筆不銘刻參與 CST，收官也不會結算最後一筆之後的這項累積量。
+可以。每次落筆都會增加星選權重，並更新堅守紀錄。如果你已經是最後署名者，再次落筆時，合約就會把上一筆對應的參與 CST 銘刻給你。首筆不發放參與 CST，收官也不會結算最後一筆之後的累積量。
 
 ### 分配與配發
 
 #### 什麼是簽名分配？
 
-簽名分配歸實際收官者。倒數歸零後的 48 小時內，只有收官之筆參與者可以收官；之後任何人都能收官並成為受益方。分配包含週期儲備的 20% ETH、合計 1,000 CST、3 枚連續編號的 Cosmic Signature NFT，以及該週期附加資產的取回權。
+簽名分配歸實際收官者。倒數歸零後的 48 小時內，只有最後署名者可以收官；之後任何人都能收官並成為受益方。分配包含週期儲備的 20% ETH、合計 1,000 CST、3 枚連續編號的 Cosmic Signature NFT，以及該週期附加資產的取回權。
 
 #### 每次落筆會帶來什麼？
 
-每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。
+每次落筆，你就會成為最後署名者。每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。
 
 #### 星選如何運作？
 
@@ -687,7 +693,7 @@ Cosmic Signature 是 Arbitrum 上的程序化鏈上藝術協議。參與者在�
 
 #### 成為獲配者後，如何取回分配？
 
-獲配者可透過應用程式與協議合約取回分配。週期收官倒數結束後，收官之筆參與者享有 48 小時的專屬時間，可完成週期收官並取回簽名分配。
+獲配者可透過應用程式與協議合約取回分配。週期收官倒數結束後，最後署名者享有 48 小時的專屬時間，可完成週期收官並取回簽名分配。
 
 此後進入公開收官窗口：任何人都可發起收官交易，智慧合約會把實際完成收官的人視為週期受益方——收官者將獲得整份簽名分配，包括 ETH 份額、1,000 CST 銘刻、Cosmic Signature NFT，以及對已附加資產的優先權。
 
@@ -707,7 +713,7 @@ Random Walk NFT 也可以錨定，但只用於取得錨定 NFT 星選資格—�
 
 #### 每個週期會銘刻多少枚 Cosmic Signature NFT？
 
-各軌道條件都成立時，收官會銘刻 26 枚 Cosmic Signature NFT：簽名分配 3 枚，時之勇士、堅守冠軍與 CST 收官之筆各 1 枚，參與者星選 10 枚，Random Walk NFT 錨定星選 10 枚。簽名分配的 CST 合計只有 1,000，不會按其中的 NFT 枚數重複計算。沒有 CST 落筆或已錨定 Random Walk NFT 時，相關軌道會跳過。
+各軌道條件都成立時，收官會銘刻 26 枚 Cosmic Signature NFT：簽名分配 3 枚，時之勇士、堅守冠軍與最後 CST 署名者各 1 枚，參與者星選 10 枚，Random Walk NFT 錨定星選 10 枚。簽名分配的 CST 合計只有 1,000，不會按其中的 NFT 枚數重複計算。沒有 CST 落筆或已錨定 Random Walk NFT 時，相關軌道會跳過。
 
 #### 週期儲備中剩餘的 ETH 會怎樣處理？
 
@@ -715,7 +721,7 @@ Random Walk NFT 也可以錨定，但只用於取得錨定 NFT 星選資格—�
 
 #### 隨落筆附加的代幣或 NFT 會怎樣處理？
 
-隨落筆附加的 ERC-20 代幣或 ERC-721 NFT 由分配錢包合約託管，不會進入 ETH 週期儲備。週期收官後，週期受益方（通常為收官之筆參與者）享有優先取回權。若超出次級取回期限仍無人取回，目前預設期限為 5 週，合約將允許任何人為自己取回這些資產。
+隨落筆附加的 ERC-20 代幣或 ERC-721 NFT 由分配錢包合約託管，不會進入 ETH 週期儲備。週期收官後，週期受益方（通常為最後署名者）享有優先取回權。若超出次級取回期限仍無人取回，目前預設期限為 5 週，合約將允許任何人為自己取回這些資產。
 
 #### 週期儲備中的公共財分配會發給誰？
 
@@ -733,33 +739,33 @@ ETH 開場基礎價格會在校準窗口下降；開場後，每筆 ETH 落筆�
 
 #### 參與 CST 如何計算？
 
-V3 依經過秒數線性計算參與 CST：秒數乘上鏈上乘數，再除以微秒計的週期增量，向下取整到 CST 最小單位。以原始一小時增量計，約每分鐘 1 CST；週期增量變大後，速率會略降。下一筆會把全額銘刻給上一筆參與者；首筆不發放，收官也不結算最後一筆之後的累積量。
+V3 依經過秒數線性計算參與 CST：秒數乘上鏈上乘數，再除以週期增量的微秒數，向下取整到 CST 最小單位。以原始一小時增量計，約每分鐘 1 CST；週期增量變大後，速率會略降。每次落筆時，合約會把參與 CST 全額銘刻給落筆前的最後署名者。首筆不發放。如果週期收官前沒有人再落筆，就沒有人會收到最後一段時間對應的參與 CST。
 
 原始一小時時間增量下的近似例子：0 秒後為 0 CST、1 秒後為 0.017 CST、60 秒後為 1 CST、1 小時後為 60 CST、1 天後為 1,440 CST。
 
 #### 什麼是最低 CST 銘刻保護？
 
-這項下限約束本次交易向上一筆參與者銘刻的參與 CST，通常不是提交者自己收到的數量。提交者也是上一筆參與者時，下限才會保護自身這次銘刻。若其他落筆先執行，收取對象與金額都可能改變。首筆 ETH 落筆會跳過這項檢查；價格上限與網路費用另行處理。
+這項下限約束本次交易向上一筆參與者銘刻的參與 CST，通常不是提交者自己收到的數量。提交者是最後署名者時，下限才會保護自身這次銘刻。若其他落筆先執行，收取對象與金額都可能改變。首筆 ETH 落筆會跳過這項檢查；價格上限與網路費用另行處理。
 
 #### 每筆落筆如何改變 CST 校準窗口？
 
 V3 在鏈上保存 CST 價格下降速率，再由上限與速率推算窗口時長。依目前除數，ETH 落筆會嘗試將速率增加百分之一，但須通過最短窗口檢查；CST 落筆則將速率減去其 1/101。CST 落筆也會重設上限，取不含溢價的基礎花費兩倍、設定下限與新速率乘以 180 秒三者最大值。這項檢查不是落筆冷卻期。
 
-#### 什麼是公開收官窗口？
+#### 最後署名者何時可以收官？什麼是公開收官窗口？
 
-週期收官倒數結束後，收官之筆參與者享有 48 小時的專屬收官時間。若未在該窗口內完成收官，任何人都可發起收官交易，智慧合約會把實際收官者設為週期受益方。收官者將獲得完整的簽名分配，包括 ETH 份額、1,000 CST、Cosmic Signature NFT，以及對已附加資產的優先權。因此，收官之筆參與者應在專屬窗口結束前完成收官。即使該參與者離開，公開收官機制也能讓協議繼續執行。
+倒數歸零後的 48 小時內，只有最後署名者可以收官。之後進入公開收官窗口，任何人都能收官。實際收官者取得整份簽名分配，包含 ETH 份額、合計 1,000 CST、3 枚連續編號的 Cosmic Signature NFT 和附加資產的優先取回權。收官前仍可落筆。新的一筆會延後鏈上的收官時間，延後的時間仍可能早於當下。
 
 #### 什麼是堅守冠軍？
 
-一個週期內，保持「最近一筆落筆者」身份時間最長的參與者，即下一筆落筆出現前擁有最長連續間隔的人，會成為堅守冠軍。週期收官時，堅守冠軍將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。
+在同一個週期中，單次擔任最後署名者時間最長的參與者就是堅守冠軍。每段時間從一次落筆開始，到下一次落筆或週期收官為止。即使用同一個錢包再次落筆，也會開始計算下一段時間。週期收官時，堅守冠軍將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。
 
-#### 什麼是 CST 收官之筆？
+#### 誰是最後 CST 署名者？
 
-CST 收官之筆是一個週期中最後一筆使用 CST 完成的落筆。週期收官時，完成該筆落筆的參與者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。
+最後 CST 署名者是這個週期中最近一次用 CST 落筆的參與者。之後如果有人用 ETH 落筆，最後署名者可能改變，最後 CST 署名者則不變。週期收官時，最後 CST 署名者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。如果這個週期沒有人用 CST 落筆，就會跳過這條分配軌道。
 
 #### 什麼是時之勇士？
 
-時之勇士是在堅守冠軍位置上連續保持最久的參與者。堅守冠軍對應保持「最近一筆落筆者」身份最久的人，時之勇士則對應保持堅守冠軍身份最久的人。週期收官時，時之勇士將獲得週期儲備中 15% 的 ETH、1,000 CST 與 1 枚 Cosmic Signature NFT。
+時之勇士是連續擔任堅守冠軍最久的參與者。堅守冠軍看的是單次擔任最後署名者的時間，時之勇士看的是這項紀錄維持了多久。週期收官時，時之勇士將獲得週期儲備中 15% 的 ETH、1,000 CST 與 1 枚 Cosmic Signature NFT。
 
 #### 每筆落筆增加的時間始終相同嗎？
 
@@ -926,7 +932,9 @@ Cosmic Signature 是 Arbitrum 上的程序化鏈上藝術協議。參與者在�
 
 #### 演繹週期如何運作？
 
-每個週期都以首筆落筆的 ETH 校準窗口開啟。首筆落筆會啟動週期收官倒數，目前預設約為 24 小時。此後每筆 ETH 或 CST 落筆都會把目前時間增量加到鏈上收官時間；該增量初始為 1 小時，並在每個週期收官後增長 1%。倒數結束後，收官之筆的參與者享有 48 小時的專屬收官窗口，可完成週期收官並取回簽名分配；在週期實際收官前，仍可繼續落筆。
+每次落筆都會在本週期的簽名上留下你的印記。最近一次落筆的參與者便是最後署名者。
+
+每個週期都以首筆落筆的 ETH 校準窗口開啟。首筆落筆會啟動週期收官倒數，目前預設約為 24 小時。此後每筆 ETH 或 CST 落筆都會把目前時間增量加到鏈上收官時間；該增量初始為 1 小時，並在每個週期收官後增長 1%。倒數歸零後，最後署名者享有 48 小時的專屬收官窗口，可完成週期收官並取回簽名分配。在週期實際收官前，新的一筆仍可改變最後署名者並延後收官時間。
 
 #### 可以用哪些方式落筆？
 
@@ -946,17 +954,17 @@ Cosmic Signature 是 Arbitrum 上的程序化鏈上藝術協議。參與者在�
 
 #### 一個週期內可以多次落筆嗎？
 
-可以。每筆落筆都會增加星選權重，並更新堅守紀錄。下一筆執行時，會按間隔時長向上一筆的參與者銘刻參與 CST，通常並非發給本次提交者。首筆不銘刻參與 CST，收官亦不會結算最後一筆之後的這項累積量。
+可以。每次落筆都會增加星選權重，並更新堅守紀錄。如你已是最後署名者，再次落筆時，合約便會把上一筆對應的參與 CST 銘刻給你。首筆不發放參與 CST，收官亦不會結算最後一筆之後的累積量。
 
 ### 分配與派發
 
 #### 什麼是簽名分配？
 
-簽名分配歸實際收官者。倒數歸零後的 48 小時內，只有收官之筆參與者可以收官；其後任何人均可收官並成為受益方。分配包括週期儲備的 20% ETH、合共 1,000 CST、3 枚連續編號的 Cosmic Signature NFT，以及該週期附加資產的取回權。
+簽名分配歸實際收官者。倒數歸零後的 48 小時內，只有最後署名者可以收官；其後任何人均可收官並成為受益方。分配包括週期儲備的 20% ETH、合共 1,000 CST、3 枚連續編號的 Cosmic Signature NFT，以及該週期附加資產的取回權。
 
 #### 每次落筆會帶來什麼？
 
-每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 按間隔秒數線性計算，再以合約最小單位截斷。等待本身不構成可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官亦不結算最後一筆之後的累積量。
+每次落筆，你便會成為最後署名者。每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 按間隔秒數線性計算，再以合約最小單位截斷。等待本身不構成可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官亦不結算最後一筆之後的累積量。
 
 #### 星選如何運作？
 
@@ -968,7 +976,7 @@ Cosmic Signature 是 Arbitrum 上的程序化鏈上藝術協議。參與者在�
 
 #### 成為獲配者後，如何取回分配？
 
-獲配者可透過應用程式與協議合約取回分配。週期收官倒數結束後，收官之筆參與者享有 48 小時的專屬時間，可完成週期收官並取回簽名分配。
+獲配者可透過應用程式與協議合約取回分配。週期收官倒數結束後，最後署名者享有 48 小時的專屬時間，可完成週期收官並取回簽名分配。
 
 此後進入公開收官窗口：任何人都可發起收官交易，智能合約會把實際完成收官的人視為週期受益方——收官者將獲得整份簽名分配，包括 ETH 份額、1,000 CST 銘刻、Cosmic Signature NFT，以及對已附加資產的優先權。
 
@@ -988,7 +996,7 @@ Random Walk NFT 也可以錨定，但只用於取得錨定 NFT 星選資格—�
 
 #### 每個週期會銘刻多少枚 Cosmic Signature NFT？
 
-各軌道條件均成立時，收官會銘刻 26 枚 Cosmic Signature NFT：簽名分配 3 枚，時之勇士、堅守冠軍與 CST 收官之筆各 1 枚，參與者星選 10 枚，Random Walk NFT 錨定星選 10 枚。簽名分配的 CST 合共只有 1,000，不會按其中的 NFT 枚數重複計算。沒有 CST 落筆或已錨定 Random Walk NFT 時，相關軌道會略過。
+各軌道條件均成立時，收官會銘刻 26 枚 Cosmic Signature NFT：簽名分配 3 枚，時之勇士、堅守冠軍與最後 CST 署名者各 1 枚，參與者星選 10 枚，Random Walk NFT 錨定星選 10 枚。簽名分配的 CST 合共只有 1,000，不會按其中的 NFT 枚數重複計算。沒有 CST 落筆或已錨定 Random Walk NFT 時，相關軌道會略過。
 
 #### 週期儲備中剩餘的 ETH 會怎樣處理？
 
@@ -996,7 +1004,7 @@ Random Walk NFT 也可以錨定，但只用於取得錨定 NFT 星選資格—�
 
 #### 隨落筆附加的代幣或 NFT 會怎樣處理？
 
-隨落筆附加的 ERC-20 代幣或 ERC-721 NFT 由分配錢包合約託管，不會進入 ETH 週期儲備。週期收官後，週期受益方（通常為收官之筆參與者）享有優先取回權。若超出次級取回期限仍無人取回，目前預設期限為 5 週，合約將允許任何人為自己取回這些資產。
+隨落筆附加的 ERC-20 代幣或 ERC-721 NFT 由分配錢包合約託管，不會進入 ETH 週期儲備。週期收官後，週期受益方（通常為最後署名者）享有優先取回權。若超出次級取回期限仍無人取回，目前預設期限為 5 週，合約將允許任何人為自己取回這些資產。
 
 #### 週期儲備中的公共物品分配會發給誰？
 
@@ -1014,33 +1022,33 @@ ETH 開場基礎價格會在校準窗口下降；開場後，每筆 ETH 落筆�
 
 #### 參與 CST 如何計算？
 
-V3 按經過秒數線性計算參與 CST：秒數乘以鏈上乘數，再除以微秒計的週期增量，向下取整至 CST 最小單位。以原始一小時增量計，約每分鐘 1 CST；週期增量變大後，速率會略降。下一筆會把全額銘刻給上一筆參與者；首筆不發放，收官亦不結算最後一筆之後的累積量。
+V3 按經過秒數線性計算參與 CST：秒數乘以鏈上乘數，再除以週期增量的微秒數，向下取整至 CST 最小單位。以原始一小時增量計，約每分鐘 1 CST；週期增量變大後，速率會略降。每次落筆時，合約會把參與 CST 全額銘刻給落筆前的最後署名者。首筆不發放。如週期收官前無人再落筆，便無人會收到最後一段時間對應的參與 CST。
 
 原始一小時時間增量下的近似例子：0 秒後為 0 CST、1 秒後為 0.017 CST、60 秒後為 1 CST、1 小時後為 60 CST、1 天後為 1,440 CST。
 
 #### 什麼是最低 CST 銘刻保護？
 
-這項下限約束本次交易向上一筆參與者銘刻的參與 CST，通常並非提交者自己收到的數量。提交者亦是上一筆參與者時，下限才會保護自身這次銘刻。若其他落筆先執行，收取對象與金額均可能改變。首筆 ETH 落筆會略過這項檢查；價格上限與網絡費用另行處理。
+這項下限約束本次交易向上一筆參與者銘刻的參與 CST，通常並非提交者自己收到的數量。提交者是最後署名者時，下限才會保護自身這次銘刻。若其他落筆先執行，收取對象與金額均可能改變。首筆 ETH 落筆會略過這項檢查；價格上限與網絡費用另行處理。
 
 #### 每筆落筆如何改變 CST 校準窗口？
 
 V3 在鏈上保存 CST 價格下降速率，再由上限與速率推算窗口時長。按目前除數，ETH 落筆會嘗試將速率增加百分之一，但須通過最短窗口檢查；CST 落筆則將速率減去其 1/101。CST 落筆亦會重設上限，取不含溢價的基礎花費兩倍、設定下限與新速率乘以 180 秒三者最大值。這項檢查並非落筆冷卻期。
 
-#### 什麼是公開收官窗口？
+#### 最後署名者何時可以收官？什麼是公開收官窗口？
 
-週期收官倒數結束後，收官之筆參與者享有 48 小時的專屬收官時間。若未在該窗口內完成收官，任何人都可發起收官交易，智能合約會把實際收官者設為週期受益方。收官者將獲得完整的簽名分配，包括 ETH 份額、1,000 CST、Cosmic Signature NFT，以及對已附加資產的優先權。因此，收官之筆參與者應在專屬窗口結束前完成收官。即使該參與者離開，公開收官機制也能讓協議繼續運行。
+倒數歸零後的 48 小時內，只有最後署名者可以收官。其後進入公開收官窗口，任何人均可收官。實際收官者取得整份簽名分配，包括 ETH 份額、合共 1,000 CST、3 枚連續編號的 Cosmic Signature NFT 及附加資產的優先取回權。收官前仍可落筆。新的一筆會延後鏈上的收官時間，更新後的時間仍可能已過。
 
 #### 什麼是堅守冠軍？
 
-一個週期內，保持「最近一筆落筆者」身份時間最長的參與者，即下一筆落筆出現前擁有最長連續間隔的人，會成為堅守冠軍。週期收官時，堅守冠軍將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。
+同一週期內，單次擔任最後署名者時間最長的參與者便是堅守冠軍。每段時間由一次落筆起計，直至下一次落筆或週期收官。即使由同一錢包再次落筆，亦會開始計算下一段時間。週期收官時，堅守冠軍將獲得 1,000 CST 的表彰銘刻及 1 枚 Cosmic Signature NFT。
 
-#### 什麼是 CST 收官之筆？
+#### 誰是最後 CST 署名者？
 
-CST 收官之筆是一個週期中最後一筆使用 CST 完成的落筆。週期收官時，完成該筆落筆的參與者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。
+最後 CST 署名者是本週期內最近一次以 CST 落筆的參與者。其後如有人以 ETH 落筆，最後署名者可能改變，最後 CST 署名者則維持不變。週期收官時，最後 CST 署名者將獲得 1,000 CST 的表彰銘刻及 1 枚 Cosmic Signature NFT。如本週期沒有 CST 落筆，便會略過此分配軌道。
 
 #### 什麼是時之勇士？
 
-時之勇士是在堅守冠軍位置上連續保持最久的參與者。堅守冠軍對應保持「最近一筆落筆者」身份最久的人，時之勇士則對應保持堅守冠軍身份最久的人。週期收官時，時之勇士將獲得週期儲備中 15% 的 ETH、1,000 CST 與 1 枚 Cosmic Signature NFT。
+時之勇士是連續擔任堅守冠軍最久的參與者。堅守冠軍取決於單次擔任最後署名者的時間，時之勇士則取決於這項紀錄維持了多久。週期收官時，時之勇士將獲得週期儲備中 15% 的 ETH、1,000 CST 與 1 枚 Cosmic Signature NFT。
 
 #### 每筆落筆增加的時間始終相同嗎？
 
@@ -1207,7 +1215,9 @@ Cosmic Signature — це процедурний протокол ончейн-�
 
 #### Як працює перформанс-цикл?
 
-Перший жест циклу має бути з ETH і запускає час завершення циклу. Наступні жести додають поточний приріст до збереженого часу завершення, навіть після його спливу. Відлік не починається заново від поточного моменту. Жести можливі, доки завершення не виконається успішно.
+Кожен жест залишає ваш слід у Сигнатурі циклу. Учасник, який останнім зробив жест, стає Останнім підписантом.
+
+Цикл відкривається вікном калібрування ETH. Перший жест роблять за ETH. Він запускає відлік, спочатку приблизно на 24 години. Кожен наступний жест за ETH чи CST додає час до збереженого часу завершення. Початковий приріст становив одну годину. З кожним завершеним циклом він зростає на 1%. Протягом перших 48 годин після спливу відліку завершити цикл і отримати розподіл Сигнатури може лише Останній підписант. До завершення циклу кожен новий жест відсуває час завершення й може змінити Останнього підписанта.
 
 #### Які є типи жестів?
 
@@ -1227,17 +1237,17 @@ ETH і CST мають окремі правила базової вартост�
 
 #### Чи можу я зробити кілька жестів за один цикл?
 
-У V3 наступний жест закарбовує всі CST участі для учасника попереднього жесту. Кількість лінійно залежить від часу між цими жестами. Перший жест циклу нічого не закарбовує за цим правилом, а завершення не виплачує додаткові CST участі учаснику із завершальним жестом. Якщо обидва жести належать одній адресі, вона отримує ці CST сама.
+Так, навіть кілька разів поспіль з однієї адреси. З кожним жестом ви стаєте Останнім підписантом. З кожним новим жестом час у цій ролі рахують заново. Кожен жест також дає зважений запис у зоряному відборі. У V3 наступний жест зараховує вам CST участі за попередній проміжок, навіть якщо обидва жести ваші.
 
 ### Розподіли та надходження
 
 #### Що таке розподіл Сигнатури?
 
-Розподіл Сигнатури отримує той, хто успішно завершує цикл: 20% резерву циклу, загалом 1 000 CST і 3 послідовні Cosmic Signature NFT. Протягом перших 48 годин після часу завершення це може зробити лише учасник із завершальним жестом; потім — будь-хто для себе.
+Розподіл Сигнатури отримує той, хто успішно завершує цикл: 20% резерву циклу, загалом 1 000 CST і 3 послідовні Cosmic Signature NFT. Протягом перших 48 годин після спливу відліку завершити цикл може лише Останній підписант. Потім це може зробити будь-хто й отримати розподіл.
 
 #### Що я отримую за кожний жест?
 
-У V3 наступний жест закарбовує всі CST участі для учасника попереднього жесту. Кількість лінійно залежить від часу між цими жестами. Перший жест циклу нічого не закарбовує за цим правилом, а завершення не виплачує додаткові CST участі учаснику із завершальним жестом. Якщо обидва жести належать одній адресі, вона отримує ці CST сама.
+У V3 Останній підписант отримує всі CST участі за час у цій ролі, лише якщо надійде наступний жест. Кількість зростає лінійно з часом між жестами. Обидва жести можна зробити з однієї адреси. Перший жест і завершення циклу не дають CST участі.
 
 #### Як працює зоряний відбір?
 
@@ -1251,7 +1261,7 @@ ETH і CST мають окремі правила базової вартост�
 
 Розподіл Сигнатури отримує той, хто успішно завершує цикл: 20% резерву циклу, загалом 1 000 CST і 3 послідовні Cosmic Signature NFT.
 
-Протягом перших 48 годин після часу завершення це може зробити лише учасник із завершальним жестом; потім — будь-хто для себе.
+Протягом перших 48 годин після спливу відліку завершити цикл може лише Останній підписант. Потім це може зробити будь-хто й отримати розподіл.
 
 Вторинні ETH-розподіли та долучені активи забирають окремо з гаманця розподілів. Після поточного строку 5 тижнів будь-хто може забрати ще не отримані активи для себе. Сплив строку не пересилає їх автоматично.
 
@@ -1269,7 +1279,7 @@ Random Walk NFT також можна закріпити, але лише для
 
 #### Скільки Cosmic Signature NFT закарбовується за цикл?
 
-За наявності всіх напрямів цикл створює 26 Cosmic Signature NFT і 27 000 CST у фіксованих розподілах. Розподіл Сигнатури містить 3 NFT і лише один загальний розподіл 1 000 CST. Воїн часу, Чемпіон витривалості та завершальний CST-жест отримують по одному NFT і відповідний CST; два NFT-відбори додають свої записи. Без CST-жесту або закріплених Random Walk NFT відповідні напрями пропускаються. CST участі нараховуються окремо.
+За наявності всіх напрямів цикл створює 26 Cosmic Signature NFT і 27 000 CST у фіксованих розподілах. Розподіл Сигнатури містить 3 NFT і лише один загальний розподіл 1 000 CST. Воїн часу, Чемпіон витривалості та Останній CST-підписант отримують по одному NFT та відповідну кількість CST. Решту NFT розподіляють у двох зоряних відборах. Без CST-жесту або закріплених Random Walk NFT відповідні напрями пропускаються. CST участі нараховуються окремо.
 
 #### Що відбувається з рештою ETH у резерві циклу?
 
@@ -1277,7 +1287,7 @@ Random Walk NFT також можна закріпити, але лише для
 
 #### Що відбувається з токенами чи NFT, долученими до жестів?
 
-Токени ERC-20 або NFT ERC-721, долучені до жестів, утримує в ескроу контракт гаманця розподілів; до резерву циклу в ETH вони не потрапляють. Після завершення бенефіціар циклу (зазвичай автор завершального жесту) має ексклюзивний пріоритет на їхнє забирання. Якщо долучені активи залишаються незабраними після спливу другорядного строку на забирання — нині за замовчуванням це 5 тижнів — контракти дозволяють будь-кому забрати їх собі.
+Токени ERC-20 або NFT ERC-721, долучені до жестів, утримує в ескроу контракт гаманця розподілів; до резерву циклу в ETH вони не потрапляють. Після завершення бенефіціар циклу (зазвичай Останній підписант) має ексклюзивний пріоритет на їхнє забирання. Якщо долучені активи залишаються незабраними після спливу другорядного строку на забирання — нині за замовчуванням це 5 тижнів — контракти дозволяють будь-кому забрати їх собі.
 
 #### Хто отримує розподіл на суспільні блага з резерву циклу?
 
@@ -1297,31 +1307,31 @@ ETH і CST мають окремі правила базової вартост�
 
 Кількість CST участі в найменших одиницях дорівнює elapsedSinceLastGesture * bidCstRewardAmountMultiplier / mainPrizeTimeIncrementInMicroSeconds. Час вимірюється в секундах, а приріст циклу — у мікросекундах. Для кількості CST результат ділять на 10^18.
 
-Наступний жест зараховує всю суму учаснику попереднього жесту. Перший жест не створює CST участі; завершення циклу також не нараховує останній незавершений інтервал.
+З наступним жестом Останній підписант отримує всю суму. Перший жест циклу не дає CST участі. За час від останнього жесту до завершення циклу CST участі не нараховуються.
 
 #### Що таке захист мінімального закарбування CST?
 
-Мінімум CST участі обмежує кількість, яку наступний жест зарахує попередньому учаснику, а не суму для відправника. Якщо обидві адреси збігаються, відправник отримує цю кількість сам. Значення 0 вимикає це обмеження; перший ETH-жест циклу пропускає перевірку. Максимальна вартість і мережеві комісії залишаються окремими умовами.
+Якщо ваш жест дає менше CST участі, ніж ви вказали, контракт відхиляє транзакцію. Суму отримує той, хто був Останнім підписантом перед вашим жестом. Це можете бути й ви. Значення 0 вимикає це обмеження. Перший ETH-жест циклу пропускає перевірку. Максимальна вартість і мережеві комісії залишаються окремими умовами.
 
 #### Як кожен жест змінює вікно калібрування CST?
 
 У V3 зберігається швидкість зниження вартості CST, а тривалість вікна обчислюється з неї та стелі. ETH-жест намагається збільшити швидкість за правилом rate + floor(rate / 100); CST-жест зменшує її за правилом rate - floor(rate / 101). Збільшення пропускають, якщо воно порушило б мінімальну тривалість. CST-жест перезапускає стелю як найбільше з подвоєної базової вартості CST без надбавки, налаштованого мінімуму та швидкості, помноженої на 180 секунд. Це не забороняє одразу зробити наступний жест.
 
-#### Що таке вікно відкритого завершення?
+#### Коли Останній підписант може завершити цикл і що таке вікно відкритого завершення?
 
-Розподіл Сигнатури отримує той, хто успішно завершує цикл: 20% резерву циклу, загалом 1 000 CST і 3 послідовні Cosmic Signature NFT. Протягом перших 48 годин після часу завершення це може зробити лише учасник із завершальним жестом; потім — будь-хто для себе.
+Протягом перших 48 годин після спливу відліку завершити цикл може лише Останній підписант. Потім відкривається вікно відкритого завершення, коли цикл може завершити будь-хто. Розподіл Сигнатури отримує той, хто успішно завершує цикл: 20% резерву циклу, загалом 1 000 CST і 3 послідовні Cosmic Signature NFT. Кожен новий жест до завершення циклу відсуває збережений час завершення, а його автор стає Останнім підписантом. Навіть після такого подовження відлік може залишитися на нулі.
 
 #### Хто такий Чемпіон витривалості?
 
-Учасник, який протягом циклу найдовше безперервно залишався автором останнього жесту (тобто мав найдовшу паузу до появи наступного жесту). Коли цикл завершується, Чемпіон витривалості отримує закарбування 1 000 CST визнання й один Cosmic Signature NFT.
+Це учасник, який завдяки одному жесту найдовше залишався Останнім підписантом. Час рахують до наступного жесту або до завершення циклу. Навіть жест із тієї самої адреси починає новий проміжок. Під час завершення Чемпіон витривалості отримує 1 000 CST визнання й один Cosmic Signature NFT.
 
-#### Що таке завершальний CST-жест?
+#### Хто такий Останній CST-підписант?
 
-Завершальний CST-жест — це останній жест, зроблений токенами CST протягом циклу. Коли цикл завершується, учасник, який його зробив, отримує закарбування 1 000 CST визнання й один Cosmic Signature NFT.
+Це учасник, який останнім зробив жест за CST у цьому циклі. Наступний ETH-жест може змінити Останнього підписанта, але на роль Останнього CST-підписанта впливають лише CST-жести. Під час завершення циклу Останній CST-підписант отримує 1 000 CST визнання й один Cosmic Signature NFT. Якщо CST-жестів не було, цей розподіл пропускають.
 
 #### Хто такий Воїн часу?
 
-Учасник, який найдовше безперервно утримував позицію Чемпіона витривалості. Якщо Чемпіон витривалості — це автор останнього жесту з найдовшим безперервним лідерством, то Воїн часу — це Чемпіон витривалості з найдовшим безперервним лідерством. Коли цикл завершується, Воїн часу отримує 15% резерву циклу в ETH, 1 000 CST і один Cosmic Signature NFT.
+Воїн часу — учасник, який найдовше без перерви утримував титул Чемпіона витривалості. Сам Чемпіон витривалості встановлює рекорд за тривалістю перебування в ролі Останнього підписанта з одним жестом. Коли цикл завершується, Воїн часу отримує 15% резерву циклу в ETH, 1 000 CST і один Cosmic Signature NFT.
 
 #### Чи час, який додає кожен жест, завжди однаковий?
 
@@ -1488,7 +1498,9 @@ Cosmic Signature는 Arbitrum 위의 절차적 온체인 아트 프로토콜입�
 
 #### 퍼포먼스 사이클은 어떻게 진행되나요?
 
-사이클의 첫 제스처는 ETH여야 하며 마감 시계를 시작합니다. 이후 제스처는 시간이 지난 뒤에도 저장된 마감 시각에 현재 시간 증가량을 더합니다. 현재 시각에서 시계를 다시 시작하지 않습니다. 마감이 성공적으로 실행될 때까지 제스처가 가능합니다.
+제스처를 남기면 작품에 한 획이 더해집니다. 해당 사이클에서 가장 최근에 제스처를 남긴 참여자를 ‘마지막 서명자’라고 합니다.
+
+첫 제스처는 ETH로 남겨야 하며 이때 마감 카운트다운이 시작됩니다. 이후 ETH나 CST로 제스처를 남길 때마다 저장된 마감 시각에 현재 시간 증가량이 더해집니다. 카운트다운이 0이 된 후 48시간 동안은 마지막 서명자만 사이클을 마감하고 시그니처 배분을 받을 수 있습니다. 실제 마감 전까지는 새 제스처로 마지막 서명자가 바뀌고 마감 시각이 늦춰질 수 있습니다.
 
 #### 어떤 종류의 제스처가 있나요?
 
@@ -1508,17 +1520,17 @@ ETH와 CST의 기본 비용은 별도 규칙을 따릅니다. 사이클이 열�
 
 #### 한 사이클에서 제스처를 여러 번 남길 수 있나요?
 
-V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.
+네. 제스처마다 가중치가 적용되는 별빛 선정 자격이 한 건씩 기록됩니다. V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 경과 시간에 비례해 참여 CST가 각인됩니다. 같은 주소로 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처와 마감 시에는 참여 CST가 각인되지 않습니다.
 
 ### 배분과 앵커링 지급
 
 #### 시그니처 배분이란 무엇인가요?
 
-마감을 성공적으로 실행한 주소는 사이클 준비금의 20%, 총 1,000 CST, 연속 ID의 Cosmic Signature NFT 3개를 받습니다. 마감 시각 이후 첫 48시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.
+사이클을 마감한 사람이 시그니처 배분을 받습니다. 마감 시각부터 48시간 동안은 마지막 서명자만 마감할 수 있고, 이후에는 누구나 마감할 수 있습니다. 시그니처 배분에는 사이클 준비금의 20%에 해당하는 ETH, 총 1,000 CST, 연속된 ID의 Cosmic Signature NFT 3개, 제스처에 첨부된 토큰이나 NFT를 우선 회수할 권리가 포함됩니다.
 
 #### 제스처마다 무엇을 받나요?
 
-V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.
+V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.
 
 #### 별빛 선정은 어떻게 이루어지나요?
 
@@ -1532,7 +1544,7 @@ V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전�
 
 마감을 성공적으로 실행한 주소는 사이클 준비금의 20%, 총 1,000 CST, 연속 ID의 Cosmic Signature NFT 3개를 받습니다.
 
-마감 시각 이후 첫 48시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.
+마감 시각부터 48시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.
 
 2차 ETH 배분과 첨부 자산은 배분 지갑에서 별도로 회수합니다. 현재 기한인 5주가 지나면 누구나 미회수 자산을 자기 몫으로 회수할 수 있습니다. 기한 만료만으로 자동 전송되지는 않습니다.
 
@@ -1550,7 +1562,7 @@ Random Walk NFT도 앵커링할 수 있지만, 이는 앵커링 NFT 별빛 선�
 
 #### 사이클마다 Cosmic Signature NFT가 몇 개 각인되나요?
 
-모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT 26개와 고정 배분 CST 27,000개가 각인됩니다. 시그니처 배분은 NFT 3개에 대해 CST 1,000개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.
+모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT 26개와 고정 배분 CST 27,000개가 각인됩니다. 시그니처 배분은 NFT 3개에 대해 CST 1,000개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.
 
 #### 사이클 준비금에 남은 ETH는 어떻게 되나요?
 
@@ -1558,7 +1570,7 @@ ETH의 약 절반이 다음 사이클로 이어집니다. 정수 처리, 생략�
 
 #### 제스처에 첨부된 토큰이나 NFT는 어떻게 되나요?
 
-제스처에 첨부된 ERC-20 토큰이나 ERC-721 NFT는 배분 지갑 컨트랙트가 에스크로로 보관하며, ETH 사이클 준비금에는 합쳐지지 않습니다. 마감 후에는 사이클 수령자(보통 최종 제스처 참여자)에게 이를 우선 회수할 권리가 있습니다. 첨부 자산이 2차 회수 기한(현재 기본값 5주)을 넘겨도 회수되지 않으면, 누구든 이를 자기 몫으로 회수할 수 있습니다.
+제스처에 첨부된 ERC-20 토큰이나 ERC-721 NFT는 배분 지갑 컨트랙트가 에스크로로 보관하며, ETH 사이클 준비금에는 합쳐지지 않습니다. 마감 후에는 사이클 수령자(보통 마지막 서명자)에게 이를 우선 회수할 권리가 있습니다. 첨부 자산이 2차 회수 기한(현재 기본값 5주)을 넘겨도 회수되지 않으면, 누구든 이를 자기 몫으로 회수할 수 있습니다.
 
 #### 사이클 준비금의 공공재 배분은 누가 받나요?
 
@@ -1578,31 +1590,31 @@ V3는 CST 비용의 하락 속도를 저장하며 구간 길이는 속도와 상
 
 참여 CST의 최소 단위 수량은 elapsedSinceLastGesture * bidCstRewardAmountMultiplier / mainPrizeTimeIncrementInMicroSeconds입니다. 경과 시간은 초, 사이클 시간 증가량은 마이크로초 단위입니다. CST 수량으로 표시할 때는 결과를 10^18로 나눕니다.
 
-다음 제스처가 이전 참여자에게 전액을 각인합니다. 첫 제스처에는 참여 CST가 없으며 마감도 마지막 구간을 추가 지급하지 않습니다.
+새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 전액이 각인됩니다. 사이클의 첫 제스처에는 참여 CST가 없습니다. 다음 제스처 없이 사이클이 마감되면 최종 제스처 이후의 시간에 대한 참여 CST는 아무도 받지 않습니다. 시간이 지나는 것만으로 회수할 수 있는 CST 잔액이 늘어나지는 않습니다.
 
 #### 최소 참여 CST 보호란 무엇인가요?
 
-최소 참여 CST는 다음 제스처가 이전 참여자에게 각인할 수량을 제한하며, 제출자에게 지급할 수량을 보장하지 않습니다. 두 주소가 같으면 제출자가 직접 받습니다. 0은 이 제한을 해제하며, 사이클의 첫 ETH 제스처는 이 검사를 건너뜁니다. 최대 비용과 네트워크 수수료는 별도 조건입니다.
+최소 참여 CST는 다음 제스처가 기록될 때 마지막 서명자에게 각인할 수량의 하한입니다. 제스처를 남긴 사람에게 지급할 수량을 보장하지 않습니다. 두 주소가 같으면 제출자가 직접 받습니다. 0은 이 제한을 해제하며, 사이클의 첫 ETH 제스처는 이 검사를 건너뜁니다. 최대 비용과 네트워크 수수료는 별도 조건입니다.
 
 #### 제스처마다 CST 보정 구간은 어떻게 달라지나요?
 
 V3는 CST 비용의 하락 속도를 저장하며 구간 길이는 속도와 상한에서 계산합니다. ETH 제스처는 rate + floor(rate / 100)으로 속도 증가를 시도하고, CST 제스처는 rate - floor(rate / 101)로 속도를 줄입니다. 최소 구간 조건을 어기면 ETH의 속도 증가는 적용하지 않습니다. CST 제스처는 할증 전 기본 비용의 두 배, 설정된 최소값, 새 속도에 180초를 곱한 값 가운데 가장 큰 값으로 상한을 다시 설정합니다. 다음 제스처를 즉시 남기는 것은 가능합니다.
 
-#### 공개 마감 구간이란 무엇인가요?
+#### 마지막 서명자는 언제 마감할 수 있나요? 공개 마감 구간이란 무엇인가요?
 
-마감을 성공적으로 실행한 주소는 사이클 준비금의 20%, 총 1,000 CST, 연속 ID의 Cosmic Signature NFT 3개를 받습니다. 마감 시각 이후 첫 48시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.
+마감 시각부터 48시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 그 뒤에는 공개 마감 구간이 열려 누구나 마감할 수 있습니다. 마감한 사람이 사이클 준비금의 20%에 해당하는 ETH, 총 1,000 CST, Cosmic Signature NFT 3개를 포함한 시그니처 배분 전부를 받습니다. 실제 마감 전까지는 새 제스처를 남길 수 있습니다. 그때마다 저장된 마감 시각이 연장되지만 연장된 시각도 이미 지났을 수 있습니다.
 
 #### 수호 챔피언이란 무엇인가요?
 
-한 사이클 안에서 최근 제스처 참여자 자리를 끊기지 않고 가장 오래 지킨 참여자입니다(다음 제스처가 오기까지의 공백이 가장 길었던 참여자). 사이클이 마감되면 수호 챔피언은 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.
+한 번의 제스처로 마지막 서명자 자리를 가장 오래 지킨 참여자입니다. 다음 제스처가 기록되거나 사이클이 마감될 때까지 시간을 잽니다. 같은 지갑에서 연이어 제스처를 남겨도 그때부터 새로 측정합니다. 사이클이 마감되면 수호 챔피언은 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.
 
-#### 최종 CST 제스처란 무엇인가요?
+#### 마지막 CST 서명자는 누구인가요?
 
-최종 CST 제스처는 한 사이클에서 CST 토큰으로 남긴 제스처 가운데 가장 나중의 것입니다. 사이클이 마감되면 이를 남긴 참여자가 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.
+사이클에서 CST로 가장 최근에 제스처를 남긴 참여자입니다. 이후 다른 참여자가 ETH로 제스처를 남기면 마지막 서명자는 바뀌어도 마지막 CST 서명자는 그대로입니다. 마감 시 마지막 CST 서명자는 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.
 
 #### 시간의 전사란 무엇인가요?
 
-수호 챔피언 자리를 끊기지 않고 가장 오래 지킨 참여자입니다. 수호 챔피언이 최근 제스처 참여자 자리를 가장 오래 지킨 사람이라면, 시간의 전사는 수호 챔피언 자리를 가장 오래 지킨 사람입니다. 사이클이 마감되면 시간의 전사는 사이클 준비금 ETH의 15%, 1,000 CST, Cosmic Signature NFT 1개를 받습니다.
+수호 챔피언 자리를 끊기지 않고 가장 오래 지킨 참여자입니다. 수호 챔피언은 한 번의 제스처로 마지막 서명자 자리를 지킨 시간으로, 시간의 전사는 수호 챔피언 자리를 지킨 시간으로 결정됩니다. 사이클이 마감되면 시간의 전사는 사이클 준비금 ETH의 15%, 1,000 CST, Cosmic Signature NFT 1개를 받습니다.
 
 #### 제스처마다 더해지는 시간은 늘 같나요?
 
@@ -1769,7 +1781,9 @@ Cosmic SignatureはArbitrum上のプロシージャル・オンチェーンア�
 
 #### パフォーマンス・サイクルはどのように進みますか？
 
-サイクル最初の一筆はETHで入れ、確定時計を始めます。以降の一筆は、時刻を過ぎた後も保存済みの確定時刻に現在の加算時間を足します。現在時刻から時計を再開するわけではありません。確定処理が成功するまでは一筆を入れられます。
+一筆を入れると作品に自分の印が残ります。サイクルで直近の一筆を入れた参加者を「最後の署名者」と呼びます。
+
+最初の一筆はETHで入れ、このとき確定までのカウントダウンが始まります。その後、ETHまたはCSTで一筆を入れるたびに、保存された確定時刻に現在の加算時間が加わります。時計がゼロになると、最初の48時間は最後の署名者だけがサイクルを確定し、シグネチャー配分を受け取れます。実際に確定するまでは、新しい一筆で最後の署名者が変わり、確定時刻が延びることがあります。
 
 #### どんな種類の一筆がありますか？
 
@@ -1789,17 +1803,17 @@ ETHとCSTの基本費用は別々のルールに従います。開始時のETH�
 
 #### 一つのサイクルで複数の一筆を入れられますか？
 
-V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。
+はい。一筆ごとにウェイト付きの星選の対象が1件記録されます。V3では、次の一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTが刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆と確定時には参加CSTは刻印されません。
 
 ### 配分
 
 #### シグネチャー配分とは何ですか？
 
-確定処理を成功させたアドレスが、サイクル準備金の20%、合計1,000 CST、連続したIDのCosmic Signature NFT3点を受け取ります。確定時刻後の最初の48時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。
+サイクルを確定した人がシグネチャー配分を受け取ります。確定時刻から48時間は最後の署名者だけが確定でき、その後は誰でも確定できます。配分にはサイクル準備金の20%に当たるETH、合計1,000 CST、連続したIDのCosmic Signature NFT3点、一筆に添付されたトークンやNFTを優先して受け取る権利が含まれます。
 
 #### 一筆ごとに何を受け取れますか？
 
-V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。
+V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。
 
 #### 星選はどのような仕組みですか？
 
@@ -1813,7 +1827,7 @@ V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全
 
 確定処理を成功させたアドレスが、サイクル準備金の20%、合計1,000 CST、連続したIDのCosmic Signature NFT3点を受け取ります。
 
-確定時刻後の最初の48時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。
+確定時刻から48時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。
 
 二次ETH配分と添付資産は配分ウォレットから別に受け取ります。現在の期限である5週間を過ぎると、未受領の資産を誰でも自分のために受け取れます。期限だけで自動送付されるわけではありません。
 
@@ -1831,7 +1845,7 @@ Random Walk NFTも係留できますが、係留NFT星選の対象になるた�
 
 #### 各サイクルで刻印されるCosmic Signature NFTはいくつですか？
 
-すべてのトラックがある場合、サイクルは26枚のCosmic Signature NFTと固定配分の27,000 CSTを刻印します。シグネチャー配分はNFT3点に対して、合計1,000 CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。
+すべてのトラックがある場合、サイクルは26枚のCosmic Signature NFTと固定配分の27,000 CSTを刻印します。シグネチャー配分はNFT3点に対して、合計1,000 CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。
 
 #### サイクル準備金に残ったETHはどうなりますか？
 
@@ -1839,7 +1853,7 @@ ETHのおよそ半分が次のサイクルへ持ち越されます。整数の�
 
 #### 一筆に添付されたトークンやNFTはどうなりますか？
 
-一筆に添付されたERC-20トークンやERC-721 NFTは配分ウォレットコントラクトがエスクローで保管し、ETHのサイクル準備金には加わりません。確定後、サイクル受領者（通常は最後の一筆の参加者）がそれらを受け取る優先権を持ちます。添付されたアセットが二次的な受け取りタイムアウト（現在の既定は5週間）を過ぎても受け取られなければ、コントラクトは誰でもそれらを自分のものとして受け取ることを許します。
+一筆に添付されたERC-20トークンやERC-721 NFTは配分ウォレットコントラクトがエスクローで保管し、ETHのサイクル準備金には加わりません。確定後、サイクル受領者（通常は最後の署名者）がそれらを受け取る優先権を持ちます。添付されたアセットが二次的な受け取りタイムアウト（現在の既定は5週間）を過ぎても受け取られなければ、コントラクトは誰でもそれらを自分のものとして受け取ることを許します。
 
 #### サイクル準備金からの公共財配分は誰が受け取りますか？
 
@@ -1859,31 +1873,31 @@ V3が保存するのはCST費用の下降速度で、期間の長さは速度と
 
 参加CSTの最小単位での数量はelapsedSinceLastGesture * bidCstRewardAmountMultiplier / mainPrizeTimeIncrementInMicroSecondsです。経過時間は秒、サイクルの加算時間はマイクロ秒で扱います。CST数量で表示するには結果を10^18で割ります。
 
-次の一筆が直前の参加者へ全額を刻印します。最初の一筆では発生せず、確定時にも最後の区間は追加精算されません。
+次の一筆が入ると、それまでの最後の署名者に全額が刻印されます。サイクル最初の一筆では参加CSTは発生しません。その後も次の一筆が入らないままサイクルが確定すると、最後の一筆からの経過時間に対する参加CSTは誰にも刻印されません。時間の経過だけでは、受け取れる残高は増えません。
 
 #### 最低参加CST保護とは何ですか？
 
-参加CSTの最小値は、次の一筆が直前の参加者へ刻印する数量を制限します。送信者への支払いを保証する値ではありません。両者が同じアドレスなら送信者自身が受け取ります。0はこの制限を無効にし、サイクル最初のETH一筆はこの確認を省略します。最大費用とネットワーク手数料は別の条件です。
+参加CSTの最小値は、一筆が入ったときにそれまでの最後の署名者に刻印される数量の下限です。送信者への支払いを保証する値ではありません。両者が同じアドレスなら送信者自身が受け取ります。0はこの制限を無効にし、サイクル最初のETH一筆はこの確認を省略します。最大費用とネットワーク手数料は別の条件です。
 
 #### 各一筆はCST調律期間をどう変えますか？
 
 V3が保存するのはCST費用の下降速度で、期間の長さは速度と上限から求めます。ETH一筆はrate + floor(rate / 100)への増加を試み、CST一筆はrate - floor(rate / 101)へ減少させます。最短期間の条件に反する増加は行いません。CST一筆の後の上限は、加算前のCST基本費用の2倍、設定された最小値、新しい速度と180秒の積のうち最大の値です。次の一筆をすぐに入れることはできます。
 
-#### 公開確定期間とは何ですか？
+#### 最後の署名者はいつ確定できますか？公開確定期間とは何ですか？
 
-確定処理を成功させたアドレスが、サイクル準備金の20%、合計1,000 CST、連続したIDのCosmic Signature NFT3点を受け取ります。確定時刻後の最初の48時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。
+確定時刻から48時間は最後の署名者だけがサイクルを確定できます。その後は公開確定期間に入り、誰でも確定できます。確定した人がサイクル準備金の20%に当たるETH、合計1,000 CST、Cosmic Signature NFT3点を含むシグネチャー配分のすべてを受け取ります。確定するまでは一筆を入れられます。保存された確定時刻はそのたびに延びますが、延長後の時刻がすでに過ぎている場合もあります。
 
 #### 持久チャンピオンとは何ですか？
 
-サイクルの中で、最新の一筆を入れた参加者として、次の一筆が入るまで最も長く先頭を保持した参加者です。サイクルが確定すると、持久チャンピオンは1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。
+一筆で最後の署名者の座を最も長く保った参加者です。次の一筆が入るか、サイクルが確定するまでの時間を測ります。同じウォレットで続けて一筆を入れた場合も、そこから新たに計測します。サイクルが確定すると、持久チャンピオンは1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。
 
-#### 最後のCST一筆とは何ですか？
+#### 最後のCST署名者とは誰ですか？
 
-最後のCST一筆とは、サイクル中にCSTトークンで入れられた最後の一筆です。サイクルが確定すると、それを入れた参加者は1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。
+サイクル中にCSTで最後に一筆を入れた参加者です。その後、別の参加者がETHで一筆を入れると、最後の署名者は交代しますが、最後のCST署名者は変わりません。サイクルが確定すると、最後のCST署名者は1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。
 
 #### 時の戦士とは何ですか？
 
-持久チャンピオンの称号を最も長く連続して保持した参加者です。持久チャンピオンが一筆を入れた後の先頭保持時間で決まるのに対し、時の戦士はその称号の保持時間で決まります。サイクルが確定すると、時の戦士はサイクル準備金の15%のETH、1,000 CST、Cosmic Signature NFT 1点を受け取ります。
+持久チャンピオンの称号を最も長く連続して保持した参加者です。持久チャンピオンが一筆で最後の署名者の座を保った時間で決まるのに対し、時の戦士はその称号の保持時間で決まります。サイクルが確定すると、時の戦士はサイクル準備金の15%のETH、1,000 CST、Cosmic Signature NFT 1点を受け取ります。
 
 #### 一筆ごとに加わる時間は常に同じですか？
 
@@ -2050,7 +2064,9 @@ Cosmic Signature là giao thức nghệ thuật tạo sinh trên chuỗi Arbitru
 
 #### Một chu kỳ trình diễn hoạt động như thế nào?
 
-Nét bút đầu tiên của chu kỳ phải dùng ETH và bắt đầu đồng hồ hoàn tất. Các nét bút sau cộng mức tăng hiện tại vào thời điểm hoàn tất đã lưu, kể cả sau khi hết giờ. Đồng hồ không bắt đầu lại từ thời điểm hiện tại. Bạn vẫn có thể đặt nét bút cho tới khi giao dịch hoàn tất thành công.
+Mỗi nét bút để lại dấu ấn của bạn trên tác phẩm Signature của chu kỳ. Người vừa đặt nét bút mới nhất là Người ký gần nhất.
+
+Chu kỳ mở bằng cửa sổ hiệu chỉnh ETH. Nét bút đầu tiên phải dùng ETH và khởi động đồng hồ với thời gian ban đầu khoảng 24 giờ. Các nét bút ETH hoặc CST tiếp theo cộng thêm thời gian vào thời điểm hoàn tất đã lưu. Mức tăng ban đầu là một giờ và tăng thêm 1% sau mỗi chu kỳ hoàn tất. Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ để nhận phân bổ Signature. Cho đến khi chu kỳ hoàn tất, mỗi nét bút mới đều lùi thời điểm hoàn tất và có thể thay đổi Người ký gần nhất.
 
 #### Có những loại nét bút nào?
 
@@ -2070,17 +2086,17 @@ Nét bút đầu tiên của chu kỳ phải dùng ETH và bắt đầu đồng 
 
 #### Tôi có thể đặt nhiều nét bút trong một chu kỳ không?
 
-Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.
+Có. Bạn có thể đặt nhiều nét bút liên tiếp từ cùng một địa chỉ. Mỗi lần đặt nét bút, bạn trở thành Người ký gần nhất và thời gian giữ vị trí được tính lại từ đầu. Mỗi nét bút cũng ghi nhận một lượt Tinh tuyển có trọng số. Trong V3, nếu chính bạn đặt nét bút tiếp theo, bạn vẫn nhận CST tham gia cho khoảng thời gian vừa qua.
 
 ### Phân bổ và phân phối
 
 #### Phân bổ Signature là gì?
 
-Địa chỉ hoàn tất chu kỳ thành công nhận 20% Dự trữ chu kỳ, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp. Trong 48 giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.
+Người hoàn tất chu kỳ nhận phân bổ Signature gồm 20% Dự trữ chu kỳ, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp. Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.
 
 #### Tôi nhận được gì cho mỗi nét bút?
 
-Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.
+Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.
 
 #### Tinh tuyển hoạt động như thế nào?
 
@@ -2092,9 +2108,9 @@ Cả ETH Tinh tuyển và NFT Tinh tuyển dành cho người tham gia đều d�
 
 #### Tôi nhận về phân bổ bằng cách nào nếu là người nhận?
 
-Địa chỉ hoàn tất chu kỳ thành công nhận 20% Dự trữ chu kỳ, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp.
+Người hoàn tất chu kỳ nhận phân bổ Signature gồm 20% Dự trữ chu kỳ, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp.
 
-Trong 48 giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.
+Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.
 
 Phân bổ ETH thứ cấp và tài sản đính kèm được nhận về riêng từ Ví Phân bổ. Sau thời hạn hiện tại là 5 tuần, bất kỳ ai cũng có thể nhận về tài sản chưa được nhận cho chính mình. Hết hạn không tự động chuyển tài sản.
 
@@ -2112,7 +2128,7 @@ Bạn có thể nhận token CST (ERC-20) khi giúp giới thiệu giao thức. 
 
 #### Mỗi chu kỳ có bao nhiêu Cosmic Signature NFT được khắc?
 
-Khi có đủ các luồng, một chu kỳ khắc 26 Cosmic Signature NFT và 27.000 CST trong các phân bổ cố định. Phân bổ Signature gồm 3 NFT nhưng chỉ một khoản tổng cộng 1.000 CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.
+Khi có đủ các luồng, một chu kỳ khắc 26 Cosmic Signature NFT và 27.000 CST trong các phân bổ cố định. Phân bổ Signature gồm 3 NFT nhưng chỉ một khoản tổng cộng 1.000 CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.
 
 #### ETH còn lại trong Dự trữ chu kỳ sẽ đi đâu?
 
@@ -2120,7 +2136,7 @@ Khoảng một nửa ETH được giữ lại cho chu kỳ sau. Làm tròn số 
 
 #### Điều gì xảy ra với token hoặc NFT đính kèm vào nét bút?
 
-Token ERC-20 hoặc NFT ERC-721 đính kèm vào nét bút được hợp đồng ví phân bổ giữ trong ký quỹ; chúng không nhập vào Dự trữ chu kỳ bằng ETH. Sau khi hoàn tất, người nhận của chu kỳ (thường là người đặt nét bút cuối cùng) có quyền ưu tiên độc quyền để nhận về chúng. Nếu tài sản đính kèm vẫn chưa được nhận về sau thời hạn nhận về phụ, hiện mặc định là 5 tuần, các hợp đồng cho phép bất kỳ ai nhận về chúng cho chính họ.
+Token ERC-20 hoặc NFT ERC-721 đính kèm vào nét bút được hợp đồng ví phân bổ giữ trong ký quỹ; chúng không nhập vào Dự trữ chu kỳ bằng ETH. Sau khi hoàn tất, người nhận của chu kỳ (thường là Người ký gần nhất) có quyền ưu tiên độc quyền để nhận về chúng. Nếu tài sản đính kèm vẫn chưa được nhận về sau thời hạn nhận về phụ, hiện mặc định là 5 tuần, các hợp đồng cho phép bất kỳ ai nhận về chúng cho chính họ.
 
 #### Ai nhận phần phân bổ hàng hóa công từ Dự trữ chu kỳ?
 
@@ -2140,31 +2156,31 @@ V3 lưu tốc độ giảm chi phí CST; độ dài cửa sổ được tính t�
 
 Số đơn vị nhỏ nhất của CST tham gia bằng elapsedSinceLastGesture * bidCstRewardAmountMultiplier / mainPrizeTimeIncrementInMicroSeconds. Thời gian đã trôi qua tính bằng giây, còn mức tăng thời gian của chu kỳ tính bằng micro giây. Chia kết quả cho 10^18 để biểu diễn bằng CST.
 
-Nét bút tiếp theo khắc toàn bộ cho người tham gia trước. Nét bút đầu tiên không tạo CST tham gia; hoàn tất cũng không thanh toán thêm khoảng thời gian cuối.
+Khi có nét bút tiếp theo, Người ký gần nhất nhận toàn bộ số này. Nét bút đầu tiên không tạo CST tham gia. Giao thức cũng không khắc CST tham gia cho thời gian từ nét bút cuối cùng đến khi chu kỳ hoàn tất.
 
 #### Bảo đảm CST tham gia tối thiểu là gì?
 
-Mức CST tham gia tối thiểu giới hạn số lượng mà nét bút tiếp theo khắc cho người tham gia trước, không bảo đảm một khoản cho người gửi. Nếu hai địa chỉ giống nhau, người gửi tự nhận số lượng đó. Giá trị 0 tắt giới hạn này; nét bút ETH đầu tiên của chu kỳ bỏ qua kiểm tra. Chi phí tối đa và phí mạng là các điều kiện riêng.
+Nếu nét bút của bạn tạo ít CST tham gia hơn mức đã chọn, hợp đồng sẽ hoàn nguyên giao dịch. Người giữ vị trí Người ký gần nhất ngay trước nét bút này sẽ nhận số CST đó. Người này có thể là bạn. Giá trị 0 tắt giới hạn này. Nét bút ETH đầu tiên của chu kỳ bỏ qua bước kiểm tra. Chi phí tối đa và phí mạng là các điều kiện riêng.
 
 #### Mỗi nét bút làm thay đổi cửa sổ hiệu chỉnh CST như thế nào?
 
 V3 lưu tốc độ giảm chi phí CST; độ dài cửa sổ được tính từ tốc độ và mức trần. Nét bút ETH thử tăng tốc độ theo rate + floor(rate / 100), còn nét bút CST giảm theo rate - floor(rate / 101). Nếu mức tăng vi phạm điều kiện thời lượng tối thiểu, nó không được áp dụng. Nét bút CST đặt lại mức trần bằng giá trị lớn nhất giữa hai lần chi phí CST cơ sở chưa có phụ phí, mức tối thiểu đã cấu hình, và tốc độ mới nhân 180 giây. Bạn vẫn có thể đặt nét bút tiếp theo ngay lập tức.
 
-#### Cửa sổ hoàn tất mở là gì?
+#### Khi nào Người ký gần nhất có thể hoàn tất chu kỳ và cửa sổ hoàn tất mở là gì?
 
-Địa chỉ hoàn tất chu kỳ thành công nhận 20% Dự trữ chu kỳ, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp. Trong 48 giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.
+Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, cửa sổ hoàn tất mở bắt đầu và ai cũng có thể hoàn tất chu kỳ. Người hoàn tất chu kỳ nhận phân bổ Signature gồm 20% Dự trữ chu kỳ, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp. Cho đến khi chu kỳ hoàn tất, mỗi nét bút mới đều lùi thời điểm hoàn tất đã lưu và người đặt nét bút trở thành Người ký gần nhất. Ngay cả sau khi cộng thêm thời gian, đồng hồ vẫn có thể còn ở mức 0.
 
 #### Quán quân Bền bỉ là gì?
 
-Người tham gia giữ vị trí người đặt nét bút gần nhất trong khoảng liên tục dài nhất của một chu kỳ (khoảng cách dài nhất trước khi một nét bút khác xuất hiện). Khi chu kỳ hoàn tất, Quán quân Bền bỉ nhận 1.000 CST ghi nhận và một Cosmic Signature NFT.
+Đó là người giữ vị trí Người ký gần nhất lâu nhất chỉ với một nét bút. Thời gian được tính đến nét bút tiếp theo hoặc đến khi chu kỳ hoàn tất. Mỗi nét bút bắt đầu một khoảng thời gian mới, kể cả khi cùng một ví đặt hai nét bút liên tiếp. Khi đó, Quán quân Bền bỉ nhận 1.000 CST ghi nhận và một Cosmic Signature NFT.
 
-#### Nét bút CST cuối cùng là gì?
+#### Ai là Người ký bằng CST gần nhất?
 
-Nét bút CST cuối cùng là nét bút sau cùng được đặt bằng token CST trong một chu kỳ. Khi chu kỳ hoàn tất, người tham gia đặt nét bút đó nhận 1.000 CST ghi nhận và một Cosmic Signature NFT.
+Đó là người đặt nét bút bằng CST gần nhất trong chu kỳ. Nét bút ETH có thể thay đổi Người ký gần nhất, nhưng chỉ nét bút CST mới thay đổi Người ký bằng CST gần nhất. Khi chu kỳ hoàn tất, Người ký bằng CST gần nhất nhận 1.000 CST ghi nhận và một Cosmic Signature NFT. Nếu chu kỳ không có nét bút CST, giao thức bỏ qua phân bổ này.
 
 #### Chiến binh Thời gian là gì?
 
-Người tham gia giữ vị trí Quán quân Bền bỉ trong khoảng liên tục dài nhất. Tương tự như Quán quân Bền bỉ là người đặt nét bút gần nhất giữ vị trí lâu nhất, Chiến binh Thời gian là Quán quân Bền bỉ giữ vị trí lâu nhất. Khi chu kỳ hoàn tất, Chiến binh Thời gian nhận 15% Dự trữ chu kỳ bằng ETH, 1.000 CST và một Cosmic Signature NFT.
+Chiến binh Thời gian là người giữ danh hiệu Quán quân Bền bỉ liên tục lâu nhất. Quán quân Bền bỉ là người giữ vị trí Người ký gần nhất lâu nhất với một nét bút. Khi chu kỳ hoàn tất, Chiến binh Thời gian nhận 15% Dự trữ chu kỳ bằng ETH, 1.000 CST và một Cosmic Signature NFT.
 
 #### Thời gian cộng thêm cho mỗi nét bút có luôn giữ nguyên không?
 

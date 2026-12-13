@@ -28,7 +28,7 @@
       "ready": {
         "title": "{cycle}已可收官",
         "state": "已可收官",
-        "body": "新的落笔仍可延长本周期。最后一次落笔的参与者现在即可收官。"
+        "body": "新的落笔仍可延长本周期。最后署名者现在即可收官。"
       },
       "confirming": {
         "title": "{cycle}倒计时已归零",
@@ -84,7 +84,7 @@
     "unavailable": "作品暂不可用"
   },
   "whitePaperHistorical": {
-    "body": "这是历史版本 {version}，描述的是较早的机制。当前英文版 {currentVersion} 反映已部署的 V3。",
+    "body": "这是描述早期机制的历史版本 {version}。文中写下“收官之笔”的参与者现称“最后署名者”，写下“CST 收官之笔”的参与者现称“最后 CST 署名者”。当前英文版 {currentVersion} 介绍已部署的 V3。",
     "link": "阅读当前英文版"
   }
 }

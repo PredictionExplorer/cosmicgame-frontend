@@ -15,7 +15,7 @@
     },
     "ledgerTitle": "마감된 사이클",
     "loadError": "마감된 사이클을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
-    "intro": "퍼포먼스 사이클이 마감되면 최종 제스처를 남긴 참여자가 시그니처 배분을 회수합니다. 시그니처 배분은 사이클 준비금의 {percentage}%, 1,000 CST, 그리고 고유한 Cosmic Signature NFT {cscNftCount, number}개로 구성됩니다. 그 밖의 배분은 시간의 전사, 별빛 선정, 앵커링 지급, 공공재, 누적 준비금 경로로 이어집니다."
+    "intro": "마지막 서명자에게 퍼포먼스 사이클을 먼저 마감할 권리가 있습니다. 마감한 사람이 시그니처 배분을 받습니다. 시그니처 배분은 사이클 준비금의 {percentage}%, 1,000 CST, Cosmic Signature NFT {cscNftCount, number}개로 구성됩니다. 그 밖의 배분은 시간의 전사, 별빛 선정, 앵커링 지급, 공공재, 누적 준비금 경로로 이어집니다."
   },
   "details": {
     "navigation": {
@@ -51,11 +51,11 @@
     "recipientSection": {
       "title": "사이클 수령자",
       "description": "사이클이 마감될 때 아래의 각 역할이 Cosmic Signature NFT를 받았습니다.",
-      "rolesInfo": "시그니처 배분: 최종 제스처를 남긴 참여자입니다. 시간의 전사: 수호 챔피언 자리를 가장 오래 연속으로 지킨 참여자입니다. 수호 챔피언: 최근 제스처 자리를 끊기지 않고 가장 오래 지킨 참여자입니다. 최종 CST 제스처: 사이클에서 CST로 제스처를 가장 늦게 남긴 참여자입니다.",
+      "rolesInfo": "시그니처 배분은 사이클을 마감한 사람이 받습니다. 우선 마감 구간에는 마지막 서명자만 마감할 수 있습니다. 수호 챔피언은 제스처 한 번으로 마지막 서명자 자리를 가장 오래 지킨 참여자이며, 시간의 전사는 수호 챔피언 자리를 가장 오래 지킨 참여자입니다. 마지막 CST 서명자는 CST로 가장 최근에 제스처를 남긴 참여자입니다.",
       "cards": {
         "signature": {
           "title": "시그니처 배분",
-          "tooltip": "마감 시각이 지나면 최종 제스처를 남긴 참여자가 사이클을 마감할 수 있습니다. 시그니처 배분에는 ETH, 1,000 CST, Cosmic Signature NFT {cscNftCount, number}개가 포함됩니다."
+          "tooltip": "마감 시각이 되면 마지막 서명자가 먼저 사이클을 마감할 수 있습니다. 시그니처 배분에는 ETH, 1,000 CST, Cosmic Signature NFT {cscNftCount, number}개가 포함됩니다."
         },
         "chrono": {
           "title": "시간의 전사"
@@ -64,7 +64,7 @@
           "title": "수호 챔피언"
         },
         "finalCst": {
-          "title": "최종 CST 제스처"
+          "title": "마지막 CST 서명자"
         }
       }
     },
@@ -77,7 +77,7 @@
       "cards": {
         "signatureEth": {
           "label": "시그니처 배분 ETH",
-          "tooltip": "이 사이클의 최종 제스처를 남긴 참여자가 회수한 시그니처 배분의 ETH 부분입니다."
+          "tooltip": "이 사이클을 마감한 사람이 받은 시그니처 배분 중 ETH에 해당하는 금액입니다."
         },
         "recipients": {
           "label": "수령자",
@@ -128,7 +128,7 @@
       },
       "contributions": {
         "nfts": "첨부된 NFT",
-        "nftsTooltip": "이 사이클 동안 제스처에 첨부된 NFT로, 최종 제스처를 남긴 참여자에게 전달됩니다.",
+        "nftsTooltip": "이 사이클에서 제스처에 첨부된 NFT입니다. 시그니처 배분 수령자에게 우선 회수할 권리가 있습니다.",
         "erc20": "첨부된 ERC-20 토큰",
         "erc20Tooltip": "참여자가 제스처에 첨부한 ERC-20 토큰으로, 시그니처 배분 수령자에게 전달됩니다."
       }
@@ -179,9 +179,9 @@
     "result": {
       "title": "사이클 {cycle} 시그니처 배분",
       "successTitle": "축하합니다. 사이클 {cycle} 시그니처 배분을 받았습니다",
-      "lede": "사이클이 마감될 때 최종 제스처를 남긴 참여자가 받은 배분입니다.",
+      "lede": "사이클을 마감한 사람이 받은 배분입니다.",
       "allocation": "배분",
-      "successLede": "사이클 {cycle}의 최종 제스처를 남겼습니다. ETH, CST, 이 Cosmic Signature가 지갑에 들어왔습니다.",
+      "successLede": "사이클 {cycle} 마감을 완료했습니다. ETH, CST, 이 Cosmic Signature가 지갑에 들어왔습니다.",
       "componentsTitle": "배분에 포함된 항목",
       "nft": "Cosmic Signature NFT",
       "attached": "첨부된 NFT",

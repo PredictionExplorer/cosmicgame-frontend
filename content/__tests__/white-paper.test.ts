@@ -15,7 +15,9 @@ import { getLandingContent } from '@/content/landing';
 import { routing } from '@/i18n/routing';
 
 const editionFacts = (locale: string) =>
-  getWhitePaperEdition(locale).version === '1.3' ? whitePaperV13Facts : historicalV2ProtocolFacts;
+  getWhitePaperEdition(locale).version === getWhitePaperEdition(routing.defaultLocale).version
+    ? whitePaperV13Facts
+    : historicalV2ProtocolFacts;
 
 /**
  * Structural guard for the white paper.
@@ -128,12 +130,12 @@ describe('web edition of the white paper', () => {
     expect(formula.notation).not.toMatch(/bid|prize/i);
   });
 
-  it('publishes English 1.3 while preserving each translated 1.0 edition', () => {
-    expect(whitePaperContentEn.hero.versionLabel).toBe('Version 1.3');
+  it('publishes English 1.3.1 while preserving each translated 1.0 edition', () => {
+    expect(whitePaperContentEn.hero.versionLabel).toBe('Version 1.3.1');
     expect(whitePaperContentEn.hero.downloadHref).toBe(
-      '/white-paper/cosmic-signature-white-paper-v1.3.pdf',
+      '/white-paper/cosmic-signature-white-paper-v1.3.1.pdf',
     );
-    expect(getWhitePaperEdition('en').dateIso).toBe('2026-10-21');
+    expect(getWhitePaperEdition('en').dateIso).toBe('2026-12-13');
     for (const locale of routing.locales.filter((value) => value !== routing.defaultLocale)) {
       expect(getWhitePaperEdition(locale)).toEqual({ version: '1.0', dateIso: '2026-08-24' });
       expect(whitePaperPdfPath(locale)).toContain(`-v1.0-${locale}.pdf`);
@@ -143,6 +145,9 @@ describe('web edition of the white paper', () => {
 
   it('distinguishes V3 recognition recipients, units and conditional allocations', () => {
     const text = JSON.stringify(whitePaperContentEn);
+    expect(text).toContain('The participant who made the most recent Gesture is the Last Signer');
+    expect(text).toContain('A CST Gesture also makes its sender the Last CST Signer');
+    expect(text).not.toMatch(/(?:Final|Last) (?:CST )?Gesture\b/);
     expect(text).toContain("Bob's transaction credits Alice");
     expect(text).toContain('Finalization does not settle additional Participation CST');
     expect(text).toContain('1,000 CST total and 3 NFTs');

@@ -62,6 +62,11 @@ describe('resolveTraitValueLabel', () => {
     expect(resolveTraitValueLabel(tZh, 'symmetry', 'Mirror')).toBe('镜像');
   });
 
+  it('maps historical allocation values to the role or allocation they describe', () => {
+    expect(resolveTraitValueLabel(tEn, 'allocation', 'Last CST Gesture')).toBe('Last CST Signer');
+    expect(resolveTraitValueLabel(tEn, 'allocation', 'Final Gesture')).toBe('Signature Allocation');
+  });
+
   it('composes palette names from hue and scheme words', () => {
     expect(resolveTraitValueLabel(tEn, 'palette', 'Glacial Split')).toBe('Glacial Split');
     expect(resolveTraitValueLabel(tZh, 'palette', 'Glacial Split')).toBe('冰川分裂');
@@ -97,7 +102,7 @@ describe('traitProperties', () => {
         { name: '混沌度', value: 22 },
         { name: '连珠', value: 0 },
         { name: '周期', value: 0 },
-        { name: '分配', value: 'CST 收官之笔' },
+        { name: '分配', value: '最后 CST 署名者' },
       ]),
     );
     expect(properties.some((property) => property.name === 'Round')).toBe(false); // lexicon-allow-backend-type

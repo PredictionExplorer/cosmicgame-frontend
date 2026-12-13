@@ -39,31 +39,36 @@ As in [glossary-zh.md §1](./glossary-zh.md#1-term-formation-rules造词规则),
 
 ## 2. Core coinages（核心術語定案）
 
-| English (lexicon)          | zh-HK                 | zh-TW differs? | Notes                                                                                    |
-| -------------------------- | --------------------- | -------------- | ---------------------------------------------------------------------------------------- |
-| Gesture (原 bid)           | 落筆 · 一筆 / 這一筆  |                | Make a Gesture → 落筆; ETH gesture → ETH 落筆; gesture count → 落筆次數; live → 即時落筆 |
-| Gesture Cost               | 落筆價格              |                |                                                                                          |
-| Final Gesture              | 收官之筆              |                |                                                                                          |
-| Last Gesture (the role)    | 最新落筆              |                | the standings role; never 最後落筆                                                       |
-| Your cycle standing        | 你在本週期的位置      |                | the wallet's own strip beside the Gesture form                                           |
-| Performance Cycle (round)  | 演繹週期 · 週期       |                | 週 with the 辵 radical; 週期 #N                                                          |
-| Finalize / Finalization    | 收官                  |                | familiar from Hong Kong sports and business writing (收官之戰)                           |
-| Finalization countdown     | 收官倒數              |                | 倒數 (新年倒數); 倒計時 reads mainland                                                   |
-| Calibration Window         | 校準窗口              |                |                                                                                          |
-| Allocation (prize)         | 分配 · 一份分配       |                |                                                                                          |
-| Recipient (winner)         | 獲配者                |                |                                                                                          |
-| Stellar Selection (raffle) | 星選                  |                | eligibility → 星選資格                                                                   |
-| Anchoring (staking)        | 錨定 · release → 解錨 |                |                                                                                          |
-| Anchor Distribution        | **錨定派發**          | 錨定配發       | 派發 is the everyday Hong Kong verb for paying out a distribution (派發股息)             |
-| Retrieve (withdraw/claim)  | 取回                  |                | never 領取 / 提款 / 提現                                                                 |
-| Imprint (mint)             | 銘刻                  |                |                                                                                          |
-| Endurance Champion         | 堅守冠軍              |                |                                                                                          |
-| Chrono-Warrior             | 時之勇士              |                |                                                                                          |
-| Cosmic Council (DAO)       | 宇宙議會              |                |                                                                                          |
-| Public Goods               | **公共物品**          | 公共財         | the Hong Kong economics rendering; funding → 公共物品資助                                |
-| Compounding Cycle Reserve  | 滾動儲備              |                |                                                                                          |
-| Outreach Reserve           | 推廣儲備              |                |                                                                                          |
-| Signature (the artwork)    | 簽名                  |                |                                                                                          |
+| English (lexicon)           | zh-HK                 | zh-TW differs? | Notes                                                                                    |
+| --------------------------- | --------------------- | -------------- | ---------------------------------------------------------------------------------------- |
+| Gesture (原 bid)            | 落筆 · 一筆 / 這一筆  |                | Make a Gesture → 落筆; ETH gesture → ETH 落筆; gesture count → 落筆次數; live → 即時落筆 |
+| Gesture Cost                | 落筆價格              |                |                                                                                          |
+| Most recent gesture (event) | 最新一筆              |                | Use for the event or timestamp.                                                          |
+| Last Signer                 | 最後署名者            |                | The participant who most recently made a 落筆.                                           |
+| Last CST Signer             | 最後 CST 署名者       |                | Only a CST 落筆 updates this role.                                                       |
+| Signature Allocation        | 簽名分配              |                | Goes to the 實際收官者, who may differ from the 最後署名者.                              |
+| Your cycle standing         | 你在本週期的位置      |                | the wallet's own strip beside the Gesture form                                           |
+| Performance Cycle (round)   | 演繹週期 · 週期       |                | 週 with the 辵 radical; 週期 #N                                                          |
+| Finalize / Finalization     | 收官                  |                | familiar from Hong Kong sports and business writing (收官之戰)                           |
+| Finalization countdown      | 收官倒數              |                | 倒數 (新年倒數); 倒計時 reads mainland                                                   |
+| Calibration Window          | 校準窗口              |                |                                                                                          |
+| Allocation (prize)          | 分配 · 一份分配       |                |                                                                                          |
+| Recipient (winner)          | 獲配者                |                |                                                                                          |
+| Stellar Selection (raffle)  | 星選                  |                | eligibility → 星選資格                                                                   |
+| Anchoring (staking)         | 錨定 · release → 解錨 |                |                                                                                          |
+| Anchor Distribution         | **錨定派發**          | 錨定配發       | 派發 is the everyday Hong Kong verb for paying out a distribution (派發股息)             |
+| Retrieve (withdraw/claim)   | 取回                  |                | never 領取 / 提款 / 提現                                                                 |
+| Imprint (mint)              | 銘刻                  |                |                                                                                          |
+| Endurance Champion          | 堅守冠軍              |                |                                                                                          |
+| Chrono-Warrior              | 時之勇士              |                |                                                                                          |
+| Cosmic Council (DAO)        | 宇宙議會              |                |                                                                                          |
+| Public Goods                | **公共物品**          | 公共財         | the Hong Kong economics rendering; funding → 公共物品資助                                |
+| Compounding Cycle Reserve   | 滾動儲備              |                |                                                                                          |
+| Outreach Reserve            | 推廣儲備              |                |                                                                                          |
+| Signature (the artwork)     | 簽名                  |                |                                                                                          |
+
+Use 署名 for the participant’s mark on the artwork. Historical editions
+retain 收官之筆 and CST 收官之筆.
 
 ## 3. General term table（通用術語速查）
 

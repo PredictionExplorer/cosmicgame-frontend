@@ -247,7 +247,7 @@ describe('CycleClock', () => {
     );
   });
 
-  it('lets the Last Gesture holder finalize and says how long the window is theirs', async () => {
+  it('lets the Last Signer finalize and says how long the window is theirs', async () => {
     const user = userEvent.setup();
     render(<CycleClock {...baseProps} {...atZero} claimWait={baseProps.now + 10 * 60_000} />);
 

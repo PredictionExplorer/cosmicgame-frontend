@@ -39,6 +39,16 @@ export const VI_TERMINOLOGY_RULES: readonly TerminologyRule[] = [
     variants: ['cách thanh toán'],
   },
   {
+    concept: 'Last Signer',
+    canonical: 'Người ký gần nhất',
+    variants: ['người ký cuối cùng', 'người giữ nét bút gần nhất', 'người ký mới nhất'],
+  },
+  {
+    concept: 'Last CST Signer',
+    canonical: 'Người ký bằng CST gần nhất',
+    variants: ['người ký CST gần nhất', 'người ký bằng CST cuối cùng', 'người ký CST cuối cùng'],
+  },
+  {
     concept: 'Performance Cycle',
     canonical: 'chu kỳ trình diễn (dense UI: chu kỳ)',
     variants: [

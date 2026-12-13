@@ -123,7 +123,7 @@
       "signatureAllocation": "Phân bổ Signature",
       "enduranceChampion": "Quán quân Bền bỉ",
       "chronoWarrior": "Chiến binh Thời gian",
-      "finalCstGesture": "Nét bút CST cuối cùng",
+      "finalCstGesture": "Người ký bằng CST gần nhất",
       "entry": "{title} · {count, plural, other {chu kỳ {cycles}}}"
     },
     "selection": {

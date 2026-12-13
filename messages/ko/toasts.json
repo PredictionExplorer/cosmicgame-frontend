@@ -84,7 +84,7 @@
     "failed": "사이클을 마감할 수 없습니다. 지갑과 네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
     "contractErrors": {
       "mainPrizeEarlyClaim": "시그니처 배분을 회수할 수 있는 시간이 아직 되지 않았습니다.",
-      "mainPrizeClaimDenied": "시그니처 배분은 최종 제스처를 남긴 참여자만 회수할 수 있습니다.",
+      "mainPrizeClaimDenied": "현재는 마지막 서명자만 사이클을 마감할 수 있습니다.",
       "noGestures": "현재 사이클에 아직 제스처가 없습니다."
     }
   },

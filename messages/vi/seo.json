@@ -19,7 +19,7 @@
           },
           "recipients": {
             "label": "Người nhận phân bổ Signature",
-            "tooltip": "Các ví riêng biệt đã nhận phân bổ Signature nhờ đặt nét bút cuối cùng."
+            "tooltip": "Các ví riêng biệt đã hoàn tất chu kỳ và nhận phân bổ Signature."
           },
           "totalEth": {
             "label": "Tổng ETH phân bổ Signature",

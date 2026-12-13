@@ -15,7 +15,7 @@
     },
     "ledgerTitle": "Finalized cycles",
     "loadError": "The finalized cycles could not be loaded. Try again in a moment.",
-    "intro": "When a Performance Cycle finalizes, the participant who made the Final Gesture retrieves the Signature Allocation — {percentage}% of the Cycle Reserve, 1,000 CST, and {cscNftCount, plural, one {a unique Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}. Additional allocations flow through Chrono-Warrior, Stellar Selection, Anchor Distributions, Public Goods, and the Compounding Cycle Reserve."
+    "intro": "The Last Signer has the first opportunity to finalize a Performance Cycle. Whoever finalizes receives the Signature Allocation of {percentage}% of the Cycle Reserve, 1,000 CST, and {cscNftCount, plural, one {a unique Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}. Additional allocations flow through Chrono-Warrior, Stellar Selection, Anchor Distributions, Public Goods, and the Compounding Cycle Reserve."
   },
   "details": {
     "navigation": {
@@ -51,11 +51,11 @@
     "recipientSection": {
       "title": "Cycle recipients",
       "description": "Each role received a Cosmic Signature NFT when the cycle was finalized.",
-      "rolesInfo": "Signature Allocation: the participant who made the Final Gesture. Chrono-Warrior: held the Endurance Champion position for the longest consecutive interval. Endurance Champion: stayed the most recent gesture maker for the longest consecutive interval. Final CST Gesture: made the cycle’s last gesture with CST.",
+      "rolesInfo": "Whoever finalizes receives the Signature Allocation. The Last Signer has the first opportunity to finalize. The Endurance Champion held the Last Signer position longest on a single gesture. The Chrono-Warrior held the Endurance Champion title longest. The Last CST Signer made the cycle’s last CST gesture.",
       "cards": {
         "signature": {
           "title": "Signature Allocation",
-          "tooltip": "After the countdown reaches zero, the participant who made the Final Gesture may finalize the cycle and retrieve the Signature Allocation: ETH, 1,000 CST, and {cscNftCount, plural, one {a Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}."
+          "tooltip": "The Last Signer can finalize first when the clock reaches zero. Whoever finalizes receives ETH, 1,000 CST, and {cscNftCount, plural, one {a Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}."
         },
         "chrono": {
           "title": "Chrono-Warrior"
@@ -64,7 +64,7 @@
           "title": "Endurance Champion"
         },
         "finalCst": {
-          "title": "Final CST Gesture"
+          "title": "Last CST Signer"
         }
       }
     },
@@ -77,7 +77,7 @@
       "cards": {
         "signatureEth": {
           "label": "Signature Allocation",
-          "tooltip": "The ETH portion of the Signature Allocation retrieved by the participant who made the Final Gesture of this cycle."
+          "tooltip": "The ETH portion of the Signature Allocation received by the participant who finalized this cycle."
         },
         "recipients": {
           "label": "Recipients",
@@ -128,7 +128,7 @@
       },
       "contributions": {
         "nfts": "Attached NFTs",
-        "nftsTooltip": "NFTs attached to gestures during this cycle, forwarded to the participant who made the Final Gesture.",
+        "nftsTooltip": "NFTs attached to gestures during this cycle. The Signature Allocation recipient has priority to retrieve them.",
         "erc20": "Attached ERC-20 tokens",
         "erc20Tooltip": "ERC-20 tokens attached to gestures by participants, forwarded to the Signature Allocation recipient."
       }
@@ -179,9 +179,9 @@
     "result": {
       "title": "Cycle {cycle} Signature Allocation",
       "successTitle": "Congratulations! The Cycle {cycle} Signature Allocation is yours",
-      "lede": "What the participant who made the Final Gesture received when the cycle was finalized.",
+      "lede": "What the participant who finalized this cycle received.",
       "allocation": "Allocation",
-      "successLede": "You made the Final Gesture of Cycle {cycle}. The ETH, the CST and this Signature are now in your wallet.",
+      "successLede": "You finalized Cycle {cycle} and received the Signature Allocation.",
       "componentsTitle": "What the allocation holds",
       "nft": "Cosmic Signature NFT",
       "attached": "Attached NFTs",

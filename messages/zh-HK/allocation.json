@@ -15,7 +15,7 @@
     },
     "ledgerTitle": "已收官週期",
     "loadError": "已收官的週期暫時無法載入，請稍後再試。",
-    "intro": "週期收官後，寫下收官之筆的參與者會取回簽名分配——{percentage}% 的週期儲備、1,000 CST 與{cscNftCount, number} 枚專屬 Cosmic Signature NFT。其他分配則透過時之勇士、星選、錨定派發、公共物品與滾動儲備等軌道流轉。"
+    "intro": "每個演繹週期均由最後署名者優先收官。簽名分配歸實際收官者——{percentage}% 的週期儲備、1,000 CST 與 {cscNftCount, number} 枚專屬 Cosmic Signature NFT。其他分配則透過時之勇士、星選、錨定派發、公共物品與滾動儲備等軌道流轉。"
   },
   "details": {
     "navigation": {
@@ -51,11 +51,11 @@
     "recipientSection": {
       "title": "週期獲配者",
       "description": "以下角色獲配相應的 Cosmic Signature NFT；簽名分配的 NFT 數量由該週期合約設定決定。",
-      "rolesInfo": "簽名分配：寫下收官之筆的參與者。時之勇士：連續保持堅守冠軍身份時間最長的參與者。堅守冠軍：連續保持「最近一筆落筆者」身份時間最長的參與者。CST 收官之筆：以 CST 完成本週期最後一次落筆的參與者。",
+      "rolesInfo": "簽名分配歸實際收官者。時之勇士是連續擔任堅守冠軍最久的人。堅守冠軍是單次擔任最後署名者最久的人。最後 CST 署名者是本週期最近一次以 CST 落筆的人。",
       "cards": {
         "signature": {
           "title": "簽名分配",
-          "tooltip": "收官倒數歸零後，寫下收官之筆的參與者可取回 ETH、1,000 CST 與 {cscNftCount, number} 枚 Cosmic Signature NFT。"
+          "tooltip": "簽名分配歸實際收官者，包括 ETH、1,000 CST 及 {cscNftCount, number} 枚 Cosmic Signature NFT。倒數歸零後，最後署名者可優先收官。"
         },
         "chrono": {
           "title": "時之勇士"
@@ -64,7 +64,7 @@
           "title": "堅守冠軍"
         },
         "finalCst": {
-          "title": "CST 收官之筆"
+          "title": "最後 CST 署名者"
         }
       }
     },
@@ -77,7 +77,7 @@
       "cards": {
         "signatureEth": {
           "label": "簽名分配（ETH）",
-          "tooltip": "本週期寫下收官之筆的參與者取回的簽名分配 ETH。"
+          "tooltip": "本週期實際收官者取回的簽名分配 ETH。"
         },
         "recipients": {
           "label": "獲配者",
@@ -128,9 +128,9 @@
       },
       "contributions": {
         "nfts": "已附加 NFT",
-        "nftsTooltip": "本週期隨落筆附加的 NFT 會轉給寫下收官之筆的參與者。",
+        "nftsTooltip": "實際收官者可優先取回本週期隨落筆附加的 NFT。",
         "erc20": "已附加 ERC-20 代幣",
-        "erc20Tooltip": "參與者隨落筆附加的 ERC-20 代幣會轉給簽名分配獲配者。"
+        "erc20Tooltip": "實際收官者可優先取回本週期隨落筆附加的 ERC-20 代幣。"
       }
     }
   },
@@ -179,9 +179,9 @@
     "result": {
       "title": "第 {cycle} 個週期的簽名分配",
       "successTitle": "恭喜！你獲得了第 {cycle} 個週期的簽名分配",
-      "lede": "週期收官時，寫下收官之筆的參與者獲得的簽名分配。",
+      "lede": "週期收官時，實際收官者獲得的簽名分配。",
       "allocation": "分配",
-      "successLede": "你寫下了第 {cycle} 個週期的收官之筆。ETH、CST 和這枚 Cosmic Signature 已在你的錢包中。",
+      "successLede": "你已完成第 {cycle} 個週期的收官。簽名分配中的 ETH、CST 及 Cosmic Signature NFT 已轉入你的錢包。",
       "componentsTitle": "分配包含的內容",
       "nft": "Cosmic Signature NFT",
       "attached": "已附加 NFT",

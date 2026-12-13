@@ -19,7 +19,7 @@
           },
           "recipients": {
             "label": "Signature Allocation recipients",
-            "tooltip": "Distinct wallets that received the Signature Allocation by making the Final Gesture."
+            "tooltip": "Distinct wallets that received the Signature Allocation by finalizing a cycle."
           },
           "totalEth": {
             "label": "Total Signature Allocation ETH",

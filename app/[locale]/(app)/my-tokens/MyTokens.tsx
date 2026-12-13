@@ -88,7 +88,7 @@ export default function MyTokens({ newest = [], page, onPageChange }: MyTokensPr
             name: token.TokenName,
             anchored: Boolean(token.Staked),
             imprintedAt: token.MintTimeStamp ?? token.TimeStamp,
-            // How the Signature first arrived: Stellar Selection, the Final Gesture…
+            // How the Signature first arrived: Stellar Selection, the Signature Allocation…
             extraMeta: allocation ? [valueLabel('allocation', allocation)] : undefined,
           };
         }),

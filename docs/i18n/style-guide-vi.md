@@ -119,7 +119,7 @@ Tone by surface:
   "3 NFT", "trên Arbitrum".
 - **Capitalization:** sentence case for headings, buttons, labels, and table headers
   ("Chu kỳ hiện tại", not "Chu Kỳ Hiện Tại"). Proper-name coinages keep their capitals
-  mid-sentence: Tinh tuyển, Hội đồng Vũ trụ, Quán quân Bền bỉ, Chiến binh Thời gian, Hàng
+  mid-sentence: Tinh tuyển, Hội đồng Vũ trụ, Quán quân Bền bỉ, Chiến binh Thời gian, Người ký gần nhất, Người ký bằng CST gần nhất, Hàng
   hóa công, Kho Hàng hóa công, Dự trữ truyền thông, Dự trữ tích lũy, Signature. Common-noun
   coinages are lowercase mid-sentence: nét bút, chu kỳ, phân bổ, neo giữ, nhận về, khắc,
   cửa sổ hiệu chỉnh, phân phối neo giữ. `LocaleConfig.lowercaseMidSentence` is on for
@@ -205,17 +205,19 @@ the rules below are for copy written by hand in catalogs and modules.
 
 > **Is Cosmic Signature a lottery?**
 > No. Cosmic Signature is an art protocol. Each Performance Cycle produces one Signature,
-> and the cycle's reserves are allocated by published rules: the final Gesture receives
-> the Signature Allocation, anchored NFTs share the Anchor Distribution, and the Stellar
-> Selection distributes a fixed share to participants at random.
+> and the cycle's reserves are allocated by published rules. The Last Signer can finalize
+> first. Whoever finalizes receives the Signature Allocation. Anchored NFTs share the
+> Anchor Distribution, and Stellar Selection distributes a fixed share to randomly
+> selected participants.
 
 **Vietnamese (fidelity + fluency)**
 
 > **Cosmic Signature có phải là xổ số không?**
 > Không. Cosmic Signature là một giao thức nghệ thuật. Mỗi chu kỳ trình diễn tạo ra một
-> Signature, và dự trữ của chu kỳ được phân bổ theo các quy tắc đã công bố: nét bút cuối
-> cùng nhận phân bổ Signature, các NFT đang neo giữ chia sẻ phân phối neo giữ, và Tinh
-> tuyển phân phối một phần cố định cho những người tham gia được chọn ngẫu nhiên.
+> Signature và phân bổ dự trữ theo các quy tắc đã công bố. Người ký gần nhất được ưu
+> tiên hoàn tất chu kỳ. Người hoàn tất nhận phân bổ Signature. Các NFT đang neo giữ
+> cùng nhận phân phối neo giữ. Tinh tuyển phân phối một phần cố định cho những người
+> tham gia được chọn ngẫu nhiên.
 
 Notes: the banned word _xổ số_ appears only in the denial question and sits inside a
 `lexicon-allow` pragma (TS) or as `\uXXXX` escapes (JSON); every coinage is the glossary

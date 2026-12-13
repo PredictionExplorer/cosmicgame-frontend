@@ -27,7 +27,7 @@ const ALLOCATION_LIST_TERMS = [
 const ALLOCATION_DETAIL_TOOLTIPS = [
   {
     label: 'Signature Allocation',
-    expected: /ETH portion of the Signature Allocation retrieved by the participant/,
+    expected: /ETH portion of the Signature Allocation received by the participant who finalized/,
   },
   {
     label: 'Recipients',
@@ -35,7 +35,7 @@ const ALLOCATION_DETAIL_TOOLTIPS = [
   },
   {
     label: 'Cycle recipients',
-    expected: /Chrono-Warrior: held the Endurance Champion position/,
+    expected: /Chrono-Warrior held the Endurance Champion title/,
   },
   {
     label: 'Allocation distribution',

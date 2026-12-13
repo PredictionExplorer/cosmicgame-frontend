@@ -49,11 +49,11 @@ export interface UseCycleActionsOptions {
 export interface CycleActions {
   /** The zero-cross is verified on-chain and the tab's deadline is fresh. */
   finalizationConfirmed: boolean;
-  /** A Gesture can be made now (the clock runs, or this wallet is not the Last Gesture). */
+  /** A Gesture can be made now (the clock runs, or this wallet is not the Last Signer). */
   canGesture: boolean;
   /** The cycle can be finalized now, verified on-chain. */
   canClaim: boolean;
-  /** Epoch ms after which any wallet, not only the Last Gesture holder, may finalize. */
+  /** Epoch ms after which any wallet, not only the Last Signer, may finalize. */
   claimWait: number;
   /** Changes whenever a Gesture lands (this wallet's or, through the feed, anyone's). */
   gesturePulseKey: number;
@@ -102,7 +102,7 @@ export function useCycleActions({
   const { allocationTime, timeoutFinalize, fetchActivationTime, onFinalize } = allocationFinalize;
 
   // Final-minute synchronizer: 1s direct-chain reads (racing both RPC nodes,
-  // ETL/backend bypassed) that keep the countdown target, last bidder, and
+  // ETL/backend bypassed) that keep the countdown target, Last Signer, and
   // claim state within ~1-2s of on-chain reality around the zero-cross.
   const endgame = useEndgameChainSync({ targetMs: allocationTime });
   // A tab that returns with a stale deadline holds "ready" until a fresh
@@ -181,7 +181,7 @@ export function useCycleActions({
       if (trimmedMessage && account) {
         recordPendingMessage(account, trimmedMessage, getLastGestureHash());
       }
-      // The receipt is in: the wallet holds the Last Gesture. Record it for
+      // The receipt is in: the wallet is the Last Signer. Record it for
       // every surface at once, which also reads the chain directly so the
       // clock extends from the contract's own deadline instead of waiting for
       // the next indexed poll.

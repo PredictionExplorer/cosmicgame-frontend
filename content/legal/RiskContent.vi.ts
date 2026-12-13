@@ -29,7 +29,7 @@ export const riskCopyVi: RiskCopy = {
       id: 'timing',
       heading: 'Thời hạn và nhận về',
       risks: [
-        `Người đặt nét bút cuối cùng có ${facts.finalGestureExclusivityHours} giờ sau thời điểm hoàn tất chu kỳ để tự mình hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất chu kỳ và, theo quy tắc của hợp đồng, trở thành người nhận phân bổ Signature.`,
+        `Người ký gần nhất là người đã đặt nét bút mới nhất trong chu kỳ. Trong ${facts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất. Theo quy tắc của hợp đồng, người hoàn tất chu kỳ thành công nhận phân bổ Signature.`,
         `Các phân bổ ETH khác và tài sản đính kèm mặc định chờ người nhận trong ${facts.secondaryRetrievalTimeoutWeeks} tuần. Sau đó, bất kỳ ai cũng có thể nhận về phần còn lại cho chính mình.`,
       ],
       source:

@@ -527,7 +527,7 @@
       "roleEndurance": " (Endurance Champion)",
       "roleNewRecord": " (new record)",
       "stintAria": "{address} • held {duration} • {from} → {to} into cycle{role}",
-      "description": "Each bar is a lead stint: an address holding the lead from one gesture until the next gesture arrives. Bar width is how long the lead was held. Outlined bars set a new endurance record at the time. The Endurance Champion has the longest single stint; the Chrono-Warrior held the Endurance Champion title longest overall. The legend shows their colors.",
+      "description": "Each bar shows how long a participant was Last Signer on a single gesture. A wider bar means a longer interval. Outlined bars set a new endurance record. The Endurance Champion has the longest interval. The Chrono-Warrior held the Endurance Champion title longest. The legend shows their colors.",
       "note": "Each bar is one stint in the lead, from a gesture to the next. Outlined bars set a new record at the time.",
       "selectCycle": "Select a cycle to inspect.",
       "loadErrorTitle": "Failed to load endurance timeline",

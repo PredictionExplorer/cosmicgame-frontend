@@ -73,8 +73,8 @@
     "allocation": {
       "stellarSelection": "Зоряний відбір",
       "anchoredSelection": "Відбір закріплених NFT",
-      "finalGesture": "Завершальний жест",
-      "lastCstGesture": "Завершальний CST-жест",
+      "finalGesture": "Розподіл Сигнатури",
+      "lastCstGesture": "Останній CST-підписант",
       "enduranceChampion": "Чемпіон витривалості",
       "chronoWarrior": "Воїн часу"
     },

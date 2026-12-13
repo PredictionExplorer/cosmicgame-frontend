@@ -29,7 +29,7 @@ export const riskCopyKo: RiskCopy = {
       id: 'timing',
       heading: '시간과 회수',
       risks: [
-        `최종 제스처를 남긴 참여자는 사이클 마감 시각 뒤 ${facts.finalGestureExclusivityHours}시간 동안 혼자 사이클을 마감할 수 있습니다. 그 뒤에는 누구나 마감할 수 있고, 컨트랙트 규칙에 따라 마감한 사람이 시그니처 배분의 수령자가 됩니다.`,
+        `마지막 서명자는 사이클 마감 시각 뒤 ${facts.finalGestureExclusivityHours}시간 동안 혼자 사이클을 마감할 수 있습니다. 그 뒤에는 누구나 마감할 수 있고, 컨트랙트 규칙에 따라 마감한 사람이 시그니처 배분의 수령자가 됩니다.`,
         `다른 ETH 배분과 첨부 자산은 기본적으로 ${facts.secondaryRetrievalTimeoutWeeks}주 동안 수령자를 기다립니다. 그 뒤에는 누구나 남은 몫을 자신에게 회수할 수 있습니다.`,
       ],
       source: '규칙은 이용약관의 <termsRetrieval>배분 회수</termsRetrieval> 항목에 있습니다.',

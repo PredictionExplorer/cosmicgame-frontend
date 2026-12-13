@@ -17,7 +17,7 @@
  * - during the last minute (or past the deadline): the exact contract
  *   maximum. ETH overpayment is refunded in the same transaction and the CST
  *   limit is only a cap the contract never charges above, so the full-size
- *   limit costs the gesturer nothing.
+ *   limit costs the participant nothing.
  */
 
 /** Below this many seconds until the main prize the full 5× cap applies. */

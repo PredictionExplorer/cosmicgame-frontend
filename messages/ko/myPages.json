@@ -123,7 +123,7 @@
       "signatureAllocation": "시그니처 배분",
       "enduranceChampion": "수호 챔피언",
       "chronoWarrior": "시간의 전사",
-      "finalCstGesture": "최종 CST 제스처",
+      "finalCstGesture": "마지막 CST 서명자",
       "entry": "{title} · {count, plural, other {사이클 {cycles}}}"
     },
     "selection": {

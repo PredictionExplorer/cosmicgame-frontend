@@ -15,7 +15,7 @@
     },
     "ledgerTitle": "Các chu kỳ đã hoàn tất",
     "loadError": "Không tải được các chu kỳ đã hoàn tất. Hãy thử lại sau giây lát.",
-    "intro": "Khi một chu kỳ trình diễn hoàn tất, người tham gia đặt nét bút cuối cùng nhận về phân bổ Signature — {percentage}% Dự trữ chu kỳ, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT độc nhất. Các phân bổ khác chảy qua Chiến binh Thời gian, Tinh tuyển, phân phối neo giữ, Hàng hóa công và Dự trữ tích lũy."
+    "intro": "Người hoàn tất chu kỳ trình diễn nhận phân bổ Signature gồm {percentage}% Dự trữ chu kỳ, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT độc nhất. Người ký gần nhất có quyền ưu tiên hoàn tất. Các luồng khác gồm Chiến binh Thời gian, Tinh tuyển, phân phối neo giữ, Hàng hóa công và Dự trữ tích lũy."
   },
   "details": {
     "navigation": {
@@ -51,11 +51,11 @@
     "recipientSection": {
       "title": "Người nhận của chu kỳ",
       "description": "Mỗi vai trò dưới đây đã nhận một Cosmic Signature NFT khi chu kỳ hoàn tất.",
-      "rolesInfo": "Phân bổ Signature: người tham gia đặt nét bút cuối cùng. Chiến binh Thời gian: giữ vị trí Quán quân Bền bỉ trong khoảng thời gian liên tục dài nhất. Quán quân Bền bỉ: giữ vị trí nét bút gần nhất trong khoảng thời gian liên tục dài nhất. Nét bút CST cuối cùng: người đặt nét bút cuối cùng của chu kỳ bằng CST.",
+      "rolesInfo": "Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Người hoàn tất nhận phân bổ Signature. Quán quân Bền bỉ giữ vị trí Người ký gần nhất lâu nhất với một nét bút. Chiến binh Thời gian giữ danh hiệu Quán quân Bền bỉ liên tục lâu nhất. Người ký bằng CST gần nhất là người đặt nét bút CST sau cùng trong chu kỳ.",
       "cards": {
         "signature": {
           "title": "Phân bổ Signature",
-          "tooltip": "Khi đếm ngược về 0, người đặt nét bút cuối cùng có thể hoàn tất chu kỳ và nhận về phân bổ Signature: ETH, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT."
+          "tooltip": "Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Người hoàn tất nhận phân bổ Signature gồm ETH, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT."
         },
         "chrono": {
           "title": "Chiến binh Thời gian"
@@ -64,7 +64,7 @@
           "title": "Quán quân Bền bỉ"
         },
         "finalCst": {
-          "title": "Nét bút CST cuối cùng"
+          "title": "Người ký bằng CST gần nhất"
         }
       }
     },
@@ -77,7 +77,7 @@
       "cards": {
         "signatureEth": {
           "label": "ETH phân bổ Signature",
-          "tooltip": "Phần ETH của phân bổ Signature được người tham gia đặt nét bút cuối cùng của chu kỳ này nhận về."
+          "tooltip": "Phần ETH trong phân bổ Signature mà địa chỉ hoàn tất chu kỳ này đã nhận."
         },
         "recipients": {
           "label": "Người nhận",
@@ -128,7 +128,7 @@
       },
       "contributions": {
         "nfts": "NFT đính kèm",
-        "nftsTooltip": "Các NFT đính kèm vào nét bút trong chu kỳ này, được chuyển đến người tham gia đặt nét bút cuối cùng.",
+        "nftsTooltip": "Người hoàn tất chu kỳ có quyền ưu tiên nhận về những NFT đính kèm các nét bút trong chu kỳ này.",
         "erc20": "Token ERC-20 đính kèm",
         "erc20Tooltip": "Các token ERC-20 người tham gia đính kèm vào nét bút, được chuyển đến người nhận phân bổ Signature."
       }
@@ -179,9 +179,9 @@
     "result": {
       "title": "Phân bổ Signature của chu kỳ {cycle}",
       "successTitle": "Chúc mừng! Phân bổ Signature của chu kỳ {cycle} là của bạn",
-      "lede": "Những gì người đặt nét bút cuối cùng nhận được khi chu kỳ hoàn tất.",
+      "lede": "Những gì người hoàn tất chu kỳ đã nhận.",
       "allocation": "Phân bổ",
-      "successLede": "Bạn đã đặt nét bút cuối cùng của chu kỳ {cycle}. ETH, CST và Cosmic Signature này đã có trong ví của bạn.",
+      "successLede": "Bạn đã hoàn tất chu kỳ {cycle} và nhận phân bổ Signature.",
       "componentsTitle": "Phân bổ gồm những gì",
       "nft": "Cosmic Signature NFT",
       "attached": "NFT đính kèm",

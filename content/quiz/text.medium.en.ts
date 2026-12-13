@@ -117,13 +117,13 @@ export const mediumQuestionsTextEn = {
     prompt:
       'Ari gestures during a slow afternoon and no one displaces him for ten straight hours \u2014 the longest quiet gap of the cycle. Which title is he in line for?',
     options: {
-      a: 'Endurance Champion \u2014 he remained the most recent gesture maker for the longest unbroken interval.',
+      a: 'Endurance Champion \u2014 he remained the Last Signer for the longest interval on a single gesture.',
       b: 'Chrono-Warrior \u2014 he held a title for the longest time.',
       c: 'Neither; titles depend on the number of gestures made.',
-      d: 'The Final Gesture role, automatically.',
+      d: 'The Last Signer role, automatically.',
     },
     explanation:
-      'The Endurance Champion is the participant who remained the most recent gesture maker for the longest unbroken interval \u2014 the longest quiet gap a single gesture survived. The Chrono-Warrior track sits one level up and measures something different: how long the Endurance Champion title itself was held.',
+      'The Endurance Champion held the Last Signer position longest on a single gesture. The Chrono-Warrior held the Endurance Champion title for the longest continuous interval.',
     referenceLabel: 'White paper \u00a75.2 \u2014 Endurance Champion and Chrono-Warrior',
   },
   'chrono-definition': {
@@ -133,7 +133,7 @@ export const mediumQuestionsTextEn = {
       a: 'Whoever held the Endurance Champion title for the longest unbroken interval \u2014 Ari\u2019s two days of holding the record count for him.',
       b: 'Whoever reacts fastest after another participant\u2019s gesture.',
       c: 'Whoever participated in the most cycles overall.',
-      d: 'Whoever makes the cycle\u2019s Final Gesture.',
+      d: 'The Last Signer at finalization.',
     },
     explanation:
       'Endurance measures the gap you created; the Chrono track measures how long your record survived. Ari\u2019s endurance interval was ten hours, but his reign as Endurance Champion lasted two days \u2014 and it is that reign the Chrono-Warrior track scores. Both resolve only at finalization.',
@@ -185,7 +185,7 @@ export const mediumQuestionsTextEn = {
     referenceLabel: 'White paper \u00a78 \u2014 Anchoring',
   },
   'exclusivity-window': {
-    prompt: 'How long does the Final Gesture participant hold the exclusive right to finalize?',
+    prompt: 'How long does the Last Signer hold the exclusive right to finalize?',
     options: {
       a: `${protocolFacts.finalGestureExclusivityHours} hours`,
       b: `${protocolFacts.initialCycleFinalizationHoursAtLaunch} hours`,
@@ -193,7 +193,7 @@ export const mediumQuestionsTextEn = {
       d: `${protocolFacts.initialCstCalibrationWindowHours} hours`,
     },
     explanation: `The exclusive window is ${protocolFacts.finalGestureExclusivityHours} hours; after that, anyone may finalize and take over the beneficiary role. The ${protocolFacts.initialCycleFinalizationHoursAtLaunch}-hour figure is the initial countdown after a cycle\u2019s opening gesture \u2014 a different clock entirely.`,
-    funFact: `V1 gave the Final Gesture participant ${protocolFacts.initialCycleFinalizationHoursAtLaunch} hours of exclusivity. V2 doubled that window to allow more time for participants to finalize.`,
+    funFact: `V1 gave the Last Signer ${protocolFacts.initialCycleFinalizationHoursAtLaunch} hours of exclusivity. V2 doubled that window to allow more time for participants to finalize.`,
     referenceLabel: 'White paper \u00a73.3 \u2014 Finalization',
   },
   'escrow-timeout': {

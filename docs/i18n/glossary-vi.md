@@ -47,7 +47,7 @@ When a new English coinage appears, coin the Vietnamese with these rules:
    English) is a translation debt, not a term.
 4. Test every candidate in three places before adopting: a button label, a full
    sentence, and its compounds (a candidate for _Gesture_ must also work in _Gesture
-   Cost_ — chi phí nét bút, _ETH gesture_ — nét bút ETH, _Final Gesture_ — nét bút cuối
+   Cost_ — chi phí nét bút, _ETH gesture_ — nét bút ETH, _final gesture_ — nét bút cuối
    cùng, _gesture count_ — số nét bút). Vietnamese has no inflection, so compounds and
    the classifier (§5 of the style guide) are the tests.
 5. Check the term's homographs and collocations for unwanted flavors: Tinh tuyển
@@ -76,19 +76,33 @@ is **đặt nét bút** ("to place a stroke"); the classifier is the noun itself
 | Gesture with ETH (button)          | Đặt nét bút bằng ETH        |
 | Gesture Cost                       | chi phí nét bút             |
 | Gesture method (not thanh toán)    | cách đặt nét bút            |
-| Final Gesture                      | nét bút cuối cùng           |
-| Last Gesture (most recent)         | nét bút gần nhất            |
+| final gesture (event)              | nét bút cuối cùng           |
+| last gesture (event)               | nét bút gần nhất            |
+| Last Signer                        | Người ký gần nhất           |
+| Last CST Signer                    | Người ký bằng CST gần nhất  |
 | Your cycle standing (personal)     | Vị thế của bạn trong chu kỳ |
 | gesture count / Number of Gestures | số nét bút                  |
 | Total Gestures                     | tổng số nét bút             |
 | Live gestures                      | nét bút đang diễn ra        |
 | Gestures with CST                  | nét bút bằng CST            |
 | Gesture #42                        | nét bút #42                 |
-| last gesturer                      | người đặt nét bút cuối cùng |
 
 Rejected: cử chỉ (a hand or body movement — the literal _gesture_, awkward as a countable
 protocol action: "chi phí cử chỉ" reads as nonsense), đặt giá / trả giá (banned), lượt (a
 turn — game framing), nét vẽ (a drawn line — too generic for the act).
+
+### Last Signer and Last CST Signer
+
+Use **Người ký gần nhất** for the person who made the most recent gesture and
+**Người ký bằng CST gần nhất** for the person who made the most recent CST gesture.
+**Gần nhất** keeps the role current while new gestures are still possible. Keep
+**đặt nét bút** for the action and **ký giao dịch** for the wallet operation.
+
+Use these names in the standings, allocation tracks, help, legal copy and quizzes.
+For example, “Khi đặt nét bút, bạn trở thành Người ký gần nhất.” Keep **nét bút gần nhất**
+for an event or timestamp. The historical white paper calls the roles “người đặt
+nét bút cuối cùng” and “Nét bút CST cuối cùng”. Use **người hoàn tất chu kỳ** for
+the person receiving the Signature Allocation. After the first 48 hours anyone can finalize.
 
 ### Performance Cycle (was _round_) → chu kỳ trình diễn (short: chu kỳ)
 
@@ -153,15 +167,16 @@ assigned by rule. Never giải thưởng / phần thưởng (banned), never thù
 payment for work), never phân phối (distribution — reserved for the mechanics of splitting,
 and for Anchor Distribution), never phần chia (a cut).
 
-| English                       | Tiếng Việt                   |
-| ----------------------------- | ---------------------------- |
-| Allocation                    | phân bổ                      |
-| Signature Allocation          | phân bổ Signature            |
-| Chrono-Warrior Allocation     | phân bổ Chiến binh Thời gian |
-| Endurance Champion Allocation | phân bổ Quán quân Bền bỉ     |
-| Allocation Tracks             | các luồng phân bổ            |
-| Allocations Wallet / escrow   | ví phân bổ / ký quỹ          |
-| retrieved allocations         | phân bổ đã nhận về           |
+| English                       | Tiếng Việt                             |
+| ----------------------------- | -------------------------------------- |
+| Allocation                    | phân bổ                                |
+| Signature Allocation          | phân bổ Signature                      |
+| Chrono-Warrior Allocation     | phân bổ Chiến binh Thời gian           |
+| Endurance Champion Allocation | phân bổ Quán quân Bền bỉ               |
+| Last CST Signer Allocation    | phân bổ cho Người ký bằng CST gần nhất |
+| Allocation Tracks             | các luồng phân bổ                      |
+| Allocations Wallet / escrow   | ví phân bổ / ký quỹ                    |
+| retrieved allocations         | phân bổ đã nhận về                     |
 
 ### Recipient (was _winner_) → người nhận
 
@@ -436,7 +451,7 @@ sentence needed them so every surface says the same thing:
 | English                                    | Tiếng Việt                                                       | Notes                                                               |
 | ------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
 | time increment                             | mức tăng thời gian                                               |                                                                     |
-| exclusivity window (Final Gesture)         | cửa sổ ưu tiên hoàn tất                                          | parallel to cửa sổ hoàn tất mở                                      |
+| exclusivity window (Last Signer)           | cửa sổ ưu tiên hoàn tất                                          | parallel to cửa sổ hoàn tất mở                                      |
 | finalizer                                  | người hoàn tất                                                   |                                                                     |
 | cycle beneficiary                          | người nhận của chu kỳ                                            | người nhận phân bổ Signature when the role is spelled out           |
 | Allocations Wallet / escrow                | ví phân bổ / ký quỹ                                              |                                                                     |

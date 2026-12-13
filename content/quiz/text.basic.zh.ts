@@ -58,24 +58,24 @@ export const basicQuestionsTextZh = {
   'final-gesture-role': {
     prompt: '倒计时刚刚归零。谁最先有资格收官？',
     options: {
-      a: '最后落下那一笔的参与者——收官之笔。',
+      a: '最后署名者，也就是本周期最近一次落笔的参与者。',
       b: '本周期落笔次数最多的参与者。',
       c: '协议所有者。',
       d: '本周期开场落笔的参与者。',
     },
     explanation:
-      '周期收官时间一到，收官之笔参与者即可收官，且起初这项权利专属于他。落笔数量在这里毫无作用：一笔恰到好处、坚持到最后的落笔，胜过此前的一百笔。',
+      '倒计时归零后，最后署名者有优先收官权。关键在于谁最近一次落笔，与此前落笔的次数无关。',
     referenceLabel: '白皮书 §3.3 · 收官与公开收官窗口',
   },
   'sleepy-beneficiary': {
-    prompt: '倒计时两天前就已归零，收官之笔参与者却杳无音讯。你用自己的钱包调用收官。会发生什么？',
+    prompt: '倒计时两天前就已归零，最后署名者却杳无音讯。你用自己的钱包调用收官。会发生什么？',
     options: {
       a: '周期完成收官，而你成为周期受益方——ETH 份额、CST 与 NFT 都归你。',
-      b: '交易回滚；永远只有收官之笔参与者才能收官。',
-      c: '周期完成收官，但一切仍归收官之笔参与者。',
+      b: '交易回滚；永远只有最后署名者才能收官。',
+      c: '周期完成收官，但一切仍归最后署名者。',
       d: '在宇宙议会表决介入之前，什么也不会发生。',
     },
-    explanation: `这项权利在 ${protocolFacts.finalGestureExclusivityHours} 小时内专属于收官之笔参与者。窗口过后进入公开收官：任何人都可收官，合约会把实际收官者视为周期受益方，该角色的一切随之归属。这条规则刻意不留情面——参与者消失协议照样前行，疏忽也有价格。`,
+    explanation: `这项权利在 ${protocolFacts.finalGestureExclusivityHours} 小时内专属于最后署名者。窗口过后进入公开收官：任何人都可收官，合约会把实际收官者视为周期受益方，该角色的一切随之归属。这条规则刻意不留情面——参与者消失协议照样前行，疏忽也有价格。`,
     funFact: '协议不为缺席者无限期停留。每一条截止时间，最终都会向第一位来者敞开。',
     referenceLabel: '白皮书 §3.3 · 收官与公开收官窗口',
   },
@@ -242,7 +242,7 @@ export const basicQuestionsTextZh = {
       c: `${protocolFacts.nftStellarSelectionRecipients} 枚`,
       d: '100 枚',
     },
-    explanation: `全部轨道存在时，共 ${protocolFacts.typicalNftsPerCycle} 枚 NFT：签名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，其余角色各一枚，另有参与者与 Random Walk NFT 锚定星选。签名分配的 CST 仅发放一次，不按其中的 NFT 枚数重复计算；缺少相关参与或锚定时，条件轨道会跳过。`,
+    explanation: `全部轨道存在时，共 ${protocolFacts.typicalNftsPerCycle} 枚 NFT：签名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，时之勇士、坚守冠军与最后 CST 署名者各 1 枚，另有参与者与 Random Walk NFT 锚定星选。签名分配的 CST 仅发放一次，不按其中的 NFT 枚数重复计算；缺少相关参与或锚定时，条件轨道会跳过。`,
     referenceLabel: '白皮书 §5.1 · 收官时的发放',
   },
   'chrono-endurance-exist': {
@@ -254,7 +254,7 @@ export const basicQuestionsTextZh = {
       d: '周期开启时谁落笔最早。',
     },
     explanation:
-      '两条轨道衡量的都是坚持，而非位置：坚守冠军以最近落笔者身份坚守了最长的连续间隔，时之勇士则是连续在位坚守冠军最久的人。花得多、落得多，都不直接决定这两个头衔。',
+      '两条轨道衡量的都是坚持，而非位置：坚守冠军单次担任最后署名者的时间最长，时之勇士则是连续在位坚守冠军最久的人。花得多、落得多，都不直接决定这两个头衔。',
     referenceLabel: '白皮书 §5.2 · 坚守冠军与时之勇士',
   },
   'stellar-selection-what': {

@@ -9,7 +9,7 @@ export const LANDED_MOMENT_MS = 8_000;
 
 /**
  * The connected wallet's latest change of position within a cycle: its
- * Gesture landed and it now holds the Last Gesture, or another participant's
+ * Gesture landed and it is now the Last Signer, or another participant's
  * Gesture took that place from it.
  */
 export interface PositionMoment {
@@ -23,7 +23,7 @@ export interface PositionMoment {
 interface Baseline {
   account: string | null;
   cycle: number | null;
-  /** Whether the wallet held the Last Gesture at the last observation; null before one. */
+  /** Whether the wallet was the Last Signer at the last observation; null before one. */
   isLatest: boolean | null;
   /** The highest Gesture count seen this cycle; null before one. */
   peakCount: number | null;
@@ -31,7 +31,7 @@ interface Baseline {
 
 export interface UsePositionMomentArgs {
   account: string | null | undefined;
-  /** The dashboard's latest participant; undefined while it is unknown. */
+  /** The dashboard's Last Signer; undefined while it is unknown. */
   latestAddress: string | null | undefined;
   cycle: number | null | undefined;
   /**
@@ -52,7 +52,7 @@ export interface UsePositionMomentResult {
 }
 
 /**
- * Watches the Last Gesture for the connected wallet and reports the two
+ * Watches the Last Signer for the connected wallet and reports the two
  * moments that matter to it: its own Gesture landing, and someone taking its
  * place. Only a change seen while the page is open counts — loading the page,
  * connecting a wallet or a new cycle sets a fresh baseline without a moment —
@@ -92,7 +92,7 @@ export function usePositionMoment({
     observedCount !== null && (baseline.peakCount === null || observedCount > baseline.peakCount);
 
   // Render-time state adjustment: compare with the last observation and
-  // record at most one transition per change of the Last Gesture.
+  // record at most one transition per change of the Last Signer.
   if (baseline.account !== wallet || baseline.cycle !== cycleNumber) {
     setBaseline({
       account: wallet,

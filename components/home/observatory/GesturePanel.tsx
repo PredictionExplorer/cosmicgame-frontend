@@ -100,7 +100,7 @@ export interface GesturePanelFormState {
   setCstRewardGuardChoice?: (value: 'auto' | 'any' | 'guarded') => void;
   /** True when the next gesture sends a nonzero Participation CST floor. */
   cstRewardGuardActive?: boolean;
-  /** The connected wallet is the cycle's latest gesturer (the floor's beneficiary). */
+  /** The connected wallet is the cycle's Last Signer (the floor's beneficiary). */
   connectedIsLatestGesturer?: boolean;
   cstRewardTolerancePercent?: number;
   setCstRewardTolerancePercent?: (value: number) => void;
@@ -140,7 +140,7 @@ export interface GesturePanelProps {
   variant?: 'card' | 'sheet';
   /** What the connected wallet spent this cycle; omit while disconnected. */
   cycleSpend?: CycleSpend | null;
-  /** Moves to the clock's Finalize action (the Last Gesture holder at zero). */
+  /** Moves to the clock's Finalize action (the Last Signer at zero). */
   onGoToFinalize?: () => void;
   /** Each increment opens the message editor and focuses it (the chat's join action). */
   messageFocusRequest?: number;
@@ -512,7 +512,7 @@ export function GesturePanel({
                 value={hasCstCost ? cstAmount(currentCstCost) : pendingValue}
               />
               {/* Net CST only makes sense on V1/V2, where the reward is the
-                  gesturer's own. On V3 the imprint goes to the outbid
+                  participant's own. On V3 the imprint goes to the outbid
                   participant, so "reward minus cost" mixes two wallets. */}
               {!cstRewardToPreviousGesturer && (
                 <SpecRow

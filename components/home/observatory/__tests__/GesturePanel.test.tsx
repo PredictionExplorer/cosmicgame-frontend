@@ -726,7 +726,7 @@ describe('GesturePanel', () => {
     expect(screen.getByTestId('personal-spent')).toHaveTextContent('—');
   });
 
-  it('points the Last Gesture holder to the clock at zero instead of a dead end', async () => {
+  it('points the Last Signer to the clock at zero instead of a dead end', async () => {
     const user = userEvent.setup();
     const onGoToFinalize = jest.fn();
     render(

@@ -316,13 +316,17 @@ test.describe('home gesture chat', () => {
     await expect(participantMessages.nth(1)).toContainText('Older message from a gesture');
   });
 
-  test('shows complete latest-participant and active Chrono challenge intelligence', async ({
-    page,
-  }) => {
+  test('shows the Last Signer, Last CST Signer and active Chrono challenge', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const latest = page.getByTestId('latest-participant-intel');
     await expect(latest).toBeVisible();
+    await expect(latest.getByRole('button', { name: 'Last Signer', exact: true })).toBeVisible();
+    await expect(
+      page
+        .getByTestId('final-cst-role-summary')
+        .getByRole('button', { name: 'Last CST Signer', exact: true }),
+    ).toBeVisible();
     await expect(
       latest.locator('a[href="/user/0x3333333333333333333333333333333333333333"]'),
     ).toBeVisible();
@@ -365,7 +369,7 @@ test.describe('home gesture chat', () => {
     ).toBeVisible();
   });
 
-  test('keeps Last Gesture visible while the special-recipient endpoint is stale', async ({
+  test('keeps Last Signer visible while the special-recipient endpoint is stale', async ({
     page,
   }) => {
     await page.unroute('**/api/cosmicgame/**');
@@ -388,7 +392,7 @@ test.describe('home gesture chat', () => {
     await expect(page.getByTestId('gesture-cst-credit')).toContainText('100 CST');
   });
 
-  test('keeps a syncing Last Gesture panel when the gesture list trails the dashboard', async ({
+  test('keeps a syncing Last Signer panel when the gesture list trails the dashboard', async ({
     page,
   }) => {
     await page.unroute('**/api/cosmicgame/**');
@@ -404,14 +408,14 @@ test.describe('home gesture chat', () => {
     );
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    // The dashboard names the Last Gesture's holder before the gesture list
+    // The dashboard names the Last Signer before the gesture list
     // has the Gesture: the row keeps the holder, says its details are
     // syncing, and never borrows another Gesture's details meanwhile. (The
-    // server-rendered page shows the live cycle's Last Gesture until the
+    // server-rendered page shows the live cycle's Last Signer until the
     // mocked reads land, so only the settled row is evidence.)
     const latest = page.getByTestId('latest-participant-intel');
     await expect(latest.getByTestId('latest-participant-gesture-syncing')).toContainText(
-      'Last Gesture details are syncing from the indexer.',
+      'Details of the latest gesture are syncing from the indexer.',
     );
     await expect(
       latest.locator('a[href="/user/0x3333333333333333333333333333333333333333"]'),

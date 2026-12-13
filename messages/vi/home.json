@@ -126,7 +126,7 @@
         "eyebrow": "Chu kỳ hoàn tất sau",
         "label": "Dưới 12 giờ",
         "status": "Mỗi nét bút có thể kéo dài đếm ngược hoàn tất.",
-        "tooltip": "Đếm ngược đến khi chu kỳ có thể hoàn tất. Khi về 0, người đang giữ Nét bút gần nhất có thể hoàn tất chu kỳ."
+        "tooltip": "Khi đồng hồ về 0, Người ký gần nhất có thể hoàn tất chu kỳ."
       },
       "finalHour": {
         "eyebrow": "Giờ cuối",
@@ -157,14 +157,14 @@
         "eyebrow": "Chu kỳ sẵn sàng hoàn tất",
         "label": "Sẵn sàng",
         "status": "Đã sẵn sàng hoàn tất. Một nét bút mới vẫn có thể kéo dài chu kỳ.",
-        "tooltip": "Thời điểm hoàn tất chu kỳ đã về không. Người đang giữ Nét bút gần nhất có thể hoàn tất trước; sau cửa sổ ưu tiên, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ Signature. Vẫn có thể đặt nét bút cho đến khi việc hoàn tất được thực thi.",
+        "tooltip": "Đồng hồ đã về 0. Ban đầu chỉ Người ký gần nhất có quyền hoàn tất chu kỳ. Sau cửa sổ ưu tiên, ai cũng có thể hoàn tất. Người hoàn tất nhận phân bổ Signature. Bạn vẫn có thể đặt nét bút cho đến khi chu kỳ hoàn tất.",
         "display": "00:00"
       },
       "live": {
         "eyebrow": "Chu kỳ hoàn tất sau",
         "label": "Chu kỳ đang diễn ra",
         "status": "Mỗi nét bút có thể kéo dài đếm ngược hoàn tất.",
-        "tooltip": "Đếm ngược đến khi chu kỳ có thể hoàn tất. Khi về 0, người đang giữ Nét bút gần nhất có thể hoàn tất chu kỳ."
+        "tooltip": "Khi đồng hồ về 0, Người ký gần nhất có thể hoàn tất chu kỳ."
       }
     },
     "cta": {
@@ -192,7 +192,7 @@
       },
       "open": {
         "label": "Đang diễn ra",
-        "detail": "Mỗi nét bút giành vị trí gần nhất và có thể kéo dài đồng hồ."
+        "detail": "Mỗi nét bút bạn đặt đều giúp bạn trở thành Người ký gần nhất và kéo dài thời gian."
       },
       "finalWindow": {
         "label": "Cửa sổ cuối",
@@ -200,7 +200,7 @@
       },
       "finalization": {
         "label": "Hoàn tất",
-        "detail": "Khi về 0, người tham gia gần nhất có thể hoàn tất chu kỳ và nhận phân bổ Signature; sau một khoảng ngắn, ai cũng có thể hoàn tất."
+        "detail": "Khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất. Sau 48 giờ, ai cũng có thể hoàn tất. Người hoàn tất nhận phân bổ Signature."
       },
       "allocation": {
         "label": "Phân bổ",
@@ -209,7 +209,7 @@
     },
     "explainer": {
       "title": "Mới đến đây? Hiểu chu kỳ trong 30 giây.",
-      "body": "Khi chu kỳ mở, bạn có thể đặt nét bút và theo dõi đếm ngược hoàn tất. Mỗi nét bút định hình Signature, có thể kéo dài thời gian và thay đổi người đủ điều kiện nhận phân bổ. Khi đếm ngược về 0, người có quyền hoàn tất có thể gửi giao dịch để khép lại chu kỳ. Giao thức phân phối dự trữ trên chuỗi khi giao dịch này được thực thi.",
+      "body": "Mỗi nét bút góp phần định hình Signature, kéo dài thời gian và có thể thay đổi người nhận phân bổ. Khi đặt nét bút, bạn trở thành Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Giao thức phân phối dự trữ trên chuỗi khi giao dịch hoàn tất thành công.",
       "faqLink": "Đọc câu hỏi thường gặp",
       "walkthroughLink": "Xem hướng dẫn đầy đủ"
     }
@@ -231,12 +231,12 @@
     },
     "standing": {
       "title": "Vị thế của bạn trong chu kỳ",
-      "tooltip": "Hiển thị vị thế nét bút cuối cùng hiện tại và tần suất Tinh tuyển của bạn dựa trên các nét bút trong chu kỳ này.",
+      "tooltip": "Cho biết bạn có đang là Người ký gần nhất hay không và các nét bút của bạn được tính thế nào trong Tinh tuyển.",
       "leader": {
-        "base": "Bạn đã đặt nét bút gần nhất. Nếu không ai đặt thêm trước khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT).",
-        "withNft": "Bạn đã đặt nét bút gần nhất. Nếu không ai đặt thêm trước khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT, cộng thêm {nftCount, plural, other {toàn bộ # NFT đính kèm}} bên dưới).",
-        "withErc20": "Bạn đã đặt nét bút gần nhất. Nếu không ai đặt thêm trước khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT, cộng thêm {erc20Count, plural, other {toàn bộ # khoản nạp token ERC20 đính kèm}} bên dưới).",
-        "withBoth": "Bạn đã đặt nét bút gần nhất. Nếu không ai đặt thêm trước khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT, cộng thêm {nftCount, plural, other {toàn bộ # NFT đính kèm}} và {erc20Count, plural, other {toàn bộ # khoản nạp token ERC20 đính kèm}} bên dưới)."
+        "base": "Bạn là Người ký gần nhất. Nếu vẫn giữ vị trí này khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT).",
+        "withNft": "Bạn là Người ký gần nhất. Nếu vẫn giữ vị trí này khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT, cộng thêm {nftCount, plural, other {toàn bộ # NFT đính kèm}} bên dưới).",
+        "withErc20": "Bạn là Người ký gần nhất. Nếu vẫn giữ vị trí này khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT, cộng thêm {erc20Count, plural, other {toàn bộ # khoản nạp token ERC20 đính kèm}} bên dưới).",
+        "withBoth": "Bạn là Người ký gần nhất. Nếu vẫn giữ vị trí này khi đồng hồ về 0, bạn có thể hoàn tất chu kỳ để nhận phân bổ Signature ({amount} ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT, cộng thêm {nftCount, plural, other {toàn bộ # NFT đính kèm}} và {erc20Count, plural, other {toàn bộ # khoản nạp token ERC20 đính kèm}} bên dưới)."
       },
       "ethStellar": "ETH Tinh tuyển",
       "nftStellar": "NFT Tinh tuyển"
@@ -289,9 +289,9 @@
       "netPositive": "CST tham gia nhận được vượt chi phí CST nếu nét bút này được ghi nhận.",
       "netNegative": "Hầu hết nét bút CST tiêu nhiều CST hơn lượng nhận được.",
       "durationMismatch": "Đang dùng thời lượng trên chuỗi ({contractDuration}) vì API báo {apiDuration}.",
-      "economicsDescriptionV3": "Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.",
-      "previewDescriptionV3": "Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.",
-      "goesToOutbid": "Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST."
+      "economicsDescriptionV3": "Chi phí nét bút CST được trừ vào số dư của bạn. Người ký gần nhất ngay trước nét bút này nhận toàn bộ CST tham gia. Nếu bạn đang giữ vị trí đó và cũng đặt nét bút tiếp theo, chính bạn sẽ nhận số CST này.",
+      "previewDescriptionV3": "Số CST tham gia ước tính mà Người ký gần nhất sẽ nhận khi nét bút của bạn được ghi nhận. Số lượng tăng theo thời gian kể từ nét bút trước.",
+      "goesToOutbid": "Người ký gần nhất hiện tại nhận CST tham gia từ nét bút này. Nếu có nét bút tiếp theo, bạn sẽ nhận CST tham gia từ nét bút đó."
     },
     "preview": "Xem trước các tùy chọn nét bút trực tiếp tại đây. Kết nối ví để viết lời nhắn, đính kèm tài sản và gửi nét bút trên Arbitrum.",
     "advanced": {
@@ -322,8 +322,8 @@
         "guarded": "Yêu cầu tối thiểu bằng mức hiển thị, trừ dung sai",
         "toleranceLabel": "Dung sai",
         "toleranceHint": "Cho phép mức này dao động giữa lúc báo giá và lúc giao dịch được ghi nhận.",
-        "note": "Mức CST tham gia tối thiểu giới hạn số lượng mà nét bút tiếp theo khắc cho người tham gia trước, không bảo đảm một khoản cho người gửi. Nếu hai địa chỉ giống nhau, người gửi tự nhận số lượng đó. Giá trị 0 tắt giới hạn này; nét bút ETH đầu tiên của chu kỳ bỏ qua kiểm tra. Chi phí tối đa và phí mạng là các điều kiện riêng.",
-        "autoNote": "Được chọn sẵn: bạn là người tham gia mới nhất của chu kỳ, nên CST tham gia của nét bút này sẽ trở về ví của bạn."
+        "note": "Khi bạn là Người ký gần nhất, mức tối thiểu giúp bảo vệ số CST tham gia của bạn. Nếu người khác đặt nét bút trước, thời gian sẽ được tính lại từ đầu và giao dịch của bạn có thể bị hoàn nguyên.",
+        "autoNote": "Bạn đang là Người ký gần nhất nên mức tối thiểu đã được chọn sẵn. Nếu bạn đặt nét bút tiếp theo, CST tham gia sẽ về ví của bạn."
       }
     },
     "submit": {
@@ -341,7 +341,7 @@
       }
     },
     "processing": "Đang xử lý…",
-    "finalGestureMade": "Bạn đã đặt nét bút cuối cùng của chu kỳ này. Khi bộ đếm kết thúc, hãy dùng Hoàn tất chu kỳ bên dưới.",
+    "finalGestureMade": "Bạn là Người ký gần nhất. Khi đồng hồ về 0, hãy chọn “Hoàn tất chu kỳ” bên dưới.",
     "finalize": "Hoàn tất chu kỳ",
     "connect": {
       "title": "Kết nối để gửi nét bút",
@@ -352,7 +352,7 @@
     "message": {
       "add": "Thêm lời nhắn"
     },
-    "finalizeAtClock": "Bạn đang giữ Nét bút gần nhất. Hãy hoàn tất chu kỳ tại đồng hồ.",
+    "finalizeAtClock": "Bạn là Người ký gần nhất. Hãy hoàn tất chu kỳ ở phần đồng hồ.",
     "lateWindow": {
       "title": "Khung giờ tăng chi phí",
       "description": "Trong {duration} cuối trước hạn hoàn tất chu kỳ, Chi phí nét bút ETH tăng từng giây — ban đầu chậm, về cuối tăng dốc, tới khoảng gấp năm lần mức gốc. Chi phí nét bút CST cũng tăng tương tự; khi khung giờ đang hiệu lực, báo giá phía trên được cập nhật trực tiếp.",
@@ -400,7 +400,7 @@
     "cards": {
       "signature": {
         "name": "Phân bổ Signature",
-        "tooltip": "Người tham gia đặt nét bút cuối cùng khi đếm ngược về không có thể nhận về phân bổ này: ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT và các token đính kèm."
+        "tooltip": "Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Người hoàn tất nhận ETH, 1.000 CST, {cscNftCount, number} Cosmic Signature NFT và quyền ưu tiên nhận về các token đính kèm."
       },
       "publicGoods": {
         "name": "Hàng hóa công",
@@ -430,11 +430,11 @@
       },
       "endurance": {
         "name": "Quán quân Bền bỉ",
-        "tooltip": "Người tham gia giữ vị trí người đặt nét bút gần nhất trong khoảng liên tục dài nhất. Nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
+        "tooltip": "Người giữ vị trí Người ký gần nhất lâu nhất với một nét bút nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
       },
       "finalCst": {
-        "name": "Nét bút CST cuối cùng",
-        "tooltip": "Người tham gia đặt nét bút CST cuối cùng của chu kỳ nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
+        "name": "Người ký bằng CST gần nhất",
+        "tooltip": "Người ký bằng CST gần nhất là người đã đặt nét bút CST mới nhất trong chu kỳ. Khi chu kỳ hoàn tất, người này nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
       }
     }
   },
@@ -482,14 +482,14 @@
       "enduranceRecord": "{address} kết thúc thời gian giữ vị trí dẫn đầu lập kỷ lục kéo dài {duration}. Kỷ lục Bền bỉ được giữ nguyên cho đến khi một thời gian giữ vị trí dài hơn thay thế.",
       "chronoLead": "{address} bắt đầu kéo dài kỷ lục Chiến binh Thời gian sau khi liên tục giữ danh hiệu Quán quân Bền bỉ trong {duration}.",
       "chronoReignEnded": "{address} kết thúc thời gian giữ danh hiệu Quán quân Bền bỉ kéo dài {duration}. Chiến binh Thời gian được xác định theo thời gian liên tục giữ danh hiệu dài nhất.",
-      "finalCstLeader": "{address} đang giữ vị trí nét bút CST cuối cùng.",
+      "finalCstLeader": "{address} hiện là Người ký bằng CST gần nhất.",
       "newParticipant": "{address} đã đặt nét bút đầu tiên của mình trong chu kỳ này.",
       "gestureMilestone": "Hoạt động trong chu kỳ đã đạt {count} nét bút.",
       "cstCalibrationReady": "Cửa sổ hiệu chỉnh CST đã chạm giá sàn. Nét bút CST tiếp theo sẽ khởi động lại cửa sổ; giao dịch vẫn cần phí gas.",
       "finalWindow": "Đếm ngược hoàn tất còn {duration}. Nét bút tiếp theo có thể dời thời hạn.",
       "clockExtended": "{address} đã kéo dài đếm ngược hoàn tất thêm {duration} trong giai đoạn sắp kết thúc.",
       "clockReopened": "{address} đã đặt nét bút sau khi đồng hồ về không, cộng thêm {duration} vào thời hạn đã qua.",
-      "finalizationAvailable": "Đếm ngược hoàn tất đã về không. {address} có thể hoàn tất; nét bút vẫn được tiếp nhận cho đến khi xác nhận.",
+      "finalizationAvailable": "Đồng hồ về 0. {address} đang là Người ký gần nhất và có thể hoàn tất chu kỳ. Bạn vẫn có thể đặt nét bút đến khi giao dịch hoàn tất được xác nhận.",
       "cycleFinalized": "Chu kỳ {number} đã hoàn tất. Người nhận phân bổ đã được xác định."
     },
     "pending": {
@@ -548,8 +548,8 @@
     },
     "personal": {
       "title": "Vị thế của bạn trong chu kỳ",
-      "leader": "Bạn đang giữ Nét bút gần nhất",
-      "heldFor": "đã giữ {duration}",
+      "leader": "Bạn là Người ký gần nhất",
+      "heldFor": "giữ vị trí này trong {duration}",
       "extending": "Đang nối dài kỷ lục Bền bỉ",
       "gestures": "{count, plural, =0 {Chưa có nét bút trong chu kỳ này} other {# nét bút trong chu kỳ này}}",
       "retrieve": "Nhận về các phân bổ đang chờ",
@@ -559,17 +559,17 @@
     },
     "introByPhase": {
       "openingSoon": "Chu kỳ tiếp theo mở khi đếm ngược này kết thúc. Nét bút đầu tiên của chu kỳ khởi động đếm ngược hoàn tất.",
-      "waitingFirstGesture": "Chu kỳ đã mở. Nét bút đầu tiên khởi động đếm ngược hoàn tất; khi đếm ngược về 0, người tham gia gần nhất có thể hoàn tất chu kỳ và nhận phân bổ Signature.",
-      "zero": "Đồng hồ đã về không. Người tham gia gần nhất giờ có thể hoàn tất chu kỳ và nhận phân bổ Signature; cho đến khi có người hoàn tất, một nét bút mới vẫn có thể kéo dài chu kỳ."
+      "waitingFirstGesture": "Khi đặt nét bút đầu tiên, bạn khởi động đồng hồ và trở thành Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ.",
+      "zero": "Đồng hồ đã về 0. Người ký gần nhất có thể hoàn tất chu kỳ để nhận phân bổ Signature. Nét bút mới vẫn có thể kéo dài thời gian cho đến khi chu kỳ hoàn tất."
     },
     "console": {
       "title": "Đặt nét bút",
       "methodLabel": "Cách đặt nét bút",
       "reward": "Xem trước CST tham gia",
       "messageHint": "Lời nhắn được ghi trên chuỗi cùng nét bút",
-      "finalizeOpensIn": "Bạn có thể hoàn tất chu kỳ sau {duration}. Trước đó, chỉ người tham gia đã đặt nét bút cuối cùng mới có thể hoàn tất.",
-      "holderWindow": "Chỉ bạn có thể hoàn tất chu kỳ trong {duration} tới. Sau đó, bất kỳ người tham gia nào cũng có thể hoàn tất và nhận phân bổ Signature.",
-      "holderWindowEnded": "Khoảng thời gian dành riêng cho bạn đã kết thúc. Giờ đây bất kỳ người tham gia nào cũng có thể hoàn tất và nhận phân bổ Signature.",
+      "finalizeOpensIn": "Bạn có thể hoàn tất chu kỳ sau {duration}. Trước đó, chỉ Người ký gần nhất mới có quyền hoàn tất.",
+      "holderWindow": "Chỉ bạn có thể hoàn tất chu kỳ trong {duration} tới. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ Signature.",
+      "holderWindowEnded": "Khoảng thời gian dành riêng cho bạn đã kết thúc. Giờ đây bất kỳ ai cũng có thể hoàn tất và nhận phân bổ Signature.",
       "randomWalkNote": "Nửa giá với một Random Walk NFT chưa dùng"
     },
     "links": {
@@ -605,7 +605,6 @@
     },
     "standings": {
       "title": "Thứ hạng trực tiếp",
-      "latestTooltip": "Người đặt nét bút gần nhất có thể nhận phân bổ Signature khi hoàn tất chu kỳ sau khi đếm ngược về 0.",
       "cstPlusNft": "1.000 CST + NFT"
     },
     "intel": {
@@ -655,11 +654,11 @@
     "standing": {
       "title": "Vị thế của bạn trong chu kỳ",
       "position": "Vị thế",
-      "positionLatest": "Bạn đang giữ Nét bút gần nhất",
-      "positionOther": "Người khác đang giữ Nét bút gần nhất",
+      "positionLatest": "Bạn là Người ký gần nhất",
+      "positionOther": "Một người khác đang là Người ký gần nhất",
       "positionNone": "Bạn chưa đặt nét bút nào trong chu kỳ này",
-      "positionTaken": "Vị trí của bạn đã bị thay thế",
-      "takenBy": "Người thay thế",
+      "positionTaken": "Bạn không còn là Người ký gần nhất",
+      "takenBy": "Người ký gần nhất",
       "dismiss": "Đóng",
       "positionExclusive": "Chỉ bạn có thể hoàn tất",
       "positionWindowEnded": "Khoảng thời gian dành riêng cho bạn đã kết thúc",
@@ -675,7 +674,7 @@
       "waitingNfts": "{count, plural, other {# NFT}}",
       "retrieveHint": "Nhận về tại Phân bổ của tôi",
       "spent": "Bạn đã chi trong chu kỳ này",
-      "landed": "Nét bút của bạn đã được ghi nhận. Bạn đang giữ Nét bút gần nhất."
+      "landed": "Nét bút của bạn đã được ghi nhận. Bạn là Người ký gần nhất."
     }
   },
   "cycleDetails": {
@@ -726,7 +725,7 @@
     "none": "Chưa có Signature nào được khắc"
   },
   "announce": {
-    "newGesture": "Nét bút mới của {address}; người này hiện là người tham gia gần nhất.",
-    "placeTaken": "Vị trí của bạn đã bị thay thế: {address} hiện giữ Nét bút gần nhất."
+    "newGesture": "Có nét bút mới. {address} hiện là Người ký gần nhất.",
+    "placeTaken": "Bạn vừa mất vị trí. {address} hiện là Người ký gần nhất."
   }
 }

@@ -84,7 +84,7 @@
     "failed": "Không thể hoàn tất chu kỳ. Hãy kiểm tra ví và kết nối mạng, rồi thử lại.",
     "contractErrors": {
       "mainPrizeEarlyClaim": "Chưa đủ thời gian để nhận về phân bổ Signature.",
-      "mainPrizeClaimDenied": "Chỉ người tham gia cuối cùng mới được nhận về phân bổ Signature.",
+      "mainPrizeClaimDenied": "Hiện chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ.",
       "noGestures": "Chưa có nét bút nào trong chu kỳ hiện tại."
     }
   },

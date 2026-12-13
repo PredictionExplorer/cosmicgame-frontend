@@ -53,12 +53,12 @@ export const termsCopyVi = {
         {
           id: 'protocol',
           subtitle: 'Giao thức hoạt động như thế nào',
-          text: 'Cosmic Signature là giao thức nghệ thuật tạo sinh trên chuỗi, phi tập trung, nơi người tham gia đặt nét bút bằng ETH hoặc token CST trong một chu kỳ trình diễn. Nét bút kéo dài thời điểm hoàn tất chu kỳ, ghi nhận các lượt của giao thức và có thể khắc CST tham gia động theo công thức của hợp đồng thông minh. Khi đếm ngược hoàn tất về 0, người tham gia đặt nét bút cuối cùng có thể nhận về phân bổ Signature. Các phân bổ khác được phân phối theo cấu trúc luồng phân bổ đã công bố.',
+          text: 'Cosmic Signature là giao thức nghệ thuật tạo sinh trên chuỗi, phi tập trung, nơi người tham gia đặt nét bút bằng ETH hoặc token CST trong một chu kỳ trình diễn. Nét bút kéo dài thời điểm hoàn tất chu kỳ, ghi nhận các lượt của giao thức và có thể khắc CST tham gia động theo công thức của hợp đồng thông minh. Người đặt nét bút mới nhất trong chu kỳ trở thành Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất có quyền ưu tiên hoàn tất chu kỳ để nhận phân bổ Signature. Các phân bổ khác được phân phối theo cấu trúc luồng phân bổ đã công bố.',
         },
         {
           id: 'dynamic-cst',
           subtitle: 'Lần khắc CST động',
-          text: 'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+          text: 'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
         },
         {
           id: 'cst-window',
@@ -94,7 +94,7 @@ export const termsCopyVi = {
         {
           id: 'signature',
           subtitle: 'Phân bổ Signature',
-          text: `Địa chỉ hoàn tất chu kỳ thành công nhận ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.`,
+          text: `Người hoàn tất chu kỳ nhận phân bổ Signature gồm ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.`,
         },
         {
           id: 'chrono',
@@ -104,12 +104,12 @@ export const termsCopyVi = {
         {
           id: 'endurance',
           subtitle: 'Quán quân Bền bỉ',
-          text: `Người tham gia có khoảng giữ vị trí nét bút gần nhất liên tục dài nhất nhận ${cstAmount} CST ghi nhận và một Cosmic Signature NFT.`,
+          text: `Người giữ vị trí Người ký gần nhất lâu nhất với một nét bút nhận ${cstAmount} CST ghi nhận và một Cosmic Signature NFT.`,
         },
         {
           id: 'final-cst',
-          subtitle: 'Nét bút CST cuối cùng',
-          text: `Người tham gia đặt nét bút CST cuối cùng của chu kỳ nhận ${cstAmount} CST ghi nhận và một Cosmic Signature NFT.`,
+          subtitle: 'Người ký bằng CST gần nhất',
+          text: `Người đặt nét bút bằng CST gần nhất trong chu kỳ nhận ${cstAmount} CST ghi nhận và một Cosmic Signature NFT.`,
         },
         {
           id: 'eth-selection',
@@ -149,7 +149,7 @@ export const termsCopyVi = {
         {
           id: 'retrieval',
           subtitle: 'Nhận về phân bổ',
-          text: `Một số phân bổ cần được nhận về thủ công qua nền tảng. Người tham gia đủ điều kiện nhận phân bổ Signature có ${protocolFacts.finalGestureExclusivityHours} giờ sau thời điểm hoàn tất chu kỳ để hoàn tất chu kỳ một cách độc quyền. Sau cửa sổ đó, bất kỳ ai cũng có thể hoàn tất chu kỳ, và theo quy tắc của hợp đồng thông minh, người hoàn tất trở thành người nhận của chu kỳ và nhận phân bổ Signature. Các phân bổ ETH phụ cùng phân bổ token hoặc NFT đính kèm dùng một thời hạn nhận về riêng, mặc định là ${protocolFacts.secondaryRetrievalTimeoutWeeks} tuần; sau khi hết hạn, các hợp đồng thông minh cho phép bất kỳ ai nhận về các phân bổ chưa được nhận cho chính họ. Bạn chịu trách nhiệm nhận về phân bổ của mình trước khi các thời hạn này kết thúc.`,
+          text: `Một số phân bổ cần được nhận về thủ công qua nền tảng. Người ký gần nhất có ${protocolFacts.finalGestureExclusivityHours} giờ kể từ khi đồng hồ về 0 để thực hiện quyền hoàn tất chu kỳ dành riêng cho mình. Sau cửa sổ đó, bất kỳ ai cũng có thể hoàn tất chu kỳ, và theo quy tắc của hợp đồng thông minh, người hoàn tất trở thành người nhận của chu kỳ và nhận phân bổ Signature. Các phân bổ ETH phụ cùng phân bổ token hoặc NFT đính kèm dùng một thời hạn nhận về riêng, mặc định là ${protocolFacts.secondaryRetrievalTimeoutWeeks} tuần; sau khi hết hạn, các hợp đồng thông minh cho phép bất kỳ ai nhận về các phân bổ chưa được nhận cho chính họ. Bạn chịu trách nhiệm nhận về phân bổ của mình trước khi các thời hạn này kết thúc.`,
         },
         {
           id: 'no-guarantee',

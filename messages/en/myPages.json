@@ -123,7 +123,7 @@
       "signatureAllocation": "Signature Allocation",
       "enduranceChampion": "Endurance Champion",
       "chronoWarrior": "Chrono-Warrior",
-      "finalCstGesture": "Final CST Gesture",
+      "finalCstGesture": "Last CST Signer",
       "entry": "{title} · {count, plural, one {Cycle {cycles}} other {Cycles {cycles}}}"
     },
     "selection": {

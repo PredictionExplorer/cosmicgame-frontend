@@ -28,7 +28,7 @@
       "ready": {
         "title": "{cycle} is ready to finalize",
         "state": "Ready to finalize",
-        "body": "A new gesture can still extend the cycle. The participant who made the last gesture can finalize it now."
+        "body": "The Last Signer can finalize now. Another gesture can still extend the cycle."
       },
       "confirming": {
         "title": "{cycle} reached zero",

@@ -30,7 +30,7 @@ export interface ProtocolConfigurationProps {
   /** Participation CST a gesture would imprint now. */
   cstRewardPerBid: Reading;
   maxMessageLength: Reading;
-  /** Seconds the final participant has to finalize alone. */
+  /** Seconds the Last Signer has to finalize alone. */
   claimTimeout: Reading;
   /** Seconds, the first gesture's Cycle Finalization Time. */
   initialIncrement: Reading;

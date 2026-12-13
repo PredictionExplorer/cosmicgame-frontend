@@ -276,7 +276,7 @@ When a new English coinage appears, coin the ${names.english} with these rules:
    is the established term in this language.
 4. Test every candidate in three places before adopting: a button label, a full
    sentence, and its compounds (_Gesture_ must also work in _Gesture Cost_, _ETH gesture_,
-   _Final Gesture_, _gesture count_).
+   _CST gesture_, _gesture count_). Name the two roles _Last Signer_ and _Last CST Signer_.
 5. Check the term's other meanings and collocations for unwanted flavors.
 6. Established crypto terms are used where they are neutral (wallet, token, contract,
    transaction) and avoided where the English deliberately avoided them (staking, mint,

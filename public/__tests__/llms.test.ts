@@ -64,6 +64,10 @@ describe('LLM-facing protocol docs', () => {
   it.each(docs)(
     '%s states the open-finalization transfer behavior (claimMainPrize after 48h)',
     (_fileName, content) => {
+      expect(content).toContain(
+        'The Last Signer is the participant who made the most recent gesture.',
+      );
+      expect(content).toContain('The Last CST Signer made the most recent CST gesture.');
       expect(content).toMatch(/48-hour exclusive/i);
       expect(content).toMatch(/anyone may finalize/i);
       expect(content).toMatch(/finalizer receives the Signature Allocation/i);

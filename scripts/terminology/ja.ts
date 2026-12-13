@@ -26,6 +26,16 @@ export const JA_TERMINOLOGY_RULES: readonly TerminologyRule[] = [
     variants: ['ジェスチャ', '一手', 'ビッド'],
   },
   {
+    concept: 'Last Signer',
+    canonical: '最後の署名者',
+    variants: ['最終署名者', '最新の署名者', '最新の一筆を保持', '最新の一筆の位置'],
+  },
+  {
+    concept: 'Last CST Signer',
+    canonical: '最後のCST署名者',
+    variants: ['最終CST署名者', '最新のCST署名者', '最後のCST一筆配分'],
+  },
+  {
     concept: 'Gesture Cost',
     canonical: '一筆の費用',
     variants: ['一筆コスト', '一筆価格', '一筆料金', '一筆手数料', '一筆の価格', '一筆の料金'],

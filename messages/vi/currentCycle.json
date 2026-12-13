@@ -63,7 +63,7 @@
     "cards": {
       "signature": {
         "name": "Phân bổ Signature",
-        "tooltip": "Người hoàn tất nhận 3 Cosmic Signature NFT có ID liên tiếp và tổng cộng 1.000 CST. Quyền hoàn tất tuân theo thời gian độc quyền và thời gian mở."
+        "tooltip": "Người hoàn tất chu kỳ nhận một phần ETH, tổng cộng 1.000 CST, 3 Cosmic Signature NFT có ID liên tiếp và quyền ưu tiên nhận về tài sản đính kèm. Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất. Sau đó bất kỳ ai cũng có thể hoàn tất."
       },
       "chronoWarrior": {
         "name": "Phân bổ Chiến binh Thời gian",
@@ -93,11 +93,11 @@
       },
       "endurance": {
         "name": "Quán quân Bền bỉ",
-        "tooltip": "Người tham gia giữ vị trí người đặt nét bút gần nhất trong khoảng liên tục dài nhất. Nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
+        "tooltip": "Người giữ vị trí Người ký gần nhất lâu nhất với một nét bút nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
       },
       "finalCst": {
-        "name": "Nét bút CST cuối cùng",
-        "tooltip": "Người tham gia đặt nét bút CST cuối cùng của chu kỳ nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
+        "name": "Người ký bằng CST gần nhất",
+        "tooltip": "Người ký bằng CST gần nhất là người đã đặt nét bút CST mới nhất trong chu kỳ. Khi chu kỳ hoàn tất, người này nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
       }
     }
   },
@@ -119,7 +119,7 @@
     },
     "enduranceChampions": {
       "title": "Quán quân Bền bỉ",
-      "tooltip": "Người tham gia xếp theo thời gian giữ vị trí người đặt nét bút gần nhất. Người có khoảng thời gian liên tục dài nhất nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
+      "tooltip": "Xếp hạng theo thời gian giữ vị trí Người ký gần nhất lâu nhất với một nét bút. Quán quân Bền bỉ nhận 1.000 CST ghi nhận và một Cosmic Signature NFT."
     },
     "gestureHistory": {
       "title": "Lịch sử nét bút",
@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "Cách hoạt động",
     "participation": "Khi đặt nét bút, bạn có thể khắc <em>CST tham gia động</em>. Số lượng tính theo công thức căn bậc hai dựa trên khoảng thời gian kể từ nét bút trước.",
-    "participationV3": "Nét bút tiếp theo khắc <em>CST tham gia động</em> cho người tham gia trước, tăng tuyến tính theo thời gian đã trôi qua. Nét bút đầu tiên và hoàn tất không thanh toán thêm.",
+    "participationV3": "Khi có nét bút tiếp theo, Người ký gần nhất nhận <em>CST tham gia động</em>. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên và việc hoàn tất chu kỳ không tạo CST tham gia.",
     "calibration": "Nét bút ETH rút ngắn cửa sổ hiệu chỉnh CST khoảng {decreasePercent}%; nét bút CST kéo dài cửa sổ này khoảng {increasePercent}%.",
     "stellarSelection": "Mỗi nét bút ghi nhận một lượt Tinh tuyển. {ethEntries} lượt nhận {rafflePercent}% Dự trữ chu kỳ. {nftEntries} người nhận Tinh tuyển khác và {anchorHolders} người neo giữ Random Walk NFT nhận một Cosmic Signature NFT.",
     "stellarSelectionV3": "Cả hai luồng người tham gia dùng trọng số chi phí ETH cơ sở chưa giảm và chưa có phụ phí; nét bút CST dùng cơ sở ETH cùng thời điểm. {ethEntries} lượt chia {rafflePercent}% ETH. {nftEntries} lượt NFT của người tham gia và tối đa {anchorHolders} lượt Random Walk NFT đang neo giữ nhận NFT cùng CST. Một địa chỉ có thể lặp lại.",

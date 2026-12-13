@@ -61,25 +61,25 @@ export const basicQuestionsTextEn = {
   'final-gesture-role': {
     prompt: 'The countdown has just expired. Who is eligible to finalize the cycle first?',
     options: {
-      a: 'The participant whose gesture stands last \u2014 the Final Gesture.',
+      a: 'The Last Signer, who made the most recent gesture.',
       b: 'The participant who made the most gestures during the cycle.',
       c: 'The protocol owner.',
       d: 'The participant who made the cycle\u2019s opening gesture.',
     },
     explanation:
-      'When the Cycle Finalization Time expires, the Final Gesture participant becomes eligible to finalize, exclusively at first. Volume never matters here: a single well-timed gesture that stands last outranks a hundred earlier ones.',
+      'When the clock reaches zero, only the Last Signer can finalize during the exclusive window. One gesture is enough to become the Last Signer, regardless of how many earlier gestures anyone made.',
     referenceLabel: 'White paper \u00a73.3 \u2014 Finalization',
   },
   'sleepy-beneficiary': {
     prompt:
-      'The countdown expired two days ago and the Final Gesture participant has gone silent. You call finalize from your own wallet. What happens?',
+      'The countdown expired two days ago and the Last Signer has gone silent. You call finalize from your own wallet. What happens?',
     options: {
-      a: 'The cycle finalizes and you become its beneficiary \u2014 the ETH share, the CST, and the NFT are yours.',
-      b: 'The transaction reverts; only the Final Gesture participant can ever finalize.',
-      c: 'The cycle finalizes, but the Final Gesture participant still receives everything.',
+      a: 'You finalize the cycle and receive the Signature Allocation, including its ETH, CST and NFTs.',
+      b: 'The transaction reverts; only the Last Signer can ever finalize.',
+      c: 'The cycle finalizes, but the Last Signer still receives everything.',
       d: 'Nothing happens until the Cosmic Council votes to intervene.',
     },
-    explanation: `The Final Gesture participant has the exclusive right to finalize for ${protocolFacts.finalGestureExclusivityHours} hours. After that, the Open-Finalization Window begins: anyone may finalize and become the cycle’s beneficiary, receiving the allocations assigned to that role. This lets the protocol continue if the Final Gesture participant does not return.`,
+    explanation: `The Last Signer has the exclusive right to finalize for ${protocolFacts.finalGestureExclusivityHours} hours. After that, the Open-Finalization Window begins. Anyone can finalize and receive the Signature Allocation, so the cycle can end even if the Last Signer never returns.`,
     funFact:
       'Nothing in the protocol waits forever on an absent participant. Every deadline eventually opens to the first caller.',
     referenceLabel: 'White paper \u00a73.3 \u2014 Finalization',
@@ -250,7 +250,7 @@ export const basicQuestionsTextEn = {
       c: `${protocolFacts.nftStellarSelectionRecipients}`,
       d: '100',
     },
-    explanation: `A full-track cycle creates ${protocolFacts.typicalNftsPerCycle} NFTs: ${protocolFacts.mainPrizeNftsPerCycle} for the main allocation, one each for Chrono-Warrior, Endurance Champion and Final CST Gesture, and ${protocolFacts.nftStellarSelectionRecipients} participant plus ${protocolFacts.anchoredRwlkNftSelectionRecipients} anchored Random Walk selections. Missing CST or active anchors omit the relevant track.`,
+    explanation: `A full-track cycle creates ${protocolFacts.typicalNftsPerCycle} NFTs: ${protocolFacts.mainPrizeNftsPerCycle} for the main allocation, one each for Chrono-Warrior, Endurance Champion and Last CST Signer, and ${protocolFacts.nftStellarSelectionRecipients} participant plus ${protocolFacts.anchoredRwlkNftSelectionRecipients} anchored Random Walk selections. Missing CST or active anchors omit the relevant track.`,
     referenceLabel: 'White paper \u00a75.1 \u2014 Distribution at finalization',
   },
   'chrono-endurance-exist': {
@@ -262,7 +262,7 @@ export const basicQuestionsTextEn = {
       d: 'Who gestured first when the cycle opened.',
     },
     explanation:
-      'Both tracks measure persistence rather than position: the Endurance Champion held the most-recent-gesture spot for the longest unbroken interval, and the Chrono-Warrior held the Endurance Champion title itself the longest. Spending more or gesturing more does not directly decide either.',
+      'The Endurance Champion held the Last Signer position longest on a single gesture. The Chrono-Warrior held the Endurance Champion title for the longest continuous interval. Spending more or gesturing more does not directly decide either.',
     referenceLabel: 'White paper \u00a75.2 \u2014 Endurance Champion and Chrono-Warrior',
   },
   'stellar-selection-what': {

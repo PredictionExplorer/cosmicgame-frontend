@@ -180,7 +180,7 @@ const allowedCstAmounts = new Set<number>([
   protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch,
 ]);
 
-/** English 1.3 has a dated V3 snapshot; older editions retain their V2 facts. */
+/** English 1.3.1 has a dated V3 snapshot; older editions retain their V2 facts. */
 function editionAllowlist(source: CopySource, allowed: ReadonlySet<number>, kind: string) {
   if (source.name.startsWith('white-paper-') && source.name !== 'white-paper-en') {
     const legacy =

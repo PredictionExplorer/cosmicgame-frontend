@@ -134,7 +134,7 @@ export function gestureTrail(
   };
 }
 
-/** How long a gesture stayed the Last Gesture, as far as the page can tell. */
+/** Time as Last Signer for this gesture, as far as the page can tell. */
 export type GestureHold =
   | { state: 'known'; seconds: number }
   | { state: 'holding'; since: number }
@@ -142,9 +142,9 @@ export type GestureHold =
   | { state: 'unknown' };
 
 /**
- * A gesture holds the Last Gesture from its own time until the next gesture
- * of the cycle; the cycle's latest holds until the cycle finalized
- * (`cycleEnd`), or is still holding while the cycle is open. `pending` while
+ * A Last Signer interval starts with a gesture and ends with the next one
+ * or with finalization (`cycleEnd`). The latest interval is still growing
+ * while the cycle is open. `pending` while
  * a read it depends on is in flight; `unknown` when one failed or a time is
  * missing.
  */

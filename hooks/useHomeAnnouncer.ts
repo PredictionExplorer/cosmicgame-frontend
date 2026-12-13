@@ -19,7 +19,7 @@ function isAnnounced(phase: CyclePhase): boolean {
 
 export interface HomeAnnouncerInput {
   phase: CyclePhase;
-  /** The Last Gesture holder (undefined while unknown). */
+  /** The Last Signer (undefined while unknown). */
   latestAddress?: string | null;
   /** This cycle's Gesture count (null while unknown). */
   gestureCount?: number | null;
@@ -38,7 +38,7 @@ export interface HomeAnnouncement {
  * What the Observatory says to screen readers, in one polite status: the
  * changes a participant decides on, never every chat update. The wallet's
  * own moment (its Gesture landed, its place was taken) leads, followed by a
- * new Last Gesture by someone else and the clock's phase changes (the final
+ * new Last Signer and the clock's phase changes (the final
  * hour, the final minute, zero, a clock that a Gesture moved back). Within
  * a burst the wallet's moment is kept and the other changes collapse into
  * the latest one, so one sentence says both; nothing is spoken on load (F206).
@@ -94,7 +94,7 @@ export function useHomeAnnouncer({
   );
 
   // The wallet's own moment: one sentence each. A taken place names who
-  // holds the Last Gesture now, so no second sentence repeats it.
+  // is the Last Signer now, so no second sentence repeats it.
   const momentKind = moment?.kind ?? null;
   const momentAt = moment?.atMs ?? null;
   const momentBy = moment?.by ?? null;
@@ -116,7 +116,7 @@ export function useHomeAnnouncer({
     const before = previous.current;
     previous.current = { phase, count, momentAt };
     if (!before) return;
-    // This commit's own moment already says who holds the Last Gesture.
+    // This commit's own moment already says who is the Last Signer.
     const momentSaysIt = momentKind !== null && momentAt !== before.momentAt;
     const parts: string[] = [];
     if (

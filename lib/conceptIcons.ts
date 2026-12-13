@@ -65,9 +65,9 @@ export const CompoundingReserveIcon = RotateCcw;
 export const AllocationIcon = Layers;
 /** An allocation recipient (was: winner). */
 export const RecipientIcon = UserCheck;
-/** The Signature Allocation, received for the Final Gesture of a Cycle. */
+/** The Signature Allocation, received by the participant who finalizes a cycle. */
 export const SignatureAllocationIcon = Signature;
-/** The Final CST Gesture of a Cycle and its allocation. */
+/** The Last CST Signer and their allocation. */
 export const FinalCstGestureIcon = Flag;
 /** The Endurance Champion: the longest consecutive hold of the most recent Gesture. */
 export const EnduranceChampionIcon = Hourglass;

@@ -14,18 +14,18 @@ export const hardQuestionsTextEn = {
     prompt:
       'The countdown expired a minute ago, but no one has finalized yet. Fen makes a gesture. What exactly does it do?',
     options: {
-      a: 'It adds one increment to the stored finalization time and takes over the Final Gesture position \u2014 it does not restart the clock.',
+      a: 'It adds one increment to the stored finalization time and makes Fen the Last Signer \u2014 it does not restart the clock.',
       b: 'It restarts the countdown in full from the present moment.',
       c: 'It reverts \u2014 gestures after expiry are impossible.',
       d: 'It counts for the next cycle instead.',
     },
     explanation:
-      'The gesture adds one increment to the stored finalization time and takes over the Final Gesture position. It does not restart a full countdown from the current time, so the updated deadline may still be in the past.',
+      'The gesture adds one increment to the stored finalization time and makes Fen the Last Signer. It does not restart a full countdown from the current time, so the updated deadline may still be in the past.',
     referenceLabel: 'White paper \u00a73.2 \u2014 The countdown',
   },
   'refusing-beneficiary': {
     prompt:
-      'An automated contract wallet holds the Final Gesture, but it is built to reject all incoming ETH. It calls finalize. What happens?',
+      'An automated contract wallet is the Last Signer, but it is built to reject all incoming ETH. It calls finalize. What happens?',
     options: {
       a: `Its own transaction reverts when the Signature Allocation transfer fails \u2014 and after ${protocolFacts.finalGestureExclusivityHours} hours, anyone else may finalize and take the beneficiary role instead.`,
       b: 'Finalization succeeds and the ETH is silently lost.',
@@ -79,13 +79,13 @@ export const hardQuestionsTextEn = {
     prompt:
       'A cycle ends without a single CST gesture. Which allocation track is affected, and how?',
     options: {
-      a: 'The Final CST Gesture track is skipped entirely for that cycle.',
-      b: 'Its CST and NFT go to the final ETH gesture maker instead.',
+      a: 'The Last CST Signer track is skipped entirely for that cycle.',
+      b: 'Its CST and NFT go to the Last Signer instead.',
       c: 'The cycle cannot finalize until someone gestures with CST.',
       d: `Its ${cst(protocolFacts.specialAllocationCst)} CST is burned in protest.`,
     },
     explanation:
-      'Cycles with no CST gestures simply skip the Final CST Gesture track \u2014 no substitute recipient is drafted, and finalization proceeds normally. The same skip-not-substitute principle applies to the anchored-Random-Walk Selection when nothing is anchored.',
+      'Cycles with no CST gestures simply skip the Last CST Signer track \u2014 no substitute recipient is drafted, and finalization proceeds normally. The same skip-not-substitute principle applies to the anchored-Random-Walk Selection when nothing is anchored.',
     referenceLabel: 'White paper \u00a75.1 \u2014 Distribution at finalization',
   },
   'randomness-sources': {
@@ -151,12 +151,12 @@ export const hardQuestionsTextEn = {
     referenceLabel: 'White paper \u00a712.2 \u2014 The V2 upgrade',
   },
   'v2-exclusivity-change': {
-    prompt: 'What did V2 do to the Final Gesture participant\u2019s exclusive finalization window?',
+    prompt: 'What did V2 do to the Last Signer\u2019s exclusive finalization window?',
     options: {
       a: `It grew from ${protocolFacts.initialCycleFinalizationHoursAtLaunch} to ${protocolFacts.finalGestureExclusivityHours} hours.`,
       b: `It shrank to ${protocolFacts.initialCycleTimeIncrementHours} hour to speed cycles up.`,
       c: 'It was removed \u2014 finalization is open to everyone immediately.',
-      d: 'It became infinite \u2014 only the Final Gesture participant may ever finalize.',
+      d: 'It became infinite \u2014 only the Last Signer may ever finalize.',
     },
     explanation: `V2 doubled the exclusivity window from ${protocolFacts.initialCycleFinalizationHoursAtLaunch} to ${protocolFacts.finalGestureExclusivityHours} hours \u2014 a response to observed behavior: real people sleep, travel, and lose track of deadlines. The window is still finite, because nothing in the protocol waits forever.`,
     referenceLabel: 'White paper \u00a712.2 \u2014 The V2 upgrade',
@@ -501,7 +501,7 @@ export const hardQuestionsTextEn = {
       'During the Open-Finalization Window, Quill (who never gestured once) finalizes the cycle. What exactly does she receive?',
     options: {
       a: 'The entire main allocation: its ETH share, one fixed CST amount, three sequential NFTs and attached-asset beneficiary rights at current V3 settings.',
-      b: 'A fixed finalization fee, with the allocations still going to the Final Gesture participant.',
+      b: 'A fixed finalization fee, with the allocations still going to the Last Signer.',
       c: 'Only the NFT; the ETH compounds.',
       d: 'Nothing \u2014 finalizing is a public service.',
     },
@@ -581,12 +581,12 @@ export const hardQuestionsTextEn = {
   },
   'chrono-vs-endurance-trap': {
     prompt:
-      'Nyx holds the most-recent-gesture spot for six hours early in the cycle. Later, Orin holds it for nine hours. Orin\u2019s record stands only briefly before finalization, while Nyx\u2019s stood for two days. Who ends up with which title?',
+      'Nyx holds the Last Signer position for six hours early in the cycle. Later, Orin holds it for nine hours. Orin\u2019s record stands only briefly before finalization, while Nyx\u2019s stood for two days. Who ends up with which title?',
     options: {
       a: 'Orin is Endurance Champion (longest single gap); Nyx\u2019s long reign as record-holder makes her the likely Chrono-Warrior.',
       b: 'Nyx takes both titles \u2014 two days beats everything.',
       c: 'Orin takes both titles \u2014 the bigger gap always sweeps.',
-      d: 'Titles go to whoever made the Final Gesture.',
+      d: 'Both titles go to the Last Signer.',
     },
     explanation:
       'Endurance measures the gap you created — Orin’s nine hours beats Nyx’s six. The Chrono track measures how long the Endurance Champion title was held: Nyx held it for two days before Orin surpassed her, while Orin’s reign lasted only until finalization. The two tracks recognize different forms of persistence, and both resolve only at finalization.',

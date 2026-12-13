@@ -49,7 +49,7 @@ describe('useGestureChime', () => {
     expect(mockPlay).not.toHaveBeenCalled();
   });
 
-  it('plays when the viewer was the latest participant and a new Gesture followed', () => {
+  it('plays when the viewer was the Last Signer and a new Gesture followed', () => {
     act(() => updateAttentionPreferences({ sound: true }));
     // Addresses compare case-insensitively (API checksums vs wallet casing).
     const { rerender } = renderChime({ account: ME, last: ME.toLowerCase(), count: 4 });

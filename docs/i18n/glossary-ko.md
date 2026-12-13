@@ -69,13 +69,21 @@ needs. It is the National Institute of Korean Language spelling (제스처, neve
 | a gesture / this gesture           | 제스처 / 이 제스처      |
 | ETH gesture / CST gesture          | ETH 제스처 / CST 제스처 |
 | Gesture Cost                       | 제스처 비용             |
-| Final Gesture                      | 최종 제스처             |
-| Last Gesture (most recent)         | 최근 제스처             |
+| Final Gesture (event)              | 최종 제스처             |
+| Latest gesture (event)             | 최근 제스처             |
+| Last Signer                        | 마지막 서명자           |
+| Last CST Signer                    | 마지막 CST 서명자       |
 | Your cycle standing (personal)     | 내 사이클 현황          |
 | gesture count / Number of Gestures | 제스처 수               |
 | Live gestures                      | 실시간 제스처           |
 | Gestures with CST                  | CST 제스처              |
 | Gesture #42                        | 제스처 #42              |
+
+Use **마지막 서명자** for the participant who made the latest 제스처 in this cycle and
+**마지막 CST 서명자** for the participant who most recently used CST. An ETH or Random Walk
+Gesture changes only the first role. Keep 제스처 for actions, transaction details and times.
+The Last Signer has priority to finalize. Use 마감 실행자 or 시그니처 배분 수령자 for the
+person who actually finalized, since someone else can do so after the priority window.
 
 남기다 ("to leave a mark") is the verb: a gesture is left on the cycle the way a
 brushstroke is left on paper. Rejected: 획 (a stroke — ambiguous alone, homograph-heavy
@@ -144,18 +152,18 @@ mechanism (배분 경로 — allocation tracks) and a countable allocation (배�
 리워드 (reward) are drift — the English says _allocation_ precisely because nothing is
 "won" or "earned".
 
-| English                       | 한국어               |
-| ----------------------------- | -------------------- |
-| Allocation                    | 배분                 |
-| Signature Allocation          | 시그니처 배분        |
-| Chrono-Warrior Allocation     | 시간의 전사 배분     |
-| Endurance Champion Allocation | 수호 챔피언 배분     |
-| Final CST Gesture Allocation  | 최종 CST 제스처 배분 |
-| Public Goods Allocation       | 공공재 배분          |
-| allocation tracks             | 배분 경로            |
-| Allocations Distributed       | 완료된 배분          |
-| My Allocations                | 내 배분              |
-| Special Allocations           | 특별 배분            |
+| English                       | 한국어                 |
+| ----------------------------- | ---------------------- |
+| Allocation                    | 배분                   |
+| Signature Allocation          | 시그니처 배분          |
+| Chrono-Warrior Allocation     | 시간의 전사 배분       |
+| Endurance Champion Allocation | 수호 챔피언 배분       |
+| Last CST Signer Allocation    | 마지막 CST 서명자 배분 |
+| Public Goods Allocation       | 공공재 배분            |
+| allocation tracks             | 배분 경로              |
+| Allocations Distributed       | 완료된 배분            |
+| My Allocations                | 내 배분                |
+| Special Allocations           | 특별 배분              |
 
 Rejected: 할당 (a quota or assignment — technical), 분배 (kept out so that Anchor
 Distribution has its own word), 배당 (banned).
@@ -444,7 +452,7 @@ sentence needed them so every surface says the same thing:
 | English                                    | 한국어                                                        | Notes                                                                |
 | ------------------------------------------ | ------------------------------------------------------------- | -------------------------------------------------------------------- |
 | time increment                             | 시간 증가량                                                   |                                                                      |
-| exclusivity window (Final Gesture)         | 우선 마감 구간                                                | parallel to 공개 마감 구간; never bare 우선 구간                     |
+| exclusivity window (Last Signer)           | 우선 마감 구간                                                | parallel to 공개 마감 구간; never bare 우선 구간                     |
 | finalizer                                  | 마감 실행자                                                   |                                                                      |
 | cycle beneficiary                          | 사이클 수령자                                                 | 수혜자 is drift; 시그니처 배분 수령자 when the role is spelled out   |
 | Allocations Wallet / escrow                | 배분 지갑 / 에스크로                                          |                                                                      |

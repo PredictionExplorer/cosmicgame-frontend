@@ -33,7 +33,7 @@ interface DrawingLayout {
   readonly openX: number;
   /** The zero point: the Cycle Finalization Time. */
   readonly zeroX: number;
-  /** The end of the Final Gesture participant's exclusive window. */
+  /** The end of the Last Signer's exclusive window. */
   readonly windowEndX: number;
   /** The allocation bar. */
   readonly splitStartX: number;
@@ -127,7 +127,7 @@ const METHOD_LEGEND: ReadonlyArray<{ method: GestureMethod; label: string }> = [
   { method: 'cst', label: 'CST' },
 ];
 
-/** The Final Gesture participant's exclusive window, drawn hatched (one pattern per drawing). */
+/** The Last Signer's exclusive window, drawn hatched (one pattern per drawing). */
 function WindowPattern({ id }: { id: string }) {
   return (
     <pattern
@@ -299,7 +299,7 @@ function CycleDrawing({ layout, className }: { layout: DrawingLayout; className?
           vectorEffect="non-scaling-stroke"
         />
 
-        {/* The Final Gesture participant's exclusive window. */}
+        {/* The Last Signer's exclusive window. */}
         <rect
           x={zeroX + 4}
           y={trackY - 6}

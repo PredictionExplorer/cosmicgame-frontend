@@ -34,7 +34,7 @@ const mockCategory: FAQCategory = {
     {
       id: 'q3',
       question: 'What is an Endurance Champion?',
-      answer: 'The longest-interval most-recent gesture maker.',
+      answer: 'The participant who was Last Signer longest on one gesture.',
       hashAnchor: 'endurance-champion',
     },
   ],
@@ -333,7 +333,7 @@ describe('the FAQ search matcher (V073)', () => {
   it('folds typographic quotes to the ones a keyboard types', () => {
     expect(matchesQuery('Can I take part if I don’t own NFTs?', "don't")).toBe(true);
     expect(matchesQuery('the protocol’s security', "PROTOCOL'S")).toBe(true);
-    expect(matchesQuery('“Final Gesture”', '"final gesture"')).toBe(true);
+    expect(matchesQuery('“Last Signer”', '"last signer"')).toBe(true);
   });
 
   it('folds full-width and no-break forms, as Japanese and Chinese input types them', () => {
@@ -378,7 +378,7 @@ describe('enrichAnswer', () => {
     render(
       <p>
         {enrichAnswer('坚守冠军由坚守冠军规则确定。', [
-          { term: '坚守冠军', definition: '连续保持最近落笔者身份时间最长的参与者。' },
+          { term: '坚守冠军', definition: '单次担任最后署名者时间最长的参与者。' },
         ])}
       </p>,
     );

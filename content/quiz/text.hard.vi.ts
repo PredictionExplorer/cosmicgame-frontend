@@ -18,18 +18,18 @@ export const hardQuestionsTextVi = {
     prompt:
       'Đếm ngược đã hết hạn một phút trước, nhưng chưa ai hoàn tất. Fen đặt một nét bút. Chính xác nó làm gì?',
     options: {
-      a: 'Nó cộng một mức tăng vào thời điểm hoàn tất đã lưu và giành lấy vị trí nét bút cuối cùng \u2014 nó không khởi động lại đồng hồ.',
+      a: 'Cộng một mức tăng vào thời điểm hoàn tất đã lưu. Fen trở thành Người ký gần nhất.',
       b: 'Nó khởi động lại toàn bộ đếm ngược từ thời điểm hiện tại.',
       c: 'Nó bị hoàn nguyên \u2014 không thể đặt nét bút sau khi hết hạn.',
       d: 'Nó được tính cho chu kỳ tiếp theo.',
     },
     explanation:
-      'Việc kéo dài áp lên thời gian đã lưu, không phải thời điểm hiện tại. Một nét bút đặt sau khi hết hạn nhưng trước khi việc hoàn tất được thực thi cộng một mức tăng vào giá trị đã lưu và giành lấy vị trí nét bút cuối cùng. Đếm ngược không được đặt lại từ thời điểm hiện tại, nên sau nét bút muộn này, chu kỳ vẫn có thể đã đủ điều kiện hoàn tất.',
+      'Nét bút sau khi hết giờ nhưng trước khi chu kỳ hoàn tất cộng một mức tăng vào thời điểm hoàn tất đã lưu. Fen trở thành Người ký gần nhất. Đồng hồ không bắt đầu lại từ thời điểm hiện tại, nên vẫn có thể hoàn tất chu kỳ nếu thời hạn mới đã qua.',
     referenceLabel: 'Sách trắng \u00a73.2 \u2014 Đếm ngược',
   },
   'refusing-beneficiary': {
     prompt:
-      'Một ví hợp đồng tự động giữ nét bút cuối cùng, nhưng nó được xây để từ chối mọi ETH gửi đến. Nó gọi hoàn tất. Điều gì xảy ra?',
+      'Người ký gần nhất là một ví hợp đồng tự động từ chối mọi khoản ETH gửi đến. Ví này gửi giao dịch hoàn tất chu kỳ. Điều gì xảy ra?',
     options: {
       a: `Chính giao dịch của nó bị hoàn nguyên khi việc chuyển phân bổ Signature thất bại \u2014 và sau ${protocolFacts.finalGestureExclusivityHours} giờ, bất kỳ ai khác cũng có thể hoàn tất và thay nó nhận vai trò người nhận.`,
       b: 'Hoàn tất thành công và ETH lặng lẽ biến mất.',
@@ -82,13 +82,13 @@ export const hardQuestionsTextVi = {
     prompt:
       'Một chu kỳ kết thúc mà không có một nét bút CST nào. Luồng phân bổ nào bị ảnh hưởng, và như thế nào?',
     options: {
-      a: 'Luồng nét bút CST cuối cùng bị bỏ qua hoàn toàn trong chu kỳ đó.',
-      b: 'CST và NFT của nó chuyển sang người đặt nét bút ETH cuối cùng.',
+      a: 'Giao thức bỏ qua phân bổ cho Người ký bằng CST gần nhất trong chu kỳ đó.',
+      b: 'CST và NFT của luồng này được chuyển cho Người ký gần nhất.',
       c: 'Chu kỳ không thể hoàn tất cho đến khi có người đặt nét bút bằng CST.',
       d: `${cst(protocolFacts.specialAllocationCst)} CST của nó bị đốt để phản đối.`,
     },
     explanation:
-      'Chu kỳ không có nét bút CST đơn giản bỏ qua luồng nét bút CST cuối cùng \u2014 không có người nhận thay thế nào được chỉ định, và hoàn tất diễn ra bình thường. Nguyên tắc bỏ qua luồng mà không chỉ định người thay thế cũng áp dụng cho Tinh tuyển Random Walk neo giữ khi không có gì đang neo giữ.',
+      'Nếu không có nét bút CST thì chu kỳ không có Người ký bằng CST gần nhất. Giao thức bỏ qua phân bổ này và chu kỳ vẫn hoàn tất bình thường. Tương tự, nếu không có Random Walk NFT nào đang neo giữ, giao thức bỏ qua lượt Tinh tuyển tương ứng mà không chỉ định người nhận thay thế.',
     referenceLabel: 'Sách trắng \u00a75.1 \u2014 Phân phối khi hoàn tất',
   },
   'randomness-sources': {
@@ -154,12 +154,12 @@ export const hardQuestionsTextVi = {
     referenceLabel: 'Sách trắng \u00a712.2 \u2014 Nâng cấp V2',
   },
   'v2-exclusivity-change': {
-    prompt: 'V2 đã làm gì với cửa sổ hoàn tất độc quyền của người đặt nét bút cuối cùng?',
+    prompt: 'V2 đã thay đổi thời gian ưu tiên hoàn tất dành cho Người ký gần nhất như thế nào?',
     options: {
       a: `Nó tăng từ ${protocolFacts.initialCycleFinalizationHoursAtLaunch} lên ${protocolFacts.finalGestureExclusivityHours} giờ.`,
       b: `Nó rút xuống ${protocolFacts.initialCycleTimeIncrementHours} giờ để tăng tốc chu kỳ.`,
       c: 'Nó bị loại bỏ \u2014 hoàn tất mở ngay cho mọi người.',
-      d: 'Nó trở thành vô hạn \u2014 chỉ người đặt nét bút cuối cùng mới được hoàn tất.',
+      d: 'Không còn giới hạn thời gian. Chỉ Người ký gần nhất mới có quyền hoàn tất.',
     },
     explanation: `V2 gấp đôi cửa sổ độc quyền từ ${protocolFacts.initialCycleFinalizationHoursAtLaunch} lên ${protocolFacts.finalGestureExclusivityHours} giờ \u2014 một phản hồi trước hành vi quan sát được: người thật có ngủ, đi xa và quên thời hạn. Cửa sổ vẫn hữu hạn, vì không gì trong giao thức chờ mãi mãi.`,
     referenceLabel: 'Sách trắng \u00a712.2 \u2014 Nâng cấp V2',
@@ -501,13 +501,13 @@ export const hardQuestionsTextVi = {
     prompt:
       'Trong cửa sổ hoàn tất mở, Quill (người chưa từng đặt một nét bút nào) hoàn tất chu kỳ. Chính xác cô nhận gì?',
     options: {
-      a: `Địa chỉ hoàn tất chu kỳ thành công nhận ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.`,
-      b: 'Một khoản phí hoàn tất cố định, còn các phân bổ vẫn thuộc về người đặt nét bút cuối cùng.',
+      a: `Người hoàn tất chu kỳ nhận phân bổ Signature gồm ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.`,
+      b: 'Một khoản phí hoàn tất cố định, còn Người ký gần nhất nhận phân bổ Signature.',
       c: 'Chỉ NFT; ETH tích lũy sang chu kỳ sau.',
       d: 'Không gì cả \u2014 hoàn tất là một dịch vụ công.',
     },
     explanation:
-      'Hợp đồng coi bất kỳ ai hoàn tất trong cửa sổ mở là người nhận của chu kỳ, với đầy đủ quyền của vai trò này \u2014 phần ETH, lần khắc CST, NFT và quyền ưu tiên với tài sản đính kèm. Quill chưa bao giờ cần đặt nét bút. Người đặt nét bút cuối cùng vắng mặt mất toàn bộ vai trò, không phải một phần.',
+      'Trong cửa sổ hoàn tất mở, người hoàn tất thành công là người nhận của chu kỳ. Quill nhận phần ETH, CST, NFT và quyền ưu tiên với tài sản đính kèm dù chưa từng đặt nét bút. Trong trường hợp này, Người ký gần nhất không nhận phân bổ Signature.',
     referenceLabel: 'Sách trắng \u00a73.3 \u2014 Hoàn tất',
   },
   'attached-priority-timeout': {
@@ -564,7 +564,7 @@ export const hardQuestionsTextVi = {
       c: 'CST tham gia, mà đội ngũ có thể điều chỉnh theo từng nét bút.',
       d: 'Cả ba dòng đều do đội ngũ điều hướng.',
     },
-    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng. Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.`,
+    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng. Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.`,
     referenceLabel: 'Sách trắng \u00a77.1 \u2014 Quy tắc khắc',
   },
   'finalization-actions': {
@@ -581,12 +581,12 @@ export const hardQuestionsTextVi = {
   },
   'chrono-vs-endurance-trap': {
     prompt:
-      'Nyx giữ vị trí nét bút gần nhất sáu giờ vào đầu chu kỳ. Sau đó, Orin giữ nó chín giờ. Kỷ lục của Orin chỉ đứng vững một lát trước khi hoàn tất, trong khi kỷ lục của Nyx đứng vững hai ngày. Cuối cùng ai nhận danh hiệu nào?',
+      'Nyx giữ vị trí Người ký gần nhất sáu giờ vào đầu chu kỳ. Sau đó, Orin giữ nó chín giờ. Kỷ lục của Orin chỉ đứng vững một lát trước khi hoàn tất, trong khi kỷ lục của Nyx đứng vững hai ngày. Cuối cùng ai nhận danh hiệu nào?',
     options: {
       a: 'Orin là Quán quân Bền bỉ (khoảng lặng đơn lẻ dài nhất); thời gian dài Nyx giữ kỷ lục khiến cô nhiều khả năng là Chiến binh Thời gian.',
       b: 'Nyx nhận cả hai danh hiệu \u2014 hai ngày vượt mọi thứ.',
       c: 'Orin nhận cả hai danh hiệu \u2014 khoảng lặng lớn hơn luôn quét sạch mọi thứ.',
-      d: 'Danh hiệu thuộc về người đặt nét bút cuối cùng.',
+      d: 'Cả hai danh hiệu đều thuộc về Người ký gần nhất.',
     },
     explanation:
       'Bền bỉ đo khoảng lặng bạn tạo ra \u2014 chín giờ của Orin vượt sáu giờ của Nyx. Luồng Chrono đo danh hiệu Quán quân Bền bỉ được giữ bao lâu: Nyx giữ nó hai ngày trước khi Orin vượt qua, trong khi thời gian giữ vị trí của Orin chỉ kéo dài đến lúc hoàn tất. Hai luồng cố ý ghi nhận hai hình dạng bền bỉ khác nhau, và cả hai chỉ được quyết định khi hoàn tất.',

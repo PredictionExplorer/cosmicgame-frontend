@@ -18,7 +18,7 @@ interface EnduranceChampion {
 interface ChampionsTableProps extends LedgerStateProps {
   /** `null` while the list is still being computed. */
   championList: EnduranceChampion[] | null;
-  /** The latest gesture maker, whose endurance window is still growing. */
+  /** The Last Signer, whose endurance window is still growing. */
   lastBidderAddress?: string | null;
 }
 
@@ -42,7 +42,7 @@ function LiveState() {
 
 /**
  * Endurance windows by participant, longest first: each participant's
- * longest single hold as the latest gesture maker and their longest reign as
+ * longest single hold as the Last Signer and their longest reign as
  * Endurance Champion. Both columns sort; a hold still growing is marked live.
  */
 const EnduranceChampionsTable = ({

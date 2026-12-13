@@ -3,14 +3,14 @@ import { whitePaperV13Facts as protocolFacts } from '@/content/protocol-facts';
 import type { WhitePaperText } from './structure';
 import { getWhitePaperEdition } from './types';
 
+const { version } = getWhitePaperEdition('en');
 const cst = (amount: number): string => amount.toLocaleString('en-US');
 
 /** English white-paper copy, keyed by the skeleton in structure.ts. */
 export const whitePaperTextEn = {
   metadata: {
-    title: 'Cosmic Signature White Paper 1.3 | Contract V3',
-    description:
-      'English white paper 1.3 describes deployed contract V3: Gesture costs, late-cycle premiums, weighted Stellar Selections, Participation CST, allocations, art provenance, and owner powers.',
+    title: `Cosmic Signature White Paper ${version} | Contract V3`,
+    description: `English white paper ${version} covers deployed contract V3, the Last Signer and Last CST Signer roles, Gesture costs, Participation CST, allocations, art provenance and owner powers.`,
   },
   breadcrumbLabel: 'White paper',
   breadcrumbs: {
@@ -20,15 +20,15 @@ export const whitePaperTextEn = {
   hero: {
     eyebrow: 'White paper',
     subtitle: 'A Procedural On-Chain Art Protocol on Arbitrum',
-    versionLabel: `Version ${getWhitePaperEdition('en').version}`,
-    dateLabel: 'October 21, 2026',
+    versionLabel: `Version ${version}`,
+    dateLabel: 'December 13, 2026',
     downloadLabel: 'Download PDF',
   },
   abstract: {
     heading: 'Abstract',
     paragraphs: [
       'Cosmic Signature is a procedural art protocol on Arbitrum One. Participants make Gestures with ETH or CST, extending timed Performance Cycles and recording participation for Stellar Selections. A successful finalization distributes configured portions of the ETH reserve, creates Cosmic Signature NFTs with seeds recorded on-chain, and schedules the next cycle. The remaining reserve carries forward; growth between cycles is not guaranteed.',
-      'This English edition 1.3 describes deployed contract V3, checked at Arbitrum One block 517046699 on October 21, 2026 at 22:29:53 UTC. V3 pays linear Participation CST to the previous participant when a later Gesture arrives, weights participant selections by the contemporary ETH base cost, adds a late-cycle cost premium, adapts the CST decline rate, and changes allocation percentages and the main NFT count. The contract upgrade executed on October 21, 2026; publishing this paper does not change the contracts. Translated editions currently remain version 1.0.',
+      `This English edition ${version} describes contract V3 as deployed on Arbitrum One at block 517046699 on October 21, 2026 at 22:29:53 UTC. Each Gesture makes its participant the Last Signer. The Last Signer has the first right to finalize the cycle. Only a subsequent Gesture credits Participation CST for the time spent in that role. V3 also weights participant selections by the ETH base cost, adds a late-cycle premium, adapts the CST decline rate and changes the allocation percentages and main NFT count. Translated editions remain at version 1.0.`,
       'The contracts determine timing, allocations, ownership, and seed provenance. Artwork is generated off-chain; reproduction depends on the renderer revision and configuration as well as the seed. The protocol remains upgradeable and owner-configurable within the conditions described here. V3 does not automatically transfer or remove owner powers.',
     ],
   },
@@ -43,7 +43,7 @@ export const whitePaperTextEn = {
         },
         {
           kind: 'paragraph',
-          text: 'A Performance Cycle opens at its activation time and accepts Gestures until finalization succeeds. Its countdown is a condition for finalization, not an automatic closing transaction. The Final Gesture participant has the first right to finalize; the open window in Section 3.3 later permits another caller to become the beneficiary. Further Gestures remain possible after expiry and can change that position.',
+          text: 'A Performance Cycle opens at its activation time and accepts Gestures until finalization succeeds. The participant who made the most recent Gesture is the Last Signer. Each Gesture leaves a mark on the cycle’s Signature. The countdown determines when the Last Signer can finalize the cycle. Further Gestures can change the Last Signer even after the countdown expires. Section 3.3 explains when another caller can finalize.',
         },
         {
           kind: 'paragraph',
@@ -151,7 +151,7 @@ export const whitePaperTextEn = {
             },
             {
               kind: 'paragraph',
-              text: 'A Gesture after expiry still extends the old deadline and becomes the Final Gesture. The deadline can remain in the past after that extension, permitting a contract to make a Gesture and finalize in one transaction. Overtime does not automatically restart the countdown from the current time.',
+              text: 'A Gesture after expiry still makes its sender the Last Signer and extends the stored deadline. The updated deadline can remain in the past, allowing a contract to make a Gesture and finalize in one transaction. The countdown does not restart from the current time.',
             },
           ],
         },
@@ -160,15 +160,15 @@ export const whitePaperTextEn = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'When the Cycle Finalization Time expires, the participant who made the Final Gesture becomes eligible to finalize. Finalization is one transaction: it reads the protocol\u2019s ETH balance, distributes the allocation tracks of Section 5, imprints the cycle\u2019s NFTs and CST, records the seed for each new artwork, and schedules the next cycle.',
+              text: 'When the Cycle Finalization Time expires, the Last Signer can finalize the cycle. A single transaction reads the protocol’s ETH balance, distributes the allocations in Section 5, imprints NFTs and CST, records each artwork’s seed and schedules the next cycle.',
             },
             {
               kind: 'paragraph',
-              text: `The Final Gesture participant has exclusive finalization access for ${protocolFacts.finalGestureExclusivityHours} hours after the stored deadline. At or after that timeout, anyone may finalize and become the beneficiary, receiving the Signature Allocation's ETH, ${cst(protocolFacts.specialAllocationCst)} CST, ${protocolFacts.mainAllocationNfts} sequential NFTs, and priority over attached assets. The endurance calculations still use the participation history. A reverting finalization does not complete any of these changes.`,
+              text: `The Last Signer has exclusive finalization access for ${protocolFacts.finalGestureExclusivityHours} hours after the stored deadline. At or after that timeout, anyone may finalize and become the beneficiary, receiving the Signature Allocation's ETH, ${cst(protocolFacts.specialAllocationCst)} CST, ${protocolFacts.mainAllocationNfts} sequential NFTs, and priority over attached assets. The endurance calculations still use the participation history. A reverting finalization does not complete any of these changes.`,
             },
             {
               kind: 'paragraph',
-              text: `The next activation is scheduled from the successful finalization timestamp. The checked deployment uses ${protocolFacts.nextCycleDelayDaysAtSnapshot} days. The Solidity default is ${protocolFacts.defaultNextCycleDelayMinutes} minutes, but it is not the live delay. The owner can change this delay separately. The snapshot's upcoming cycle activation is October 22, 2026 at 00:00 UTC.`,
+              text: `The next activation is scheduled from the successful finalization timestamp. The checked deployment uses ${protocolFacts.nextCycleDelayDaysAtSnapshot} days. The Solidity default is ${protocolFacts.defaultNextCycleDelayMinutes} minutes, but it is not the live delay. The owner can change this delay separately. At the snapshot, the next activation was scheduled for October 22, 2026 at 00:00 UTC.`,
             },
           ],
         },
@@ -179,7 +179,7 @@ export const whitePaperTextEn = {
       blocks: [
         {
           kind: 'paragraph',
-          text: "Each Gesture extends the countdown, records a weighted entry for participant Stellar Selections, updates endurance records, and may create Participation CST for the previous participant. ETH adds to the reserve; CST is burned instead. The premium and the amount actually paid do not determine an entry's weight.",
+          text: 'Each Gesture makes its sender the Last Signer, records a weighted entry for participant Stellar Selections and updates endurance records. A CST Gesture also makes its sender the Last CST Signer. An ETH Gesture leaves that second role unchanged. The two roles can belong to the same address. ETH adds to the reserve, while a CST Gesture consumes CST. Neither a premium nor a discount changes the entry’s weight.',
         },
       ],
       subsections: {
@@ -253,7 +253,7 @@ export const whitePaperTextEn = {
                   [
                     'Signature Allocation',
                     `${protocolFacts.mainEthPercentage}%`,
-                    'The cycle beneficiary, normally the Final Gesture participant.',
+                    'Whoever finalizes the cycle, normally the Last Signer.',
                   ],
                   [
                     'Chrono-Warrior Allocation',
@@ -310,9 +310,9 @@ export const whitePaperTextEn = {
                     'The Endurance Champion.',
                   ],
                   [
-                    'Final CST Gesture',
+                    'Last CST Signer',
                     `${cst(protocolFacts.specialAllocationCst)} CST and one NFT`,
-                    'The participant who made the cycle\u2019s last CST gesture.',
+                    'The participant who made the most recent CST Gesture in the cycle.',
                   ],
                   [
                     'NFT Stellar Selection',
@@ -334,7 +334,7 @@ export const whitePaperTextEn = {
             },
             {
               kind: 'paragraph',
-              text: `A typical cycle therefore imprints ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFTs and ${cst(protocolFacts.typicalCstImprintsPerCycle)} CST in fixed distributions, plus whatever Participation CST individual gestures imprinted along the way. Cycles with no CST gestures skip the Final CST Gesture track; cycles with no anchored Random Walk NFTs skip the anchored Selection.`,
+              text: `A typical cycle therefore imprints ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFTs and ${cst(protocolFacts.typicalCstImprintsPerCycle)} CST in fixed distributions, plus whatever Participation CST individual gestures imprinted along the way. Cycles with no CST gestures skip the Last CST Signer track; cycles with no anchored Random Walk NFTs skip the anchored Selection.`,
             },
           ],
         },
@@ -343,7 +343,7 @@ export const whitePaperTextEn = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Two tracks measure persistence rather than position. The Endurance Champion is the participant who remained the most recent gesture maker for the longest unbroken interval during the cycle: the longest quiet gap that a single gesture survived. The Chrono-Warrior sits one level up: the participant who held the Endurance Champion title itself for the longest unbroken interval.',
+              text: 'The Endurance Champion held the Last Signer position for the longest interval on a single Gesture. Each interval runs from that Gesture to the next Gesture or to finalization, whichever comes first. The Chrono-Warrior held the Endurance Champion title for the longest continuous interval.',
             },
             {
               kind: 'paragraph',
@@ -446,7 +446,7 @@ export const whitePaperTextEn = {
           blocks: [
             {
               kind: 'paragraph',
-              text: `V3 creates Participation CST for the previous participant when a later Gesture arrives. If Alice gestures and Bob gestures next, Bob's transaction credits Alice for that elapsed interval; if Alice gestures twice, she receives it herself. The opening Gesture creates none. Finalization does not settle additional Participation CST for the Final Gesture participant. Fixed recognition allocations create ${cst(protocolFacts.specialAllocationCst)} CST each; the Signature Allocation receives that amount once in total for its ${protocolFacts.mainAllocationNfts} NFTs. The Outreach Reserve separately receives ${cst(protocolFacts.outreachReserveCst)} CST.`,
+              text: `Each Gesture after the first credits Participation CST to the address that was the Last Signer immediately before it. If Alice gestures and Bob gestures next, Bob's transaction credits Alice for that elapsed interval; if Alice gestures twice, she receives it herself. The opening Gesture creates none. Finalization does not settle additional Participation CST for the Last Signer. Fixed recognition allocations create ${cst(protocolFacts.specialAllocationCst)} CST each; the Signature Allocation receives that amount once in total for its ${protocolFacts.mainAllocationNfts} NFTs. The Outreach Reserve separately receives ${cst(protocolFacts.outreachReserveCst)} CST.`,
             },
             {
               kind: 'formula',
@@ -627,7 +627,7 @@ export const whitePaperTextEn = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Paper edition numbers and implementation versions are separate. English edition 1.3 replaces the earlier frontend English 1.0 description and its obsolete V3 proposal; it does not imply intervening published editions 1.1 or 1.2. The prior English PDF and translated 1.0 editions remain available. The following deployment dates are based on transaction records.',
+          text: `Edition ${version} names the participant roles Last Signer and Last CST Signer and retains Gesture for the action. This terminology revision changes no contract rules. Edition 1.3 documented the deployed V3 implementation and replaced the earlier English 1.0 description. Earlier PDFs remain available. The deployment dates below come from transaction records.`,
         },
       ],
       subsections: {
@@ -950,12 +950,12 @@ export const whitePaperTextEn = {
           detail: `Each subsequent Gesture adds the time increment to the countdown: ${protocolFacts.initialCycleTimeIncrementHours} hour at launch.`,
         },
         {
-          label: 'Final Gesture window',
-          detail: `Once the countdown expires, only the Final Gesture participant may finalize, for ${protocolFacts.finalGestureExclusivityHours} hours.`,
+          label: 'Last Signer window',
+          detail: `Only the Last Signer can finalize during the first ${protocolFacts.finalGestureExclusivityHours} hours after the deadline.`,
         },
         {
           label: 'Open finalization',
-          detail: 'After that, anyone may finalize and take over the beneficiary\u2019s role.',
+          detail: 'After that, anyone can finalize and receive the Signature Allocation.',
         },
         {
           label: 'Next cycle',

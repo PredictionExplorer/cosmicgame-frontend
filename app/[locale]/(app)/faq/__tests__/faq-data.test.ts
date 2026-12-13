@@ -54,11 +54,11 @@ describe('FAQ answer paragraphs (V235)', () => {
 });
 
 describe('FAQ Signature Allocation answer (V226)', () => {
-  it('gives the allocation to whoever finalizes, with the Final Gesture window, in every locale', () => {
+  it('gives the allocation to whoever finalizes, with the Last Signer window, in every locale', () => {
     const english = findFaqItemById(getFaqContent('en'), 'what-is-the-main-allocation')!.item
       .answer;
     expect(english).toMatch(/^The Signature Allocation goes to whoever finalizes the cycle\./);
-    expect(english).not.toMatch(/received by the participant who made the Final Gesture/);
+    expect(english).not.toMatch(/received by the Last Signer/);
 
     for (const locale of routing.locales) {
       const { answer } = findFaqItemById(

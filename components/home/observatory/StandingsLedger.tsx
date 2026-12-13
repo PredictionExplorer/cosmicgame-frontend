@@ -10,7 +10,6 @@ import { Amount } from '@/components/ui/amount';
 import { Badge } from '@/components/ui/badge';
 import { DateTime } from '@/components/ui/date-time';
 import { Duration } from '@/components/ui/duration';
-import { ExplainedTerm } from '@/components/ui/explain-popover';
 import { LiveStatus } from '@/components/ui/live-status';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -61,11 +60,11 @@ const FIELDS_GRID =
 
 export interface StandingsLedgerProps {
   champions: ChampionsState;
-  /** The indexed transaction of the Last Gesture holder, when it has arrived. */
+  /** The indexed transaction of the Last Signer, when it has arrived. */
   latestGesture?: GestureInfo | null;
   /** The holder is known but their transaction row has not been indexed yet. */
   gestureDetailsPending?: boolean;
-  /** A Gesture exists in this cycle (the dashboard names a latest participant). */
+  /** A Gesture exists in this cycle (the dashboard names a Last Signer). */
   showLastGesture?: boolean;
   account?: string | null;
   /** The Chrono-Warrior's ETH allocation; null while the reserve is unknown. */
@@ -496,10 +495,10 @@ function LedgerSkeleton() {
 }
 
 /**
- * The Standings Ledger: the four roles a Gesture can change — Last Gesture,
- * Endurance Champion, Chrono-Warrior and Final CST Gesture — as four aligned
+ * The Standings Ledger: the four roles a Gesture can change — Last Signer,
+ * Endurance Champion, Chrono-Warrior and Last CST Signer — as four aligned
  * rows. Holders line up in mono, durations in tabular figures, and each row
- * carries what changes it next under it: the Last Gesture its hold against
+ * carries what changes it next under it: the Last Signer its hold against
  * the Endurance record, the Chrono-Warrior the Endurance Champion's current
  * reign against its record. Those lines have a fixed shape, so the ledger
  * keeps its height while the figures tick. A row whose holder just changed
@@ -541,7 +540,7 @@ export function StandingsLedger({
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const roleHeading = headingLevel === 2 ? 'h3' : 'h4';
 
-  // What changes the Last Gesture row next: its hold measured against the
+  // What changes the Last Signer row next: its hold measured against the
   // Endurance record. Unknown until the clock is.
   const latestProgress: {
     percent: number;
@@ -657,12 +656,9 @@ export function StandingsLedger({
               testId="latest-participant-intel"
               icon={GestureIcon}
               role={
-                <ExplainedTerm
-                  definition={t('standings.latestTooltip')}
-                  className={QUIET_TERM_CLASS}
-                >
+                <Term id="lastSigner" className={QUIET_TERM_CLASS}>
                   {tTables('specialAllocation.lastGesture')}
-                </ExplainedTerm>
+                </Term>
               }
               holder={latest.address}
               emptyText={t('ledger.empty.latest')}

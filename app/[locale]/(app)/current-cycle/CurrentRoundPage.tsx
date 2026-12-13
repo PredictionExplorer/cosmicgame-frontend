@@ -98,8 +98,8 @@ function CurrentCycleSkeleton() {
  * on screen (the live status says it is delayed, and the clock stops calling
  * itself live); the page is replaced by an error only when nothing has ever
  * loaded, and "Try again" refetches instead of reloading the page. A polite
- * status speaks the changes a reader acts on (a new Last Gesture by someone
- * else, the clock's phase changes), never every poll.
+ * status speaks the changes a reader acts on (a change of Last Signer
+ * or a new clock phase), never every poll.
  */
 const CurrentRoundPage = ({
   seoSummary,
@@ -178,14 +178,14 @@ const CurrentRoundPage = ({
         fresh: freshness.state === 'live' || freshness.state === 'connecting',
         account,
         // Unknown until the contract's timeout is read: until then only the
-        // latest participant is offered the finalize action.
+        // Last Signer is offered the finalize action.
         openFinalizationMs:
           allocationTime > 0 && timeoutFinalize > 0
             ? allocationTime + timeoutFinalize * 1000
             : null,
       })
     : null;
-  // The same voice as the home clock: a new Last Gesture by someone else and
+  // The same voice as the home clock: a new Last Signer and
   // the phase changes (final hour, final minute, zero), nothing on load.
   const announcement = useHomeAnnouncer({
     phase: phase?.state.phase ?? 'loading',

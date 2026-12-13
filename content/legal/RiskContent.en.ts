@@ -29,7 +29,7 @@ export const riskCopyEn: RiskCopy = {
       id: 'timing',
       heading: 'Timing and retrieval',
       risks: [
-        `The participant who made the final gesture has ${facts.finalGestureExclusivityHours} hours after the Cycle Finalization Time to finalize the cycle alone. After that, anyone may finalize it and, under the contract rules, becomes the Recipient of the Signature Allocation.`,
+        `The Last Signer has ${facts.finalGestureExclusivityHours} hours after the Cycle Finalization Time to finalize the cycle alone. After that, anyone may finalize it and, under the contract rules, becomes the Recipient of the Signature Allocation.`,
         `Other ETH allocations and attached assets wait ${facts.secondaryRetrievalTimeoutWeeks} weeks by default for their Recipients. After that, anyone may retrieve what is left for themselves.`,
       ],
       source:

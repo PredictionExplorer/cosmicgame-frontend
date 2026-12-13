@@ -37,9 +37,19 @@ export const ZH_HK_TERMINOLOGY_RULES: readonly TerminologyRule[] = [
     variants: ['最終確定', '週期最終確定', '最終落筆'],
   },
   {
-    concept: 'Final Gesture',
+    concept: 'Final gesture (event in historical editions)',
     canonical: '收官之筆',
     variants: ['最後手勢', '最終手勢'],
+  },
+  {
+    concept: 'Last Signer',
+    canonical: '最後署名者',
+    variants: ['最新落筆者', '最後落筆者', '最近一筆落筆者', '最後簽名者'],
+  },
+  {
+    concept: 'Last CST Signer',
+    canonical: '最後 CST 署名者',
+    variants: ['最後 CST 落筆者', '最後 CST 簽名者', '最新 CST 落筆者'],
   },
   {
     concept: 'Allocation Recipient',

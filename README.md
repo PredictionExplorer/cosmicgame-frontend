@@ -148,6 +148,12 @@ The app supports three networks configured in `config/networks.ts`:
 
 Contract addresses come from the backend dashboard API at runtime (`contexts/ContractAddressesContext.tsx`). Switch networks via the `NEXT_PUBLIC_NETWORK` env var.
 
+## Participant terminology
+
+A **Gesture** is the action a participant takes on-chain. The **Last Signer** made the most recent Gesture in a cycle. The **Last CST Signer** made the most recent one with CST. An ETH Gesture leaves the latter role unchanged. These roles require a successful Gesture, so connecting a wallet or signing a message alone does not qualify.
+
+Only the Last Signer can finalize during the exclusive window. After that, anyone can finalize. The **Signature Allocation recipient** is whoever successfully finalizes. Use the [copy guide](docs/design-system.md#copy) for display labels and keep the contract and indexer field names intact.
+
 ## Development
 
 ### Linting

@@ -53,12 +53,12 @@ export const termsCopyJa = {
         {
           id: 'protocol',
           subtitle: 'プロトコルの仕組み',
-          text: 'Cosmic Signatureは分散型のプロシージャル・オンチェーンアート・プロトコルで、参加者はパフォーマンス・サイクルの間にETHまたはCSTトークンで一筆を入れます。一筆はサイクル確定時刻を延ばし、プロトコルの対象を記録し、スマートコントラクトの式に従って動的な参加CSTを刻印することがあります。サイクル確定時刻を過ぎると、最後の一筆を入れた参加者がシグネチャー配分を受け取れます。追加の配分は、公開されている配分トラックの構成に従って配られます。',
+          text: 'Cosmic Signatureは分散型のプロシージャル・オンチェーンアート・プロトコルで、参加者はパフォーマンス・サイクルの間にETHまたはCSTトークンで一筆を入れます。直近の一筆を入れた参加者を「最後の署名者」と呼びます。一筆はサイクル確定時刻を延ばし、プロトコルの対象を記録し、スマートコントラクトの式に従って動的な参加CSTを刻印することがあります。サイクル確定時刻を過ぎると、最後の署名者が優先してサイクルを確定できます。確定した人がシグネチャー配分を受け取ります。追加の配分は、公開されている配分トラックの構成に従って配られます。',
         },
         {
           id: 'dynamic-cst',
           subtitle: '動的なCSTの刻印',
-          text: 'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+          text: 'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
         },
         {
           id: 'cst-window',
@@ -94,7 +94,7 @@ export const termsCopyJa = {
         {
           id: 'signature',
           subtitle: 'シグネチャー配分',
-          text: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
+          text: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。`,
         },
         {
           id: 'chrono',
@@ -104,12 +104,12 @@ export const termsCopyJa = {
         {
           id: 'endurance',
           subtitle: '持久チャンピオン',
-          text: `最新の一筆を入れた参加者として最も長く先頭を保持した参加者は、${cst} CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。`,
+          text: `一筆で最後の署名者の座を最も長く保った参加者は、${cst} CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。`,
         },
         {
           id: 'final-cst',
-          subtitle: '最後のCST一筆',
-          text: `サイクルで最後のCST一筆を入れた参加者は、${cst} CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。`,
+          subtitle: '最後のCST署名者',
+          text: `サイクル中にCSTで最後に一筆を入れた参加者が、${cst} CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。`,
         },
         {
           id: 'eth-selection',
@@ -149,7 +149,7 @@ export const termsCopyJa = {
         {
           id: 'retrieval',
           subtitle: '配分の受け取り',
-          text: `一部の配分は、プラットフォームを通じて手動で受け取る必要があります。シグネチャー配分の対象となる参加者には、サイクル確定時刻の後、サイクルを優先的に確定できる${protocolFacts.finalGestureExclusivityHours}時間があります。その期間が過ぎると誰でもサイクルを確定でき、スマートコントラクトのルールのもとでは確定実行者がサイクル受領者となり、シグネチャー配分を受け取ります。二次的なETHや、添付されたトークン・NFTの配分には別の受け取りタイムアウトがあり、既定は${protocolFacts.secondaryRetrievalTimeoutWeeks}週間です。それが切れると、スマートコントラクトは未受け取りの配分を誰でも自分のものとして受け取ることを許します。これらのタイムアウトが切れる前に配分を受け取る責任は利用者にあります。`,
+          text: `一部の配分は、プラットフォームを通じて手動で受け取る必要があります。最後の署名者には、サイクル確定時刻の後、サイクルを優先的に確定できる${protocolFacts.finalGestureExclusivityHours}時間があります。その期間が過ぎると誰でもサイクルを確定でき、スマートコントラクトのルールのもとでは確定実行者がサイクル受領者となり、シグネチャー配分を受け取ります。二次的なETHや、添付されたトークン・NFTの配分には別の受け取りタイムアウトがあり、既定は${protocolFacts.secondaryRetrievalTimeoutWeeks}週間です。それが切れると、スマートコントラクトは未受け取りの配分を誰でも自分のものとして受け取ることを許します。これらのタイムアウトが切れる前に配分を受け取る責任は利用者にあります。`,
         },
         {
           id: 'no-guarantee',

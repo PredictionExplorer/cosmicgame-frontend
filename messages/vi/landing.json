@@ -28,7 +28,7 @@
       "ready": {
         "title": "{cycle} đã sẵn sàng hoàn tất",
         "state": "Sẵn sàng hoàn tất",
-        "body": "Một nét bút mới vẫn có thể kéo dài chu kỳ. Người tham gia có nét bút cuối cùng có thể hoàn tất chu kỳ ngay bây giờ."
+        "body": "Người ký gần nhất có thể hoàn tất chu kỳ ngay bây giờ. Nét bút mới vẫn có thể kéo dài thời gian."
       },
       "confirming": {
         "title": "{cycle} đã đếm ngược về 0",
@@ -84,7 +84,7 @@
     "unavailable": "Tác phẩm không khả dụng"
   },
   "whitePaperHistorical": {
-    "body": "Ấn bản lịch sử {version} mô tả cơ chế trước đây. Ấn bản tiếng Anh hiện tại {currentVersion} phản ánh V3 đã triển khai.",
+    "body": "Ấn bản lịch sử {version} mô tả cơ chế trước đây. Vai trò “người đặt nét bút cuối cùng” nay gọi là “Người ký gần nhất”, còn “Nét bút CST cuối cùng” nay là “Người ký bằng CST gần nhất”. Ấn bản tiếng Anh hiện tại {currentVersion} mô tả cơ chế V3 đang áp dụng.",
     "link": "Đọc ấn bản tiếng Anh hiện tại"
   }
 }

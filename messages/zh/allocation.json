@@ -15,7 +15,7 @@
     },
     "ledgerTitle": "已收官周期",
     "loadError": "已收官的周期暂时无法加载，请稍后重试。",
-    "intro": "周期收官后，写下收官之笔的参与者会取回签名分配——{percentage}% 的周期储备、1,000 CST 与 {cscNftCount, number} 枚专属 Cosmic Signature NFT。其他分配则通过时之勇士、星选、锚定派发、公共物品与滚动储备等轨道流转。"
+    "intro": "每个演绎周期都由最后署名者优先收官。签名分配归实际收官者——{percentage}% 的周期储备、1,000 CST 与 {cscNftCount, number} 枚专属 Cosmic Signature NFT。其他分配则通过时之勇士、星选、锚定派发、公共物品与滚动储备等轨道流转。"
   },
   "details": {
     "navigation": {
@@ -46,16 +46,16 @@
       "share": "分享",
       "shareAria": "分享周期摘要",
       "nfts": "NFT（多枚）",
-      "nftTooltip": "在画廊中查看该获配者的 Cosmic Signature NFT。V3 周期会向签名配额获配者授予多枚连续编号的 NFT。"
+      "nftTooltip": "在画廊中查看该获配者的 Cosmic Signature NFT。V3 周期会向签名分配获配者授予多枚连续编号的 NFT。"
     },
     "recipientSection": {
       "title": "周期获配者",
       "description": "以下角色获配相应的 Cosmic Signature NFT；签名分配的 NFT 数量由该周期的合约配置决定。",
-      "rolesInfo": "签名分配：写下收官之笔的参与者。时之勇士：连续保持坚守冠军身份时间最长的参与者。坚守冠军：连续保持“最近一笔落笔者”身份时间最长的参与者。CST 收官之笔：以 CST 完成本周期最后一次落笔的参与者。",
+      "rolesInfo": "签名分配归实际收官者。时之勇士是连续担任坚守冠军最久的人。坚守冠军是单次担任最后署名者最久的人。最后 CST 署名者是本周期最近一次使用 CST 落笔的人。",
       "cards": {
         "signature": {
           "title": "签名分配",
-          "tooltip": "收官倒计时归零后，写下收官之笔的参与者可取回 ETH、1,000 CST 与 {cscNftCount, number} 枚 Cosmic Signature NFT。"
+          "tooltip": "签名分配归实际收官者，包括 ETH、1,000 CST 与 {cscNftCount, number} 枚 Cosmic Signature NFT。倒计时归零后，最后署名者可优先收官。"
         },
         "chrono": {
           "title": "时之勇士"
@@ -64,7 +64,7 @@
           "title": "坚守冠军"
         },
         "finalCst": {
-          "title": "CST 收官之笔"
+          "title": "最后 CST 署名者"
         }
       }
     },
@@ -77,7 +77,7 @@
       "cards": {
         "signatureEth": {
           "label": "签名分配（ETH）",
-          "tooltip": "本周期写下收官之笔的参与者取回的签名分配 ETH。"
+          "tooltip": "本周期实际收官者取回的签名分配 ETH。"
         },
         "recipients": {
           "label": "获配者",
@@ -128,9 +128,9 @@
       },
       "contributions": {
         "nfts": "已附加 NFT",
-        "nftsTooltip": "本周期随落笔附加的 NFT 会转给写下收官之笔的参与者。",
+        "nftsTooltip": "实际收官者有权优先取回本周期随落笔附加的 NFT。",
         "erc20": "已附加 ERC-20 代币",
-        "erc20Tooltip": "参与者随落笔附加的 ERC-20 代币会转给签名分配获配者。"
+        "erc20Tooltip": "实际收官者有权优先取回本周期随落笔附加的 ERC-20 代币。"
       }
     }
   },
@@ -179,9 +179,9 @@
     "result": {
       "title": "第 {cycle} 个周期的签名分配",
       "successTitle": "恭喜！你获得了第 {cycle} 个周期的签名分配",
-      "lede": "周期收官时，写下收官之笔的参与者获得的签名分配。",
+      "lede": "周期收官时，实际收官者获得的签名分配。",
       "allocation": "分配",
-      "successLede": "你写下了第 {cycle} 个周期的收官之笔。ETH、CST 和这枚 Cosmic Signature 已在你的钱包中。",
+      "successLede": "你已完成第 {cycle} 个周期的收官。签名分配中的 ETH、CST 和 Cosmic Signature NFT 已转入你的钱包。",
       "componentsTitle": "分配包含的内容",
       "nft": "Cosmic Signature NFT",
       "attached": "已附加 NFT",

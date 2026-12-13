@@ -47,7 +47,7 @@ export interface LatestParticipantEvidence {
  *
  * A matching gesture is the only record safe to display as that participant's
  * transaction. When it is temporarily absent, callers render a stable syncing
- * panel rather than either hiding Last Gesture or showing the previous
+ * panel rather than either hiding the Last Signer or showing the previous
  * participant's transaction under the new address.
  */
 export function resolveLatestGesture({

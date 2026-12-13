@@ -123,7 +123,7 @@
       "signatureAllocation": "シグネチャー配分",
       "enduranceChampion": "持久チャンピオン",
       "chronoWarrior": "時の戦士",
-      "finalCstGesture": "最後のCST一筆",
+      "finalCstGesture": "最後のCST署名者",
       "entry": "{title} · {count, plural, other {サイクル{cycles}}}"
     },
     "selection": {

@@ -1112,9 +1112,9 @@ describe('useGestureForm', () => {
     expect(result.current.isGesturing).toBe(false);
   });
 
-  it('submits a zero CST floor when the wallet is not the latest gesturer', async () => {
+  it('submits a zero CST floor when the wallet is not the Last Signer', async () => {
     // Under V3 the Participation CST goes to the outbid previous participant,
-    // so for everyone but the latest gesturer a nonzero floor only produces
+    // so for everyone but the Last Signer a nonzero floor only produces
     // spurious BidCstRewardAmountMinLimitNotReached reverts. The 'auto'
     // choice therefore sends 0 here, whatever tolerance is dialed in.
     const { result } = renderHook(() => useGestureForm({ lastGesturerAddress: '0xSomeoneElse' }));
@@ -1139,8 +1139,8 @@ describe('useGestureForm', () => {
     );
   });
 
-  it('preselects the guard for the latest gesturer and sends the preview minus the tolerance', async () => {
-    // The connected wallet IS the cycle's latest gesturer, so the imprint
+  it('preselects the guard for the Last Signer and sends the preview minus the tolerance', async () => {
+    // The connected wallet IS the cycle's Last Signer, so the imprint
     // returns to it and the 'auto' choice guards the shown amount (100 CST)
     // minus the default 1% tolerance.
     const { result } = renderHook(() => useGestureForm({ lastGesturerAddress: '0xUser' }));
@@ -1159,7 +1159,7 @@ describe('useGestureForm', () => {
     );
   });
 
-  it('submits a zero CST floor when the latest gesturer explicitly accepts any amount', async () => {
+  it('submits a zero CST floor when the Last Signer explicitly accepts any amount', async () => {
     const { result } = renderHook(() => useGestureForm({ lastGesturerAddress: '0xUser' }));
     await flushAsyncWork();
 
@@ -1575,7 +1575,7 @@ describe('useGestureForm', () => {
   );
 
   it('gestures with a zero floor even when the Participation CST preview is missing', async () => {
-    // With the guard off (the wallet is not the latest gesturer), a failed
+    // With the guard off (the wallet is not the Last Signer), a failed
     // reward read never blocks a gesture and no fresh read is required.
     mockGetGestureCstRewardAmount.mockRejectedValue(new Error('execution reverted'));
     mockGetGestureCstRewardAmountAdvanced.mockRejectedValue(new Error('execution reverted'));

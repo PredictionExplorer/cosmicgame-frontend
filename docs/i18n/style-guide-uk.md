@@ -101,7 +101,7 @@ ICU message so that **every placeholder sits in the nominative** and needs no ag
   glue to the number (1д 2год 30хв, `formats.durationCompact`).
 - **Capitalization:** sentence case everywhere. Only the first word of a heading or
   label is capitalized: Поточний цикл, Мої розподіли. Proper names keep their capitals:
-  Космічна Рада, Сигнатура (the artwork), Воїн часу, Чемпіон витривалості. Coined common
+  Космічна Рада, Сигнатура (the artwork), Воїн часу, Чемпіон витривалості, Останній підписант, Останній CST-підписант. Coined common
   nouns stay lowercase mid-sentence (жест, розподіл, зоряний відбір, закріплення).
 - **Cyrillic–Latin mixing:** never mix scripts inside one word (no Latin «a» in a
   Ukrainian word); `scripts/terminology/uk.ts` variants are Cyrillic-only.

@@ -20,6 +20,16 @@ export const KO_TERMINOLOGY_RULES: readonly TerminologyRule[] = [
     variants: ['제스쳐', '손짓', '몸짓'],
   },
   {
+    concept: 'Last Signer',
+    canonical: '마지막 서명자',
+    variants: ['최종 서명자', '최근 서명자', '최근 제스처 보유', '최근 제스처를 보유'],
+  },
+  {
+    concept: 'Last CST Signer',
+    canonical: '마지막 CST 서명자',
+    variants: ['최종 CST 서명자', '최근 CST 서명자', '최종 CST 제스처 배분'],
+  },
+  {
     concept: 'Gesture Cost',
     canonical: '제스처 비용',
     variants: ['제스처 가격', '제스처 요금', '제스처 수수료'],

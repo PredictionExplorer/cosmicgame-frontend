@@ -94,14 +94,14 @@ export const mediumQuestionsTextJa = {
     prompt:
       '開始時のパラメーターで、二つの一筆が参加CSTを刻印します。一つは前の一筆の1秒後に届き、もう一つはまる一日の沈黙を終わらせます。それぞれ、おおよそどれだけ刻印しますか？',
     options: {
-      a: `直前の参加者に約${oneSecondExample.cst} CSTと約${oneDayExample.cst} CSTです。時間に比例します。`,
+      a: `その時点の最後の署名者に約${oneSecondExample.cst} CSTと約${oneDayExample.cst} CSTです。時間に比例します。`,
       b: `タイミングにかかわらず、それぞれ一律${cst(100)} CST。`,
       c: '同じ量。タイミングは決して関係ない。',
       d: 'どちらもゼロ。CSTを刻印するのは確定だけ。',
     },
-    explanation: `参加CSTの最小単位での数量は${protocolFacts.dynamicCstRewardFormula}です。経過時間は秒、サイクルの加算時間はマイクロ秒で扱います。CST数量で表示するには結果を10^18で割ります。次の一筆が直前の参加者へ全額を刻印します。最初の一筆では発生せず、確定時にも最後の区間は追加精算されません。`,
+    explanation: `参加CSTの最小単位での数量は${protocolFacts.dynamicCstRewardFormula}です。経過時間は秒、サイクルの加算時間はマイクロ秒で扱います。CST数量で表示するには結果を10^18で割ります。次の一筆が入ると、それまでの最後の署名者に全額が刻印されます。サイクル最初の一筆と確定時には参加CSTは刻印されません。`,
     funFact:
-      'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+      'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
     referenceLabel: 'ホワイトペーパー §7.1——刻印のルール',
   },
   'cst-max-cost-protection': {
@@ -119,25 +119,25 @@ export const mediumQuestionsTextJa = {
   },
   'endurance-definition': {
     prompt:
-      'Ariは静かな午後に一筆を入れ、十時間続けて誰にも追い落とされませんでした。サイクルで最も長い静かな間隔です。彼が受け取る位置にいる称号はどれですか？',
+      'Ariが一筆を入れてから十時間、次の一筆は入りませんでした。最後の署名者としてこのサイクルの最長記録です。Ariはどの称号の候補ですか？',
     options: {
-      a: '持久チャンピオン。最新の一筆を入れた参加者として最も長く連続して先頭を保持した。',
+      a: '持久チャンピオン。一筆で最後の署名者の座を最も長く保った。',
       b: '時の戦士。称号を最も長い時間保った。',
       c: 'どちらでもない。称号は入れた一筆の数で決まる。',
-      d: '自動的に最後の一筆の役割。',
+      d: '自動的に最後の署名者になる。',
     },
     explanation:
-      '持久チャンピオンは、最新の一筆を入れた参加者として最も長く連続して先頭を保持した参加者です。一つの一筆が持ちこたえた、最も長い静かな間隔です。時の戦士のトラックは一段上にあり、別のものを測ります：持久チャンピオンの称号そのものがどれだけ長く保たれたかです。',
+      '持久チャンピオンは、一筆で最後の署名者の座を最も長く保った参加者です。次の一筆が入るか、サイクルが確定した時点で計測を終えます。時の戦士は、持久チャンピオンの称号を最も長く保った参加者です。',
     referenceLabel: 'ホワイトペーパー §5.2——持久チャンピオンと時の戦士',
   },
   'chrono-definition': {
     prompt:
-      'Ariは十時間の先頭保持記録を作り、Beaが更新するまで二日間、持久チャンピオンの称号を保持しました。時の戦士のトラックは何を測りますか？',
+      'Ariは最後の署名者の座を十時間保って持久記録を更新し、Beaが更新するまで二日間、持久チャンピオンの称号を保持しました。時の戦士のトラックは何を測りますか？',
     options: {
       a: '持久チャンピオンの称号を最も長く途切れずに保った人。Ariが記録を保った二日間は彼のものとして数えられる。',
       b: '他の参加者の一筆の後、最も速く反応した人。',
       c: '全体で最も多くのサイクルに参加した人。',
-      d: 'サイクルの最後の一筆を入れた人。',
+      d: 'サイクルの最後の署名者。',
     },
     explanation:
       '持久は自分が作った間隔を測り、時の戦士のトラックは自分の記録がどれだけ長く持ちこたえたかを測ります。Ariの持久の間隔は十時間でしたが、持久チャンピオンとしての彼の在位は二日間続きました。時の戦士のトラックが採点するのは、その在位です。どちらも確定時にだけ決着します。',
@@ -162,7 +162,7 @@ export const mediumQuestionsTextJa = {
       c: `${cst(protocolFacts.outreachReserveCst)} CST。1回選ばれる。`,
       d: `NFT 1点のみ。${protocolFacts.typicalNftsPerCycle}回選ばれる。`,
     },
-    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
     referenceLabel: 'ホワイトペーパー §5.1——確定時の分配',
   },
   'draws-with-replacement': {
@@ -189,7 +189,7 @@ export const mediumQuestionsTextJa = {
     referenceLabel: 'ホワイトペーパー §8——係留',
   },
   'exclusivity-window': {
-    prompt: '最後の一筆の参加者は、確定する独占的な権利をどれだけの間保ちますか？',
+    prompt: '最後の署名者だけがサイクルを確定できる期間はどれくらいですか？',
     options: {
       a: `${protocolFacts.finalGestureExclusivityHours}時間`,
       b: `${protocolFacts.initialCycleFinalizationHoursAtLaunch}時間`,
@@ -197,7 +197,7 @@ export const mediumQuestionsTextJa = {
       d: `${protocolFacts.initialCstCalibrationWindowHours}時間`,
     },
     explanation: `独占的な期間は${protocolFacts.finalGestureExclusivityHours}時間です。その後は誰でも確定でき、受領者の役割を引き継げます。${protocolFacts.initialCycleFinalizationHoursAtLaunch}時間という数字は、サイクルの最初の一筆の後の初期カウントダウンで、まったく別の時計です。`,
-    funFact: `V1が最後の一筆の参加者に与えた優先期間は${protocolFacts.initialCycleFinalizationHoursAtLaunch}時間だけでした。実際のサイクルで人が本当に期限を寝過ごすことが分かり、V2はそれを倍にしました。`,
+    funFact: `V1が最後の署名者に与えた優先期間は${protocolFacts.initialCycleFinalizationHoursAtLaunch}時間だけでした。実際のサイクルで人が本当に期限を寝過ごすことが分かり、V2はそれを倍にしました。`,
     referenceLabel: 'ホワイトペーパー §3.3——確定',
   },
   'escrow-timeout': {
@@ -285,12 +285,12 @@ export const mediumQuestionsTextJa = {
   'typical-cst-fixed': {
     prompt: '標準的なサイクルはどれだけの固定CSTを刻印し、その内訳はどうなっていますか？',
     options: {
-      a: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+      a: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
       b: `${cst(protocolFacts.specialAllocationCst)} CST、すべてサイクルの受領者へ。`,
       c: `${cst(protocolFacts.outreachReserveCst)} CST、すべてコミュニティの広報へ。`,
       d: 'サイクルごとに予測できない形で変わる。',
     },
-    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
     referenceLabel: 'ホワイトペーパー §7.1——刻印のルール',
   },
   'attached-assets-destination': {

@@ -73,8 +73,8 @@
     "allocation": {
       "stellarSelection": "Tinh tuyển",
       "anchoredSelection": "Tinh tuyển neo giữ",
-      "finalGesture": "Nét bút cuối cùng",
-      "lastCstGesture": "Nét bút CST cuối cùng",
+      "finalGesture": "Phân bổ Signature",
+      "lastCstGesture": "Người ký bằng CST gần nhất",
       "enduranceChampion": "Quán quân Bền bỉ",
       "chronoWarrior": "Chiến binh Thời gian"
     },

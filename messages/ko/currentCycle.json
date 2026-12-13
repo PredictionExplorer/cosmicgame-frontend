@@ -63,7 +63,7 @@
     "cards": {
       "signature": {
         "name": "시그니처 배분",
-        "tooltip": "마감 수령자는 연속 ID의 Cosmic Signature NFT 3개와 총 1,000 CST를 받습니다. 마감 권한에는 우선 마감 구간과 공개 마감 구간이 적용됩니다."
+        "tooltip": "사이클을 마감한 사람이 ETH와 연속된 ID의 Cosmic Signature NFT 3개, 총 1,000 CST를 받습니다. 우선 마감 구간에는 마지막 서명자만 마감할 수 있습니다."
       },
       "chronoWarrior": {
         "name": "시간의 전사 배분",
@@ -93,11 +93,11 @@
       },
       "endurance": {
         "name": "수호 챔피언",
-        "tooltip": "최근 제스처 자리를 가장 오래 연속으로 지킨 참여자입니다. 공로 CST 1,000개가 각인되고 Cosmic Signature NFT가 전달됩니다."
+        "tooltip": "제스처 한 번으로 마지막 서명자 자리를 가장 오래 지킨 참여자입니다. 공로 CST 1,000개가 각인되고 Cosmic Signature NFT가 전달됩니다."
       },
       "finalCst": {
-        "name": "최종 CST 제스처",
-        "tooltip": "사이클의 최종 CST 제스처를 남긴 참여자에게 공로 CST 1,000개가 각인되고 Cosmic Signature NFT가 전달됩니다."
+        "name": "마지막 CST 서명자",
+        "tooltip": "마지막 CST 서명자는 사이클에서 CST로 가장 최근에 제스처를 남긴 참여자입니다. 마감 시 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다."
       }
     }
   },
@@ -119,7 +119,7 @@
     },
     "enduranceChampions": {
       "title": "수호 챔피언",
-      "tooltip": "최근 제스처 자리를 얼마나 오래 지켰는지에 따라 참여자를 정렬한 목록입니다. 가장 오랫동안 연속으로 자리를 지킨 참여자는 공로 CST 1,000개 각인과 Cosmic Signature NFT를 받습니다."
+      "tooltip": "한 번의 제스처로 마지막 서명자 자리를 지킨 시간이 긴 순서대로 참여자를 표시합니다. 가장 오래 자리를 지킨 참여자는 공로 CST 1,000개와 Cosmic Signature NFT를 받습니다."
     },
     "gestureHistory": {
       "title": "제스처 내역",
@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "작동 원리",
     "participation": "제스처를 남기면 <em>동적 참여 CST</em>를 각인할 수 있습니다. 각인량은 이전 제스처 이후 흐른 시간을 바탕으로 제곱근 공식에 따라 정해집니다.",
-    "participationV3": "다음 제스처가 이전 참여자에게 경과 시간에 선형으로 비례하는 <em>동적 참여 CST</em>를 각인합니다. 첫 제스처와 마감에서는 추가 지급하지 않습니다.",
+    "participationV3": "새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 경과 시간에 비례해 <em>동적 참여 CST</em>가 각인됩니다. 첫 제스처와 마감 시에는 각인되지 않습니다.",
     "calibration": "ETH 제스처는 CST 보정 구간을 약 {decreasePercent}% 단축하고, CST 제스처는 약 {increasePercent}% 연장합니다.",
     "stellarSelection": "제스처 한 건마다 별빛 선정 자격이 하나씩 기록됩니다. 선정된 {ethEntries}건의 자격에는 사이클 준비금의 {rafflePercent}%가 배분됩니다. 추가로 선정된 수령자 {nftEntries}명과 Random Walk NFT 앵커링 보유자 {anchorHolders}명은 Cosmic Signature NFT를 받습니다.",
     "stellarSelectionV3": "두 참여자 경로 모두 비용 감소와 할증을 제외한 ETH 기본 비용을 가중치로 사용하며 CST 제스처도 당시 ETH 기본 비용을 사용합니다. ETH {rafflePercent}%를 {ethEntries}건이 나누며, 참여자 NFT {nftEntries}건과 활성 Random Walk NFT 최대 {anchorHolders}건의 선정에 NFT와 CST를 배분합니다. 중복 선정이 가능합니다.",

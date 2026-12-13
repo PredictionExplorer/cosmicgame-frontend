@@ -12,7 +12,7 @@ export interface CycleTimelineProps {
  * Calibration Window through the gestures and the two finalization windows
  * to the next cycle. A row of five on wide screens, a vertical track on
  * phones; the countdown's end is the accent mark between the gestures and
- * the Final Gesture window.
+ * the Last Signer window.
  */
 export function CycleTimeline({ steps, className }: CycleTimelineProps) {
   return (

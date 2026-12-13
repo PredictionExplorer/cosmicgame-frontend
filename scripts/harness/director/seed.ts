@@ -122,8 +122,8 @@ export async function seedHistory(world: World, cycles: number): Promise<void> {
       await performEthContribution(world, pickOne(world.rng, [...world.personas]), '0.05');
     }
 
-    // Let the countdown expire, then finalize — usually by the final
-    // gesturer; sometimes after the exclusivity window, by someone else.
+    // Let the countdown expire, then finalize — usually by the Last Signer
+    // and sometimes after the exclusivity window, by someone else.
     const snapshot = await readCycleSnapshot(world);
     await advanceChainTimeTo(world, snapshot.finalizationTime + 30n);
     if (world.rng() < 0.2) {

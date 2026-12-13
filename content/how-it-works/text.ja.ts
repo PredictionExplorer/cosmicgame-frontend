@@ -23,7 +23,7 @@ export const howItWorksTextJa = {
   hero: {
     heading: 'Cosmic Signatureの仕組み',
     paragraph:
-      'パフォーマンス・サイクルの間に参加者が一筆を入れ、その一筆一筆がサイクルのシグネチャーを形づくります。確定時刻を過ぎるとサイクルを確定でき、準備金はシグネチャー配分、係留配分、Protocol Guildなど、定められたトラックへ配分されます。',
+      'パフォーマンス・サイクルの間に参加者が一筆を入れ、その一筆一筆がサイクルのシグネチャーを形づくります。直近の一筆を入れた人が「最後の署名者」です。確定時刻になると、この参加者が優先してサイクルを確定でき、準備金はシグネチャー配分、係留配分、Protocol Guildなど、定められたトラックへ配分されます。',
     primaryCtaLabel: '一筆を入れる',
     secondaryCtaLabel: '現在のサイクルを見る',
   },
@@ -34,7 +34,7 @@ export const howItWorksTextJa = {
       {
         title: '動的な参加CST',
         description:
-          'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+          'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
       },
       {
         title: '星選の対象',
@@ -48,7 +48,7 @@ export const howItWorksTextJa = {
       },
       {
         title: 'シグネチャー配分',
-        description: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
+        description: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。`,
       },
     ],
   },
@@ -78,7 +78,7 @@ export const howItWorksTextJa = {
     legend: {
       gestures: '一筆',
       finalization: '確定',
-      exclusiveWindow: `最後の一筆の参加者だけが確定できる${protocolFacts.finalGestureExclusivityHours}時間`,
+      exclusiveWindow: `最後の署名者だけが確定できる${protocolFacts.finalGestureExclusivityHours}時間`,
       allocations: '配分トラック',
     },
     phases: [
@@ -94,11 +94,11 @@ export const howItWorksTextJa = {
       },
       {
         label: 'サイクル確定時刻を迎える',
-        description: `カウントダウンがゼロになると、最後の一筆を入れた参加者は${protocolFacts.finalGestureExclusivityHours}時間のうちにサイクルを確定できます。その後は誰でも確定でき、確定した人がシグネチャー配分を受け取ります。確定が実行されるまでは新しい一筆を入れられ、その一筆が時刻を延ばして最後の一筆になります。`,
+        description: `カウントダウンがゼロになると、${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定でき、確定した人がシグネチャー配分を受け取ります。確定が実行されるまでは新しい一筆を入れられ、確定時刻が延び、その一筆を入れた人が最後の署名者になります。`,
       },
       {
         label: 'サイクル確定',
-        description: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
+        description: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。`,
       },
       {
         label: '星選',
@@ -113,7 +113,7 @@ export const howItWorksTextJa = {
   },
   payoff: {
     heading: 'すべてのサイクルはシグネチャーで締めくくられます',
-    body: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
+    body: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。`,
     linkLabel: 'このシグネチャーを見る',
   },
   stepByStep: {
@@ -134,7 +134,7 @@ export const howItWorksTextJa = {
         title: '一筆の費用を確認する',
         highlights: [
           '決める前に、ETHまたはCSTでの現在の一筆の費用を確認します。',
-          '参加CSTの最小値は、次の一筆が直前の参加者へ刻印する数量を制限します。送信者への支払いを保証する値ではありません。両者が同じアドレスなら送信者自身が受け取ります。0はこの制限を無効にし、サイクル最初のETH一筆はこの確認を省略します。最大費用とネットワーク手数料は別の条件です。',
+          '参加CSTの最小値は、一筆が入ったときにそれまでの最後の署名者に刻印される数量の下限です。送信者への支払いを保証する値ではありません。両者が同じアドレスなら送信者自身が受け取ります。0はこの制限を無効にし、サイクル最初のETH一筆はこの確認を省略します。最大費用とネットワーク手数料は別の条件です。',
           'ウォレットに一筆の費用と、ネットワーク手数料のための少額のETHがあることを確かめます。手数料は確認前にウォレットに表示されます。',
         ],
       },
@@ -169,7 +169,7 @@ export const howItWorksTextJa = {
   },
   callToAction: {
     heading: '最初の一筆を入れる準備はできましたか？',
-    body: 'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+    body: 'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
     primaryCtaLabel: '一筆を入れる',
     faqCtaLabel: 'よくある質問を見る',
     discordCtaLabel: 'Discord',

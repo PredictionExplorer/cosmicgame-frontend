@@ -3,7 +3,12 @@
     "gesture": {
       "term": "Gesture",
       "short": "A participant’s on-chain act in a cycle, made with ETH or CST, that extends the clock and shapes the Signature.",
-      "long": "Each gesture adds the current time increment to the Cycle Finalization Time, records one Stellar Selection entry and may imprint Participation CST. The first gesture of every cycle is made with ETH; after that, ETH and CST gestures mix freely."
+      "long": "Each gesture makes you the Last Signer and records one Stellar Selection entry. The first gesture uses ETH and starts the clock. Later gestures use ETH or CST, extend the deadline and may credit Participation CST to the previous participant."
+    },
+    "lastSigner": {
+      "term": "Last Signer",
+      "short": "The participant who made the most recent gesture in this cycle.",
+      "long": "Each gesture makes you the Last Signer. When the clock reaches zero, only the Last Signer can finalize for the first 48 hours. After that, anyone can finalize. New gestures remain possible until finalization."
     },
     "cycle": {
       "term": "Performance Cycle",
@@ -13,7 +18,7 @@
     "cycleFinalizationTime": {
       "term": "Cycle Finalization Time",
       "short": "The moment a cycle can close. The first gesture starts the clock, and every later gesture extends it.",
-      "long": "When the clock reaches zero, the participant holding the Last Gesture may finalize the cycle and retrieve the Signature Allocation. Gestures stay possible until the cycle is actually finalized, and each one moves the time forward again."
+      "long": "When the clock reaches zero, the Last Signer can finalize the cycle and receive the Signature Allocation. Every new gesture moves the deadline forward until someone finalizes."
     },
     "calibrationWindow": {
       "term": "Calibration Window",
@@ -28,22 +33,22 @@
     "signatureAllocation": {
       "term": "Signature Allocation",
       "short": "The allocation for whoever finalizes the cycle: an ETH share, one Recognition CST amount and a configured NFT allocation.",
-      "long": "The participant holding the Last Gesture may finalize the cycle and retrieve it, with priority over the tokens and NFTs attached to gestures. If they do not finalize within their exclusive window, whoever finalizes the cycle receives it."
+      "long": "Only the Last Signer can finalize during the exclusive window. Afterwards anyone can finalize. Whoever finalizes receives this allocation and has priority to retrieve attached tokens and NFTs."
     },
     "finalCstGesture": {
-      "term": "Final CST Gesture",
-      "short": "The last gesture made with CST in a cycle.",
-      "long": "When the cycle finalizes, the participant who made it receives Recognition CST and a Cosmic Signature NFT."
+      "term": "Last CST Signer",
+      "short": "The participant who made the most recent CST gesture in this cycle.",
+      "long": "Only a CST gesture changes this role. An ETH gesture can make someone else the Last Signer while the Last CST Signer stays the same. At finalization, the Last CST Signer receives Recognition CST and one Cosmic Signature NFT."
     },
     "enduranceChampion": {
       "term": "Endurance Champion",
-      "short": "The participant who remained the most recent gesture maker for the longest consecutive interval in a cycle.",
-      "long": "The interval is the longest gap before another gesture arrived. When the cycle finalizes, the Endurance Champion receives Recognition CST and a Cosmic Signature NFT."
+      "short": "The participant who held the Last Signer position longest on a single gesture.",
+      "long": "Each gesture starts a new interval, even if the same participant makes it. The interval ends at the next gesture or finalization. The Endurance Champion receives Recognition CST and one Cosmic Signature NFT."
     },
     "chronoWarrior": {
       "term": "Chrono-Warrior",
       "short": "The participant who held the Endurance Champion position for the longest consecutive interval in a cycle.",
-      "long": "The Endurance Champion is the longest-held most recent gesture; the Chrono-Warrior is the longest-held Endurance Champion. At finalization the Chrono-Warrior receives a share of the Cycle Reserve in ETH, Recognition CST and a Cosmic Signature NFT."
+      "long": "The Endurance Champion sets the record for time as Last Signer on one gesture. The Chrono-Warrior holds that record the longest and receives a share of the Cycle Reserve in ETH, Recognition CST and a Cosmic Signature NFT."
     },
     "stellarSelection": {
       "term": "Stellar Selection",

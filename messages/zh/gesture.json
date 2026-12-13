@@ -20,8 +20,8 @@
   "figures": {
     "cost": "落笔价格",
     "held": "保持时长",
-    "heldInfo": "这次落笔作为最新落笔保持的时长：直到下一次落笔，或直到周期收官。",
-    "heldLive": "仍是最新落笔"
+    "heldInfo": "从这次落笔起，参与者担任最后署名者的时长，直到下一笔落下或周期收官。",
+    "heldLive": "仍是最后署名者"
   },
   "credit": {
     "titlePrevious": "上一笔参与者收到的 CST",
@@ -34,7 +34,7 @@
     "zero": "此次落笔未发放 CST",
     "amountUnavailable": "CST 数量未知",
     "incomplete": "部分 CST 入账详情不可用。",
-    "bodyPrevious": "本次落笔执行时，CST 发放给上一笔落笔的参与者。"
+    "bodyPrevious": "这次落笔上链前的最后署名者收到了这笔 CST。"
   },
   "method": {
     "eth": "ETH",

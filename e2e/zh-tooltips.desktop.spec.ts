@@ -68,7 +68,7 @@ const ROUTES: readonly TooltipRoute[] = [
     path: '/zh',
     readyText: 'Cosmic Signature 观测台',
     minimum: 5,
-    explainedTerms: ['签名分配', '最新落笔', '坚守冠军'],
+    explainedTerms: ['签名分配', '最后署名者', '坚守冠军'],
   },
   {
     // One explanation pattern (D079): no info buttons; the coined Cycle

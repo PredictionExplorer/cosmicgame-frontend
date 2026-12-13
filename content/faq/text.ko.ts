@@ -27,8 +27,7 @@ export const faqTextKo = {
       },
       'how-does-the-bidding-game-work': {
         question: '퍼포먼스 사이클은 어떻게 진행되나요?',
-        answer:
-          '사이클의 첫 제스처는 ETH여야 하며 마감 시계를 시작합니다. 이후 제스처는 시간이 지난 뒤에도 저장된 마감 시각에 현재 시간 증가량을 더합니다. 현재 시각에서 시계를 다시 시작하지 않습니다. 마감이 성공적으로 실행될 때까지 제스처가 가능합니다.',
+        answer: `제스처를 남기면 작품에 한 획이 더해집니다. 해당 사이클에서 가장 최근에 제스처를 남긴 참여자를 ‘마지막 서명자’라고 합니다.\n\n첫 제스처는 ETH로 남겨야 하며 이때 마감 카운트다운이 시작됩니다. 이후 ETH나 CST로 제스처를 남길 때마다 저장된 마감 시각에 현재 시간 증가량이 더해집니다. 카운트다운이 0이 된 후 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감하고 시그니처 배분을 받을 수 있습니다. 실제 마감 전까지는 새 제스처로 마지막 서명자가 바뀌고 마감 시각이 늦춰질 수 있습니다.`,
       },
       'what-type-of-gestures-are-available': {
         question: '어떤 종류의 제스처가 있나요?',
@@ -53,7 +52,7 @@ export const faqTextKo = {
       'can-i-place-multiple-gestures': {
         question: '한 사이클에서 제스처를 여러 번 남길 수 있나요?',
         answer:
-          'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+          '네. 제스처마다 가중치가 적용되는 별빛 선정 자격이 한 건씩 기록됩니다. V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 경과 시간에 비례해 참여 CST가 각인됩니다. 같은 주소로 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처와 마감 시에는 참여 CST가 각인되지 않습니다.',
       },
     },
   },
@@ -63,12 +62,12 @@ export const faqTextKo = {
     items: {
       'what-is-the-main-allocation': {
         question: '시그니처 배분이란 무엇인가요?',
-        answer: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
+        answer: `사이클을 마감한 사람이 시그니처 배분을 받습니다. 마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 마감할 수 있고, 이후에는 누구나 마감할 수 있습니다. 시그니처 배분에는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%에 해당하는 ETH, 총 ${cst} CST, 연속된 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개, 제스처에 첨부된 토큰이나 NFT를 우선 회수할 권리가 포함됩니다.`,
       },
       'what-rewards-per-bid': {
         question: '제스처마다 무엇을 받나요?',
         answer:
-          'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+          'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
       },
       'how-does-the-stellarSelection-work': {
         question: '별빛 선정은 어떻게 이루어지나요?',
@@ -84,7 +83,7 @@ export const faqTextKo = {
         question: '수령자가 되면 배분을 어떻게 회수하나요?',
         answer: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다.
 
-마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.
+마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.
 
 2차 ETH 배분과 첨부 자산은 배분 지갑에서 별도로 회수합니다. 현재 기한인 ${protocolFacts.secondaryRetrievalTimeoutWeeks}주가 지나면 누구나 미회수 자산을 자기 몫으로 회수할 수 있습니다. 기한 만료만으로 자동 전송되지는 않습니다.`,
       },
@@ -98,7 +97,7 @@ export const faqTextKo = {
       },
       'how-many-nfts-minted': {
         question: '사이클마다 Cosmic Signature NFT가 몇 개 각인되나요?',
-        answer: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+        answer: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
       },
       'what-happens-to-remaining-eth': {
         question: '사이클 준비금에 남은 ETH는 어떻게 되나요?',
@@ -107,7 +106,7 @@ export const faqTextKo = {
       },
       'what-happens-to-attached-assets': {
         question: '제스처에 첨부된 토큰이나 NFT는 어떻게 되나요?',
-        answer: `제스처에 첨부된 ERC-20 토큰이나 ERC-721 NFT는 배분 지갑 컨트랙트가 에스크로로 보관하며, ETH 사이클 준비금에는 합쳐지지 않습니다. 마감 후에는 사이클 수령자(보통 최종 제스처 참여자)에게 이를 우선 회수할 권리가 있습니다. 첨부 자산이 2차 회수 기한(현재 기본값 ${protocolFacts.secondaryRetrievalTimeoutWeeks}주)을 넘겨도 회수되지 않으면, 누구든 이를 자기 몫으로 회수할 수 있습니다.`,
+        answer: `제스처에 첨부된 ERC-20 토큰이나 ERC-721 NFT는 배분 지갑 컨트랙트가 에스크로로 보관하며, ETH 사이클 준비금에는 합쳐지지 않습니다. 마감 후에는 사이클 수령자(보통 마지막 서명자)에게 이를 우선 회수할 권리가 있습니다. 첨부 자산이 2차 회수 기한(현재 기본값 ${protocolFacts.secondaryRetrievalTimeoutWeeks}주)을 넘겨도 회수되지 않으면, 누구든 이를 자기 몫으로 회수할 수 있습니다.`,
       },
       'who-receives-10-percent': {
         question: '사이클 준비금의 공공재 배분은 누가 받나요?',
@@ -133,12 +132,12 @@ export const faqTextKo = {
         question: '참여 CST는 어떻게 계산되나요?',
         answer: `참여 CST의 최소 단위 수량은 ${protocolFacts.dynamicCstRewardFormula}입니다. 경과 시간은 초, 사이클 시간 증가량은 마이크로초 단위입니다. CST 수량으로 표시할 때는 결과를 10^18로 나눕니다.
 
-다음 제스처가 이전 참여자에게 전액을 각인합니다. 첫 제스처에는 참여 CST가 없으며 마감도 마지막 구간을 추가 지급하지 않습니다.`,
+새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 전액이 각인됩니다. 사이클의 첫 제스처에는 참여 CST가 없습니다. 다음 제스처 없이 사이클이 마감되면 최종 제스처 이후의 시간에 대한 참여 CST는 아무도 받지 않습니다. 시간이 지나는 것만으로 회수할 수 있는 CST 잔액이 늘어나지는 않습니다.`,
       },
       'why-minimum-cst-reward-protection': {
         question: '최소 참여 CST 보호란 무엇인가요?',
         answer:
-          '최소 참여 CST는 다음 제스처가 이전 참여자에게 각인할 수량을 제한하며, 제출자에게 지급할 수량을 보장하지 않습니다. 두 주소가 같으면 제출자가 직접 받습니다. 0은 이 제한을 해제하며, 사이클의 첫 ETH 제스처는 이 검사를 건너뜁니다. 최대 비용과 네트워크 수수료는 별도 조건입니다.',
+          '최소 참여 CST는 다음 제스처가 기록될 때 마지막 서명자에게 각인할 수량의 하한입니다. 제스처를 남긴 사람에게 지급할 수량을 보장하지 않습니다. 두 주소가 같으면 제출자가 직접 받습니다. 0은 이 제한을 해제하며, 사이클의 첫 ETH 제스처는 이 검사를 건너뜁니다. 최대 비용과 네트워크 수수료는 별도 조건입니다.',
       },
       'how-cst-calibration-window-changes': {
         question: '제스처마다 CST 보정 구간은 어떻게 달라지나요?',
@@ -146,22 +145,22 @@ export const faqTextKo = {
           'V3는 CST 비용의 하락 속도를 저장하며 구간 길이는 속도와 상한에서 계산합니다. ETH 제스처는 rate + floor(rate / 100)으로 속도 증가를 시도하고, CST 제스처는 rate - floor(rate / 101)로 속도를 줄입니다. 최소 구간 조건을 어기면 ETH의 속도 증가는 적용하지 않습니다. CST 제스처는 할증 전 기본 비용의 두 배, 설정된 최소값, 새 속도에 180초를 곱한 값 가운데 가장 큰 값으로 상한을 다시 설정합니다. 다음 제스처를 즉시 남기는 것은 가능합니다.',
       },
       'what-is-open-finalization-window': {
-        question: '공개 마감 구간이란 무엇인가요?',
-        answer: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
+        question: '마지막 서명자는 언제 마감할 수 있나요? 공개 마감 구간이란 무엇인가요?',
+        answer: `마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 그 뒤에는 공개 마감 구간이 열려 누구나 마감할 수 있습니다. 마감한 사람이 사이클 준비금의 ${protocolFacts.mainEthPercentage}%에 해당하는 ETH, 총 ${cst} CST, Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 포함한 시그니처 배분 전부를 받습니다. 실제 마감 전까지는 새 제스처를 남길 수 있습니다. 그때마다 저장된 마감 시각이 연장되지만 연장된 시각도 이미 지났을 수 있습니다.`,
       },
       'what-is-endurance-champion': {
         question: '수호 챔피언이란 무엇인가요?',
         answer:
-          '한 사이클 안에서 최근 제스처 참여자 자리를 끊기지 않고 가장 오래 지킨 참여자입니다(다음 제스처가 오기까지의 공백이 가장 길었던 참여자). 사이클이 마감되면 수호 챔피언은 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.',
+          '한 번의 제스처로 마지막 서명자 자리를 가장 오래 지킨 참여자입니다. 다음 제스처가 기록되거나 사이클이 마감될 때까지 시간을 잽니다. 같은 지갑에서 연이어 제스처를 남겨도 그때부터 새로 측정합니다. 사이클이 마감되면 수호 챔피언은 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.',
       },
       'what-is-final-cst-gesture': {
-        question: '최종 CST 제스처란 무엇인가요?',
+        question: '마지막 CST 서명자는 누구인가요?',
         answer:
-          '최종 CST 제스처는 한 사이클에서 CST 토큰으로 남긴 제스처 가운데 가장 나중의 것입니다. 사이클이 마감되면 이를 남긴 참여자가 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.',
+          '사이클에서 CST로 가장 최근에 제스처를 남긴 참여자입니다. 이후 다른 참여자가 ETH로 제스처를 남기면 마지막 서명자는 바뀌어도 마지막 CST 서명자는 그대로입니다. 마감 시 마지막 CST 서명자는 공로 CST 1,000개와 Cosmic Signature NFT 1개를 받습니다.',
       },
       'what-is-chrono-warrior': {
         question: '시간의 전사란 무엇인가요?',
-        answer: `수호 챔피언 자리를 끊기지 않고 가장 오래 지킨 참여자입니다. 수호 챔피언이 최근 제스처 참여자 자리를 가장 오래 지킨 사람이라면, 시간의 전사는 수호 챔피언 자리를 가장 오래 지킨 사람입니다. 사이클이 마감되면 시간의 전사는 사이클 준비금 ETH의 ${protocolFacts.chronoWarriorEthPercentage}%, ${cst} CST, Cosmic Signature NFT 1개를 받습니다.`,
+        answer: `수호 챔피언 자리를 끊기지 않고 가장 오래 지킨 참여자입니다. 수호 챔피언은 한 번의 제스처로 마지막 서명자 자리를 지킨 시간으로, 시간의 전사는 수호 챔피언 자리를 지킨 시간으로 결정됩니다. 사이클이 마감되면 시간의 전사는 사이클 준비금 ETH의 ${protocolFacts.chronoWarriorEthPercentage}%, ${cst} CST, Cosmic Signature NFT 1개를 받습니다.`,
       },
       'does-time-per-bid-stay-same': {
         question: '제스처마다 더해지는 시간은 늘 같나요?',

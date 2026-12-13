@@ -285,7 +285,7 @@ const ExperimentalHomePage = ({
   );
   const latestGesture = latestResolution.gesture;
   // Until the wallet's own Gesture is indexed, its block time is the evidence
-  // for the hold, so the Last Gesture never reads "held 0s" after it lands.
+  // for the hold, so the Last Signer never reads "held 0s" after it lands.
   const latestEvidence = useMemo<LatestParticipantEvidence | undefined>(() => {
     if (
       ownGesture &&

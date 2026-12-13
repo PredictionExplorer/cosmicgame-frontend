@@ -11,15 +11,19 @@ test.describe('V3 launch documentation', () => {
     await context.setExtraHTTPHeaders(LANDING_HEADERS);
   });
 
-  test('English 1.3 identifies deployed V3 and its own allocation chart', async ({ page }) => {
+  test('English 1.3.1 identifies deployed V3 and its own allocation chart', async ({ page }) => {
     await page.goto('/white-paper', { waitUntil: 'domcontentloaded' });
 
-    await expect(page.getByText('Version 1.3', { exact: true })).toBeVisible();
+    await expect(page.getByText('Version 1.3.1', { exact: true })).toBeVisible();
     await expect(page.getByTestId('historical-paper-notice')).toHaveCount(0);
     await expect(
       page.getByRole('link', { name: 'Download PDF', exact: true }).first(),
-    ).toHaveAttribute('href', '/white-paper/cosmic-signature-white-paper-v1.3.pdf');
+    ).toHaveAttribute('href', '/white-paper/cosmic-signature-white-paper-v1.3.1.pdf');
     await expect(page.locator('main')).toContainText(V3_IMPLEMENTATION);
+    await expect(page.locator('main')).toContainText('the most recent Gesture is the Last Signer');
+    await expect(page.locator('main')).toContainText(
+      'A CST Gesture also makes its sender the Last CST Signer',
+    );
     await expect(page.locator('main')).toContainText(
       'Finalization does not settle additional Participation CST',
     );
@@ -37,12 +41,12 @@ test.describe('V3 launch documentation', () => {
           .flatMap((node) => JSON.parse(node.textContent ?? '[]'))
           .find((entry: { '@type'?: string }) => entry['@type'] === 'ScholarlyArticle'),
       );
-    expect(article).toMatchObject({ version: '1.3', datePublished: '2026-10-21' });
+    expect(article).toMatchObject({ version: '1.3.1', datePublished: '2026-12-13' });
     expect(article.encoding.contentUrl).toMatch(
-      /\/white-paper\/cosmic-signature-white-paper-v1\.3\.pdf$/,
+      /\/white-paper\/cosmic-signature-white-paper-v1\.3\.1\.pdf$/,
     );
 
-    const pdf = await page.request.get('/white-paper/cosmic-signature-white-paper-v1.3.pdf');
+    const pdf = await page.request.get('/white-paper/cosmic-signature-white-paper-v1.3.1.pdf');
     expect(pdf.ok()).toBe(true);
     expect(pdf.headers()['content-type']).toContain('application/pdf');
     expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
@@ -56,7 +60,7 @@ test.describe('V3 launch documentation', () => {
       const notice = page.getByTestId('historical-paper-notice');
       await expect(notice).toBeVisible();
       await expect(notice).toContainText('1.0');
-      await expect(notice).toContainText('1.3');
+      await expect(notice).toContainText('1.3.1');
       await expect(notice.getByRole('link')).toHaveAttribute(
         'href',
         'https://cosmicsignature.com/white-paper',

@@ -35,10 +35,12 @@ test.describe('/ tooltips', () => {
     // definition, on hover or on a press (which pins it for touch).
     const latest = page
       .getByTestId('latest-participant-intel')
-      .getByRole('button', { name: 'Last Gesture', exact: true });
+      .getByRole('button', { name: 'Last Signer', exact: true });
     await latest.scrollIntoViewIfNeeded();
     await latest.click();
-    await expect(page.getByRole('tooltip')).toContainText(/The most recent participant/);
+    await expect(page.getByRole('tooltip')).toContainText(
+      /The participant who made the most recent gesture/,
+    );
     await page.keyboard.press('Escape');
     await expect(page.getByRole('tooltip')).toHaveCount(0);
 

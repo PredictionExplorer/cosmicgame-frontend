@@ -43,7 +43,7 @@ export const landingTextZhTw = {
     steps: {
       gesture: {
         title: '落筆',
-        body: 'ETH 或 CST 皆可參與。每一筆都記錄在鏈上，並計入本週期的星選資格。',
+        body: '你用 ETH 或 CST 落筆，在鏈上留下印記，就會成為最後署名者，也增加了這個週期的星選權重。',
       },
       extend: {
         title: '延長倒數',
@@ -51,7 +51,7 @@ export const landingTextZhTw = {
       },
       finalize: {
         title: '收官與分配',
-        body: '倒數歸零後即可收官：新的簽名作品隨之銘刻，週期儲備沿下方各條軌道分配。',
+        body: '倒數歸零後，最後署名者可優先收官。收官時，新的簽名作品隨之銘刻，週期儲備依各條軌道分配。',
       },
     },
     gestureCtaLabel: '落筆',
@@ -118,7 +118,7 @@ export const landingTextZhTw = {
     items: {
       'signature-allocation': {
         title: '簽名分配',
-        body: `歸實際收官者，通常是收官之筆參與者。包含合計 1,000 CST 與 ${nftAllocationFacts.mainPrizeNftPhrase.zhHant}；專屬窗口過後，其他收官者也能成為受益方。`,
+        body: `簽名分配歸實際收官者，包含合計 1,000 CST 與 ${nftAllocationFacts.mainPrizeNftPhrase.zhHant}。倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有最後署名者可以收官。`,
       },
       'compounding-reserve': {
         percent: '約 50%',
@@ -151,10 +151,10 @@ export const landingTextZhTw = {
       },
       'endurance-champion': {
         title: '堅守冠軍分配',
-        body: '連續堅守時間最長的參與者。',
+        body: '單次擔任最後署名者時間最長的參與者。',
       },
       'final-cst-gesture': {
-        title: 'CST 收官之筆分配',
+        title: '最後 CST 署名者分配',
         body: '本週期最後一次使用 CST 落筆的參與者。',
       },
     },
@@ -243,7 +243,7 @@ export const landingTextZhTw = {
       {
         question: '參與者實際要做什麼？',
         answer:
-          'ETH 或 CST 落筆會記錄加權星選資格，並延長已儲存的收官時間。下一筆執行時，上一筆參與者可能獲得依間隔線性計算的參與 CST。也能錨定 Cosmic Signature NFT 參與錨定配發；提交宇宙議會提案須符合歷史委託權重門檻。',
+          '用 ETH 或 CST 落筆後，你就會成為最後署名者，並取得加權星選資格。下一筆執行時，上一筆參與者可能獲得依間隔線性計算的參與 CST。也能錨定 Cosmic Signature NFT 參與錨定配發；提交宇宙議會提案須符合歷史委託權重門檻。',
       },
       {
         question: '這件藝術作品在技術上是什麼？',
@@ -278,7 +278,7 @@ export const landingTextZhTw = {
       {
         question: '為什麼參與 CST 的數量會變化？',
         answer:
-          'V3 依兩筆之間的時長線性計算參與 CST，下一筆執行時全額銘刻給上一筆參與者。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。原始時間增量下約每分鐘 1 CST，實際數量以合約為準。',
+          'V3 依兩筆之間的時長線性計算參與 CST，下一筆執行時全額銘刻給該筆執行前的最後署名者。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。原始時間增量下約每分鐘 1 CST，實際數量以合約為準。',
       },
       {
         question: 'ETH 與 CST 落筆會怎樣影響 CST 校準窗口？',

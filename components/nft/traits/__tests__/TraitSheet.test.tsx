@@ -29,7 +29,7 @@ describe('TraitSheet', () => {
       '/allocation/0',
     );
     // The glossary's name for the metadata's "Last CST Gesture" (as on every other page).
-    expect(screen.getByTestId('trait-row-allocation')).toHaveTextContent('Final CST Gesture');
+    expect(screen.getByTestId('trait-row-allocation')).toHaveTextContent('Last CST Signer');
   });
 
   it('omits rows for traits the token does not carry', () => {

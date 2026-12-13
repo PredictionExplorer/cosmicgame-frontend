@@ -39,7 +39,7 @@ export const faqTextZh = {
       },
       'how-does-the-bidding-game-work': {
         question: '演绎周期如何运作？',
-        answer: `每个周期都以首笔落笔的 ETH 校准窗口开启。首笔落笔会启动周期收官倒计时，当前默认约为 24 小时。此后每笔 ETH 或 CST 落笔都会把当前时间增量加到链上收官时间；该增量初始为 1 小时，并在每个周期收官后增长 ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}%。倒计时结束后，收官之笔的参与者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属收官窗口，可完成周期收官并取回签名分配；在周期实际收官前，仍可继续落笔。`,
+        answer: `每次落笔都会在本周期的签名上留下你的印记。最近一次落笔的参与者就是最后署名者。\n\n每个周期都以首笔落笔的 ETH 校准窗口开启。首笔落笔会启动周期收官倒计时，当前默认约为 24 小时。此后每笔 ETH 或 CST 落笔都会把当前时间增量加到链上收官时间；该增量初始为 1 小时，并在每个周期收官后增长 ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}%。倒计时归零后，最后署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属收官窗口，可完成周期收官并取回签名分配。在周期实际收官前，新的一笔仍可改变最后署名者并延后收官时间。`,
       },
       'what-type-of-gestures-are-available': {
         question: '可以用哪些方式落笔？',
@@ -63,7 +63,7 @@ export const faqTextZh = {
       'can-i-place-multiple-gestures': {
         question: '一个周期内可以多次落笔吗？',
         answer:
-          '可以。每笔落笔都会增加星选权重，并更新坚守记录。下一笔落笔执行时，会按间隔时长向上一笔的参与者铭刻参与 CST；不是通常向本次提交者发放。首笔不铭刻参与 CST，收官也不会结算最后一笔之后的这项累计量。',
+          '可以。每次落笔都会增加星选权重，并更新坚守记录。若你已经是最后署名者，再次落笔时，合约会把上一笔对应的参与 CST 铭刻给你。首笔不发放参与 CST，收官也不会结算最后一笔之后的累计量。',
       },
     },
   },
@@ -73,12 +73,12 @@ export const faqTextZh = {
     items: {
       'what-is-the-main-allocation': {
         question: '什么是签名分配？',
-        answer: `签名分配归实际收官者。倒计时归零后的 ${protocolFacts.finalGestureExclusivityHours} 小时内，只有收官之笔参与者可以收官；此后任何人都可收官并成为受益方。分配包括周期储备的 ${protocolFacts.mainEthPercentage}% ETH、合计 ${cst} CST、${nftAllocationFacts.mainPrizeNftPhrase.zh}，以及对该周期附加资产的取回权。`,
+        answer: `签名分配归实际收官者。倒计时归零后的 ${protocolFacts.finalGestureExclusivityHours} 小时内，只有最后署名者可以收官；此后任何人都可收官并成为受益方。分配包括周期储备的 ${protocolFacts.mainEthPercentage}% ETH、合计 ${cst} CST、${nftAllocationFacts.mainPrizeNftPhrase.zh}，以及对该周期附加资产的取回权。`,
       },
       'what-rewards-per-bid': {
         question: '每次落笔会带来什么？',
         answer:
-          '每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。',
+          '每次落笔，你都会成为最后署名者。每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。',
       },
       'how-does-the-stellarSelection-work': {
         question: '星选如何运作？',
@@ -91,7 +91,7 @@ export const faqTextZh = {
       },
       'how-do-i-claim-my-allocation': {
         question: '成为获配者后，如何取回分配？',
-        answer: `获配者可通过应用与协议合约取回分配。周期收官倒计时结束后，收官之笔参与者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属时间，可完成周期收官并取回签名分配。\n\n此后进入公开收官窗口：任何人都可发起收官交易，智能合约会把实际完成收官的人视为周期受益方——收官者将获得整份签名分配，包括 ETH 份额、${cst} CST 铭刻、Cosmic Signature NFT，以及对已附加资产的优先权。\n\n次级 ETH、已附加代币与已附加 NFT 会由分配钱包托管，并采用另一项取回超时设置，当前默认为 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 周；超时后，合约允许任何人为自己取回仍未取回的分配。请及时处理。`,
+        answer: `获配者可通过应用与协议合约取回分配。周期收官倒计时结束后，最后署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属时间，可完成周期收官并取回签名分配。\n\n此后进入公开收官窗口：任何人都可发起收官交易，智能合约会把实际完成收官的人视为周期受益方——收官者将获得整份签名分配，包括 ETH 份额、${cst} CST 铭刻、Cosmic Signature NFT，以及对已附加资产的优先权。\n\n次级 ETH、已附加代币与已附加 NFT 会由分配钱包托管，并采用另一项取回超时设置，当前默认为 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 周；超时后，合约允许任何人为自己取回仍未取回的分配。请及时处理。`,
       },
       'how-does-anchoring-work': {
         question: '锚定如何运作？',
@@ -103,7 +103,7 @@ export const faqTextZh = {
       },
       'how-many-nfts-minted': {
         question: '每个周期会铭刻多少枚 Cosmic Signature NFT？',
-        answer: `各轨道均满足条件时，收官会铭刻 ${protocolFacts.typicalNftsPerCycle} 枚 Cosmic Signature NFT：签名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，时之勇士、坚守冠军与 CST 收官之笔各 1 枚，参与者星选 ${protocolFacts.nftStellarSelectionRecipients} 枚，Random Walk NFT 锚定星选 ${protocolFacts.anchoredRwlkNftSelectionRecipients} 枚。签名分配的 CST 合计仅为 ${cst}，不按其中的 NFT 枚数重复计算。没有 CST 落笔或没有已锚定 Random Walk NFT 时，相关轨道会跳过。`,
+        answer: `各轨道均满足条件时，收官会铭刻 ${protocolFacts.typicalNftsPerCycle} 枚 Cosmic Signature NFT：签名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，时之勇士、坚守冠军与最后 CST 署名者各 1 枚，参与者星选 ${protocolFacts.nftStellarSelectionRecipients} 枚，Random Walk NFT 锚定星选 ${protocolFacts.anchoredRwlkNftSelectionRecipients} 枚。签名分配的 CST 合计仅为 ${cst}，不按其中的 NFT 枚数重复计算。没有 CST 落笔或没有已锚定 Random Walk NFT 时，相关轨道会跳过。`,
       },
       'what-happens-to-remaining-eth': {
         question: '周期储备中剩余的 ETH 会怎样处理？',
@@ -112,7 +112,7 @@ export const faqTextZh = {
       },
       'what-happens-to-attached-assets': {
         question: '随落笔附加的代币或 NFT 会怎样处理？',
-        answer: `随落笔附加的 ERC-20 代币或 ERC-721 NFT 由分配钱包合约托管，不会进入 ETH 周期储备。周期收官后，周期受益方（通常为收官之笔参与者）享有优先取回权。若超出次级取回期限仍无人取回，目前默认期限为 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 周，合约将允许任何人为自己取回这些资产。`,
+        answer: `随落笔附加的 ERC-20 代币或 ERC-721 NFT 由分配钱包合约托管，不会进入 ETH 周期储备。周期收官后，周期受益方（通常为最后署名者）享有优先取回权。若超出次级取回期限仍无人取回，目前默认期限为 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 周，合约将允许任何人为自己取回这些资产。`,
       },
       'who-receives-10-percent': {
         question: '周期储备中的公共物品分配会发给谁？',
@@ -135,12 +135,12 @@ export const faqTextZh = {
       },
       'how-is-participation-cst-calculated': {
         question: '参与 CST 如何计算？',
-        answer: `V3 按经过秒数线性计算参与 CST：秒数乘以链上乘数，再除以以微秒计的周期增量，向下取整到 CST 最小单位。按原始一小时时间增量，约每分钟 1 CST；周期增量变大后，该速率会略降。下一笔落笔把计算出的全额铭刻给上一笔参与者；首笔不发放，收官也不结算最后一笔之后的累计量。\n\n原始一小时时间增量下的近似示例：${cstRewardFacts.examples.map((example) => `${ELAPSED_ZH[example.elapsed]}后为 ${example.cst} CST`).join('、')}。`,
+        answer: `V3 按经过秒数线性计算参与 CST：秒数乘以链上乘数，再除以周期增量的微秒数，向下取整到 CST 最小单位。按原始一小时时间增量，约每分钟 1 CST；周期增量变大后，该速率会略降。每次落笔时，合约将参与 CST 全额铭刻给落笔前的最后署名者。首笔不发放。若周期收官前无人再落笔，最后一段时间对应的参与 CST 就不会铭刻给任何人。\n\n原始一小时时间增量下的近似示例：${cstRewardFacts.examples.map((example) => `${ELAPSED_ZH[example.elapsed]}后为 ${example.cst} CST`).join('、')}。`,
       },
       'why-minimum-cst-reward-protection': {
         question: '什么是最低 CST 铭刻保护？',
         answer:
-          '这项下限约束的是本次交易向上一笔参与者铭刻的参与 CST，通常不是提交者自己收到的数量。若提交者也是上一笔参与者，下限才保护其自身的这次铭刻。其他落笔先执行时，收取对象和金额都可能改变。首笔 ETH 落笔跳过这项检查；价格上限与网络费用另行处理。',
+          '这项下限约束的是本次交易向上一笔参与者铭刻的参与 CST，通常不是提交者自己收到的数量。若提交者正是最后署名者，下限才保护其自身的这次铭刻。其他落笔先执行时，收取对象和金额都可能改变。首笔 ETH 落笔跳过这项检查；价格上限与网络费用另行处理。',
       },
       'how-cst-calibration-window-changes': {
         question: '每笔落笔如何改变 CST 校准窗口？',
@@ -148,22 +148,22 @@ export const faqTextZh = {
           'V3 在链上保存 CST 价格下降速率，窗口时长由上限与速率推算。按当前除数，ETH 落笔尝试将速率增加其百分之一，但必须满足最短窗口检查；CST 落笔将速率减去其 1/101。CST 落笔还会重设上限，取不含溢价的基础花费两倍、配置下限与新速率乘以 180 秒三者中的最大值。该检查不是落笔冷却期。',
       },
       'what-is-open-finalization-window': {
-        question: '什么是公开收官窗口？',
-        answer: `周期收官倒计时结束后，收官之笔参与者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属收官时间。若未在该窗口内完成收官，任何人都可发起收官交易，智能合约会把实际收官者设为周期受益方。收官者将获得完整的签名分配，包括 ETH 份额、${cst} CST、Cosmic Signature NFT，以及对已附加资产的优先权。因此，收官之笔参与者应在专属窗口结束前完成收官。即使该参与者离开，公开收官机制也能让协议继续运行。`,
+        question: '最后署名者何时可以收官？什么是公开收官窗口？',
+        answer: `倒计时归零后的 ${protocolFacts.finalGestureExclusivityHours} 小时内，只有最后署名者可以收官。此后进入公开收官窗口，任何人都可以收官。实际收官者获得整份签名分配，包括 ETH 份额、合计 ${cst} CST、${nftAllocationFacts.mainPrizeNftPhrase.zh} 和附加资产的优先取回权。收官前仍可落笔。新的一笔会延后链上的收官时间，更新后的时间仍可能已过。`,
       },
       'what-is-endurance-champion': {
         question: '什么是坚守冠军？',
         answer:
-          '一个周期内，保持“最近一笔落笔者”身份时间最长的参与者，即下一笔落笔出现前拥有最长连续间隔的人，会成为坚守冠军。周期收官时，坚守冠军将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。',
+          '一个周期内，单次担任最后署名者时间最长的参与者就是坚守冠军。每段时间从一次落笔算起，到下一次落笔或周期收官为止。即使是同一钱包再次落笔，也会开始一段新的计时。周期收官时，坚守冠军将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。',
       },
       'what-is-final-cst-gesture': {
-        question: '什么是 CST 收官之笔？',
+        question: '谁是最后 CST 署名者？',
         answer:
-          'CST 收官之笔是一个周期中最后一笔使用 CST 完成的落笔。周期收官时，完成该笔落笔的参与者将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。',
+          '最后 CST 署名者是本周期内最近一次使用 CST 落笔的参与者。之后若有人用 ETH 落笔，最后署名者可能改变，最后 CST 署名者仍然不变。周期收官时，最后 CST 署名者将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。若本周期没有 CST 落笔，则跳过这条分配轨道。',
       },
       'what-is-chrono-warrior': {
         question: '什么是时之勇士？',
-        answer: `时之勇士是在坚守冠军位置上连续保持最久的参与者。坚守冠军对应保持"最近一笔落笔者"身份最久的人，时之勇士则对应保持坚守冠军身份最久的人。周期收官时，时之勇士将获得周期储备中 ${ethDistributionFacts.chronoWarriorEthPercentage}% 的 ETH、${cst} CST 与 1 枚 Cosmic Signature NFT。`,
+        answer: `时之勇士是连续担任坚守冠军最久的参与者。坚守冠军看的是单次担任最后署名者的时长，时之勇士看的是这项纪录保持了多久。周期收官时，时之勇士将获得周期储备中 ${ethDistributionFacts.chronoWarriorEthPercentage}% 的 ETH、${cst} CST 与 1 枚 Cosmic Signature NFT。`,
       },
       'does-time-per-bid-stay-same': {
         question: '每笔落笔增加的时间始终相同吗？',

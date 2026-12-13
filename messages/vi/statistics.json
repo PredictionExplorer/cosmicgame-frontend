@@ -121,7 +121,7 @@
     },
     "totalSignatureAllocationsDistributed": {
       "label": "Tổng phân bổ Signature đã phân phối",
-      "tooltip": "Tổng ETH đã phân phối qua phân bổ Signature cho người đặt nét bút cuối cùng trong các chu kỳ được lập chỉ mục."
+      "tooltip": "Tổng ETH từ phân bổ Signature mà những người hoàn tất chu kỳ đã nhận trong tất cả các chu kỳ được lập chỉ mục."
     },
     "stellarSelectionEthDeposited": {
       "label": "ETH Tinh tuyển đã nạp",
@@ -527,7 +527,7 @@
       "roleEndurance": " (Quán quân Bền bỉ)",
       "roleNewRecord": " (kỷ lục mới)",
       "stintAria": "{address} • đã giữ {duration} • {from} → {to} trong chu kỳ{role}",
-      "description": "Mỗi thanh là một đoạn dẫn đầu — một địa chỉ giữ vị trí dẫn đầu từ một nét bút đến khi nét bút kế tiếp xuất hiện. Độ rộng thanh là thời gian dẫn đầu. Thanh có viền lập kỷ lục bền bỉ mới tại thời điểm đó. Quán quân Bền bỉ có lần giữ đơn lẻ dài nhất; Chiến binh Thời gian giữ danh hiệu Quán quân Bền bỉ lâu nhất tổng thể. Chú giải cho biết màu của từng danh hiệu.",
+      "description": "Mỗi thanh biểu thị thời gian một địa chỉ giữ vị trí Người ký gần nhất với một nét bút. Thanh càng rộng, thời gian càng dài. Thanh có viền đánh dấu kỷ lục bền bỉ mới tại thời điểm đó. Quán quân Bền bỉ có lần giữ vị trí dài nhất. Chiến binh Thời gian giữ danh hiệu Quán quân Bền bỉ liên tục lâu nhất. Chú giải cho biết màu của từng danh hiệu.",
       "note": "Mỗi thanh là một đoạn dẫn đầu, từ một nét bút đến nét bút kế tiếp. Thanh có viền lập kỷ lục mới tại thời điểm đó.",
       "selectCycle": "Chọn một chu kỳ để xem.",
       "loadErrorTitle": "Không tải được dòng thời gian bền bỉ",
@@ -536,7 +536,7 @@
       "gantt": "Gantt",
       "lineChart": "Biểu đồ đường",
       "openWindow": "Mở trong cửa sổ mới",
-      "leadHeldByValue": "Dẫn đầu: {address}",
+      "leadHeldByValue": "{address} là Người ký gần nhất",
       "ganttLabel": "Các đoạn dẫn đầu theo người tham gia",
       "laneLabel": "{address}: {count, number} đoạn dẫn đầu, dài nhất {longest}",
       "hint": "Trỏ vào hoặc chọn một đoạn dẫn đầu để xem chi tiết; phím mũi tên chuyển giữa các đoạn.",

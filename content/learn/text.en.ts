@@ -126,7 +126,7 @@ export const learnTextEn = {
         {
           heading: 'Finalization',
           body: [
-            'When the Cycle Finalization Time expires, the participant who made the Final Gesture may finalize the cycle. After the exclusivity window, open finalization becomes available.',
+            'The participant who made the most recent gesture is the Last Signer. When the clock reaches zero, the Last Signer can finalize first. After the exclusive window, anyone can finalize and receive the Signature Allocation.',
             'Finalization imprints the cycle result, updates protocol history, and distributes the Cycle Reserve across allocation tracks such as Signature Allocation, Anchor Distribution, Stellar Selection, and Public Goods Allocation.',
           ],
         },
@@ -160,7 +160,7 @@ export const learnTextEn = {
         {
           heading: 'What a gesture does',
           body: [
-            'A gesture records weighted selection participation and updates the stored deadline. V3 Participation CST is linear in elapsed time and is credited to the previous participant when the next gesture arrives. The opening gesture credits none; finalization does not settle an additional dynamic amount for the final participant.',
+            'A gesture records weighted selection participation and updates the stored deadline. V3 Participation CST is linear in elapsed time and is credited to the previous participant when the next gesture arrives. The opening gesture credits none; finalization does not settle an additional dynamic amount for the Last Signer.',
             'ETH and CST base costs follow different paths. CST base cost declines using an on-chain rate; ETH and CST gestures adjust that rate. A CST gesture resets its ceiling from the largest of twice the premium-free base cost, the configured minimum, and the updated rate times the safeguard interval. Both currencies can carry a late premium, which does not increase later base costs or selection weights.',
           ],
         },
@@ -174,7 +174,7 @@ export const learnTextEn = {
         {
           heading: 'Gestures as public signals',
           body: [
-            'A gesture is a public protocol action. It records that a participant interacted with the active Performance Cycle, and it changes the cycle context that ultimately surrounds the final Signature. The gesture may use ETH or CST, but in both cases it is part of the public sequence of cycle activity.',
+            'A gesture is how you leave your mark on a Performance Cycle. Each gesture is recorded on-chain and makes you the Last Signer. A CST gesture also makes you the Last CST Signer until another CST gesture arrives. The gesture may use ETH or CST, but in both cases it is part of the public sequence of cycle activity.',
             'Because gestures are on-chain, the app can show them as more than UI events. They can be connected to participant addresses, timing, CST participation, attached tokens, cycle extensions, and the later allocation history that explains how a cycle resolved.',
           ],
         },

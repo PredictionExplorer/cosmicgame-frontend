@@ -64,6 +64,7 @@ export type ConsoleFormState = Pick<
   | 'ethGestureInfo'
   | 'gestureCstRewardAmount'
   | 'isCstRewardLoading'
+  | 'cstRewardToPreviousGesturer'
   | 'isGesturing'
   | 'gestureTxStage'
 > &
@@ -75,7 +76,7 @@ export interface ConsoleFinalize {
   /** The chain confirmed the deadline passed and a Gesture exists. */
   canClaim: boolean;
   isClaiming: boolean;
-  /** The connected wallet made the Final Gesture (its exclusive window). */
+  /** The connected wallet is the Last Signer (its exclusive window). */
   isLatestParticipant: boolean;
   /**
    * When anyone else may finalize, in epoch ms; `null` while the contract's
@@ -102,7 +103,7 @@ interface GestureConsoleProps {
   /** The shared, live-priced label of every gesture submit. */
   submitLabel: string;
   canGesture: boolean;
-  /** The clock reached zero: the Final Gesture participant is told to finalize. */
+  /** The clock reached zero: the Last Signer is told to finalize. */
   cycleTimerEnded: boolean;
   onGesture: () => void;
   onSelectGestureType: (value: string) => void;
@@ -195,6 +196,7 @@ export function GestureConsole({
     ethGestureInfo,
     gestureCstRewardAmount,
     isCstRewardLoading,
+    cstRewardToPreviousGesturer,
     advancedExpanded,
     setAdvancedExpanded,
     isGesturing,
@@ -304,7 +306,7 @@ export function GestureConsole({
       ? Math.max(0, finalize.openToAllAtMs - finalize.nowMs)
       : null;
   const finalizeWaitMs = finalize && !finalize.isLatestParticipant ? (openToAllInMs ?? 0) : 0;
-  // The Final Gesture participant alone may finalize until the window
+  // The Last Signer alone may finalize until the window
   // closes; `null` while its length is unknown, so no caption is shown.
   const holderWindowMs = finalize?.isLatestParticipant ? openToAllInMs : null;
 
@@ -423,7 +425,13 @@ export function GestureConsole({
                   <>
                     <SpecRow
                       label={
-                        <ExplainedTerm definition={t('form.reward.economicsDescription')}>
+                        <ExplainedTerm
+                          definition={t(
+                            cstRewardToPreviousGesturer
+                              ? 'form.reward.economicsDescriptionV3'
+                              : 'form.reward.economicsDescription',
+                          )}
+                        >
                           {t('form.reward.rewardLabel')}
                         </ExplainedTerm>
                       }
@@ -435,20 +443,32 @@ export function GestureConsole({
                         ? formatAmount(currentCstCost, { unit: 'CST', locale })
                         : pending}
                     </SpecRow>
-                    <SpecRow label={t('form.reward.netLabel')}>
-                      {isCstRewardLoading || netCst == null ? (
-                        pending
-                      ) : (
-                        <span className={netCst > 0 ? 'text-positive' : undefined}>
-                          {formatAmount(netCst, { unit: 'CST', locale, signDisplay: 'exceptZero' })}
-                        </span>
-                      )}
-                    </SpecRow>
+                    {!cstRewardToPreviousGesturer && (
+                      <SpecRow label={t('form.reward.netLabel')}>
+                        {isCstRewardLoading || netCst == null ? (
+                          pending
+                        ) : (
+                          <span className={netCst > 0 ? 'text-positive' : undefined}>
+                            {formatAmount(netCst, {
+                              unit: 'CST',
+                              locale,
+                              signDisplay: 'exceptZero',
+                            })}
+                          </span>
+                        )}
+                      </SpecRow>
+                    )}
                   </>
                 ) : (
                   <SpecRow
                     label={
-                      <ExplainedTerm definition={t('form.reward.previewDescription')}>
+                      <ExplainedTerm
+                        definition={t(
+                          cstRewardToPreviousGesturer
+                            ? 'form.reward.previewDescriptionV3'
+                            : 'form.reward.previewDescription',
+                        )}
+                      >
                         {t('deck.console.reward')}
                       </ExplainedTerm>
                     }
@@ -457,7 +477,9 @@ export function GestureConsole({
                   </SpecRow>
                 )}
               </dl>
-              {gestureType === 'CST' && netCst != null && !isCstRewardLoading ? (
+              {cstRewardToPreviousGesturer && !isCstRewardLoading ? (
+                <p className="mt-2 type-caption text-subtle">{t('form.reward.goesToOutbid')}</p>
+              ) : gestureType === 'CST' && netCst != null && !isCstRewardLoading ? (
                 <p className="mt-2 type-caption text-subtle">
                   {netCst > 0 ? t('form.reward.netPositive') : t('form.reward.netNegative')}
                 </p>

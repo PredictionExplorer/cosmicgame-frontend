@@ -48,12 +48,12 @@ export const termsCopyZh = {
         {
           id: 'protocol',
           subtitle: '协议运作方式',
-          text: 'Cosmic Signature 是去中心化的程序化链上艺术协议。参与者在演绎周期中使用 ETH 或 CST 代币落笔。落笔会延长周期收官倒计时、记录协议资格，并可能依据智能合约公式铭刻动态参与 CST。周期收官倒计时结束后，完成收官之笔的参与者可以取回签名分配；其他分配则按照已公布的分配轨道结构发放。',
+          text: 'Cosmic Signature 是去中心化的程序化链上艺术协议。参与者在演绎周期中使用 ETH 或 CST 代币落笔。落笔会延长周期收官倒计时、记录协议资格，并可能依据智能合约公式铭刻动态参与 CST。周期收官倒计时结束后，最近一次落笔的参与者（最后署名者）享有优先收官权。签名分配归实际收官者，其他分配则按照已公布的分配轨道结构发放。',
         },
         {
           id: 'dynamic-cst',
           subtitle: '动态 CST 铭刻',
-          text: '每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。',
+          text: '参与者每次落笔后均成为最后署名者。每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。',
         },
         {
           id: 'cst-window',
@@ -89,7 +89,7 @@ export const termsCopyZh = {
         {
           id: 'signature',
           subtitle: '签名分配',
-          text: `签名分配归实际收官者。倒计时归零后的 ${protocolFacts.finalGestureExclusivityHours} 小时内，只有收官之笔参与者可以收官；此后任何人都可收官并成为受益方。分配包括周期储备的 ${protocolFacts.mainEthPercentage}% ETH、合计 ${protocolFacts.specialAllocationCst.toLocaleString('zh')} CST、${nftAllocationFacts.mainPrizeNftPhrase.zh}，以及对该周期附加资产的取回权。`,
+          text: `签名分配归实际收官者。倒计时归零后的 ${protocolFacts.finalGestureExclusivityHours} 小时内，只有最后署名者可以收官；此后任何人都可收官并成为受益方。分配包括周期储备的 ${protocolFacts.mainEthPercentage}% ETH、合计 ${protocolFacts.specialAllocationCst.toLocaleString('zh')} CST、${nftAllocationFacts.mainPrizeNftPhrase.zh}，以及对该周期附加资产的取回权。`,
         },
         {
           id: 'chrono',
@@ -99,12 +99,12 @@ export const termsCopyZh = {
         {
           id: 'endurance',
           subtitle: '坚守冠军',
-          text: `连续保持"最近一笔落笔者"身份时间最长的参与者将获得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-CN')} CST 表彰铭刻与 1 枚 Cosmic Signature NFT。`,
+          text: `单次担任最后署名者时间最长的参与者将获得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-CN')} CST 表彰铭刻与 1 枚 Cosmic Signature NFT。`,
         },
         {
           id: 'final-cst',
-          subtitle: 'CST 收官之笔',
-          text: `完成本周期最后一笔 CST 落笔的参与者将获得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-CN')} CST 表彰铭刻与 1 枚 Cosmic Signature NFT。`,
+          subtitle: '最后 CST 署名者',
+          text: `本周期最近一次使用 CST 落笔的参与者是最后 CST 署名者。若本周期有 CST 落笔，最后 CST 署名者将获得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-CN')} CST 表彰铭刻与 1 枚 Cosmic Signature NFT。`,
         },
         {
           id: 'eth-selection',
@@ -144,7 +144,7 @@ export const termsCopyZh = {
         {
           id: 'retrieval',
           subtitle: '取回分配',
-          text: `部分分配需要通过平台手动取回。周期收官倒计时结束后，签名分配的合资格参与者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属收官时间。该窗口结束后，任何人都可完成周期收官；按照智能合约规则，实际收官者将成为周期受益方并获得签名分配。次级 ETH、已附加代币与已附加 NFT 采用另一项取回期限，默认为 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 周；期限结束后，智能合约允许任何人为自己取回仍未取回的分配。你有责任在相应期限届满前取回分配。`,
+          text: `部分分配需要通过平台手动取回。周期收官倒计时结束后，最后署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小时的专属收官时间。该窗口结束后，任何人都可完成周期收官；按照智能合约规则，实际收官者将成为周期受益方并获得签名分配。次级 ETH、已附加代币与已附加 NFT 采用另一项取回期限，默认为 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 周；期限结束后，智能合约允许任何人为自己取回仍未取回的分配。你有责任在相应期限届满前取回分配。`,
         },
         {
           id: 'no-guarantee',

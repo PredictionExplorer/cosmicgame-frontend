@@ -206,7 +206,7 @@ export function useAllocationFinalize({
           }
 
           // Imprinted per finalize: Signature Allocation NFT(s) + Endurance Champion
-          // + Chrono-Warrior + participant Stellar NFTs + (final CST gesturer, if any)
+          // + Chrono-Warrior + participant Stellar NFTs + (Last CST Signer, if any)
           // + (RWLK anchor Stellar, if staked).
           let count =
             (data?.NumRaffleNFTWinnersBidding ?? 0) +

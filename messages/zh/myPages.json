@@ -123,7 +123,7 @@
       "signatureAllocation": "签名分配",
       "enduranceChampion": "坚守冠军",
       "chronoWarrior": "时之勇士",
-      "finalCstGesture": "CST 收官之笔",
+      "finalCstGesture": "最后 CST 署名者",
       "entry": "{title} · {count, plural, other {第 {cycles} 个周期}}"
     },
     "selection": {

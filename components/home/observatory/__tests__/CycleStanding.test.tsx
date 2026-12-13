@@ -57,7 +57,7 @@ describe('CycleStanding', () => {
     );
   });
 
-  it('shows the hold while the wallet holds the Last Gesture', () => {
+  it('shows the hold while the wallet is the Last Signer', () => {
     render(<CycleStanding {...baseProps} isLatest holdSeconds={3 * 3600 + 16 * 60} />);
     const position = screen.getByTestId('personal-standing');
     expect(position).toHaveTextContent('home.observatory.standing.positionLatest');

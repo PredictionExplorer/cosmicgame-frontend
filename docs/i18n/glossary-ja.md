@@ -63,22 +63,29 @@ exactly that: a single deliberate mark left on the work. It carries no auction f
 counts naturally with the stroke counter (筆数), and it takes every compound the interface
 needs. The idiom 一筆を入れる ("to put in a stroke") is the verb.
 
-| English                            | 日本語                   |
-| ---------------------------------- | ------------------------ |
-| Make a Gesture (CTA)               | 一筆を入れる             |
-| a gesture / this gesture           | 一筆 / この一筆          |
-| ETH gesture / CST gesture          | ETH一筆 / CST一筆        |
-| Gesture with ETH (button)          | ETHで一筆                |
-| Gesture Cost                       | 一筆の費用               |
-| Final Gesture                      | 最後の一筆               |
-| Last Gesture (most recent)         | 最新の一筆               |
-| Your cycle standing (personal)     | このサイクルでの位置     |
-| gesture count / Number of Gestures | 筆数                     |
-| Total Gestures                     | 一筆の総数               |
-| Live gestures                      | 直近の一筆               |
-| Gestures with CST                  | CSTでの一筆              |
-| Gesture #42                        | 一筆 #42                 |
-| last gesturer                      | 最後に一筆を入れた参加者 |
+| English                            | 日本語               |
+| ---------------------------------- | -------------------- |
+| Make a Gesture (CTA)               | 一筆を入れる         |
+| a gesture / this gesture           | 一筆 / この一筆      |
+| ETH gesture / CST gesture          | ETH一筆 / CST一筆    |
+| Gesture with ETH (button)          | ETHで一筆            |
+| Gesture Cost                       | 一筆の費用           |
+| Final Gesture (event)              | 最後の一筆           |
+| Latest gesture (event)             | 最新の一筆           |
+| Last Signer                        | 最後の署名者         |
+| Last CST Signer                    | 最後のCST署名者      |
+| Your cycle standing (personal)     | このサイクルでの位置 |
+| gesture count / Number of Gestures | 筆数                 |
+| Total Gestures                     | 一筆の総数           |
+| Live gestures                      | 直近の一筆           |
+| Gestures with CST                  | CSTでの一筆          |
+| Gesture #42                        | 一筆 #42             |
+
+Use **最後の署名者** for the participant who made the latest 一筆 in this cycle and
+**最後のCST署名者** for the participant who most recently used CST. An ETH or Random Walk
+Gesture changes only the first role. Keep 一筆 for actions, transaction details and times.
+The Last Signer has priority to finalize. Use 確定実行者 or シグネチャー配分の受領者 for the
+person who actually finalized, since someone else can do so after the priority window.
 
 Rejected: ジェスチャー (in Japanese it means a hand or body movement and names the party
 game ジェスチャーゲーム — precisely the register to avoid), 一手 (a move in shogi or go —
@@ -151,6 +158,7 @@ never 分配 (distribution — reserved for the mechanics of splitting), never �
 | Signature Allocation          | シグネチャー配分            |
 | Chrono-Warrior Allocation     | 時の戦士配分                |
 | Endurance Champion Allocation | 持久チャンピオン配分        |
+| Last CST Signer Allocation    | 最後のCST署名者配分         |
 | Allocation Tracks             | 配分トラック                |
 | Allocations Wallet / escrow   | 配分ウォレット / エスクロー |
 | retrieved allocations         | 受け取り済みの配分          |
@@ -408,7 +416,7 @@ sentence needed them so every surface says the same thing:
 | English                                    | 日本語                                               | Notes                                                           |
 | ------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------------------- |
 | time increment                             | 時間増分                                             |                                                                 |
-| exclusivity window (Final Gesture)         | 優先確定期間                                         | parallel to 公開確定期間                                        |
+| exclusivity window (Last Signer)           | 優先確定期間                                         | parallel to 公開確定期間                                        |
 | finalizer                                  | 確定実行者                                           |                                                                 |
 | cycle beneficiary                          | サイクル受領者                                       | シグネチャー配分の受領者 when the role is spelled out           |
 | Allocations Wallet / escrow                | 配分ウォレット / エスクロー                          |                                                                 |

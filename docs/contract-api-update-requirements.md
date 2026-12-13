@@ -220,7 +220,7 @@ interface CurrentSpecialWinnersV2 {
 }
 ```
 
-These fields support the Final CST Gesture display and let the frontend avoid
+These fields support the Last CST Signer display and let the frontend avoid
 deriving contract-sensitive state from unrelated dashboard timestamps.
 
 ## Optional Endpoint: GET /contracts/runtime_status

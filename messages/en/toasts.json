@@ -84,7 +84,7 @@
     "failed": "Unable to finalize the cycle. Check your wallet and network connection, then try again.",
     "contractErrors": {
       "mainPrizeEarlyClaim": "Not enough time has elapsed to retrieve the Signature Allocation.",
-      "mainPrizeClaimDenied": "Only the Last Participant is permitted to retrieve the Signature Allocation.",
+      "mainPrizeClaimDenied": "Only the Last Signer can finalize the cycle during the exclusive window.",
       "noGestures": "No gestures have been made in the current cycle yet."
     }
   },

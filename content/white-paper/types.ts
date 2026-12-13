@@ -14,7 +14,7 @@ export const WHITE_PAPER_DATE_DISPLAY = 'August 2026';
 
 const LEGACY_EDITION = { version: WHITE_PAPER_VERSION, dateIso: WHITE_PAPER_DATE_ISO };
 const WHITE_PAPER_EDITIONS: LocaleRecord<{ version: string; dateIso: string }> = {
-  en: { version: '1.3', dateIso: '2026-10-21' },
+  en: { version: '1.3.1', dateIso: '2026-12-13' },
   zh: LEGACY_EDITION,
   'zh-TW': LEGACY_EDITION,
   'zh-HK': LEGACY_EDITION,

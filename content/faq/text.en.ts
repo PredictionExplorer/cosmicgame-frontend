@@ -25,7 +25,7 @@ export const faqTextEn = {
       },
       'how-does-the-bidding-game-work': {
         question: 'How does a Performance Cycle work?',
-        answer: `Each cycle opens with an ETH Calibration Window for the first gesture. That first gesture starts the Cycle Finalization Time, currently about 24 hours by default. Subsequent gestures with ETH or CST add the current time increment to the stored finalization time, with the increment starting at one hour and growing ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}% per finalized cycle. When the Cycle Finalization Time expires, the participant who made the Final Gesture has an exclusive ${protocolFacts.finalGestureExclusivityHours}-hour window to finalize the cycle and retrieve the Signature Allocation; gestures remain possible until the cycle is actually finalized.`,
+        answer: `Every gesture leaves your mark on the cycle’s Signature. The participant who made the most recent gesture is the Last Signer.\n\nEach cycle opens with an ETH Calibration Window for the first gesture. That first gesture starts the Cycle Finalization Time, currently about 24 hours by default. Subsequent gestures with ETH or CST add the current time increment to the stored finalization time, with the increment starting at one hour and growing ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}% per finalized cycle. When the Cycle Finalization Time expires, the Last Signer has an exclusive ${protocolFacts.finalGestureExclusivityHours}-hour window to finalize the cycle and receive the Signature Allocation. Until someone finalizes, a new gesture can still change the Last Signer and extend the deadline.`,
       },
       'what-type-of-gestures-are-available': {
         question: 'What types of gestures are available?',
@@ -49,7 +49,7 @@ export const faqTextEn = {
       'can-i-place-multiple-gestures': {
         question: 'Can I make multiple gestures in one cycle?',
         answer:
-          'Yes. Each gesture records a weighted Stellar Selection entry. In V3, a later gesture credits Participation CST to the previous participant for the elapsed interval. The first gesture credits none, and finalization does not settle additional Participation CST for the final participant. Repeated gestures by the same address can credit that address.',
+          'Yes. Each gesture records a weighted Stellar Selection entry. In V3, a later gesture credits Participation CST to the previous participant for the elapsed interval. The first gesture credits none, and finalization does not settle additional Participation CST for the Last Signer. Repeated gestures by the same address can credit that address.',
       },
     },
   },
@@ -59,12 +59,12 @@ export const faqTextEn = {
     items: {
       'what-is-the-main-allocation': {
         question: 'What is the Signature Allocation?',
-        answer: `The Signature Allocation goes to whoever finalizes the cycle. For the first ${protocolFacts.finalGestureExclusivityHours} hours after the Cycle Finalization Time, only the participant who made the Final Gesture can finalize; after that, anyone can. It includes ${nftAllocationFacts.mainPrizeNftPhrase.en}, a Recognition CST imprint of ${cst} CST, and ${ethDistributionFacts.mainEthPercentage}% of the Cycle Reserve in ETH, plus any tokens or NFTs attached to participant gestures during the cycle.`,
+        answer: `The Signature Allocation goes to whoever finalizes the cycle. For the first ${protocolFacts.finalGestureExclusivityHours} hours after the Cycle Finalization Time, only the Last Signer can finalize; after that, anyone can. It includes ${nftAllocationFacts.mainPrizeNftPhrase.en}, a Recognition CST imprint of ${cst} CST, and ${ethDistributionFacts.mainEthPercentage}% of the Cycle Reserve in ETH, plus any tokens or NFTs attached to participant gestures during the cycle.`,
       },
       'what-rewards-per-bid': {
         question: 'What do I receive for each gesture?',
         answer:
-          'Every gesture records a weighted Stellar Selection entry and updates the cycle’s timing records. V3 Participation CST grows linearly with the time since the previous gesture, but it is credited to that previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional Participation CST for the final participant.',
+          'Every gesture records a weighted Stellar Selection entry and updates the cycle’s timing records. V3 Participation CST grows linearly with the time since the previous gesture, but it is credited to that previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional Participation CST for the Last Signer.',
       },
       'how-does-the-stellarSelection-work': {
         question: 'How does Stellar Selection work?',
@@ -77,7 +77,7 @@ export const faqTextEn = {
       },
       'how-do-i-claim-my-allocation': {
         question: 'How do I retrieve my allocation if I’m a recipient?',
-        answer: `The Final Gesture participant has ${protocolFacts.finalGestureExclusivityHours} hours after the deadline to finalize exclusively.\n\nAfter that, whoever finalizes receives the entire Signature Allocation: its ETH share, ${cst} CST in total, ${nftAllocationFacts.mainPrizeNftPhrase.en}, and attached-asset beneficiary rights.\n\nSecondary ETH and attached assets sit in the Allocations Wallet with a separate retrieval deadline, currently ${protocolFacts.secondaryRetrievalTimeoutWeeks} weeks. After that deadline, anyone may retrieve an unretrieved allocation for themselves. CST and NFTs already imprinted directly to a recipient are not subject to that retrieval timeout.`,
+        answer: `Only the Last Signer can finalize for the first ${protocolFacts.finalGestureExclusivityHours} hours after the deadline. After that, anyone can finalize.\n\nIn either case, whoever finalizes receives the entire Signature Allocation of its ETH share, ${cst} CST in total, ${nftAllocationFacts.mainPrizeNftPhrase.en}, and attached-asset beneficiary rights.\n\nSecondary ETH and attached assets sit in the Allocations Wallet with a separate retrieval deadline, currently ${protocolFacts.secondaryRetrievalTimeoutWeeks} weeks. After that deadline, anyone may retrieve an unretrieved allocation for themselves. CST and NFTs already imprinted directly to a recipient are not subject to that retrieval timeout.`,
       },
       'how-does-anchoring-work': {
         question: 'How does Anchoring work?',
@@ -89,7 +89,7 @@ export const faqTextEn = {
       },
       'how-many-nfts-minted': {
         question: 'How many Cosmic Signature NFTs are imprinted each cycle?',
-        answer: `With every track present, a cycle imprints ${nftAllocationFacts.typicalNftsPerCycle} Cosmic Signature NFTs: ${nftAllocationFacts.mainPrizeNftsWord.en} for the Signature Allocation, one each for the Final CST Gesture, Endurance Champion and Chrono-Warrior, ${protocolFacts.nftStellarSelectionRecipients} for participant selection and ${protocolFacts.anchoredRwlkNftSelectionRecipients} for anchored Random Walk NFT selection. The main allocation receives ${cst} CST once for all its NFTs; each other NFT allocation receives ${cst} CST. A cycle without CST gestures or active Random Walk anchors has the corresponding track skipped for that cycle.`,
+        answer: `With every track present, a cycle imprints ${nftAllocationFacts.typicalNftsPerCycle} Cosmic Signature NFTs: ${nftAllocationFacts.mainPrizeNftsWord.en} for the Signature Allocation, one each for the Last CST Signer, Endurance Champion and Chrono-Warrior, ${protocolFacts.nftStellarSelectionRecipients} for participant selection and ${protocolFacts.anchoredRwlkNftSelectionRecipients} for anchored Random Walk NFT selection. The main allocation receives ${cst} CST once for all its NFTs; each other NFT allocation receives ${cst} CST. A cycle without CST gestures or active Random Walk anchors has the corresponding track skipped for that cycle.`,
       },
       'what-happens-to-remaining-eth': {
         question: 'What happens to the remaining ETH in the Cycle Reserve?',
@@ -98,7 +98,7 @@ export const faqTextEn = {
       },
       'what-happens-to-attached-assets': {
         question: 'What happens to tokens or NFTs attached to gestures?',
-        answer: `ERC-20 tokens or ERC-721 NFTs attached to gestures are held in escrow by the Allocations Wallet contract; they do not join the ETH Cycle Reserve. After finalization, the cycle beneficiary (normally the Final Gesture participant) has exclusive priority to retrieve them. If attached assets remain unretrieved past the secondary retrieval timeout, currently ${protocolFacts.secondaryRetrievalTimeoutWeeks} weeks by default, the contracts permit anyone to retrieve them for themselves.`,
+        answer: `ERC-20 tokens or ERC-721 NFTs attached to gestures are held in escrow by the Allocations Wallet contract; they do not join the ETH Cycle Reserve. After finalization, the cycle beneficiary (normally the Last Signer) has exclusive priority to retrieve them. If attached assets remain unretrieved past the secondary retrieval timeout, currently ${protocolFacts.secondaryRetrievalTimeoutWeeks} weeks by default, the contracts permit anyone to retrieve them for themselves.`,
       },
       'who-receives-10-percent': {
         question: 'Who receives the public-goods allocation from the Cycle Reserve?',
@@ -121,34 +121,34 @@ export const faqTextEn = {
       },
       'how-is-participation-cst-calculated': {
         question: 'How is Participation CST calculated?',
-        answer: `V3 computes floor(elapsed seconds × multiplier / increment in microseconds), in CST smallest units. Divide by 10^18 to express CST.\n\nAt the original one-hour increment the rate is about ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST per minute; later increments change that rate. The next gesture credits the previous participant, the first gesture credits none, and finalization does not pay a final dynamic amount. Elapsed time alone is not a retrievable CST balance.`,
+        answer: `V3 computes floor(elapsed seconds × multiplier / increment in microseconds), in CST smallest units. Divide by 10^18 to express CST.\n\nAt the original one-hour increment the rate is about ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST per minute; later increments change that rate. A new gesture credits the person who was the Last Signer immediately before it. The first gesture credits no one. If the cycle finalizes without another gesture, no one receives Participation CST for the last interval. Elapsed time alone is not a retrievable CST balance.`,
       },
       'why-minimum-cst-reward-protection': {
         question: 'What is Minimum CST Reward Protection?',
         answer:
-          'The minimum Participation CST argument constrains the amount credited to the previous participant. It does not promise CST to the sender unless the sender is also that participant. The app can apply this protection when your address holds the latest position; the opening ETH gesture skips the check. Cost caps are separate protections. Review the preview and recipient before confirming.',
+          'The minimum Participation CST argument constrains the amount credited to the previous participant. It does not promise CST to the sender unless the sender is also that participant. The app can apply this protection when you’re the Last Signer. The opening ETH gesture skips the check. Cost caps are separate protections. Review the preview and recipient before confirming.',
       },
       'how-cst-calibration-window-changes': {
         question: 'How does each gesture change the CST Calibration Window?',
         answer: `V3 adapts the decline rate. At divisor ${protocolFacts.cstDeclineRateChangeDivisor}, an ETH gesture proposes rate + floor(rate / 100); it is accepted only if the resulting rate times ${protocolFacts.cstCalibrationRestartMinimumSeconds} seconds does not exceed the current ceiling. A CST gesture uses rate − floor(rate / 101), then resets the ceiling to the largest of twice its premium-free CST base cost, ${protocolFacts.cstCalibrationCeilingMinCst} CST, and the new rate times ${protocolFacts.cstCalibrationRestartMinimumSeconds} seconds. An ETH rate change applies to the full elapsed interval. The safeguard is not a waiting period between gestures.`,
       },
       'what-is-open-finalization-window': {
-        question: 'What is the Open-Finalization Window?',
-        answer: `Only the Final Gesture participant can finalize during the first ${protocolFacts.finalGestureExclusivityHours} hours after the deadline. Thereafter any caller can finalize. The finalizer receives the full Signature Allocation, including ${cst} CST in total and ${nftAllocationFacts.mainPrizeNftPhrase.en}. Gestures remain possible until finalization; they extend the stored deadline, which can still remain in the past.`,
+        question: 'When can the Last Signer finalize, and what is the Open-Finalization Window?',
+        answer: `Only the Last Signer can finalize during the first ${protocolFacts.finalGestureExclusivityHours} hours after the deadline. Then the Open-Finalization Window begins and anyone can finalize. The finalizer receives the full Signature Allocation, including ${cst} CST in total and ${nftAllocationFacts.mainPrizeNftPhrase.en}. Gestures remain possible until finalization; they extend the stored deadline, which can still remain in the past.`,
       },
       'what-is-endurance-champion': {
         question: 'What is an Endurance Champion?',
         answer:
-          'The participant who remained the most recent gesture maker for the longest consecutive interval within a cycle (the longest gap before another gesture arrived). When the cycle finalizes, the Endurance Champion receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.',
+          'The Endurance Champion held the Last Signer position longest on a single gesture. Each interval runs until the next gesture or finalization. Even another gesture by the same wallet starts a new interval. When the cycle finalizes, the Endurance Champion receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.',
       },
       'what-is-final-cst-gesture': {
-        question: 'What is the Final CST Gesture?',
+        question: 'Who is the Last CST Signer?',
         answer:
-          'The Final CST Gesture is the last gesture made with CST tokens during a cycle. When the cycle finalizes, the participant who made it receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.',
+          'The Last CST Signer is the participant who made the most recent CST gesture in the cycle. An ETH gesture can change the Last Signer while leaving the Last CST Signer unchanged. At finalization, the Last CST Signer receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.',
       },
       'what-is-chrono-warrior': {
         question: 'What is a Chrono-Warrior?',
-        answer: `The participant who held the Endurance Champion position for the longest consecutive interval. Analogous to the Endurance Champion being the longest-reigning recent gesture maker, the Chrono-Warrior is the longest-reigning Endurance Champion. When the cycle finalizes, the Chrono-Warrior receives ${ethDistributionFacts.chronoWarriorEthPercentage}% of the Cycle Reserve in ETH, ${cst} CST, and one Cosmic Signature NFT.`,
+        answer: `The Chrono-Warrior is the participant who held the Endurance Champion title for the longest continuous interval. When the cycle finalizes, the Chrono-Warrior receives ${ethDistributionFacts.chronoWarriorEthPercentage}% of the Cycle Reserve in ETH, ${cst} CST, and one Cosmic Signature NFT.`,
       },
       'does-time-per-bid-stay-same': {
         question: 'Does the time added per gesture always stay the same?',

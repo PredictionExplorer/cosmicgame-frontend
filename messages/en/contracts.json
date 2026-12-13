@@ -117,7 +117,7 @@
       },
       "finalization": {
         "label": "Finalization timeout",
-        "tooltip": "Time the Final Gesture participant has to finalize the cycle before the Open-Finalization Window opens to anyone"
+        "tooltip": "Time the Last Signer has to finalize the cycle before anyone else can do so"
       },
       "initial": {
         "label": "Initial cycle duration",

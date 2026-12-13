@@ -98,7 +98,7 @@ export interface HowItWorksCycleLegend {
   readonly gestures: string;
   /** Names the row of the hatched band, as the other rows are named. */
   readonly finalization: string;
-  /** The hatched band after zero: the Final Gesture participant's exclusive window. */
+  /** The hatched band after zero: the Last Signer's exclusive window. */
   readonly exclusiveWindow: string;
   /** Names the allocation bar, whose segments are labelled by track. */
   readonly allocations: string;

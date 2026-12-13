@@ -51,12 +51,12 @@ export const termsCopyKo = {
         {
           id: 'protocol',
           subtitle: '프로토콜 작동 원리',
-          text: 'Cosmic Signature는 참여자가 퍼포먼스 사이클 동안 ETH 또는 CST 토큰으로 제스처를 남기는 탈중앙화 절차적 온체인 아트 프로토콜입니다. 제스처는 사이클 마감 시각을 연장하고, 프로토콜에 기록을 남기며, 스마트 컨트랙트 공식에 따라 동적 참여 CST를 각인할 수 있습니다. 사이클 마감 시각이 지나면 최종 제스처를 남긴 참여자가 시그니처 배분을 회수할 수 있습니다. 추가 배분은 공개된 배분 경로 구조에 따라 이루어집니다.',
+          text: 'Cosmic Signature는 참여자가 퍼포먼스 사이클 동안 ETH 또는 CST 토큰으로 제스처를 남기는 탈중앙화 절차적 온체인 아트 프로토콜입니다. 가장 최근에 제스처를 남긴 참여자를 ‘마지막 서명자’라고 합니다. 제스처는 사이클 마감 시각을 연장하고, 프로토콜에 기록을 남기며, 스마트 컨트랙트 공식에 따라 동적 참여 CST를 각인할 수 있습니다. 사이클 마감 시각이 지나면 마지막 서명자가 먼저 사이클을 마감할 수 있으며, 마감한 사람이 시그니처 배분을 받습니다. 추가 배분은 공개된 배분 경로 구조에 따라 이루어집니다.',
         },
         {
           id: 'dynamic-cst',
           subtitle: '동적 CST 각인',
-          text: 'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+          text: 'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
         },
         {
           id: 'cst-window',
@@ -92,7 +92,7 @@ export const termsCopyKo = {
         {
           id: 'signature',
           subtitle: '시그니처 배분',
-          text: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
+          text: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.`,
         },
         {
           id: 'chrono',
@@ -102,11 +102,11 @@ export const termsCopyKo = {
         {
           id: 'endurance',
           subtitle: '수호 챔피언',
-          text: `최근 제스처 자리를 중단 없이 가장 오랫동안 지킨 참여자는 공로 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개와 Cosmic Signature NFT 1개를 받습니다.`,
+          text: `한 번의 제스처로 마지막 서명자 자리를 가장 오래 지킨 참여자는 공로 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개와 Cosmic Signature NFT 1개를 받습니다.`,
         },
         {
           id: 'final-cst',
-          subtitle: '최종 CST 제스처',
+          subtitle: '마지막 CST 서명자',
           text: `사이클에서 마지막으로 CST 제스처를 남긴 참여자는 공로 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개와 Cosmic Signature NFT 1개를 받습니다.`,
         },
         {
@@ -147,7 +147,7 @@ export const termsCopyKo = {
         {
           id: 'retrieval',
           subtitle: '배분 회수',
-          text: `일부 배분은 플랫폼에서 직접 회수해야 합니다. 시그니처 배분 자격이 있는 참여자는 사이클 마감 시각 이후 ${protocolFacts.finalGestureExclusivityHours}시간 동안 단독으로 사이클을 마감할 수 있습니다. 이 기간이 지나면 누구나 사이클을 마감할 수 있으며, 스마트 컨트랙트 규칙에 따라 마감 실행자가 사이클 수령자가 되어 시그니처 배분을 받습니다. 2차 ETH 배분과 첨부된 토큰 또는 첨부된 NFT 배분에는 별도의 회수 기한이 적용되며, 기본값은 ${protocolFacts.secondaryRetrievalTimeoutWeeks}주입니다. 이 기한이 지나면 스마트 컨트랙트 규칙상 누구든지 미회수 배분을 자신의 것으로 회수할 수 있습니다. 이 기한이 만료되기 전에 배분을 회수하는 책임은 사용자에게 있습니다.`,
+          text: `일부 배분은 플랫폼에서 직접 회수해야 합니다. 마지막 서명자는 사이클 마감 시각 이후 ${protocolFacts.finalGestureExclusivityHours}시간 동안 단독으로 사이클을 마감할 수 있습니다. 이 기간이 지나면 누구나 사이클을 마감할 수 있으며, 스마트 컨트랙트 규칙에 따라 마감 실행자가 사이클 수령자가 되어 시그니처 배분을 받습니다. 2차 ETH 배분과 첨부된 토큰 또는 첨부된 NFT 배분에는 별도의 회수 기한이 적용되며, 기본값은 ${protocolFacts.secondaryRetrievalTimeoutWeeks}주입니다. 이 기한이 지나면 스마트 컨트랙트 규칙상 누구든지 미회수 배분을 자신의 것으로 회수할 수 있습니다. 이 기한이 만료되기 전에 배분을 회수하는 책임은 사용자에게 있습니다.`,
         },
         {
           id: 'no-guarantee',

@@ -844,7 +844,7 @@ describe('HomePage', () => {
     expect(chrono).toHaveTextContent('0.8000 ETH');
   });
 
-  it('keeps Last Gesture current when the special-recipient snapshot is stale', () => {
+  it('keeps Last Signer current when the special-recipient snapshot is stale', () => {
     const freshAddress = '0xFresh';
     const freshGesture = {
       EvtLogId: 91,
@@ -895,7 +895,7 @@ describe('HomePage', () => {
     expect(screen.getByTestId('latest-participant-message')).toHaveTextContent('fresh signal');
   });
 
-  it('shows Last Gesture syncing instead of a previous participant transaction', () => {
+  it('shows Last Signer syncing instead of a previous participant transaction', () => {
     const freshAddress = '0xFresh';
     mockUseDashboardInfo.mockReturnValue({
       data: makeDashboardData({ LastBidderAddr: freshAddress }),
@@ -948,7 +948,7 @@ describe('HomePage', () => {
     expect(screen.queryByTestId('latest-participant-paid-amount')).not.toBeInTheDocument();
   });
 
-  it('omits Last Gesture only when the cycle has no Gesture yet', () => {
+  it('omits Last Signer only when the cycle has no Gesture yet', () => {
     mockUseDashboardInfo.mockReturnValue({
       data: makeDashboardData({
         LastBidderAddr: '0x0000000000000000000000000000000000000000',
@@ -964,7 +964,7 @@ describe('HomePage', () => {
     expect(screen.queryByTestId('latest-participant-gesture-details')).not.toBeInTheDocument();
   });
 
-  it('keeps Last Gesture visible when stale activation data says opening soon', () => {
+  it('keeps Last Signer visible when stale activation data says opening soon', () => {
     mockUseDashboardInfo.mockReturnValue({
       data: makeDashboardData(),
       isLoading: false,
@@ -1338,7 +1338,7 @@ describe('HomePage', () => {
     expect(mockGestureForm.setMessage).toHaveBeenCalledWith('');
 
     // The confirmed Gesture shows on every surface at once, before the index
-    // catches up: the count, and the wallet holding the Last Gesture.
+    // catches up: the count, and the wallet in the Last Signer position.
     expect(mockSetQueryData).not.toHaveBeenCalledWith(['dashboardInfo'], expect.anything());
     await waitFor(() =>
       expect(screen.getByTestId('pulse-gesture-count')).toHaveTextContent(
@@ -1480,7 +1480,7 @@ describe('HomePage', () => {
     expect(mockCancelQueries).toHaveBeenCalledWith({ queryKey: ['currentSpecialWinners'] });
   });
 
-  it('points the Last Gesture holder to Finalize whatever case the wallet reports its address in', () => {
+  it('points the Last Signer to Finalize whatever case the wallet reports its address in', () => {
     const checksummed = '0xAbCdEf0123456789aBcDeF0123456789AbCdEf01';
     // The wallet reports lowercase; the API returns the checksummed form.
     mockAccount = checksummed.toLowerCase();

@@ -23,7 +23,7 @@ export const howItWorksTextVi = {
   hero: {
     heading: 'Cosmic Signature hoạt động như thế nào',
     paragraph:
-      'Những nét bút nối tiếp nhau định hình Signature trong mỗi chu kỳ trình diễn. Khi đếm ngược về 0, chu kỳ có thể được hoàn tất. Giao thức khi đó phân phối dự trữ qua một nhóm luồng cố định, gồm phân bổ Signature, phân phối neo giữ và phần dành cho Protocol Guild.',
+      'Từng nét bút góp phần định hình Signature trong mỗi chu kỳ trình diễn. Khi đặt nét bút, bạn để lại dấu ấn trên tác phẩm và trở thành Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Khi đó, giao thức phân phối dự trữ theo các luồng cố định, gồm phân bổ Signature, phân phối neo giữ và phần dành cho Protocol Guild.',
     primaryCtaLabel: 'Đặt nét bút',
     secondaryCtaLabel: 'Xem chu kỳ hiện tại',
   },
@@ -34,7 +34,7 @@ export const howItWorksTextVi = {
       {
         title: 'CST tham gia động',
         description:
-          'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+          'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
       },
       {
         title: 'Lượt Tinh tuyển',
@@ -48,7 +48,7 @@ export const howItWorksTextVi = {
       },
       {
         title: 'Phân bổ Signature',
-        description: `Địa chỉ hoàn tất chu kỳ thành công nhận ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.`,
+        description: `Người hoàn tất chu kỳ nhận phân bổ Signature gồm ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.`,
       },
     ],
   },
@@ -78,7 +78,7 @@ export const howItWorksTextVi = {
     legend: {
       gestures: 'Nét bút',
       finalization: 'Hoàn tất',
-      exclusiveWindow: `${protocolFacts.finalGestureExclusivityHours} giờ chỉ người đặt nét bút cuối cùng được hoàn tất`,
+      exclusiveWindow: `${protocolFacts.finalGestureExclusivityHours} giờ dành riêng cho Người ký gần nhất hoàn tất chu kỳ`,
       allocations: 'Luồng phân bổ',
     },
     phases: [
@@ -94,11 +94,11 @@ export const howItWorksTextVi = {
       },
       {
         label: 'Đếm ngược về 0',
-        description: `Khi đếm ngược về 0, người đặt nét bút cuối cùng có ${protocolFacts.finalGestureExclusivityHours} giờ để hoàn tất chu kỳ. Sau đó bất kỳ ai cũng có thể hoàn tất, và người hoàn tất nhận phân bổ Signature. Cho đến khi việc hoàn tất được thực thi, một nét bút mới sẽ kéo dài đồng hồ và trở thành nét bút cuối cùng.`,
+        description: `Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó bất kỳ ai cũng có thể hoàn tất. Người hoàn tất nhận phân bổ Signature. Cho đến lúc đó, mỗi nét bút mới đều lùi thời điểm hoàn tất và người đặt nét bút trở thành Người ký gần nhất.`,
       },
       {
         label: 'Chu kỳ hoàn tất',
-        description: `Địa chỉ hoàn tất chu kỳ thành công nhận ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.`,
+        description: `Người hoàn tất chu kỳ nhận phân bổ Signature gồm ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.`,
       },
       {
         label: 'Tinh tuyển',
@@ -113,7 +113,7 @@ export const howItWorksTextVi = {
   },
   payoff: {
     heading: 'Mỗi chu kỳ khép lại bằng một Signature',
-    body: `Địa chỉ hoàn tất chu kỳ thành công nhận ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu sau thời điểm hoàn tất, chỉ người đặt nét bút cuối cùng được thực hiện; sau đó bất kỳ ai cũng có thể hoàn tất và tự nhận phân bổ.`,
+    body: `Người hoàn tất chu kỳ nhận phân bổ Signature gồm ${protocolFacts.mainEthPercentage}% Dự trữ chu kỳ, tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST và ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp. Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó, bất kỳ ai cũng có thể hoàn tất và nhận phân bổ.`,
     linkLabel: 'Xem Signature này',
   },
   stepByStep: {
@@ -134,7 +134,7 @@ export const howItWorksTextVi = {
         title: 'Kiểm tra chi phí nét bút',
         highlights: [
           'Kiểm tra chi phí nét bút hiện tại bằng ETH hoặc CST trước khi quyết định.',
-          'Mức CST tham gia tối thiểu giới hạn số lượng mà nét bút tiếp theo khắc cho người tham gia trước, không bảo đảm một khoản cho người gửi. Nếu hai địa chỉ giống nhau, người gửi tự nhận số lượng đó. Giá trị 0 tắt giới hạn này; nét bút ETH đầu tiên của chu kỳ bỏ qua kiểm tra. Chi phí tối đa và phí mạng là các điều kiện riêng.',
+          'Nếu nét bút của bạn tạo ít CST tham gia hơn mức đã chọn, hợp đồng sẽ hoàn nguyên giao dịch. Người giữ vị trí Người ký gần nhất ngay trước nét bút này sẽ nhận số CST đó. Người này có thể là bạn. Giá trị 0 tắt giới hạn này. Nét bút ETH đầu tiên của chu kỳ bỏ qua bước kiểm tra. Chi phí tối đa và phí mạng là các điều kiện riêng.',
           'Đảm bảo ví có đủ chi phí nét bút cộng một ít ETH cho phí mạng; ví hiển thị khoản phí này trước khi bạn xác nhận.',
         ],
       },
@@ -169,7 +169,7 @@ export const howItWorksTextVi = {
   },
   callToAction: {
     heading: 'Sẵn sàng đặt nét bút đầu tiên?',
-    body: 'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+    body: 'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
     primaryCtaLabel: 'Đặt nét bút',
     faqCtaLabel: 'Xem câu hỏi thường gặp',
     discordCtaLabel: 'Discord',

@@ -48,7 +48,7 @@ export interface CycleClockProps {
   /** True once the deadline passed, on-chain state confirms it, and the cycle can close. */
   canClaim: boolean;
   isClaiming: boolean;
-  /** Timestamp (ms) after which any wallet, not only the Last Gesture holder, may finalize. */
+  /** Timestamp (ms) after which any wallet, not only the Last Signer, may finalize. */
   claimWait: number;
   onFinalize: () => void;
   /** ETH price in USD for the allocation conversion; 0 hides the USD line. */
@@ -172,7 +172,7 @@ export function CycleClock({
   const reserveEth = toFiniteNumber(data?.PrizeAmountEth ?? data?.CurPrizeAmountEth);
   const reserveUsd = reserveEth != null && ethUsdPrice > 0 ? reserveEth * ethUsdPrice : null;
 
-  // At zero the Last Gesture holder has an exclusive window; after it, anyone
+  // At zero the Last Signer has an exclusive window; after it, anyone
   // may finalize. Both facts are stated, with the time, for every viewer.
   const isHolder = sameAddress(account, data?.LastBidderAddr);
   const windowOpen = claimWait > now;

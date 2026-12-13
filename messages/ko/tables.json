@@ -264,8 +264,8 @@
     "viewContribution": "기여 #{id}"
   },
   "endurance": {
-    "liveHelp": "이 참여자는 최근 제스처를 남긴 참여자이기도 하므로, 선두 유지 구간이 아직 늘어나는 중입니다.",
-    "championTime": "선두 유지 시간",
+    "liveHelp": "이 참여자는 현재도 마지막 서명자이므로 유지 시간이 계속 늘어납니다.",
+    "championTime": "유지 시간",
     "chronoWarrior": "시간의 전사"
   },
   "gestureHistory": {
@@ -288,7 +288,7 @@
   "recipientHistory": {
     "sources": {
       "signature": "시그니처 배분",
-      "finalCstGesture": "최종 CST 제스처",
+      "finalCstGesture": "마지막 CST 서명자",
       "enduranceChampion": "수호 챔피언",
       "chronoWarrior": "시간의 전사",
       "stellarSelection": "별빛 선정",
@@ -322,10 +322,10 @@
     }
   },
   "specialAllocation": {
-    "firstRecordForming": "첫 선두 기록이 만들어지는 중",
+    "firstRecordForming": "첫 유지 기록을 세우는 중",
     "extendingRecord": "수호 챔피언 기록 연장 중",
     "progressAria": "수호 챔피언 달성 진행률",
-    "lastGesture": "최근 제스처",
+    "lastGesture": "마지막 서명자",
     "gestureDetailsSyncing": "최근 제스처 상세 정보를 인덱서에서 동기화하는 중입니다.",
     "gestureDetailsUnavailable": "최근 제스처의 트랜잭션 상세 정보를 일시적으로 확인할 수 없습니다.",
     "method": "방식",
@@ -334,11 +334,10 @@
     "growingNow": "증가 중",
     "heading": "특별 배분 선두 참여자",
     "sectionAria": "특별 배분 선두 참여자",
-    "latestParticipant": "최근 참여자",
-    "latestTooltip": "최근 제스처를 남긴 참여자는 선두 유지 구간을 쌓아 가는 중입니다. 현재 수호 챔피언의 유지 구간보다 오래 자리를 지켜야 선두에 오릅니다.",
+    "latestParticipant": "마지막 서명자",
     "enduranceChampion": "수호 챔피언",
     "chronoWarrior": "시간의 전사",
-    "finalCstGesture": "최종 CST 제스처",
+    "finalCstGesture": "마지막 CST 서명자",
     "finalCstNote": "이 자리는 CST 제스처로만 바뀌며, ETH 제스처와 Random Walk 제스처는 영향을 주지 않습니다.",
     "headingHelp": "현재 사이클이 마감되면 특별 배분을 받을 자리에 있는 참여자입니다. 자리는 새 제스처마다 바뀔 수 있습니다."
   },
@@ -361,7 +360,7 @@
     "isRandomWalk": "Random Walk 여부"
   },
   "statisticsTooltips": {
-    "maxAllocationEth": "최종 제스처로 이 수령자가 받은 시그니처 배분 가운데 가장 큰 값이며, 받은 적이 없으면 줄표로 표시됩니다. 시간의 전사와 별빛 선정 ETH는 받은 ETH에만 반영됩니다.",
+    "maxAllocationEth": "이 수령자가 사이클을 마감하고 받은 시그니처 배분 중 가장 큰 금액입니다. 받은 적이 없으면 줄표로 표시됩니다. 시간의 전사와 별빛 선정 ETH는 받은 ETH 합계에만 반영됩니다.",
     "allocationsSumEth": "이 수령자가 받은 모든 ETH 배분입니다. NFT와 CST 배분은 배분 수에는 포함되지만 이 ETH 합계에는 더해지지 않습니다.",
     "cstBalance": "이 지갑의 현재 CST(ERC-20) 잔액입니다.",
     "attachedNftContractAddress": "제스처에 첨부된 토큰의 ERC-721 컨트랙트 주소입니다.",

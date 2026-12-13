@@ -73,8 +73,8 @@
     "allocation": {
       "stellarSelection": "별빛 선정",
       "anchoredSelection": "앵커링 선정",
-      "finalGesture": "최종 제스처",
-      "lastCstGesture": "최종 CST 제스처",
+      "finalGesture": "시그니처 배분",
+      "lastCstGesture": "마지막 CST 서명자",
       "enduranceChampion": "수호 챔피언",
       "chronoWarrior": "시간의 전사"
     },

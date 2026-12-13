@@ -264,8 +264,8 @@
     "viewContribution": "拠出 #{id}"
   },
   "endurance": {
-    "liveHelp": "この参加者は最新の一筆を入れた参加者でもあるため、この持久の期間はまだ伸びています。",
-    "championTime": "先頭保持時間",
+    "liveHelp": "この参加者は現在も最後の署名者で、持久記録を更新中です。",
+    "championTime": "保持時間",
     "chronoWarrior": "時の戦士"
   },
   "gestureHistory": {
@@ -288,7 +288,7 @@
   "recipientHistory": {
     "sources": {
       "signature": "シグネチャー配分",
-      "finalCstGesture": "最後のCST一筆",
+      "finalCstGesture": "最後のCST署名者",
       "enduranceChampion": "持久チャンピオン",
       "chronoWarrior": "時の戦士",
       "stellarSelection": "星選",
@@ -325,7 +325,7 @@
     "firstRecordForming": "最初の持久記録が形成中",
     "extendingRecord": "持久チャンピオンの記録を延ばしています",
     "progressAria": "持久チャンピオンへの進み具合",
-    "lastGesture": "最新の一筆",
+    "lastGesture": "最後の署名者",
     "gestureDetailsSyncing": "最新の一筆の詳細をインデクサーから同期しています。",
     "gestureDetailsUnavailable": "最新の一筆のトランザクション詳細は一時的に利用できません。",
     "method": "方法",
@@ -334,11 +334,10 @@
     "growingNow": "現在伸びています",
     "heading": "特別配分の先頭",
     "sectionAria": "特別配分の先頭",
-    "latestParticipant": "最新の参加者",
-    "latestTooltip": "最新の一筆を入れた参加者は持久の期間を積み上げています。先頭に立つには、現在の持久チャンピオンの期間より長くその位置を保つ必要があります。",
+    "latestParticipant": "最後の署名者",
     "enduranceChampion": "持久チャンピオン",
     "chronoWarrior": "時の戦士",
-    "finalCstGesture": "最後のCST一筆",
+    "finalCstGesture": "最後のCST署名者",
     "finalCstNote": "この役割を更新するのはCST一筆だけです。ETHとRandom Walkの一筆は更新しません。",
     "headingHelp": "現時点で、サイクル確定時の特別配分の対象となる参加者です。新たな一筆によって対象者が変わることがあります。"
   },
@@ -361,7 +360,7 @@
     "isRandomWalk": "Random Walkか"
   },
   "statisticsTooltips": {
-    "maxAllocationEth": "最後の一筆によってこの受領者が受け取ったシグネチャー配分の最大値です。受け取ったことがなければダッシュで表示されます。時の戦士と星選のETHは受け取ったETHにのみ含まれます。",
+    "maxAllocationEth": "この受領者がサイクルを確定して受け取ったシグネチャー配分の最大額です。受け取ったことがなければダッシュで表示されます。時の戦士と星選のETHは、受け取ったETHの合計にのみ含まれます。",
     "allocationsSumEth": "この受領者が受け取ったすべてのETH配分です。NFTとCSTの配分は「配分（すべての種類）」に数えられますが、このETHには加算されません。",
     "cstBalance": "このウォレットの現在のCST（ERC-20）残高。",
     "attachedNftContractAddress": "一筆に添付されたトークンのERC-721コントラクトアドレス。",

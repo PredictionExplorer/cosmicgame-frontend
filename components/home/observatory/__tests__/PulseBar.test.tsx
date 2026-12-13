@@ -103,7 +103,7 @@ describe('PulseBar', () => {
     expect(count).toHaveTextContent('common.status.loadingEllipsis');
   });
 
-  it('says so in the masthead while the wallet holds the Last Gesture', () => {
+  it('says so in the masthead while the wallet is the Last Signer', () => {
     const { rerender } = render(<PulseBar {...baseProps} />);
     expect(screen.queryByTestId('pulse-you-latest')).not.toBeInTheDocument();
     rerender(<PulseBar {...baseProps} youHoldLatest />);

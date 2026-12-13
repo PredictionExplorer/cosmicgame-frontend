@@ -186,7 +186,7 @@ export function get_bid_list_by_round(
   });
 }
 
-/** Fetches the current round's special-allocation recipients (endurance champion, last CST bidder, chrono warrior). */
+/** Fetches the current round's special-allocation recipients (endurance champion, Last CST Signer, chrono warrior). */
 export function get_current_special_winners(
   opts?: ApiRequestOptions,
 ): Promise<SpecialRecipients | null> {

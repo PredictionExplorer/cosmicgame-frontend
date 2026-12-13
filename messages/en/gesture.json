@@ -20,8 +20,8 @@
   "figures": {
     "cost": "Gesture Cost",
     "held": "Time held",
-    "heldInfo": "How long this gesture was the Last Gesture: until the next gesture, or until the cycle finalized.",
-    "heldLive": "Still the Last Gesture"
+    "heldInfo": "Time as Last Signer from this gesture until the next gesture or finalization.",
+    "heldLive": "Still the Last Signer"
   },
   "credit": {
     "titlePrevious": "CST credited to previous participant",
@@ -34,7 +34,7 @@
     "zero": "No CST credited",
     "amountUnavailable": "CST amount unavailable",
     "incomplete": "Some CST credit details are unavailable.",
-    "bodyPrevious": "This gesture credited the participant who made the preceding gesture."
+    "bodyPrevious": "The Last Signer immediately before this gesture received the CST."
   },
   "method": {
     "eth": "ETH",

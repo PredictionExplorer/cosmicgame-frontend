@@ -264,7 +264,7 @@
     "viewContribution": "Đóng góp #{id}"
   },
   "endurance": {
-    "liveHelp": "Nét bút gần nhất vẫn thuộc về người tham gia này, nên thời gian dẫn đầu tiếp tục tăng.",
+    "liveHelp": "Người này vẫn là Người ký gần nhất nên thời gian giữ vị trí vẫn tăng.",
     "championTime": "Thời gian dẫn đầu",
     "chronoWarrior": "Chiến binh Thời gian"
   },
@@ -288,7 +288,7 @@
   "recipientHistory": {
     "sources": {
       "signature": "Phân bổ Signature",
-      "finalCstGesture": "Nét bút CST cuối cùng",
+      "finalCstGesture": "Người ký bằng CST gần nhất",
       "enduranceChampion": "Quán quân Bền bỉ",
       "chronoWarrior": "Chiến binh Thời gian",
       "stellarSelection": "Tinh tuyển",
@@ -325,7 +325,7 @@
     "firstRecordForming": "Kỷ lục bền bỉ đầu tiên đang hình thành",
     "extendingRecord": "Đang nối dài kỷ lục Quán quân Bền bỉ",
     "progressAria": "Tiến độ đến Quán quân Bền bỉ",
-    "lastGesture": "Nét bút gần nhất",
+    "lastGesture": "Người ký gần nhất",
     "gestureDetailsSyncing": "Đang cập nhật chi tiết nét bút gần nhất.",
     "gestureDetailsUnavailable": "Chi tiết giao dịch của nét bút gần nhất tạm thời không khả dụng.",
     "method": "Phương thức",
@@ -334,11 +334,10 @@
     "growingNow": "Đang tăng",
     "heading": "Người dẫn đầu phân bổ đặc biệt",
     "sectionAria": "Người dẫn đầu phân bổ đặc biệt",
-    "latestParticipant": "Người tham gia gần nhất",
-    "latestTooltip": "Thời gian dẫn đầu của người đặt nét bút gần nhất đang tăng. Để trở thành Quán quân Bền bỉ, khoảng dẫn đầu này phải dài hơn kỷ lục hiện tại.",
+    "latestParticipant": "Người ký gần nhất",
     "enduranceChampion": "Quán quân Bền bỉ",
     "chronoWarrior": "Chiến binh Thời gian",
-    "finalCstGesture": "Nét bút CST cuối cùng",
+    "finalCstGesture": "Người ký bằng CST gần nhất",
     "finalCstNote": "Chỉ nét bút CST cập nhật vai trò này; nét bút ETH và Random Walk thì không.",
     "headingHelp": "Những người tham gia này hiện đủ điều kiện nhận các phân bổ đặc biệt khi chu kỳ hoàn tất. Người giữ vai trò có thể thay đổi sau mỗi nét bút mới."
   },
@@ -361,7 +360,7 @@
     "isRandomWalk": "Là Random Walk"
   },
   "statisticsTooltips": {
-    "maxAllocationEth": "Phân bổ Signature lớn nhất người nhận này nhận được nhờ đặt nét bút cuối cùng; hiển thị dấu gạch nếu chưa từng nhận. ETH Chiến binh Thời gian và Tinh tuyển chỉ được tính vào ETH đã nhận.",
+    "maxAllocationEth": "Khoản ETH lớn nhất từ phân bổ Signature mà địa chỉ này nhận được khi hoàn tất chu kỳ. Dấu gạch cho biết địa chỉ chưa nhận khoản nào. ETH từ Chiến binh Thời gian và Tinh tuyển chỉ tính vào ETH đã nhận.",
     "allocationsSumEth": "Mọi phân bổ ETH mà người nhận này đã nhận. Phân bổ NFT và CST được tính vào “Phân bổ (mọi loại)” nhưng không cộng thêm ETH ở đây.",
     "cstBalance": "Số dư CST ERC-20 hiện tại của ví này.",
     "attachedNftContractAddress": "Địa chỉ hợp đồng ERC-721 của các token đính kèm vào nét bút.",

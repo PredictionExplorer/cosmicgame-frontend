@@ -56,7 +56,7 @@ describe('cyclePhaseView', () => {
     const finalize = { key: 'finalizeCycle', href: '/', emphasis: 'commit' };
     const homeClock = { key: 'viewHomeClock', href: '/', emphasis: 'neutral' };
 
-    it('is offered to the latest participant, whatever the address case', () => {
+    it('is offered to the Last Signer, whatever the address case', () => {
       expect(ready({ account: PARTICIPANT.toLowerCase() }).cta).toEqual(finalize);
     });
 
