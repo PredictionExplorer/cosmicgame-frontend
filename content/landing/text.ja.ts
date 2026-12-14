@@ -111,7 +111,7 @@ export const landingTextJa = {
   tracks: {
     eyebrow: '配分トラック',
     heading: 'サイクル準備金は、すべてルールどおりに配分されます。',
-    description: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+    description: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者はそれぞれNFT1点と対応する功労CSTを受け取り、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
     ethLabel: '各サイクル準備金のETH',
     fixedLabel: 'サイクルごとのCSTとNFT',
     fixedEach: `受領者はそれぞれ${cst} CSTとCosmic Signature NFT 1点を受け取ります。`,
@@ -245,7 +245,7 @@ export const landingTextJa = {
       {
         question: '参加者として、実際には何をするのですか？',
         answer:
-          '一筆を入れると、作品に自分の印を残し、そのサイクルの「最後の署名者」になります。V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
+          'ETHまたはCSTで一筆を入れると、作品に自分の印が残り、「最後の署名者」になります。一筆ごとに星選の対象がウェイト付きで記録され、次の一筆が入ると経過時間に応じた参加CSTを受け取れます。',
       },
       {
         question: '作品はどのような技術で作られていますか？',
@@ -278,9 +278,8 @@ export const landingTextJa = {
       },
       // lexicon-allow-end
       {
-        question: '参加CSTの量はなぜ変わるのですか？',
-        answer:
-          'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
+        question: 'サイクルが確定すると、最後の署名者はプレビューの参加CSTを受け取れますか？',
+        answer: `いいえ。表示額は前の一筆からの経過時間に比例して増えます。開始当初の加算時間では1分あたり約${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CSTです。次の一筆が入ったときだけ、それまでの最後の署名者が受け取ります。先にサイクルが確定すると、この分は誰も受け取れません。シグネチャー配分には、別に固定額の功労CSTが含まれます。`,
       },
       {
         question: 'ETH一筆とCST一筆はCST調律期間にどう影響しますか？',

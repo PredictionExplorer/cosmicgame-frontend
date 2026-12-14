@@ -279,7 +279,7 @@
     },
     "cstTrade": "缺少 CST？可透過 Uniswap 在 Arbitrum 上用 ETH 兌換 CST。",
     "reward": {
-      "previewTitle": "CST 銘刻預覽",
+      "previewTitle": "參與 CST 預覽",
       "economicsDescription": "淨 CST 即參與 CST 銘刻量減去目前 CST 落筆價格。",
       "previewDescription": "這一筆預計銘刻的動態參與 CST。數量取決於距上一筆經過的時間。",
       "rewardLabel": "銘刻量",
@@ -289,9 +289,10 @@
       "netPositive": "這一筆若落下，銘刻的 CST 將多於支出的 CST。",
       "netNegative": "多數 CST 落筆的支出會多於銘刻量。",
       "durationMismatch": "API 回傳的時長為 {apiDuration}，此處以鏈上時長（{contractDuration}）為準。",
-      "economicsDescriptionV3": "落筆價格會從你的 CST 餘額中扣除。這次落筆產生的參與 CST 會全額銘刻給落筆前的最後署名者。如果你已經是最後署名者，這筆 CST 就歸你。",
-      "previewDescriptionV3": "這次落筆成功後，目前的最後署名者預計收到的參與 CST。數量會隨著距離上一筆的時間增加。",
-      "goesToOutbid": "全額歸落筆前的最後署名者。你落筆後，下一筆上鏈才會為你銘刻參與 CST。"
+      "economicsDescriptionV3": "你的錢包會支付 CST 落筆價格。參與 CST 歸這次落筆前的最後署名者。如果你連續落筆兩次，第二筆就會為你銘刻參與 CST。",
+      "previewDescriptionV3": "如果現在有人成功落筆，目前的最後署名者預計會收到這麼多參與 CST。距離上一筆的時間越長，預覽數量就越多。",
+      "goesToOutbid": "要等下一次落筆成功，目前的最後署名者才會收到這筆 CST。若週期先收官，就沒有人會收到。",
+      "previewHelp": "何時入帳？"
     },
     "preview": "這裡可預覽即時落筆選項。連接錢包後，即可撰寫留言、附加資產，並在 Arbitrum 上提交這一筆。",
     "advanced": {
@@ -565,7 +566,7 @@
     "console": {
       "title": "落筆",
       "methodLabel": "落筆方式",
-      "reward": "CST 銘刻預覽",
+      "reward": "參與 CST 預覽",
       "messageHint": "留言與你的落筆一同上鏈",
       "finalizeOpensIn": "{duration}後你即可收官。在此之前，只有最後署名者可以收官。",
       "holderWindow": "接下來的{duration}內僅你可收官。之後，任何人都可收官並獲得簽名分配。",

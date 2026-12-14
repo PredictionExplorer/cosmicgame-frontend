@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { protocolFacts } from '@/content/protocol-facts';
 
+import { ParticipationCstPreview } from '@/components/home/ParticipationCstPreview';
 import { UniswapTradeButton } from '@/components/common/UniswapTradeButton';
 import PaginationRWLKGrid from '@/components/nft/PaginationRWLKGrid';
 import { Amount } from '@/components/ui/amount';
@@ -489,23 +490,15 @@ export function GesturePanel({
           data-testid="panel-cst-reward"
           className="divide-y divide-rule-faint border-y border-rule-faint"
         >
-          {gestureType === 'CST' ? (
+          <ParticipationCstPreview
+            previewLabel={t('form.reward.previewTitle')}
+            isCstGesture={gestureType === 'CST'}
+            creditsLastSigner={cstRewardToPreviousGesturer}
+          >
+            {cstRewardValue(isCstRewardLoading ? null : gestureCstRewardAmount)}
+          </ParticipationCstPreview>
+          {gestureType === 'CST' && (
             <>
-              <SpecRow
-                testId="panel-cst-metric-reward"
-                label={
-                  <ExplainedTerm
-                    definition={t(
-                      cstRewardToPreviousGesturer
-                        ? 'form.reward.economicsDescriptionV3'
-                        : 'form.reward.economicsDescription',
-                    )}
-                  >
-                    {t('form.reward.rewardLabel')}
-                  </ExplainedTerm>
-                }
-                value={cstRewardValue(isCstRewardLoading ? null : gestureCstRewardAmount)}
-              />
               <SpecRow
                 testId="panel-cst-metric-cost"
                 label={t('form.reward.costLabel')}
@@ -528,32 +521,8 @@ export function GesturePanel({
                 />
               )}
             </>
-          ) : (
-            <SpecRow
-              testId="panel-cst-metric-reward"
-              label={
-                <ExplainedTerm
-                  definition={t(
-                    cstRewardToPreviousGesturer
-                      ? 'form.reward.previewDescriptionV3'
-                      : 'form.reward.previewDescription',
-                  )}
-                >
-                  {t('form.reward.previewTitle')}
-                </ExplainedTerm>
-              }
-              value={cstRewardValue(isCstRewardLoading ? null : gestureCstRewardAmount)}
-            />
           )}
         </dl>
-      )}
-      {!isFirstGesture && cstRewardToPreviousGesturer && !isCstRewardLoading && hasCstReward && (
-        <p
-          data-testid="panel-cst-goes-to-outbid"
-          className="type-caption min-w-0 text-muted-foreground [overflow-wrap:anywhere]"
-        >
-          {t('form.reward.goesToOutbid')}
-        </p>
       )}
       {gestureType === 'CST' &&
         cstGestureData.source === 'contract' &&

@@ -20,8 +20,8 @@ const TOOLTIP_LABELS_AND_COPY: Array<{ label: string; expected: RegExp }> = [
       /Each gesture adds this much time to the Cycle Finalization Time\. The increment grows by \d+(?:\.\d+)?% with each cycle\./,
   },
   {
-    label: 'Participation CST now',
-    expected: /Estimated amount credited to the previous participant/,
+    label: 'Participation CST preview',
+    expected: /If the cycle finalizes first, nobody receives the previewed CST/,
   },
   {
     label: 'Finalization timeout',

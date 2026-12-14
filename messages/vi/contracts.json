@@ -113,7 +113,7 @@
       },
       "cstPreview": {
         "label": "Xem trước CST tham gia hiện tại",
-        "tooltip": "Ước tính số CST tham gia mà Người ký gần nhất sẽ nhận khi có nét bút tiếp theo. V3 dùng công thức {formula}, tính theo đơn vị CST nhỏ nhất. Nét bút đầu tiên và việc hoàn tất chu kỳ không tạo CST tham gia."
+        "tooltip": "Trong V3, Người ký gần nhất chỉ nhận CST tham gia khi có nét bút tiếp theo. Nếu chu kỳ hoàn tất trước, không ai nhận số CST đó. Nét bút đầu tiên không tạo CST tham gia. Công thức tính theo đơn vị CST nhỏ nhất là {formula}."
       },
       "finalization": {
         "label": "Thời hạn hoàn tất",

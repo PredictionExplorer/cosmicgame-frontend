@@ -1,5 +1,7 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 
+import { isV3Mechanics } from '@/content/protocol-facts';
+
 import { useGestureForm } from '../useGestureForm';
 import useCosmicGameContract from '../../hooks/useCosmicGameContract';
 import { resetUxScenarioForTest } from '../../lib/uxCycleScenarios';
@@ -531,6 +533,33 @@ describe('useGestureForm', () => {
     await waitFor(() =>
       expect(result.current.cstGestureData.cstDeclineRateWeiPerSecond).toBe(declineRate),
     );
+  });
+
+  it('explains the configured preview until a contract confirms its mechanics', async () => {
+    mockUseCosmicGameContract.mockReturnValue(null);
+    const { result, rerender } = renderHook(() => useGestureForm());
+    expect(result.current.cstRewardToPreviousGesturer).toBe(isV3Mechanics);
+
+    const setReader = (read: () => Promise<bigint>) => {
+      mockUseCosmicGameContract.mockReturnValue({
+        ...mockContractObj,
+        read: { ...mockContractObj.read, cstBidPriceDeclineMultiplier: read },
+      });
+      rerender();
+    };
+    setReader(async () => {
+      throw new Error('function selector was not recognized');
+    });
+    await waitFor(() => expect(result.current.cstRewardToPreviousGesturer).toBe(false));
+
+    setReader(async () => {
+      throw new Error('rpc unavailable');
+    });
+    await act(flushAsyncWork);
+    expect(result.current.cstRewardToPreviousGesturer).toBe(isV3Mechanics);
+
+    setReader(async () => 10n);
+    await waitFor(() => expect(result.current.cstRewardToPreviousGesturer).toBe(true));
   });
 
   it('keeps legacy timing usable when the V3 decline-rate selector is unavailable', async () => {

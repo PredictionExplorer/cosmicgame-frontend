@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "How it works",
     "participation": "When you gesture, you may imprint <em>dynamic Participation CST</em>. The amount uses a square-root formula based on how long it has been since the previous gesture.",
-    "participationV3": "Each gesture after the first credits the previous Last Signer with <em>dynamic Participation CST</em>. The amount grows linearly with elapsed time. Finalization adds no Participation CST.",
+    "participationV3": "The <em>Participation CST</em> preview grows with time. Only the next gesture credits the current Last Signer. If the cycle finalizes first, nobody receives the previewed amount. Fixed Recognition CST is separate.",
     "calibration": "ETH gestures shorten the CST Calibration Window by about {decreasePercent}%; CST gestures lengthen it by about {increasePercent}%.",
     "stellarSelection": "Each gesture records one Stellar Selection entry. {ethEntries} entries receive {rafflePercent}% of the Cycle Reserve. {nftEntries} additional Selection recipients and {anchorHolders} Random Walk NFT anchor-holders receive a Cosmic Signature NFT.",
     "stellarSelectionV3": "Both participant tracks use undiscounted, premium-free ETH base-cost weights; CST gestures use the concurrent ETH base cost. {ethEntries} selections share {rafflePercent}% ETH. {nftEntries} participant NFT selections and up to {anchorHolders} active Random Walk NFT selections receive NFTs and CST. Repeats are possible.",

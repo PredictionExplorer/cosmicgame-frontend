@@ -80,6 +80,11 @@ export const faqTextZh = {
         answer:
           '每次落笔，你都会成为最后署名者。每笔落笔记录一份加权星选资格，更新坚守记录，并可能为上一笔参与者铭刻参与 CST。V3 按间隔秒数线性计算，合约以最小单位截断；等待本身不会形成可取回余额，必须有下一笔落笔执行。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。',
       },
+      'participation-cst-at-finalization': {
+        question: '周期收官时，最后署名者会收到预览中的参与 CST 吗？',
+        answer:
+          '不会。如果周期在下一次落笔前收官，谁都收不到这笔参与 CST。合约不会铭刻这笔代币，也不会把它带入下一个周期。签名分配中的固定表彰 CST 另行发放给成功收官的人。\n\n假设你是最后署名者。预览显示的是此刻若有新的一笔成功上链，你能收到多少参与 CST。下一笔无论使用 ETH 还是 CST，合约都会按两笔之间的时长为你铭刻参与 CST。即使你自己用同一钱包再落一笔也一样。新的一笔仍需支付落笔价格和 Gas 费，也会延后收官时间。',
+      },
       'how-does-the-stellarSelection-work': {
         question: '星选如何运作？',
         answer: `参与者 ETH 星选与 NFT 星选都采用加权、放回选择。每笔落笔的权重，是当时未减免、未加临近收官溢价的 ETH 基础价格；CST 落笔也使用同一时刻的 ETH 基础价格。${protocolFacts.ethStellarSelectionRecipients} 次选择均分 ${protocolFacts.stellarSelectionEthPercentage}% ETH，另 ${protocolFacts.nftStellarSelectionRecipients} 次选择各获配 ${cst} CST 与 1 枚 NFT。同一地址可多次获配。Random Walk NFT 锚定星选独立按已锚定 NFT 资格选择。`,
@@ -159,7 +164,7 @@ export const faqTextZh = {
       'what-is-final-cst-gesture': {
         question: '谁是最后 CST 署名者？',
         answer:
-          '最后 CST 署名者是本周期内最近一次使用 CST 落笔的参与者。之后若有人用 ETH 落笔，最后署名者可能改变，最后 CST 署名者仍然不变。周期收官时，最后 CST 署名者将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。若本周期没有 CST 落笔，则跳过这条分配轨道。',
+          '最后 CST 署名者是本周期内最近一次使用 CST 落笔的参与者。若之后有人用 ETH 落笔，最后 CST 署名者不变，最后署名者则可能改变。专属窗口内只有最后署名者可以收官。周期收官时，最后 CST 署名者将获得 1,000 CST 的表彰铭刻与 1 枚 Cosmic Signature NFT。若本周期没有 CST 落笔，则跳过这条分配轨道。',
       },
       'what-is-chrono-warrior': {
         question: '什么是时之勇士？',

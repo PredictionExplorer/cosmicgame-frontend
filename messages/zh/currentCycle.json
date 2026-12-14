@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "运作原理",
     "participation": "落笔时，你可能铭刻<em>动态的参与 CST</em>，具体数量取决于距上一笔经过的时间，并按其平方根计算。",
-    "participationV3": "首笔之后的每次落笔都会为落笔前的最后署名者铭刻<em>动态参与 CST</em>，数量随两笔之间的时间线性增长。收官不另行发放参与 CST。",
+    "participationV3": "<em>参与 CST</em> 的预览数量随时间线性增长。只有下一次落笔成功，当前的最后署名者才会收到这笔 CST。如果周期先收官，谁都收不到。固定的表彰 CST 另行发放。",
     "calibration": "ETH 落笔会使 CST 校准窗口缩短约 {decreasePercent}%；CST 落笔则使其延长约 {increasePercent}%。",
     "stellarSelection": "每一笔都计入一次星选资格。周期收官时，周期储备的 {rafflePercent}% 将由程序化随机选出的 {ethEntries} 位 ETH 星选获配者均分；另有 {nftEntries} 位星选获配者与 {anchorHolders} 位 Random Walk NFT 锚定者，各获配一枚 Cosmic Signature NFT。",
     "stellarSelectionV3": "参与者 ETH 与 NFT 星选都按每笔当时未减免、未含溢价的 ETH 基础价格加权，CST 落笔也使用该价格。{ethEntries} 次选择均分储备的 {rafflePercent}%，另有 {nftEntries} 次参与者 NFT 选择；锚定轨道另按 Random Walk NFT 资格选择 {anchorHolders} 次。允许重复获配。",

@@ -2,12 +2,14 @@ import {
   faqContentEn,
   faqContentZh,
   findFaqItemById,
+  findFaqItemByHash,
   getAllFaqItems,
   getFaqContent,
   type FAQContent,
 } from '@/content/faq';
 import { cstRewardFacts, ethDistributionFacts, protocolFacts } from '@/content/protocol-facts';
 
+import { routing } from '@/i18n/routing';
 import { faqPageJsonLd } from '@/utils/jsonLd';
 
 // lexicon-allow-start: immutable legacy FAQ URL fragments.
@@ -38,9 +40,25 @@ describe('localized FAQ content', () => {
     expect(itemShape(faqContentZh)).toEqual(itemShape(faqContentEn));
     expect(faqContentZh.popularQuestionIds).toEqual(faqContentEn.popularQuestionIds);
     expect(faqContentEn.categories).toHaveLength(6);
-    expect(getAllFaqItems(faqContentEn)).toHaveLength(67);
-    expect(getAllFaqItems(faqContentZh)).toHaveLength(67);
+    expect(getAllFaqItems(faqContentEn)).toHaveLength(68);
+    expect(getAllFaqItems(faqContentZh)).toHaveLength(68);
   });
+
+  it.each(routing.locales)(
+    '%s links the preview to its own FAQ and structured answer',
+    (locale) => {
+      const faq = getFaqContent(locale);
+      const item = findFaqItemByHash(faq, '#participation-cst-at-finalization')!.item;
+      expect(item.question).toContain('CST');
+      expect(item.answer).toContain('CST');
+      expect(faqPageJsonLd(getAllFaqItems(faq), locale).mainEntity).toContainEqual(
+        expect.objectContaining({
+          name: item.question,
+          acceptedAnswer: expect.objectContaining({ text: item.answer }),
+        }),
+      );
+    },
+  );
 
   it('ships Chinese for every question and answer', () => {
     for (const item of getAllFaqItems(faqContentZh)) {
@@ -107,7 +125,7 @@ describe('localized FAQ content', () => {
     const items = getAllFaqItems(faqContentZh);
     const jsonLd = faqPageJsonLd(items, 'zh-Hans');
     expect(jsonLd.inLanguage).toBe('zh-Hans');
-    expect(jsonLd.mainEntity).toHaveLength(67);
+    expect(jsonLd.mainEntity).toHaveLength(68);
     expect(jsonLd.mainEntity[0]?.name).toBe(items[0]?.question);
     expect(jsonLd.mainEntity[0]?.acceptedAnswer.text).toBe(items[0]?.answer);
   });

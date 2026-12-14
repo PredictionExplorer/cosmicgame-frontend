@@ -110,7 +110,7 @@ export const landingTextUk = {
   tracks: {
     eyebrow: 'Напрями розподілу',
     heading: 'Кожен резерв циклу розподіляється за правилами.',
-    description: `За наявності всіх напрямів цикл створює ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT і ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'uk')} CST у фіксованих розподілах. Розподіл Сигнатури містить ${protocolFacts.mainPrizeNftsPerCycle} NFT і лише один загальний розподіл ${formatCount(protocolFacts.specialAllocationCst, 'uk')} CST. Воїн часу, Чемпіон витривалості та завершальний CST-жест отримують по одному NFT і відповідний CST; два NFT-відбори додають свої записи. Без CST-жесту або закріплених Random Walk NFT відповідні напрями пропускаються. CST участі нараховуються окремо.`,
+    description: `За наявності всіх напрямів цикл створює ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT і ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'uk')} CST у фіксованих розподілах. Розподіл Сигнатури містить ${protocolFacts.mainPrizeNftsPerCycle} NFT і лише один загальний розподіл ${formatCount(protocolFacts.specialAllocationCst, 'uk')} CST. Воїн часу, Чемпіон витривалості та Останній CST-підписант отримують по одному NFT та відповідну кількість CST. Решту NFT розподіляють у двох зоряних відборах. Без CST-жесту або закріплених Random Walk NFT відповідні напрями пропускаються. CST участі нараховуються окремо.`,
     ethLabel: 'ETH із резерву кожного циклу',
     fixedLabel: 'CST і NFT у кожному циклі',
     fixedEach: `Кожному отримувачу — ${formatCount(protocolFacts.specialAllocationCst, 'uk')} CST і один Cosmic Signature NFT.`,
@@ -282,9 +282,8 @@ export const landingTextUk = {
       },
       // lexicon-allow-end
       {
-        question: 'Чому кількість CST участі змінюється?',
-        answer:
-          'У V3 Останній підписант отримує всі CST участі за час у цій ролі, лише якщо надійде наступний жест. Кількість зростає лінійно з часом між жестами. Обидва жести можна зробити з однієї адреси. Перший жест і завершення циклу не дають CST участі.',
+        question: 'Чи отримає Останній підписант показану суму CST участі, коли цикл завершиться?',
+        answer: `Ні. Сума в попередньому розрахунку зростає з часом. За початкового приросту часу вона зростала приблизно на ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST за хвилину. Останній підписант отримає її лише з наступним жестом. Якщо цикл завершать раніше, цю суму не отримає ніхто. До розподілу Сигнатури окремо входить фіксована кількість CST визнання.`,
       },
       {
         question: 'Як ETH- і CST-жести впливають на вікно калібрування CST?',

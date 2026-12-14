@@ -276,9 +276,8 @@ export const landingTextZh = {
       },
       // lexicon-allow-end
       {
-        question: '为什么参与 CST 的数量会变化？',
-        answer:
-          'V3 按两笔之间的时长线性计算参与 CST，在下一笔执行时全额铭刻给该笔执行前的最后署名者。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。原始时间增量下约每分钟 1 CST；实时数量以合约为准。',
+        question: '周期收官时，最后署名者会收到预览中的参与 CST 吗？',
+        answer: `不会。只有下一笔落笔成功时，当前的最后署名者才会收到参与 CST。如果周期先收官，就不会为最后这段时间铭刻参与 CST。V3 的预览数量随时间线性增长。按上线时的时间增量计算，约为每分钟 ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST。签名分配中的固定表彰 CST 另行发放。`,
       },
       {
         question: 'ETH 与 CST 落笔会怎样影响 CST 校准窗口？',

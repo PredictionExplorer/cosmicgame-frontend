@@ -109,7 +109,7 @@ export const landingTextKo = {
   tracks: {
     eyebrow: '배분 경로',
     heading: '모든 사이클 준비금은 규칙에 따라 배분됩니다.',
-    description: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+    description: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 공로 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
     ethLabel: '각 사이클 준비금의 ETH',
     fixedLabel: '사이클마다 배분되는 CST와 NFT',
     fixedEach: `수령자마다 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST와 Cosmic Signature NFT 1개를 받습니다.`,
@@ -243,7 +243,7 @@ export const landingTextKo = {
       {
         question: '참여자로서 실제로 무엇을 하나요?',
         answer:
-          '제스처를 남기면 작품에 한 획을 더하고 해당 사이클의 ‘마지막 서명자’가 됩니다. V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
+          'ETH나 CST로 제스처를 남기면 작품에 한 획을 더하고 ‘마지막 서명자’가 됩니다. 제스처마다 가중치가 적용되는 별빛 선정 자격이 한 건씩 기록됩니다. 다음 제스처가 기록되면 경과 시간에 따라 참여 CST를 받을 수 있습니다.',
       },
       {
         question: '작품은 어떤 기술로 만들어지나요?',
@@ -276,9 +276,8 @@ export const landingTextKo = {
       },
       // lexicon-allow-end
       {
-        question: '참여 CST의 양은 왜 달라지나요?',
-        answer:
-          'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
+        question: '사이클 마감 시 마지막 서명자가 미리 보기에 표시된 참여 CST를 받나요?',
+        answer: `아니요. 표시 수량은 직전 제스처 이후 경과 시간에 비례해 늘어납니다. 출시 당시 시간 증가량 기준으로는 분당 약 ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST입니다. 다음 제스처가 기록될 때만 그 직전까지 마지막 서명자였던 참여자가 이 수량을 받습니다. 사이클이 먼저 마감되면 아무도 받지 않습니다. 시그니처 배분에는 고정 수량의 공로 CST가 별도로 포함됩니다.`,
       },
       {
         question: 'ETH 제스처와 CST 제스처는 CST 보정 구간에 어떤 영향을 주나요?',

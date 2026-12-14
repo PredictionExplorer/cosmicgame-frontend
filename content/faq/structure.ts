@@ -44,6 +44,7 @@ export const FAQ_STRUCTURE = [
     items: [
       { id: 'what-is-the-main-allocation', hashAnchor: 'main-allocation' },
       { id: 'what-rewards-per-bid' },
+      { id: 'participation-cst-at-finalization' },
       { id: 'how-does-the-stellarSelection-work' },
       { id: 'how-random-selection-works' },
       { id: 'how-do-i-claim-my-allocation' },

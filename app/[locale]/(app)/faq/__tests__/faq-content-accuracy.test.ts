@@ -55,6 +55,16 @@ describe('FAQ contract accuracy', () => {
     });
   });
 
+  it('distinguishes the preview from fixed CST and covers consecutive gestures', () => {
+    const answer = answerOf('participation-cst-at-finalization');
+    expect(answer).toMatch(/^No\. If the cycle finalizes before another gesture, nobody receives/);
+    expect(answer).toContain('never creates those tokens');
+    expect(answer).toContain('make the next gesture yourself');
+    expect(answer).toContain(
+      'fixed Recognition CST in the Signature Allocation goes to whoever finalizes',
+    );
+  });
+
   describe('open finalization (claimMainPrize after the exclusivity timeout)', () => {
     it('states the exclusivity window length from protocol facts', () => {
       const answer = answerOf('what-is-open-finalization-window');

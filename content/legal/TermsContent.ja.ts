@@ -58,7 +58,7 @@ export const termsCopyJa = {
         {
           id: 'dynamic-cst',
           subtitle: '動的なCSTの刻印',
-          text: 'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
+          text: 'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。確定時に配分される固定額の功労CSTは別です。',
         },
         {
           id: 'cst-window',
@@ -89,7 +89,7 @@ export const termsCopyJa = {
         {
           id: 'distribution',
           subtitle: '配分の実行',
-          text: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+          text: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者はそれぞれNFT1点と対応する功労CSTを受け取り、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
         },
         {
           id: 'signature',

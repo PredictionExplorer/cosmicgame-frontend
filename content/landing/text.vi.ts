@@ -111,7 +111,7 @@ export const landingTextVi = {
   tracks: {
     eyebrow: 'Các luồng phân bổ',
     heading: 'Mỗi Dự trữ chu kỳ đều được phân bổ theo quy tắc.',
-    description: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
+    description: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
     ethLabel: 'ETH từ mỗi Dự trữ chu kỳ',
     fixedLabel: 'CST và NFT trong mỗi chu kỳ',
     fixedEach: `Mỗi người nhận được ${cstAmount} CST và một Cosmic Signature NFT.`,
@@ -278,9 +278,9 @@ export const landingTextVi = {
       },
       // lexicon-allow-end
       {
-        question: 'Vì sao lượng CST tham gia thay đổi?',
-        answer:
-          'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
+        question:
+          'Người ký gần nhất có nhận CST tham gia nếu chu kỳ hoàn tất mà không có nét bút mới không?',
+        answer: `Không. Số CST hiển thị trong phần xem trước tăng theo thời gian, khoảng ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST mỗi phút với mức tăng thời gian ban đầu. Người ký gần nhất chỉ nhận số CST tham gia này khi có nét bút tiếp theo. Nếu chu kỳ hoàn tất trước, không ai nhận số CST đó. Phân bổ Signature có một khoản CST ghi nhận cố định riêng.`,
       },
       {
         question: 'Nét bút ETH và CST ảnh hưởng thế nào đến cửa sổ hiệu chỉnh CST?',

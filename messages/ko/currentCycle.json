@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "작동 원리",
     "participation": "제스처를 남기면 <em>동적 참여 CST</em>를 각인할 수 있습니다. 각인량은 이전 제스처 이후 흐른 시간을 바탕으로 제곱근 공식에 따라 정해집니다.",
-    "participationV3": "새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 경과 시간에 비례해 <em>동적 참여 CST</em>가 각인됩니다. 첫 제스처와 마감 시에는 각인되지 않습니다.",
+    "participationV3": "<em>참여 CST</em> 미리 보기에 표시된 수량은 경과 시간에 비례해 늘어납니다. 다음 제스처가 기록될 때만 현재 마지막 서명자가 받습니다. 사이클이 먼저 마감되면 아무도 이 수량을 받지 않습니다. 고정 수량의 공로 CST는 별도입니다.",
     "calibration": "ETH 제스처는 CST 보정 구간을 약 {decreasePercent}% 단축하고, CST 제스처는 약 {increasePercent}% 연장합니다.",
     "stellarSelection": "제스처 한 건마다 별빛 선정 자격이 하나씩 기록됩니다. 선정된 {ethEntries}건의 자격에는 사이클 준비금의 {rafflePercent}%가 배분됩니다. 추가로 선정된 수령자 {nftEntries}명과 Random Walk NFT 앵커링 보유자 {anchorHolders}명은 Cosmic Signature NFT를 받습니다.",
     "stellarSelectionV3": "두 참여자 경로 모두 비용 감소와 할증을 제외한 ETH 기본 비용을 가중치로 사용하며 CST 제스처도 당시 ETH 기본 비용을 사용합니다. ETH {rafflePercent}%를 {ethEntries}건이 나누며, 참여자 NFT {nftEntries}건과 활성 Random Walk NFT 최대 {anchorHolders}건의 선정에 NFT와 CST를 배분합니다. 중복 선정이 가능합니다.",

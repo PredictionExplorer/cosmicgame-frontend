@@ -5,6 +5,7 @@ import { parseEther, zeroAddress } from 'viem';
 import { ChevronDown, Settings2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { ParticipationCstPreview } from '@/components/home/ParticipationCstPreview';
 import { UniswapTradeButton } from '@/components/common/UniswapTradeButton';
 import { GESTURE_MESSAGE_MAX_BYTES, gestureMessageBytes } from '@/components/home/gestureInput';
 import PaginationRWLKGrid from '@/components/nft/PaginationRWLKGrid';
@@ -421,23 +422,15 @@ export function GestureConsole({
           {showAll ? (
             <div data-testid="gesture-reward-preview">
               <dl className="divide-y divide-rule-faint border-y border-rule-faint">
-                {gestureType === 'CST' ? (
+                <ParticipationCstPreview
+                  previewLabel={t('deck.console.reward')}
+                  isCstGesture={gestureType === 'CST'}
+                  creditsLastSigner={cstRewardToPreviousGesturer}
+                >
+                  {cstAmount(gestureCstRewardAmount)}
+                </ParticipationCstPreview>
+                {gestureType === 'CST' && (
                   <>
-                    <SpecRow
-                      label={
-                        <ExplainedTerm
-                          definition={t(
-                            cstRewardToPreviousGesturer
-                              ? 'form.reward.economicsDescriptionV3'
-                              : 'form.reward.economicsDescription',
-                          )}
-                        >
-                          {t('form.reward.rewardLabel')}
-                        </ExplainedTerm>
-                      }
-                    >
-                      {cstAmount(gestureCstRewardAmount)}
-                    </SpecRow>
                     <SpecRow label={t('form.reward.costLabel')}>
                       {hasCstQuote
                         ? formatAmount(currentCstCost, { unit: 'CST', locale })
@@ -459,31 +452,16 @@ export function GestureConsole({
                       </SpecRow>
                     )}
                   </>
-                ) : (
-                  <SpecRow
-                    label={
-                      <ExplainedTerm
-                        definition={t(
-                          cstRewardToPreviousGesturer
-                            ? 'form.reward.previewDescriptionV3'
-                            : 'form.reward.previewDescription',
-                        )}
-                      >
-                        {t('deck.console.reward')}
-                      </ExplainedTerm>
-                    }
-                  >
-                    {cstAmount(gestureCstRewardAmount)}
-                  </SpecRow>
                 )}
               </dl>
-              {cstRewardToPreviousGesturer && !isCstRewardLoading ? (
-                <p className="mt-2 type-caption text-subtle">{t('form.reward.goesToOutbid')}</p>
-              ) : gestureType === 'CST' && netCst != null && !isCstRewardLoading ? (
-                <p className="mt-2 type-caption text-subtle">
-                  {netCst > 0 ? t('form.reward.netPositive') : t('form.reward.netNegative')}
-                </p>
-              ) : null}
+              {!cstRewardToPreviousGesturer &&
+                gestureType === 'CST' &&
+                netCst != null &&
+                !isCstRewardLoading && (
+                  <p className="mt-2 type-caption text-subtle">
+                    {netCst > 0 ? t('form.reward.netPositive') : t('form.reward.netNegative')}
+                  </p>
+                )}
             </div>
           ) : null}
 

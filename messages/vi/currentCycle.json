@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "Cách hoạt động",
     "participation": "Khi đặt nét bút, bạn có thể khắc <em>CST tham gia động</em>. Số lượng tính theo công thức căn bậc hai dựa trên khoảng thời gian kể từ nét bút trước.",
-    "participationV3": "Khi có nét bút tiếp theo, Người ký gần nhất nhận <em>CST tham gia động</em>. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên và việc hoàn tất chu kỳ không tạo CST tham gia.",
+    "participationV3": "Số <em>CST tham gia</em> hiển thị trong phần xem trước tăng theo thời gian. Người ký gần nhất chỉ nhận số này khi có nét bút tiếp theo. Nếu chu kỳ hoàn tất trước, không ai nhận số CST đó. Khoản CST ghi nhận cố định được tính riêng.",
     "calibration": "Nét bút ETH rút ngắn cửa sổ hiệu chỉnh CST khoảng {decreasePercent}%; nét bút CST kéo dài cửa sổ này khoảng {increasePercent}%.",
     "stellarSelection": "Mỗi nét bút ghi nhận một lượt Tinh tuyển. {ethEntries} lượt nhận {rafflePercent}% Dự trữ chu kỳ. {nftEntries} người nhận Tinh tuyển khác và {anchorHolders} người neo giữ Random Walk NFT nhận một Cosmic Signature NFT.",
     "stellarSelectionV3": "Cả hai luồng người tham gia dùng trọng số chi phí ETH cơ sở chưa giảm và chưa có phụ phí; nét bút CST dùng cơ sở ETH cùng thời điểm. {ethEntries} lượt chia {rafflePercent}% ETH. {nftEntries} lượt NFT của người tham gia và tối đa {anchorHolders} lượt Random Walk NFT đang neo giữ nhận NFT cùng CST. Một địa chỉ có thể lặp lại.",

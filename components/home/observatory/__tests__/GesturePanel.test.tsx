@@ -385,6 +385,25 @@ describe('GesturePanel', () => {
     expect(screen.getByTestId('panel-cst-metric-net')).toHaveTextContent('+87.50 CST');
   });
 
+  it('explains the V3 estimate during loading and links to the finalization answer', () => {
+    const { rerender } = render(
+      <GesturePanel
+        {...baseProps}
+        data={makeData({ ParticipationCstReward: 141.2 })}
+        form={makeForm({ cstRewardToPreviousGesturer: true, isCstRewardLoading: true })}
+      />,
+    );
+    expect(screen.getByTestId('panel-cst-metric-reward')).toHaveTextContent('141.20 CST');
+    expect(screen.getByRole('link', { name: 'home.form.reward.previewHelp' })).toHaveAttribute(
+      'href',
+      '/faq#participation-cst-at-finalization',
+    );
+    rerender(
+      <GesturePanel {...baseProps} form={makeForm({ cstRewardToPreviousGesturer: false })} />,
+    );
+    expect(screen.queryByTestId('panel-cst-goes-to-outbid')).not.toBeInTheDocument();
+  });
+
   it('drops the net row and notes the outbid recipient on V3', () => {
     render(
       <GesturePanel

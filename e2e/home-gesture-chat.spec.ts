@@ -285,10 +285,31 @@ async function expectTextWithoutOverlap(surface: Locator) {
   expect(failures).toEqual([]);
 }
 
+async function expectCstPreviewLayout(page: Page) {
+  await expectTextWithoutOverlap(page.getByTestId('panel-cst-metric-reward'));
+  await expectTextWithoutOverlap(page.getByTestId('panel-cst-metric-cost'));
+  // V3 credits the preceding wallet, so a single-wallet net would be misleading.
+  await expect(page.getByTestId('panel-cst-metric-net')).toHaveCount(0);
+  await expectTextWithoutOverlap(page.getByTestId('panel-cst-goes-to-outbid'));
+}
+
 test.describe('home gesture chat', () => {
   test.beforeEach(async ({ page }) => {
     await mockHomeGestureChatApi(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
+  });
+
+  test('links the Participation CST preview directly to the finalization answer', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const note = page.getByTestId('panel-cst-goes-to-outbid').filter({ visible: true }).first();
+    await expect(note).toContainText('If the cycle finalizes first, nobody receives it.');
+    await note.getByRole('link', { name: home.form.reward.previewHelp }).click();
+    await expect(page).toHaveURL(/\/faq#participation-cst-at-finalization$/);
+    const answer = page.locator('#participation-cst-at-finalization');
+    await expect(answer.getByRole('button', { expanded: true }).first()).toBeVisible();
+    await expect(answer).toContainText('nobody receives the previewed Participation CST');
   });
 
   test('shows current-cycle gesture messages newest first', async ({ page }) => {
@@ -474,9 +495,7 @@ test.describe('home gesture chat', () => {
           await expectTextWithoutOverlap(profile);
         }
       }
-      for (const key of ['reward', 'cost', 'net']) {
-        await expectTextWithoutOverlap(page.getByTestId(`panel-cst-metric-${key}`));
-      }
+      await expectCstPreviewLayout(page);
       await expectCommentFormReachable(page);
     });
   }
@@ -504,9 +523,7 @@ test.describe('home gesture chat', () => {
       await expectEfficientDesktopLayout(page);
       await expectTextWithoutOverlap(page.getByTestId('panel-method-tabs'));
       await expectTextWithoutOverlap(page.getByTestId('panel-cst-reward'));
-      for (const key of ['reward', 'cost', 'net']) {
-        await expectTextWithoutOverlap(page.getByTestId(`panel-cst-metric-${key}`));
-      }
+      await expectCstPreviewLayout(page);
       await expectCommentFormReachable(page);
     });
   }
@@ -529,9 +546,7 @@ test.describe('home gesture chat', () => {
       await expectEfficientDesktopLayout(page);
       await expectTextWithoutOverlap(page.getByTestId('panel-method-tabs'));
       await expectTextWithoutOverlap(page.getByTestId('control-desk-calibration'));
-      for (const key of ['reward', 'cost', 'net']) {
-        await expectTextWithoutOverlap(page.getByTestId(`panel-cst-metric-${key}`));
-      }
+      await expectCstPreviewLayout(page);
       await expectCommentFormReachable(page);
     });
   }

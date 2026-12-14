@@ -273,8 +273,8 @@ export const landingTextEn = {
       },
       // lexicon-allow-end
       {
-        question: 'Why does the Participation CST amount change?',
-        answer: `The amount grows linearly with elapsed time, at about ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST per minute at the original increment. Each gesture after the first credits the person who was the Last Signer just before it. Finalization creates no additional Participation CST.`,
+        question: 'Does the Last Signer get the growing CST amount at finalization?',
+        answer: `No. The preview grows with time, at about ${protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch} CST per minute at the original increment. Only the next gesture credits Participation CST to the current Last Signer. If the cycle finalizes first, nobody receives that amount. The Signature Allocation includes separate, fixed Recognition CST.`,
       },
       {
         question: 'How do ETH and CST gestures affect the CST Calibration Window?',

@@ -93,7 +93,7 @@
     "cst": {
       "term": "CST",
       "short": "Cosmic Signature Token, token ERC-20 của giao thức.",
-      "long": "Trong V3, Người ký gần nhất nhận CST tham gia khi có nét bút tiếp theo. Giao thức khắc các khoản CST cố định khi chu kỳ hoàn tất và đốt số CST dùng để đặt nét bút. CST đã ủy quyền mang trọng số điều phối."
+      "long": "Trong V3, Người ký gần nhất chỉ nhận CST tham gia khi có nét bút tiếp theo. Nếu chu kỳ hoàn tất trước, giao thức không khắc số CST này. Khi hoàn tất, giao thức khắc riêng các khoản CST ghi nhận cố định. CST dùng để đặt nét bút bị đốt. CST đã ủy quyền mang trọng số điều phối."
     }
   }
 }

@@ -66,6 +66,11 @@ export const faqTextEn = {
         answer:
           'Every gesture records a weighted Stellar Selection entry and updates the cycle’s timing records. V3 Participation CST grows linearly with the time since the previous gesture, but it is credited to that previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional Participation CST for the Last Signer.',
       },
+      'participation-cst-at-finalization': {
+        question: 'Does the Last Signer receive the previewed CST when the cycle ends?',
+        answer:
+          'No. If the cycle finalizes before another gesture, nobody receives the previewed Participation CST. The protocol never creates those tokens or carries them into the next cycle. The fixed Recognition CST in the Signature Allocation goes to whoever finalizes.\n\nSuppose you’re the Last Signer. The preview shows what you would receive if a gesture went through now. A new ETH or CST gesture credits you for the time since your gesture. This also works if you make the next gesture yourself. The usual Gesture Cost and gas apply, and the gesture extends the deadline.',
+      },
       'how-does-the-stellarSelection-work': {
         question: 'How does Stellar Selection work?',
         answer: `At finalization, ${protocolFacts.ethStellarSelectionRecipients} participant selections share ${ethDistributionFacts.stellarSelectionEthPercentage}% of the reserve in ETH, and ${protocolFacts.nftStellarSelectionRecipients} participant selections each receive ${cst} CST and one NFT. Both tracks use each gesture’s undiscounted, premium-free ETH base cost as its weight. CST gestures use the concurrent ETH base cost. Selections are made with replacement, so repeats are possible. A separate track selects ${protocolFacts.anchoredRwlkNftSelectionRecipients} active Random Walk NFT entries, each carrying ${cst} CST and one NFT, when any are anchored.`,
@@ -144,7 +149,7 @@ export const faqTextEn = {
       'what-is-final-cst-gesture': {
         question: 'Who is the Last CST Signer?',
         answer:
-          'The Last CST Signer is the participant who made the most recent CST gesture in the cycle. An ETH gesture can change the Last Signer while leaving the Last CST Signer unchanged. At finalization, the Last CST Signer receives a Recognition CST imprint of 1,000 CST and one Cosmic Signature NFT.',
+          'The Last CST Signer made the most recent CST gesture. For example, if Alice makes a CST gesture and Bob follows with ETH, Bob becomes the Last Signer and Alice remains the Last CST Signer. At finalization, the Last CST Signer receives 1,000 Recognition CST and one Cosmic Signature NFT. Only the Last Signer has the first opportunity to finalize. A cycle without a CST gesture has no Last CST Signer.',
       },
       'what-is-chrono-warrior': {
         question: 'What is a Chrono-Warrior?',

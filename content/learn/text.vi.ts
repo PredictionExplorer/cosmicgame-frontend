@@ -162,7 +162,7 @@ export const learnTextVi = {
         {
           heading: 'Một nét bút làm gì',
           body: [
-            'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
+            'Mỗi nét bút cập nhật thời điểm hoàn tất và ghi nhận một lượt Tinh tuyển có trọng số. Khi bạn là Người ký gần nhất, số CST tham gia hiển thị trong phần xem trước tăng theo thời gian. Bạn nhận số đó khi có nét bút tiếp theo, kể cả khi chính bạn đặt nét bút ấy. Nếu chu kỳ hoàn tất trước, không ai nhận số CST này.',
             'ETH và CST có quy tắc chi phí cơ sở riêng. Khi chu kỳ mở, chi phí ETH giảm trong cửa sổ hiệu chỉnh; mỗi nét bút ETH nâng chi phí cơ sở tiếp theo. Chi phí CST giảm theo tốc độ lưu trên chuỗi. Gần hạn hoàn tất, cả hai chi phí có phụ phí cuối chu kỳ, nhưng phụ phí không nâng chi phí cơ sở tiếp theo hay trọng số Tinh tuyển.',
           ],
         },
@@ -313,7 +313,7 @@ export const learnTextVi = {
           heading: 'CST trong giao thức',
           body: [
             'Nét bút có thể khắc CST tham gia, và CST cũng có thể dùng làm phương thức thanh toán thay thế cho nét bút thông qua cửa sổ hiệu chỉnh riêng của nó. CST chi cho một nét bút được đốt \u2014 loại bỏ vĩnh viễn khỏi nguồn cung \u2014 thay vì gom vào quỹ.',
-            'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
+            'Phần xem trước ước tính số CST tham gia mà Người ký gần nhất sẽ nhận nếu có nét bút mới ngay lúc này. Trong V3, số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nếu chu kỳ hoàn tất trước, giao thức không khắc số CST đó hay chuyển sang chu kỳ sau. Người hoàn tất nhận riêng khoản CST ghi nhận cố định trong phân bổ Signature.',
             'CST biểu thị trọng số điều phối trong Hội đồng Vũ trụ sau khi được ủy quyền (người nắm giữ có thể ủy quyền cho chính mình), nơi những người tham gia điều phối các thay đổi của giao thức theo quy tắc trên chuỗi.',
           ],
         },

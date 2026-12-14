@@ -160,7 +160,7 @@ export const learnTextEn = {
         {
           heading: 'What a gesture does',
           body: [
-            'A gesture records weighted selection participation and updates the stored deadline. V3 Participation CST is linear in elapsed time and is credited to the previous participant when the next gesture arrives. The opening gesture credits none; finalization does not settle an additional dynamic amount for the Last Signer.',
+            'Each gesture updates the deadline and records a weighted Stellar Selection entry. While you’re the Last Signer, the Participation CST preview grows with time. A later gesture credits you for that interval, even if you make it yourself. If the cycle finalizes first, nobody receives the previewed amount.',
             'ETH and CST base costs follow different paths. CST base cost declines using an on-chain rate; ETH and CST gestures adjust that rate. A CST gesture resets its ceiling from the largest of twice the premium-free base cost, the configured minimum, and the updated rate times the safeguard interval. Both currencies can carry a late premium, which does not increase later base costs or selection weights.',
           ],
         },
@@ -313,7 +313,7 @@ export const learnTextEn = {
           heading: 'CST in the protocol',
           body: [
             'Gestures can imprint Participation CST, and CST can also be used as an alternative gesture currency through its own Calibration Window. CST spent on a gesture is burned \u2014 permanently removed from supply \u2014 rather than pooled.',
-            'V3 credits the full dynamic Participation CST amount to the previous participant when a later gesture arrives. It grows linearly with elapsed time. The first gesture creates none, and finalization does not pay a final dynamic amount. Fixed recognition and outreach allocations are separate.',
+            'In V3, the Participation CST preview shows what the Last Signer would receive if another gesture went through now. The preview grows linearly with elapsed time. If the cycle finalizes first, those tokens are never created. The fixed Recognition CST in the Signature Allocation goes to the finalizer separately.',
             'CST expresses coordination weight in the Cosmic Council once delegated (holders can delegate to themselves), where participants coordinate protocol changes according to on-chain rules.',
           ],
         },

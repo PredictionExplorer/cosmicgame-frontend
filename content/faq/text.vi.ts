@@ -64,6 +64,12 @@ export const faqTextVi = {
         answer:
           'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
       },
+      'participation-cst-at-finalization': {
+        question:
+          'Khi chu kỳ hoàn tất, Người ký gần nhất có nhận số CST hiển thị trong phần xem trước không?',
+        answer:
+          'Không. Nếu chu kỳ hoàn tất trước khi có nét bút tiếp theo, không ai nhận số CST tham gia này. Giao thức không khắc số CST đó hay chuyển sang chu kỳ sau. Người hoàn tất chu kỳ thành công nhận riêng khoản CST ghi nhận cố định trong phân bổ Signature.\n\nVí dụ, bạn đặt nét bút hôm qua và vẫn là Người ký gần nhất. Nếu nét bút ETH hoặc CST tiếp theo được ghi nhận hôm nay, bạn nhận CST tham gia cho thời gian giữa hai nét bút, kể cả khi cả hai đều đến từ ví của bạn. Nét bút mới lùi thời điểm hoàn tất chu kỳ. Người đặt nét bút trả chi phí nét bút và phí gas như thường lệ.',
+      },
       'how-does-the-stellarSelection-work': {
         question: 'Tinh tuyển hoạt động như thế nào?',
         answer:

@@ -289,9 +289,10 @@
       "netPositive": "CST tham gia nhận được vượt chi phí CST nếu nét bút này được ghi nhận.",
       "netNegative": "Hầu hết nét bút CST tiêu nhiều CST hơn lượng nhận được.",
       "durationMismatch": "Đang dùng thời lượng trên chuỗi ({contractDuration}) vì API báo {apiDuration}.",
-      "economicsDescriptionV3": "Chi phí nét bút CST được trừ vào số dư của bạn. Người ký gần nhất ngay trước nét bút này nhận toàn bộ CST tham gia. Nếu bạn đang giữ vị trí đó và cũng đặt nét bút tiếp theo, chính bạn sẽ nhận số CST này.",
-      "previewDescriptionV3": "Số CST tham gia ước tính mà Người ký gần nhất sẽ nhận khi nét bút của bạn được ghi nhận. Số lượng tăng theo thời gian kể từ nét bút trước.",
-      "goesToOutbid": "Người ký gần nhất hiện tại nhận CST tham gia từ nét bút này. Nếu có nét bút tiếp theo, bạn sẽ nhận CST tham gia từ nét bút đó."
+      "economicsDescriptionV3": "Bạn trả chi phí nét bút bằng CST. Người ký gần nhất ngay trước nét bút của bạn nhận CST tham gia cho thời gian giữa hai nét bút. Nếu nét bút trước cũng là của bạn, bạn sẽ nhận số CST này.",
+      "previewDescriptionV3": "Số CST tham gia ước tính mà Người ký gần nhất sẽ nhận nếu nét bút của bạn được ghi nhận. Số này tăng theo thời gian kể từ nét bút trước. Việc hoàn tất chu kỳ không tạo khoản CST này.",
+      "goesToOutbid": "Người ký gần nhất chỉ nhận số CST này khi có nét bút tiếp theo. Nếu chu kỳ hoàn tất trước, không ai nhận số CST đó.",
+      "previewHelp": "Khi nào CST được ghi có?"
     },
     "preview": "Xem trước các tùy chọn nét bút trực tiếp tại đây. Kết nối ví để viết lời nhắn, đính kèm tài sản và gửi nét bút trên Arbitrum.",
     "advanced": {

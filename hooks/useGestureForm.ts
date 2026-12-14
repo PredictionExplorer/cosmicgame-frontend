@@ -5,6 +5,7 @@ import { formatEther, isAddress, parseEther, type TransactionReceipt } from 'vie
 
 import { randomWalkNftAbi as NFT_ABI, cosmicTokenAbi as ERC20_ABI } from '@/contracts/abis';
 import { cosmicGameAbi } from '@/contracts/abis';
+import { isV3Mechanics } from '@/content/protocol-facts';
 
 import useCosmicGameContract from '@/hooks/useCosmicGameContract';
 import useRWLKNFTContract from '@/hooks/useRWLKNFTContract';
@@ -234,22 +235,18 @@ export function useGestureForm({
   const [cstRewardGuardChoice, setCstRewardGuardChoice] = useState<'auto' | 'any' | 'guarded'>(
     'auto',
   );
-  /**
-   * The contract (by identity) whose V3 probe succeeded; see the detection
-   * effect below. Keyed by the contract rather than a bare boolean, so a
-   * scenario or deployment switch needs no reset: another contract's
-   * detection simply stops matching.
-   */
-  const [v3DetectedContract, setV3DetectedContract] = useState<unknown>(null);
-  /**
-   * True on V3 contracts, where the entire per-gesture Participation CST is
-   * imprinted to the outbid (previous) participant; the participant placing
-   * the gesture receives nothing at gesture time and instead accrues CST
-   * while they remain the Last Signer. False on V1/V2 (whole reward
-   * to the participant).
-   */
-  const cstRewardToPreviousGesturer =
-    !uxScenario && !!cosmicGameContract && v3DetectedContract === cosmicGameContract;
+  // Until the version is known, explain the preview using the configured
+  // deployment. Only a successful probe can enable V3 pricing or writes.
+  const [versionProbe, setVersionProbe] = useState<{
+    contract: NonNullable<typeof cosmicGameContract>;
+    v3: boolean;
+  } | null>(null);
+  const detectedV3 = uxScenario
+    ? false
+    : versionProbe && versionProbe.contract === cosmicGameContract
+      ? versionProbe.v3
+      : undefined;
+  const hasV3Pricing = detectedV3 === true;
 
   /** The wallet's unused Random Walk NFTs: not read without a wallet, then loading, ready or failed. */
   const rwlkListStatus: RwlkListStatus = !account
@@ -309,13 +306,9 @@ export function useGestureForm({
     };
   }, [cosmicGameContract, uxScenario]);
 
-  // One-shot V3 detection: cstBidPriceDeclineMultiplier() only exists on V3,
-  // where the entire per-gesture Participation CST is minted to the outbid
-  // previous participant. The selector does not exist on V2, in which case
-  // the state stays false and the UI keeps V2 semantics (whole reward to the
-  // participant).
+  // Only V3 has the decline-rate getter. A missing selector indicates
+  // legacy mechanics. A network failure leaves the version unknown.
   useEffect(() => {
-    // `cstRewardToPreviousGesturer` already derives to false here; nothing to probe.
     if (uxScenario || !cosmicGameContract) return undefined;
     let cancelled = false;
     (async () => {
@@ -324,14 +317,13 @@ export function useGestureForm({
           | bigint
           | undefined;
         if (!cancelled && value !== undefined) {
-          setV3DetectedContract(cosmicGameContract);
+          setVersionProbe({ contract: cosmicGameContract, v3: true });
         }
       } catch (err) {
-        // Expected on V2 deployments (selector absent; behind the proxy this
-        // surfaces as a reasonless revert rather than "unrecognized
-        // selector"). Anything else is worth reporting. The detection state
-        // stays unset for this contract, so the derived flag reads false.
-        if (!cancelled && !isMissingFunctionReadError(err)) {
+        if (cancelled) return;
+        if (isMissingFunctionReadError(err)) {
+          setVersionProbe({ contract: cosmicGameContract, v3: false });
+        } else {
           reportError(err, 'cstBidPriceDeclineMultiplier');
         }
       }
@@ -426,7 +418,7 @@ export function useGestureForm({
     // The window exists on V3 only, and only once the cycle has a gesture:
     // before it there is no premium and `nextEthBidPrice` is stale
     // (Comment-202501022), so the difference must not be computed.
-    const canReadLateWindow = !!cosmicGameContract && cstRewardToPreviousGesturer && !firstGesture;
+    const canReadLateWindow = !!cosmicGameContract && hasV3Pricing && !firstGesture;
 
     if (!canReadPrice) {
       setContractCstPriceWei(null);
@@ -660,7 +652,7 @@ export function useGestureForm({
     cosmicGameContract,
     publicClient,
     uxScenario,
-    cstRewardToPreviousGesturer,
+    hasV3Pricing,
     firstGesture,
   ]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -869,7 +861,7 @@ export function useGestureForm({
     quotedPrice: bigint,
     track: 'eth' | 'cst',
   ): Promise<bigint | null> => {
-    if (!cstRewardToPreviousGesturer) return null; // V1/V2: no late-gesture premium exists.
+    if (!hasV3Pricing) return null; // V1/V2: no late-gesture premium exists.
     try {
       const read = cosmicGameContract!.read;
       // The premium only applies when the cycle has a Last Signer.
@@ -1524,8 +1516,8 @@ export function useGestureForm({
     gestureCstRewardAmount,
     isCstRewardLoading,
     cstRewardReadFailed,
-    /** V3: the gesture's Participation CST goes to the outbid previous participant. */
-    cstRewardToPreviousGesturer,
+    /** Display only. The Last Signer receives V3 Participation CST on the next gesture. */
+    cstRewardToPreviousGesturer: detectedV3 ?? isV3Mechanics,
     cstRewardTolerancePercent,
     setCstRewardTolerancePercent: updateCstRewardTolerancePercent,
     /** True when the next gesture sends a nonzero Participation CST floor. */

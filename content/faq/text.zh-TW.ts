@@ -80,6 +80,11 @@ export const faqTextZhTw = {
         answer:
           '每次落筆，你就會成為最後署名者。每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。',
       },
+      'participation-cst-at-finalization': {
+        question: '週期收官時，最後署名者會收到預覽中的參與 CST 嗎？',
+        answer:
+          '不會。如果週期在下一次落筆前收官，就沒有人會收到這筆參與 CST。合約不會銘刻這筆代幣，也不會把它帶到下一個週期。簽名分配中的固定表彰 CST 會另外發給成功收官的人。\n\n假設你是最後署名者。預覽會顯示如果現在有人成功落筆，你會收到多少參與 CST。下一筆不論用 ETH 還是 CST，合約都會依兩筆之間的時間為你銘刻參與 CST。就算你自己用同一個錢包再落筆，也是一樣。新的一筆一樣要支付落筆價格和 Gas 費，也會延後收官時間。',
+      },
       'how-does-the-stellarSelection-work': {
         question: '星選如何運作？',
         answer: `參與者 ETH 星選與 NFT 星選都採加權、放回選取。每筆權重取當時未減免、未加臨近收官溢價的 ETH 基礎價格；CST 落筆也採用同一時間的 ETH 基礎價格。${protocolFacts.ethStellarSelectionRecipients} 次選取均分 ${protocolFacts.stellarSelectionEthPercentage}% ETH，另 ${protocolFacts.nftStellarSelectionRecipients} 次選取各獲配 ${cst} CST 與 1 枚 NFT。同一地址可多次獲配。Random Walk NFT 錨定星選另按已錨定 NFT 資格選取。`,
@@ -159,7 +164,7 @@ export const faqTextZhTw = {
       'what-is-final-cst-gesture': {
         question: '誰是最後 CST 署名者？',
         answer:
-          '最後 CST 署名者是這個週期中最近一次用 CST 落筆的參與者。之後如果有人用 ETH 落筆，最後署名者可能改變，最後 CST 署名者則不變。週期收官時，最後 CST 署名者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。如果這個週期沒有人用 CST 落筆，就會跳過這條分配軌道。',
+          '最後 CST 署名者是這個週期中最近一次用 CST 落筆的參與者。如果之後有人用 ETH 落筆，最後署名者可能改變，最後 CST 署名者則不變。專屬窗口內只有最後署名者可以收官。週期收官時，最後 CST 署名者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。如果這個週期沒有人用 CST 落筆，就會跳過這條分配軌道。',
       },
       'what-is-chrono-warrior': {
         question: '什麼是時之勇士？',

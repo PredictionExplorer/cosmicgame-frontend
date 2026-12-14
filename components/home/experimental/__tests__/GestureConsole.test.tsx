@@ -196,6 +196,10 @@ describe('GestureConsole', () => {
       renderConsole({ form: makeForm({ gestureType: method, cstRewardToPreviousGesturer: true }) });
       const preview = screen.getByTestId('gesture-reward-preview');
       expect(visibleText(preview)).toContain('home.form.reward.goesToOutbid');
+      expect(within(preview).getByRole('link')).toHaveAttribute(
+        'href',
+        '/faq#participation-cst-at-finalization',
+      );
       expect(visibleText(preview)).not.toContain('home.form.reward.netLabel');
       expect(visibleText(preview)).not.toContain('home.form.reward.netNegative');
     },

@@ -112,8 +112,8 @@
         "tooltip": "Each gesture adds this much time to the Cycle Finalization Time. The increment grows by {percent}% with each cycle."
       },
       "cstPreview": {
-        "label": "Participation CST now",
-        "tooltip": "Estimated amount credited to the previous participant by a later gesture in V3. Formula: {formula}, in CST smallest units. The first gesture credits none; finalization does not settle an additional amount."
+        "label": "Participation CST preview",
+        "tooltip": "In V3, the next gesture credits the current Last Signer. If the cycle finalizes first, nobody receives the previewed CST. The opening gesture credits no one. The formula in the smallest CST units is {formula}."
       },
       "finalization": {
         "label": "Finalization timeout",

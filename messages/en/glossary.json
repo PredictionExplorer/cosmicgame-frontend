@@ -93,7 +93,7 @@
     "cst": {
       "term": "CST",
       "short": "Cosmic Signature Token, the protocol’s ERC-20 token.",
-      "long": "V3 Participation CST credits the previous participant when the next gesture arrives. Fixed allocations create CST at finalization; CST gestures burn their cost. Delegated CST carries Coordination Weight."
+      "long": "The Last Signer receives Participation CST only when another gesture follows. If the cycle finalizes first, nobody receives the previewed amount. Fixed Recognition CST is separate. CST gestures burn their cost. Delegated CST carries Coordination Weight."
     }
   }
 }
