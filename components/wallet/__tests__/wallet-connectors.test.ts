@@ -38,7 +38,7 @@ jest.mock('@rainbow-me/rainbowkit', () => ({
 }));
 
 jest.mock('@rainbow-me/rainbowkit/wallets', () => ({
-  baseAccount: jest.fn(() => ({ id: 'baseAccount', name: 'Base Account' })),
+  base: jest.fn(() => ({ id: 'base', name: 'Base' })),
   coinbaseWallet: jest.fn(() => ({ id: 'coinbase', name: 'Coinbase Wallet' })),
   rabbyWallet: jest.fn(() => ({ id: 'rabby', name: 'Rabby Wallet' })),
   rainbowWallet: jest.fn(() => ({ id: 'rainbow', name: 'Rainbow' })),
@@ -124,7 +124,7 @@ describe('wallet list definition', () => {
       (createWallet) => createWallet({ appName: 'Cosmic Signature', projectId: 'test' }).id,
     );
     expect(popularIds).toEqual(
-      expect.arrayContaining(['rabby', 'rainbow', 'baseAccount', 'metaMask', 'walletConnect']),
+      expect.arrayContaining(['rabby', 'rainbow', 'base', 'metaMask', 'walletConnect']),
     );
   });
 

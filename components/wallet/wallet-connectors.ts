@@ -18,7 +18,7 @@ import { reconnect } from 'wagmi/actions';
 import { injected } from 'wagmi/connectors';
 import { connectorsForWallets, type Wallet, type WalletList } from '@rainbow-me/rainbowkit';
 import {
-  baseAccount,
+  base,
   coinbaseWallet,
   rabbyWallet,
   rainbowWallet,
@@ -80,13 +80,7 @@ export function buildWalletList(labels: WalletGroupLabels): WalletList {
   return [
     {
       groupName: labels.popular,
-      wallets: [
-        rabbyWallet,
-        rainbowWallet,
-        baseAccount,
-        injectedMetaMaskWallet,
-        walletConnectWallet,
-      ],
+      wallets: [rabbyWallet, rainbowWallet, base, injectedMetaMaskWallet, walletConnectWallet],
     },
     {
       groupName: labels.more,

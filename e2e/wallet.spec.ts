@@ -128,11 +128,14 @@ test.describe('Wallet connection state (disconnected)', () => {
     await expect(connectBtn).toBeVisible();
   });
 
-  test('Connect Wallet opens all expected connector options', async ({ page }) => {
+  test('Connect Wallet opens all expected connector options', async ({ page, isMobile }) => {
     const dialog = await openWalletModal(page);
 
     await expect(dialog.getByRole('button', { name: /^Rainbow$/i })).toBeVisible();
-    await expect(dialog.getByRole('button', { name: /^Base Account$/i })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Base', exact: true })).toBeVisible();
+    await expect(
+      dialog.getByRole('button', { name: isMobile ? 'Coinbase' : 'Coinbase Wallet', exact: true }),
+    ).toBeVisible();
     await expect(dialog.getByRole('button', { name: /^MetaMask$/i })).toBeVisible();
     await expect(dialog.getByRole('button', { name: /^WalletConnect$/i })).toBeVisible();
   });

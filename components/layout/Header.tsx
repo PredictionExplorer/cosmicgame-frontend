@@ -194,7 +194,7 @@ const Header = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] border-b border-rule glass print:static print:z-auto print:w-full">
       {systemMode > 0 ? <MaintenanceBanner mode={systemMode} /> : null}
-      <div className="site-container flex h-full items-center gap-2 lg:gap-6">
+      <div className="site-container flex h-full items-center gap-2 lg:gap-3 xl:gap-6">
         <Link
           href="/"
           aria-label={t('brand.homeLabel')}

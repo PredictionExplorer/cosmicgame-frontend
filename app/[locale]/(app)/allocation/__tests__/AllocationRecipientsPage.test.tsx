@@ -48,6 +48,27 @@ const createRound = (overrides = {}) => ({
 });
 
 describe('AllocationRecipientsPage', () => {
+  it('keeps recipient profiles reachable while the timeline has no verified metrics', async () => {
+    const address = '0x1111111111111111111111111111111111111111';
+    mockUseRoundList.mockReturnValue({
+      data: [
+        createRound({
+          WinnerAddr: address,
+          ChronoWarriorAddr: address,
+          EnduranceWinnerAddr: address,
+          LastCstBidderAddr: address,
+        }),
+      ],
+      isLoading: false,
+    });
+    const { container } = render(<AllocationRecipientsPage />);
+    expect(container.querySelectorAll('a[href*="#participant"]')).toHaveLength(4);
+    const moments = container.querySelectorAll('a[href*="?moment="]');
+    expect(moments).toHaveLength(1);
+    expect(moments[0]).toHaveAccessibleName(/signature\.title/);
+    await checkA11y(container);
+  });
+
   it('renders the heading', () => {
     mockUseRoundList.mockReturnValue({ data: [], isLoading: false });
     render(<AllocationRecipientsPage />);

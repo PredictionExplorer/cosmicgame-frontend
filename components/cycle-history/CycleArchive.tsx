@@ -48,7 +48,7 @@ const GROUP = 4;
 const windows = [3600, 86400, 604800];
 type RecordView = { cycle: RoundInfo; model?: CycleTimeline; failed: boolean; retry: () => void };
 
-function CompareRow({ cycle, model }: RecordView) {
+function CompareRow({ cycle, model, failed }: RecordView) {
   const t = useTranslations('allocation'),
     stats = useTranslations('statistics'),
     fmt = useFormat();
@@ -76,6 +76,11 @@ function CompareRow({ cycle, model }: RecordView) {
         // source for its address, never for a token id or allocation amount.
         const address = role?.address || (id === 'finalCst' ? finalCst?.BidderAddr : undefined);
         const count = address && model ? (model.counts.get(address.toLowerCase()) ?? 0) : null;
+        const hasAmount = id === 'signature' && role?.eth != null;
+        const hasMetric =
+          hasAmount ||
+          (model && (id === 'chrono' || id === 'endurance')) ||
+          (id === 'finalCst' && !!finalCst?.BidPosition);
         return (
           <div key={id} className={styles.cell}>
             <span className="type-caption text-subtle min-[961px]:sr-only">
@@ -90,29 +95,42 @@ function CompareRow({ cycle, model }: RecordView) {
                   showCopy={false}
                   wrapLabel
                 />
-                <Link
-                  href={roleHref(cycle.RoundNum, id)}
-                  className="link-quiet flex min-h-7 flex-wrap items-baseline gap-x-1.5 type-caption text-muted-foreground"
-                >
-                  {id === 'signature' && role?.eth != null ? (
-                    <Amount unit="ETH" value={role.eth} />
-                  ) : null}
-                  {model && (id === 'chrono' || id === 'endurance') ? (
-                    <Duration
-                      seconds={id === 'chrono' ? model.chrono.duration : model.endurance.hold}
-                      maxUnits={2}
-                    />
-                  ) : null}
-                  {id === 'finalCst' && finalCst?.BidPosition
-                    ? t('history.gesture', { n: fmt.count(finalCst.BidPosition) })
-                    : null}
-                  {count !== null ? (
-                    <span>
-                      {(id !== 'signature' || role?.eth != null) && <span aria-hidden>· </span>}
-                      {stats('hub.figures.gestures', { count })}
+                {count !== null || hasAmount ? (
+                  <Link
+                    href={roleHref(cycle.RoundNum, id)}
+                    className="link-quiet flex min-h-7 flex-wrap items-baseline gap-x-1.5 type-caption text-muted-foreground"
+                  >
+                    <span className="sr-only">
+                      {t('formats.cycle', { cycle: cycle.RoundNum })} ·{' '}
+                      {t(`details.recipientSection.cards.${id}.title`)}
                     </span>
-                  ) : null}
-                </Link>
+                    {hasAmount ? <Amount unit="ETH" value={role.eth} /> : null}
+                    {model && (id === 'chrono' || id === 'endurance') ? (
+                      <Duration
+                        seconds={id === 'chrono' ? model.chrono.duration : model.endurance.hold}
+                        maxUnits={2}
+                      />
+                    ) : null}
+                    {id === 'finalCst' && finalCst?.BidPosition
+                      ? t('history.gesture', { n: fmt.count(finalCst.BidPosition) })
+                      : null}
+                    {count !== null ? (
+                      <span>
+                        {hasMetric && <span aria-hidden>· </span>}
+                        {stats('hub.figures.gestures', { count })}
+                      </span>
+                    ) : null}
+                  </Link>
+                ) : (
+                  <UnknownValue
+                    className="min-h-7 type-caption"
+                    label={common(
+                      failed || !cycle.RoundStats.TotalBids
+                        ? 'status.unavailable'
+                        : 'status.loadingEllipsis',
+                    )}
+                  />
+                )}
               </>
             ) : (
               <UnknownValue label={common('status.unavailable')} />

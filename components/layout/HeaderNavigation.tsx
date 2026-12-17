@@ -50,7 +50,7 @@ function itemIsCurrent(item: HeaderLinkItem | HeaderPanelItem, location: SiteLoc
 const VIEWPORT_MARGIN_PX = 16;
 
 const TRIGGER_CLASS =
-  'relative inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-control px-3 text-sm font-medium transition-colors duration-150';
+  'relative inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-control px-2 xl:px-3 text-sm font-medium transition-colors duration-150';
 
 /** The 2px mark on the header's bottom rule under the current section. */
 function CurrentMark({ visible }: { visible: boolean }) {
@@ -58,7 +58,7 @@ function CurrentMark({ visible }: { visible: boolean }) {
     <span
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-x-3 bottom-0 h-0.5 rounded-t-pill bg-primary transition-opacity duration-150',
+        'pointer-events-none absolute inset-x-2 xl:inset-x-3 bottom-0 h-0.5 rounded-t-pill bg-primary transition-opacity duration-150',
         visible ? 'opacity-100' : 'opacity-0',
       )}
     />
