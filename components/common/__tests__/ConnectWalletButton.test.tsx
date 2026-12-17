@@ -143,6 +143,7 @@ describe('ConnectWalletButton', () => {
       const { menu } = await openMenu();
       expect(within(menu).getByText('nav.sections.account')).toBeInTheDocument();
       const pages = [
+        ['myResults', '/my-results'],
         ['myStatistics', '/my-statistics'],
         ['myAllocations', '/my-allocations'],
         ['myNfts', '/my-tokens'],

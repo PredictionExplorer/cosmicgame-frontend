@@ -5,6 +5,8 @@ import dynamic from 'next/dynamic';
 import { ChevronDown, Menu, Search, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { getSiteRoute } from '@/config/siteNav';
+import { SITE_ROUTE_ICONS } from '@/config/siteNavIcons';
 import { Link } from '@/i18n/navigation';
 import { TOUCH_TARGET_EXTENDED_CLASS } from '@/lib/touch-target';
 import { cn } from '@/lib/utils';
@@ -20,6 +22,7 @@ import { useCommandPaletteShortcut, useCommandShortcut } from './commandShortcut
 import { HeaderNavigation } from './HeaderNavigation';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SiteDrawer } from './SiteDrawer';
+import { SiteLink } from './SiteLink';
 import { useSiteLocation } from './useSiteNav';
 import { Wordmark } from './Wordmark';
 
@@ -119,10 +122,10 @@ function SearchTrigger({ onOpen }: { onOpen: () => void }) {
       aria-label={t('search.triggerLabel')}
       aria-keyshortcuts={shortcut?.keys}
       data-site-search-trigger
-      className="hidden size-10 shrink-0 items-center justify-center gap-2 rounded-control border border-input bg-surface-sunken text-muted-foreground transition-colors duration-150 hover:border-foreground/40 hover:bg-muted hover:text-foreground sm:inline-flex xl:w-auto xl:justify-start xl:pl-3 xl:pr-2"
+      className="hidden size-10 shrink-0 items-center justify-center gap-2 rounded-control border border-input bg-surface-sunken text-muted-foreground transition-colors duration-150 hover:border-foreground/40 hover:bg-muted hover:text-foreground sm:inline-flex min-[1440px]:w-auto min-[1440px]:justify-start min-[1440px]:pl-3 min-[1440px]:pr-2"
     >
       <Search aria-hidden className="size-4 shrink-0" />
-      <span className="hidden text-sm xl:inline">{t('search.trigger')}</span>
+      <span className="hidden text-sm min-[1440px]:inline">{t('search.trigger')}</span>
       {/* The glyph is known only on the client ("⌘K" or "Ctrl K"). The key cap
           is always rendered at a width that fits either, invisible until
           then, so the pill does not grow after hydration. It is a hint, not
@@ -134,7 +137,7 @@ function SearchTrigger({ onOpen }: { onOpen: () => void }) {
         data-testid="search-shortcut"
         data-keys={shortcut?.label ?? '⌘K'}
         className={cn(
-          'type-caption ml-3 hidden h-6 min-w-12 items-center justify-center rounded-edge border border-rule px-1.5 font-sans text-subtle after:content-[attr(data-keys)] xl:inline-flex',
+          'type-caption ml-3 hidden h-6 min-w-12 items-center justify-center rounded-edge border border-rule px-1.5 font-sans text-subtle after:content-[attr(data-keys)] min-[1440px]:inline-flex',
           !shortcut && 'invisible',
         )}
       />
@@ -144,7 +147,7 @@ function SearchTrigger({ onOpen }: { onOpen: () => void }) {
 
 /**
  * The app header. From 1024px: the wordmark, the primary navigation
- * (Observatory, Gallery, Explore, Learn), search, preferences and the
+ * (Observatory, Gallery, Explore, Learn), search, preferences, results and the
  * wallet. Below it: the wordmark, the wallet and, at the end, the menu
  * button that opens the drawer from the right (the landing header's side);
  * on phones the palette and language move into the drawer so the wordmark
@@ -156,6 +159,7 @@ const Header = () => {
   const t = useTranslations('nav');
   const walletT = useTranslations('wallet');
   const location = useSiteLocation();
+  const ResultsIcon = SITE_ROUTE_ICONS.myResults;
   const { account } = useActiveWeb3React();
   const [retrievable, setRetrievable] = useState(false);
   const hasRetrievable = !!account && retrievable;
@@ -210,6 +214,18 @@ const Header = () => {
           <div className="hidden items-center gap-2 sm:flex">
             <ThemeSwitcher />
             <LanguageSwitcher variant="responsive" />
+            <SiteLink
+              href={getSiteRoute('myResults').path}
+              kind="internal"
+              prefetch="intent"
+              title={t('routes.myResults.label')}
+              aria-current={location.route?.id === 'myResults' ? 'page' : undefined}
+              className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control px-2 text-sm font-medium text-primary no-underline hover:bg-muted aria-[current=page]:bg-muted"
+            >
+              <ResultsIcon aria-hidden className="size-4" />
+              <span className="max-xl:sr-only">{t('routes.myResults.label')}</span>
+              {retrieveBadge}
+            </SiteLink>
           </div>
           {account ? <HeaderAccount onRetrievableChange={setRetrievable} /> : <HeaderConnect />}
           <SiteDrawer
@@ -218,7 +234,9 @@ const Header = () => {
             location={location}
             onOpenSearch={openSearch}
             showAccount={!!account}
-            badges={retrieveBadge ? { myAllocations: retrieveBadge } : undefined}
+            badges={
+              retrieveBadge ? { myResults: retrieveBadge, myAllocations: retrieveBadge } : undefined
+            }
             trigger={
               <button
                 type="button"

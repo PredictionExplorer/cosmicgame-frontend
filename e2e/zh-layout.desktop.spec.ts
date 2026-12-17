@@ -155,7 +155,7 @@ test.describe('Sprint 4 Chinese layout QA', () => {
 
       await page.goto('/zh/allocation');
       await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
-      await expect(page.getByText('分配名录', { exact: true }).first()).toBeVisible();
+      await expect(page.getByText('周期历史', { exact: true }).first()).toBeVisible();
       await expect(page.getByText('周期储备分配', { exact: true })).toBeVisible();
       await expectNoHorizontalOverflow(page);
       await testInfo.attach(`zh-allocation-${viewport.name}`, {

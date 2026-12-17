@@ -72,6 +72,7 @@ describe('SiteMapPage', () => {
     render(<SiteMapPage />);
     for (const href of [
       '/my-statistics',
+      '/my-results',
       '/my-allocations',
       '/recipient-history',
       '/transfer-cst',

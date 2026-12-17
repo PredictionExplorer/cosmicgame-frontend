@@ -23,7 +23,7 @@ export const howItWorksTextKo = {
   hero: {
     heading: 'Cosmic Signature 작동 원리',
     paragraph:
-      '참여자는 퍼포먼스 사이클 동안 제스처를 남기고, 제스처 하나하나가 사이클의 시그니처를 빚어냅니다. 사이클 마감 시각이 지나면 사이클을 마감할 수 있고, 배분은 시그니처 배분, 앵커링 지급, Protocol Guild를 비롯한 정해진 경로로 이루어집니다.',
+      '참여자는 퍼포먼스 사이클 동안 제스처를 남기고, 제스처 하나하나가 사이클의 시그니처를 빚어냅니다. 가장 최근에 제스처를 남긴 사람을 ‘마지막 서명자’라고 합니다. 마감 시각이 되면 마지막 서명자가 먼저 사이클을 마감할 수 있고, 배분은 시그니처 배분, 앵커링 지급, Protocol Guild를 비롯한 정해진 경로로 이루어집니다.',
     primaryCtaLabel: '제스처 남기기',
     secondaryCtaLabel: '현재 사이클 보기',
   },
@@ -34,7 +34,7 @@ export const howItWorksTextKo = {
       {
         title: '동적 참여 CST',
         description:
-          'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+          'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
       },
       {
         title: '별빛 선정 자격',
@@ -48,7 +48,7 @@ export const howItWorksTextKo = {
       },
       {
         title: '시그니처 배분',
-        description: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
+        description: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.`,
       },
     ],
   },
@@ -78,7 +78,7 @@ export const howItWorksTextKo = {
     legend: {
       gestures: '제스처',
       finalization: '마감',
-      exclusiveWindow: `최종 제스처 참여자만 마감할 수 있는 ${protocolFacts.finalGestureExclusivityHours}시간`,
+      exclusiveWindow: `마지막 서명자만 마감할 수 있는 ${protocolFacts.finalGestureExclusivityHours}시간`,
       allocations: '배분 경로',
     },
     phases: [
@@ -94,26 +94,25 @@ export const howItWorksTextKo = {
       },
       {
         label: '사이클 마감 시각 도달',
-        description: `카운트다운이 0에 이르면 최종 제스처를 남긴 참여자에게 사이클을 마감할 수 있는 ${protocolFacts.finalGestureExclusivityHours}시간이 주어집니다. 그 뒤에는 누구나 마감할 수 있고, 마감한 사람이 시그니처 배분을 받습니다. 마감이 실행되기 전까지는 새 제스처가 시각을 연장하고 최종 제스처가 됩니다.`,
+        description: `카운트다운이 0에 이르면 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 그 뒤에는 누구나 마감할 수 있고, 마감한 사람이 시그니처 배분을 받습니다. 마감 전까지는 새 제스처를 남길 수 있습니다. 새 제스처가 들어오면 마감 시각이 연장되고, 제스처를 남긴 참여자가 마지막 서명자가 됩니다.`,
       },
       {
         label: '사이클 마감',
-        description: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
+        description: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.`,
       },
       {
         label: '별빛 선정',
         description: `마감 시 가중치가 적용된 ${protocolFacts.ethStellarSelectionRecipients}건이 준비금 ETH의 ${protocolFacts.stellarSelectionEthPercentage}%를 나눕니다. 별도로 참여자 NFT 선정 ${protocolFacts.nftStellarSelectionRecipients}건과 활성 Random Walk NFT 앵커링 선정 최대 ${protocolFacts.anchoredRwlkNftSelectionRecipients}건이 NFT와 CST를 받습니다. 참여자 ETH 별빛 선정과 NFT 별빛 선정 모두 제스처별 가중치를 사용합니다. 가중치는 해당 시점의 ETH 기본 비용이며, Random Walk NFT 비용 감소와 늦은 제스처 할증은 제외합니다. CST 제스처에도 같은 시점의 ETH 기본 비용을 적용합니다. 복원 선정이므로 같은 주소가 여러 번 선정될 수 있습니다. 앵커링 NFT 별빛 선정은 활성 Random Walk NFT를 별도로 대상으로 합니다.`,
       },
       {
-        label: '다음 사이클',
-        description:
-          'ETH의 약 절반이 다음 사이클로 이어집니다. 정수 처리, 생략된 경로, 실패한 전송으로 더 많은 ETH가 남을 수 있습니다. 다음 사이클의 시작 준비금이 더 커진다는 보장은 없습니다.',
+        label: '사이클 사이의 대기 기간',
+        description: `사이클 준비금의 약 ${protocolFacts.compoundingReservePercentage}%가 다음 사이클로 넘어갑니다. 정수 처리와 전송 조건에 따라 금액은 달라집니다. 현재 설정에서는 마감 트랜잭션 성공 후 ${protocolFacts.currentNextCycleDelayDays}일 동안 제스처를 남길 수 없지만 이전 배분은 회수할 수 있습니다. 컨트랙트 소유자는 이 기간을 조정할 수 있습니다. 다음 사이클이 열리면 누구나 첫 ETH 제스처로 마감 카운트다운을 시작할 수 있습니다.`,
       },
     ],
   },
   payoff: {
     heading: '모든 사이클은 시그니처로 마무리됩니다',
-    body: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
+    body: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.`,
     linkLabel: '이 시그니처 보기',
   },
   stepByStep: {
@@ -134,7 +133,7 @@ export const howItWorksTextKo = {
         title: '제스처 비용 확인',
         highlights: [
           '제스처를 남기기 전에 현재 ETH 또는 CST 제스처 비용을 확인합니다.',
-          '최소 참여 CST는 다음 제스처가 이전 참여자에게 각인할 수량을 제한하며, 제출자에게 지급할 수량을 보장하지 않습니다. 두 주소가 같으면 제출자가 직접 받습니다. 0은 이 제한을 해제하며, 사이클의 첫 ETH 제스처는 이 검사를 건너뜁니다. 최대 비용과 네트워크 수수료는 별도 조건입니다.',
+          '최소 참여 CST는 다음 제스처가 기록될 때 마지막 서명자에게 각인할 수량의 하한입니다. 제스처를 남긴 사람에게 지급할 수량을 보장하지 않습니다. 두 주소가 같으면 제출자가 직접 받습니다. 0은 이 제한을 해제하며, 사이클의 첫 ETH 제스처는 이 검사를 건너뜁니다. 최대 비용과 네트워크 수수료는 별도 조건입니다.',
           '제스처 비용과 네트워크 수수료로 쓸 약간의 ETH가 지갑에 있는지 확인합니다. 수수료는 확인하기 전에 지갑에 표시됩니다.',
         ],
       },
@@ -169,7 +168,7 @@ export const howItWorksTextKo = {
   },
   callToAction: {
     heading: '첫 제스처를 남길 준비가 되었나요?',
-    body: 'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+    body: 'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
     primaryCtaLabel: '제스처 남기기',
     faqCtaLabel: '자주 묻는 질문 보기',
     discordCtaLabel: 'Discord',

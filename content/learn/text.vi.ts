@@ -1,3 +1,4 @@
+import { chaosZeroParagraphs } from '@/content/chaos-zero/text.vi';
 import { AUDIT_FINDINGS_TOTAL, HACKEN_AUDIT } from '@/content/legal/audit';
 import { protocolFacts } from '@/content/protocol-facts';
 
@@ -128,8 +129,16 @@ export const learnTextVi = {
         {
           heading: 'Hoàn tất',
           body: [
-            'Khi đếm ngược hoàn tất về 0, người tham gia đặt nét bút cuối cùng có thể hoàn tất chu kỳ. Sau cửa sổ ưu tiên, việc hoàn tất mở trở nên khả dụng.',
+            'Người ký gần nhất là người đã đặt nét bút mới nhất trong chu kỳ. Khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau cửa sổ ưu tiên, bất kỳ ai cũng có thể hoàn tất. Người hoàn tất nhận phân bổ Signature.',
             'Hoàn tất khắc kết quả chu kỳ, cập nhật lịch sử giao thức và phân phối Dự trữ chu kỳ qua các luồng phân bổ như phân bổ Signature, phân phối neo giữ, Tinh tuyển và phân bổ Hàng hóa công.',
+          ],
+        },
+        {
+          heading: 'Khi nào chu kỳ tiếp theo mở?',
+          body: [
+            `Giao dịch hoàn tất chu kỳ cũng ấn định giờ mở chu kỳ tiếp theo. Thời gian chờ hiện là ${protocolFacts.currentNextCycleDelayDays} ngày. Ví dụ, nếu đồng hồ về 0 vào thứ Ba nhưng đến thứ Tư mới có người hoàn tất chu kỳ, thời gian chờ được tính từ thứ Tư.`,
+            'Bạn có thể xem giờ mở dự kiến trên trang [Chu kỳ hiện tại](currentCycle). Chủ sở hữu hợp đồng có thể điều chỉnh thời gian chờ và đổi giờ mở khi chưa có nét bút đầu tiên. Trong lúc chờ, hợp đồng không nhận nét bút. Bạn vẫn có thể nhận về các phần phân bổ trước đó mà không ảnh hưởng đến giờ mở.',
+            'Khi chu kỳ mở, cửa sổ hiệu chỉnh ETH bắt đầu và chi phí của nét bút đầu tiên giảm dần. Bất kỳ ai cũng có thể đặt ngay nét bút đầu tiên bằng ETH. Nếu chưa có ai đặt, chu kỳ vẫn mở. Đồng hồ hoàn tất chỉ bắt đầu đếm ngược khi có nét bút ETH đầu tiên, với đầy đủ thời lượng.',
           ],
         },
         {
@@ -142,7 +151,7 @@ export const learnTextVi = {
         {
           heading: 'Điều gì thay đổi trong một chu kỳ',
           body: [
-            'Chi phí nét bút, thời điểm hoàn tất chu kỳ, CST tham gia, kế toán hàng hóa công và bối cảnh người dẫn đầu đều có thể thay đổi khi chu kỳ tiến triển. Những thay đổi này được giao thức ghi lại và hiển thị trên các trang ứng dụng như Chu kỳ hiện tại, Thống kê, Người nhận phân bổ và Thay đổi điều phối.',
+            'Chi phí nét bút, thời điểm hoàn tất chu kỳ, CST tham gia, sổ sách Hàng hóa công và địa chỉ của Người ký gần nhất đều có thể thay đổi khi chu kỳ tiến triển. Những thay đổi này được giao thức ghi lại và hiển thị trên các trang ứng dụng như Chu kỳ hiện tại, Thống kê, Người nhận phân bổ và Thay đổi điều phối.',
             'Khi một chu kỳ hoàn tất, giao thức ngừng coi nó là trạng thái trực tiếp và bắt đầu coi nó là lịch sử. Signature cuối cùng, bản ghi người nhận, các lần nhận về phân bổ, NFT đính kèm và đóng góp hàng hóa công trở thành một phần của kho lưu trữ công khai mà những người tham gia tương lai có thể kiểm tra.',
           ],
         },
@@ -157,12 +166,12 @@ export const learnTextVi = {
         'Hiểu về nét bút ETH, nét bút CST, chi phí nét bút, CST tham gia và cách nét bút định hình mỗi chu kỳ trình diễn Cosmic Signature.',
       h1: 'Nét bút vận hành thế nào trong Cosmic Signature',
       summary:
-        'Một nét bút là một hành động tham gia trên chuỗi trong Cosmic Signature. Nét bút có thể đặt bằng ETH hoặc CST, và mỗi nét bút đều ảnh hưởng đến chu kỳ trình diễn đang diễn ra.',
+        'Nét bút là hành động bạn thực hiện trên chuỗi trong Cosmic Signature. Khi đặt nét bút bằng ETH hoặc CST, bạn để lại dấu ấn trên tác phẩm và trở thành Người ký gần nhất trong chu kỳ trình diễn hiện tại.',
       sections: [
         {
           heading: 'Một nét bút làm gì',
           body: [
-            'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+            'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
             'ETH và CST có quy tắc chi phí cơ sở riêng. Khi chu kỳ mở, chi phí ETH giảm trong cửa sổ hiệu chỉnh; mỗi nét bút ETH nâng chi phí cơ sở tiếp theo. Chi phí CST giảm theo tốc độ lưu trên chuỗi. Gần hạn hoàn tất, cả hai chi phí có phụ phí cuối chu kỳ, nhưng phụ phí không nâng chi phí cơ sở tiếp theo hay trọng số Tinh tuyển.',
           ],
         },
@@ -176,7 +185,7 @@ export const learnTextVi = {
         {
           heading: 'Nét bút như những tín hiệu công khai',
           body: [
-            'Một nét bút là một hành động công khai của giao thức. Nó ghi lại rằng một người tham gia đã tương tác với chu kỳ trình diễn đang diễn ra, và nó thay đổi bối cảnh chu kỳ cuối cùng bao quanh Signature. Nét bút có thể dùng ETH hoặc CST, nhưng trong cả hai trường hợp nó đều là một phần của chuỗi hoạt động chu kỳ công khai.',
+            'Mỗi nét bút để lại dấu ấn của bạn trong chu kỳ trình diễn. Giao thức ghi lại nét bút trên chuỗi và bạn trở thành Người ký gần nhất. Nếu đặt nét bút bằng CST, bạn còn là Người ký bằng CST gần nhất cho tới khi có nét bút CST tiếp theo. Nét bút ETH không làm thay đổi vai trò thứ hai này.',
             'Vì nét bút nằm trên chuỗi, ứng dụng có thể hiển thị chúng nhiều hơn là các sự kiện giao diện. Chúng có thể được nối với địa chỉ người tham gia, thời điểm, CST tham gia, token đính kèm, các lần kéo dài chu kỳ và lịch sử phân bổ sau đó, giúp giải thích một chu kỳ đã kết thúc ra sao.',
           ],
         },
@@ -313,7 +322,7 @@ export const learnTextVi = {
           heading: 'CST trong giao thức',
           body: [
             'Nét bút có thể khắc CST tham gia, và CST cũng có thể dùng làm phương thức thanh toán thay thế cho nét bút thông qua cửa sổ hiệu chỉnh riêng của nó. CST chi cho một nét bút được đốt \u2014 loại bỏ vĩnh viễn khỏi nguồn cung \u2014 thay vì gom vào quỹ.',
-            'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+            'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
             'CST biểu thị trọng số điều phối trong Hội đồng Vũ trụ sau khi được ủy quyền (người nắm giữ có thể ủy quyền cho chính mình), nơi những người tham gia điều phối các thay đổi của giao thức theo quy tắc trên chuỗi.',
           ],
         },
@@ -421,10 +430,7 @@ export const learnTextVi = {
         },
         {
           heading: 'Thị trường dự đoán Chaos Zero',
-          body: [
-            'Chaos Zero là thị trường dự đoán được xây riêng cho Cosmic Signature. Mỗi chu kỳ trình diễn nó mở một câu hỏi duy nhất: Chu kỳ này có hoàn tất với nhiều nét bút hơn chu kỳ trước không? Các vị thế được tính bằng CST và được bảo chứng đầy đủ theo thiết kế \u2014 một CST luôn chuyển thành một token YES cộng một token NO, và một cặp khớp nhau luôn đổi lại được một CST.',
-            'Thị trường được giải quyết từ số nét bút công khai trên chuỗi. Khoảnh khắc số nét bút vượt tổng của chu kỳ trước, kết quả là chắc chắn, giao dịch dừng ngay trong cùng khối, và thị trường chỉ còn cho phép rút vị thế. Chaos Zero không có chủ sở hữu, không có khóa quản trị và không có đường nâng cấp.',
-          ],
+          body: chaosZeroParagraphs,
         },
         {
           heading: 'Trạng thái neo giữ và bối cảnh sưu tầm',
@@ -437,7 +443,7 @@ export const learnTextVi = {
           heading: 'Cách xác minh địa điểm và địa chỉ',
           body: [
             'Trước khi giao dịch, hãy xác nhận địa chỉ hợp đồng chính thức trên trang hợp đồng trong ứng dụng và so sánh với bộ sưu tập hoặc cặp token bạn đang xem trên sàn hay nơi trao đổi. Cosmic Signature liên kết các địa điểm trong hệ sinh thái \u2014 Axiom Zero, Chaos Zero và Uniswap \u2014 từ đầu trang, chân trang và sơ đồ trang của ứng dụng để luôn có một lộ trình điều hướng chính thức đến đúng đích.',
-            'Sự thận trọng tương tự áp dụng cho hoán đổi CST và vị thế dự đoán: kiểm tra địa chỉ token khớp với hợp đồng CST đã công bố, và nhớ rằng vị thế trên Chaos Zero được giải quyết từ số nét bút công khai do giao thức ghi lại, nên mọi đầu vào của thị trường đều có thể kiểm tra độc lập trên Arbitrum.',
+            'Hãy đối chiếu địa chỉ CST với địa chỉ hợp đồng token đã công bố. Hợp đồng xác định kết quả đọc trực tiếp số liệu chu kỳ từ Cosmic Signature trên Arbitrum.',
           ],
         },
       ],

@@ -15,6 +15,7 @@
  */
 export const GLOSSARY_TERM_IDS = [
   'gesture',
+  'lastSigner',
   'cycle',
   'cycleFinalizationTime',
   'calibrationWindow',

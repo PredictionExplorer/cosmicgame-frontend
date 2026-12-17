@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.vi';
 import { protocolFacts } from '@/content/protocol-facts';
 
 import { formatCount } from '@/utils/format/numbers';
@@ -45,7 +46,7 @@ export const landingTextVi = {
     steps: {
       gesture: {
         title: 'Đặt nét bút',
-        body: 'Tham gia bằng ETH hoặc CST. Mỗi nét bút được ghi trên chuỗi và có một lượt trong Tinh tuyển của chu kỳ.',
+        body: 'Mỗi nét bút bằng ETH hoặc CST được ghi trên chuỗi. Bạn trở thành Người ký gần nhất và có một lượt Tinh tuyển trong chu kỳ.',
       },
       extend: {
         title: 'Kéo dài đồng hồ',
@@ -53,7 +54,7 @@ export const landingTextVi = {
       },
       finalize: {
         title: 'Hoàn tất và phân bổ',
-        body: 'Khi đồng hồ về 0, chu kỳ có thể được hoàn tất: các Signature mới được khắc và Dự trữ chu kỳ được phân bổ qua các luồng bên dưới.',
+        body: 'Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Khi chu kỳ hoàn tất, giao thức khắc các Signature mới và phân phối Dự trữ chu kỳ theo các luồng bên dưới.',
       },
     },
     gestureCtaLabel: 'Đặt nét bút',
@@ -111,7 +112,7 @@ export const landingTextVi = {
   tracks: {
     eyebrow: 'Các luồng phân bổ',
     heading: 'Mỗi Dự trữ chu kỳ đều được phân bổ theo quy tắc.',
-    description: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
+    description: `Khi có đủ các luồng, người nhận được phân bổ tổng cộng ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.${v4CycleIssuanceNote}`,
     ethLabel: 'ETH từ mỗi Dự trữ chu kỳ',
     fixedLabel: 'CST và NFT trong mỗi chu kỳ',
     fixedEach: `Mỗi người nhận được ${cstAmount} CST và một Cosmic Signature NFT.`,
@@ -119,7 +120,7 @@ export const landingTextVi = {
     items: {
       'signature-allocation': {
         title: 'Phân bổ Signature',
-        body: 'Người hoàn tất nhận 3 Cosmic Signature NFT có ID liên tiếp và tổng cộng 1.000 CST. Quyền hoàn tất tuân theo thời gian độc quyền và thời gian mở.',
+        body: `Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất. Sau đó ai cũng có thể hoàn tất. Người hoàn tất nhận một phần ETH, ${protocolFacts.mainPrizeNftsPerCycle} Cosmic Signature NFT có ID liên tiếp và tổng cộng ${cstAmount} CST.`,
       },
       'compounding-reserve': {
         percent: '~50%',
@@ -152,11 +153,11 @@ export const landingTextVi = {
       },
       'endurance-champion': {
         title: 'Phân bổ Quán quân Bền bỉ',
-        body: 'Người giữ vị trí người đặt nét bút gần nhất lâu nhất trong một khoảng liên tục.',
+        body: 'Dành cho người giữ vị trí Người ký gần nhất lâu nhất với một nét bút.',
       },
       'final-cst-gesture': {
-        title: 'Phân bổ nét bút CST cuối cùng',
-        body: 'Người tham gia đặt nét bút CST cuối cùng của chu kỳ.',
+        title: 'Phân bổ cho Người ký bằng CST gần nhất',
+        body: 'Dành cho người đặt nét bút bằng CST gần nhất trong chu kỳ.',
       },
     },
   },
@@ -245,12 +246,16 @@ export const landingTextVi = {
       {
         question: 'Là người tham gia, tôi thực sự làm gì?',
         answer:
-          'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+          'Mỗi lần đặt nét bút bằng ETH hoặc CST, bạn trở thành Người ký gần nhất và có một lượt Tinh tuyển có trọng số. Khi có nét bút tiếp theo, bạn có thể nhận CST tham gia. Bạn cũng có thể neo giữ NFT đủ điều kiện hoặc dùng trọng số CST được ủy quyền trong Hội đồng Vũ trụ.',
       },
       {
         question: 'Về mặt kỹ thuật, tác phẩm là gì?',
         answer:
           'Seed của NFT được lưu trên chuỗi, còn hình ảnh và video được tạo ngoài chuỗi. Tái tạo cần cùng seed, đúng phiên bản và cấu hình bộ kết xuất, cùng công cụ tương thích. Chỉ có cùng seed không bảo đảm kết quả giống nhau giữa các phiên bản.',
+      },
+      {
+        question: 'Khi nào chu kỳ tiếp theo mở?',
+        answer: `Theo thiết lập hiện tại, chu kỳ tiếp theo mở ${protocolFacts.currentNextCycleDelayDays} ngày sau khi chu kỳ trước hoàn tất. Chủ sở hữu hợp đồng có thể đổi thời gian chờ. Trong lúc chờ, bạn vẫn có thể nhận về các phần phân bổ trước đó. Khi chu kỳ mở, bất kỳ ai cũng có thể đặt nét bút đầu tiên bằng ETH. Từ lúc đó, đồng hồ mới bắt đầu đếm ngược đến thời điểm hoàn tất.`,
       },
       {
         question: 'Các phân bổ ETH đến từ đâu?',
@@ -280,7 +285,7 @@ export const landingTextVi = {
       {
         question: 'Vì sao lượng CST tham gia thay đổi?',
         answer:
-          'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+          'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
       },
       {
         question: 'Nét bút ETH và CST ảnh hưởng thế nào đến cửa sổ hiệu chỉnh CST?',

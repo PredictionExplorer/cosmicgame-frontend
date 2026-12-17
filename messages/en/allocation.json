@@ -4,7 +4,7 @@
   },
   "recipients": {
     "header": {
-      "title": "Allocation recipients",
+      "title": "Cycle history",
       "subtitle": "Browse the complete history of allocation recipients, cycle statistics, and allocation distributions across all finalized Performance Cycles.",
       "scope": "Finalized cycle records only",
       "scopeTooltip": "Totals cover finalized Performance Cycles. Active cycles and separate allocation retrieval records are excluded."
@@ -15,16 +15,13 @@
     },
     "ledgerTitle": "Finalized cycles",
     "loadError": "The finalized cycles could not be loaded. Try again in a moment.",
-    "intro": "When a Performance Cycle finalizes, the participant who made the Final Gesture retrieves the Signature Allocation — {percentage}% of the Cycle Reserve, 1,000 CST, and {cscNftCount, plural, one {a unique Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}. Additional allocations flow through Chrono-Warrior, Stellar Selection, Anchor Distributions, Public Goods, and the Compounding Cycle Reserve."
+    "intro": "The Last Signer has the first opportunity to finalize a Performance Cycle. Whoever finalizes receives the Signature Allocation of {percentage}% of the Cycle Reserve, 1,000 CST, and {cscNftCount, plural, one {a unique Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}. Additional allocations flow through Chrono-Warrior, Stellar Selection, Anchor Distributions, Public Goods, and the Compounding Cycle Reserve."
   },
   "details": {
     "navigation": {
       "label": "Neighbouring cycles",
       "previousAria": "Previous cycle",
       "nextAria": "Next cycle"
-    },
-    "recipientCard": {
-      "recipient": "Recipient"
     },
     "share": {
       "summary": "Cycle {cycle} — Cosmic Signature\nSignature Allocation: {amount} ETH\nRecipient: {recipient}\nGestures: {gestures}",
@@ -37,7 +34,7 @@
       "message": "Cycle {cycle} data failed to load. Try again, or go back to the recipients list."
     },
     "breadcrumbs": {
-      "recipients": "Allocation recipients"
+      "recipients": "Cycle history"
     },
     "loading": "Loading the cycle",
     "hero": {
@@ -51,11 +48,11 @@
     "recipientSection": {
       "title": "Cycle recipients",
       "description": "Each role received a Cosmic Signature NFT when the cycle was finalized.",
-      "rolesInfo": "Signature Allocation: the participant who made the Final Gesture. Chrono-Warrior: held the Endurance Champion position for the longest consecutive interval. Endurance Champion: stayed the most recent gesture maker for the longest consecutive interval. Final CST Gesture: made the cycle’s last gesture with CST.",
+      "rolesInfo": "Whoever finalizes receives the Signature Allocation. The Last Signer has the first opportunity to finalize. The Endurance Champion held the Last Signer position longest on a single gesture. The Chrono-Warrior held the Endurance Champion title longest. The Last CST Signer made the cycle’s last CST gesture.",
       "cards": {
         "signature": {
           "title": "Signature Allocation",
-          "tooltip": "After the countdown reaches zero, the participant who made the Final Gesture may finalize the cycle and retrieve the Signature Allocation: ETH, 1,000 CST, and {cscNftCount, plural, one {a Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}."
+          "tooltip": "The Last Signer can finalize first when the clock reaches zero. Whoever finalizes receives ETH, 1,000 CST, and {cscNftCount, plural, one {a Cosmic Signature NFT} other {# sequential Cosmic Signature NFTs}}."
         },
         "chrono": {
           "title": "Chrono-Warrior"
@@ -64,20 +61,20 @@
           "title": "Endurance Champion"
         },
         "finalCst": {
-          "title": "Final CST Gesture"
+          "title": "Last CST Signer"
         }
       }
     },
     "distribution": {
       "title": "Allocation distribution",
-      "tooltip": "Each track’s share of the Cycle Reserve when this cycle was finalized, the same split the Allocation recipients page shows. What was not allocated carries into the next cycle.",
+      "tooltip": "Each track’s share of the Cycle Reserve when this cycle was finalized. What was not allocated carries into the next cycle.",
       "total": "{amount} ETH distributed this cycle"
     },
     "statistics": {
       "cards": {
         "signatureEth": {
           "label": "Signature Allocation",
-          "tooltip": "The ETH portion of the Signature Allocation retrieved by the participant who made the Final Gesture of this cycle."
+          "tooltip": "The ETH portion of the Signature Allocation received by the participant who finalized this cycle."
         },
         "recipients": {
           "label": "Recipients",
@@ -128,7 +125,7 @@
       },
       "contributions": {
         "nfts": "Attached NFTs",
-        "nftsTooltip": "NFTs attached to gestures during this cycle, forwarded to the participant who made the Final Gesture.",
+        "nftsTooltip": "NFTs attached to gestures during this cycle. The Signature Allocation recipient has priority to retrieve them.",
         "erc20": "Attached ERC-20 tokens",
         "erc20Tooltip": "ERC-20 tokens attached to gestures by participants, forwarded to the Signature Allocation recipient."
       }
@@ -179,9 +176,9 @@
     "result": {
       "title": "Cycle {cycle} Signature Allocation",
       "successTitle": "Congratulations! The Cycle {cycle} Signature Allocation is yours",
-      "lede": "What the participant who made the Final Gesture received when the cycle was finalized.",
+      "lede": "What the participant who finalized this cycle received.",
       "allocation": "Allocation",
-      "successLede": "You made the Final Gesture of Cycle {cycle}. The ETH, the CST and this Signature are now in your wallet.",
+      "successLede": "You finalized Cycle {cycle} and received the Signature Allocation.",
       "componentsTitle": "What the allocation holds",
       "nft": "Cosmic Signature NFT",
       "attached": "Attached NFTs",
@@ -194,5 +191,45 @@
       "title": "Next steps",
       "body": "There could also be additional allocations from Stellar Selection. To view your allocations, go to the <allocations>My allocations</allocations> page. For Anchor Distributions, visit the <anchors>My anchors</anchors> page."
     }
+  },
+  "history": {
+    "guide": "Reading the archive",
+    "artNote": "Follow the rings clockwise from the top. Each portrait maps the cycle’s gestures. The numbered Signatures are the artworks allocated at finalization.",
+    "shape": "The shape of <em>time</em>",
+    "reading": "Each thread is one gesture. Its outer end shows the order, its inner end the time. Select a cycle for its records.",
+    "trace": "Trace a wallet",
+    "clear": "Clear selection",
+    "activity": "Wallet activity",
+    "play": "Play the cycles together",
+    "pause": "Pause",
+    "replay": "Replay cycle",
+    "end": "End",
+    "elapsedNote": "Time from the first gesture in each cycle",
+    "results": "Results",
+    "moments": "Turning points",
+    "gesture": "Gesture {n}",
+    "inspect": "Explore {role}",
+    "explore": "Explore timeline",
+    "role": "By role",
+    "wallet": "By wallet",
+    "participants": "Active wallets",
+    "participant": "Participant history",
+    "collection": "Signatures",
+    "showAll": "Show all ({count})",
+    "less": "Show fewer",
+    "overview": "Archive totals and related pages",
+    "partial": "Individual Anchor Distributions are unavailable. Only direct recipients are counted.",
+    "retry": "Retry loading history",
+    "reign": "Gesture {n} held the Endurance Champion title for {duration}.",
+    "hold": "Gesture {n} kept the Last Signer position for {duration}.",
+    "before": "The final gesture arrived with {duration} left on the clock.",
+    "after": "The final gesture arrived {duration} after the clock reached zero.",
+    "allocations": "Allocations at finalization",
+    "noActivity": "This wallet made no gestures during this cycle.",
+    "noAllocations": "No allocations at finalization.",
+    "findWallet": "Find a recipient by address",
+    "noMatches": "No matching recipient in these records",
+    "unverifiedShares": "The historical reserve split could not be verified. The recorded ETH amounts are shown below.",
+    "allTotal": "Total across all cycles"
   }
 }

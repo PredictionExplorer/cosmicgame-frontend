@@ -21,7 +21,7 @@ interface EnduranceRecord {
 /**
  * Computes "endurance champions" from a sorted bid list: each champion held the lead
  * for the longest uninterrupted period. Gestures are sorted by timestamp; gaps between
- * consecutive gestures define endurance windows. The last bidder's window runs until
+ * consecutive gestures define endurance windows. The Last Signer's window runs until
  * roundEndTimeStamp (or now). chronoWarrior is the overlap of each champion's window
  * with the next champion's start.
  */
@@ -227,7 +227,7 @@ export const getEnduranceTimeline = (
   };
 };
 
-/** A single lead stint: the window during which one address was the last bidder. */
+/** A single lead stint: the window during which one address was the Last Signer. */
 export interface EnduranceStint {
   address: string;
   startTs: number;

@@ -11,7 +11,7 @@ declare global {
 test.describe('Allocation pages', () => {
   test('allocation list page loads with cycles', async ({ page }) => {
     await page.goto('/allocation', { waitUntil: 'networkidle' });
-    await expect(page).toHaveTitle(/Allocation|Cosmic Signature/);
+    await expect(page).toHaveTitle(/Cycle history/);
     const response = await page.goto('/allocation');
     expect(response?.status()).toBe(200);
   });
@@ -24,7 +24,9 @@ test.describe('Allocation pages', () => {
 
   test('allocation detail shows recipient info', async ({ page }) => {
     await page.goto('/allocation/1', { waitUntil: 'networkidle' });
-    await expect(page.getByText(/Allocation Recipients/i).first()).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Cycle history', exact: true }).first(),
+    ).toBeVisible();
     await expect(page.getByText(/Cycle Recipients/i).first()).toBeVisible();
   });
 

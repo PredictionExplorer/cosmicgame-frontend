@@ -121,7 +121,7 @@
     },
     "totalSignatureAllocationsDistributed": {
       "label": "簽名分配總額",
-      "tooltip": "所有已索引週期中，透過簽名分配發放給收官之筆獲配者的 ETH 總額。"
+      "tooltip": "所有已索引週期中，透過簽名分配發放給實際收官者的 ETH 總額。"
     },
     "stellarSelectionEthDeposited": {
       "label": "星選 ETH 已存入",
@@ -273,7 +273,7 @@
     },
     "emptyCycleActivations": "暫無已索引的週期啟用紀錄",
     "cycleActivationsCount": "已索引 {count, number} 次週期啟用",
-    "cycleTimelinesDescription": "選擇一個週期，檢視其落筆方式的構成、領先者的更替，以及 CST 校準窗口與 CST 成本的變化。"
+    "cycleTimelinesDescription": "選擇一個週期，檢視其落筆方式的構成、最後署名者的更替，以及 CST 校準窗口與 CST 成本的變化。"
   },
   "anchoringPage": {
     "snapshot": {
@@ -523,11 +523,11 @@
       "legendNewRecord": "刷新紀錄",
       "enduranceChampion": "堅守冠軍",
       "chronoWarrior": "時之勇士",
-      "leaders": "曾領先的地址",
+      "leaders": "曾任最後署名者的地址",
       "roleEndurance": "（堅守冠軍）",
       "roleNewRecord": "（刷新紀錄）",
       "stintAria": "{address} · 保持領先 {duration} · 週期開始後 {from} → {to}{role}",
-      "description": "每個條形代表一段領先時段：從一次落筆取得領先，到下一次落筆改寫領先者。條形寬度表示保持領先的時長。帶描邊的條形表示當時刷新了堅守紀錄。堅守冠軍擁有最長的單次領先時段；時之勇士則在堅守冠軍位置上累計在位最久。二者的顏色見圖例。",
+      "description": "每個長條代表一次落筆後的堅守時段。長條寬度表示該地址擔任最後署名者的時間，直到下一筆落下或週期收官。加上外框的長條表示當時刷新了堅守紀錄。堅守冠軍的單次堅守時間最長，時之勇士則連續擔任堅守冠軍最久。兩者的顏色請見圖例。",
       "note": "每個條形是一段領先時段，從一次落筆持續到下一次落筆。帶描邊的條形在當時刷新了紀錄。",
       "selectCycle": "請選擇要檢視的週期。",
       "loadErrorTitle": "未能載入堅守時間線",
@@ -536,7 +536,7 @@
       "gantt": "甘特圖",
       "lineChart": "折線圖",
       "openWindow": "在新視窗中開啟",
-      "leadHeldByValue": "領先者：{address}",
+      "leadHeldByValue": "最後署名者：{address}",
       "ganttLabel": "各參與者的領先時段",
       "laneLabel": "{address}：領先 {count, number} 次，最長 {longest}",
       "hint": "指向或選取某段領先時段即可檢視詳情；方向鍵可在時段間移動。",
@@ -782,7 +782,7 @@
       "lateGesturePremiumBaseMultiplier": "臨近收官落筆價格溢價的基礎乘數已變更。",
       "lateGesturePremiumExponent": "臨近收官落筆價格溢價的指數已變更。",
       "cstGestureCostDeclineRate": "CST 落筆價格下降速率（每秒 CST）已變更。",
-      "signatureAllocationNftCount": "週期收官時為簽名配額獲配者銘刻的 Cosmic Signature NFT 數量已變更。",
+      "signatureAllocationNftCount": "週期收官時為簽名分配獲配者銘刻的 Cosmic Signature NFT 數量已變更。",
       "cstGestureCostDeclineChangeDivisor": "每筆落筆對 CST 落筆價格下降速率的調整幅度除數已變更。",
       "ethGestureRefundGasLimit": "吸收小額 ETH 落筆退款的最大燃氣量已變更。"
     }
@@ -805,5 +805,43 @@
   "routeError": {
     "title": "未能載入統計頁面",
     "message": "渲染統計頁面時出現問題，請重試或稍後再來。"
+  },
+  "historyExplorer": {
+    "title": "週期回放",
+    "timeline": "時間軸",
+    "portrait": "週期圖",
+    "wallets": "依錢包",
+    "timelineHelp": "每條線連接上方的落筆順序與下方的落筆時間。選取任一端即可查看。",
+    "portraitHelp": "從頂端順時針查看。在外圈選取落筆，或在內圈選取時間。",
+    "walletsHelp": "每段橫條顯示擔任最後署名者的時間。選取橫條查看落筆，或選取錢包逐筆瀏覽。",
+    "lane": "{address} · 落筆次數 {count}",
+    "order": "落筆順序",
+    "reign": "最長在位時間",
+    "chrono": "時之勇士紀錄",
+    "play": "播放",
+    "pause": "暫停",
+    "restart": "回到開頭",
+    "speed": "切換播放速度 · {speed}×",
+    "elapsed": "經過時間",
+    "moments": "關鍵時刻",
+    "opening": "首次落筆",
+    "endurance": "最長維持時間",
+    "finish": "尾聲",
+    "after": "歸零後 {duration}",
+    "before": "剩下 {duration}",
+    "clock": "落筆前的倒數計時",
+    "calculated": "超越時之勇士紀錄 · 推算時間",
+    "newRecord": "刷新堅守紀錄 · 推算時間",
+    "details": "詳細資料",
+    "trace": "跨週期查看此錢包",
+    "sameTransaction": "這次落筆與收官在同一筆交易中完成。",
+    "unknown": "這個週期找不到連結中的落筆。",
+    "error": "無法核對完整的落筆紀錄，仍可查看收官時的分配。",
+    "jump": "前往指定落筆",
+    "showMoment": "查看超越紀錄的時刻",
+    "holdPassed": "第 {n} 次落筆擔任最後署名者的時間超過了先前的紀錄 {duration}。",
+    "reignPassed": "第 {n} 次落筆維持堅守冠軍頭銜的時間已超過先前的紀錄 {duration}。",
+    "between": "兩次落筆之間仍在計時，因此無須再次落筆也能刷新紀錄。",
+    "sameSecond": "同一秒內有多次落筆，請使用箭頭逐筆查看。"
   }
 }

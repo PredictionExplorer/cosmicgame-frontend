@@ -1,0 +1,323 @@
+/* The archive is a dark print surface, like the Signature plates. Keep copy
+   outside the picture and interactive labels on the same text scale as the app. */
+.stage {
+  --foreground: 240 20% 97%;
+  --muted-foreground: 241 14% 82%;
+  --subtle-foreground: 230 12% 74%;
+  --rule: 235 15% 22%;
+  --surface: 235 20% 11%;
+  --background: 235 28% 4%;
+  isolation: isolate;
+  position: relative;
+  border-radius: var(--radius-panel, 1rem);
+  color: hsl(var(--foreground));
+  background:
+    radial-gradient(ellipse at 60% 15%, #17142a66, transparent 62%), hsl(var(--background));
+  box-shadow: inset 0 0 0 1px hsl(var(--rule));
+  padding: clamp(1rem, 2.8vw, 2.5rem);
+  container-type: inline-size;
+}
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.44;
+  background:
+    radial-gradient(0.7px 0.7px at 22% 20%, #bbc1e0, transparent) 17px 2px / 109px 83px,
+    radial-gradient(0.9px 0.9px at 45% 46%, #d5def8, transparent) 11px 4px / 173px 127px,
+    radial-gradient(0.85px 0.85px at 85% 46%, #aba5e3, transparent) 4px 3px / 163px 71px;
+}
+.display {
+  font-family: 'Iowan Old Style', Baskerville, 'Times New Roman', var(--display-font-stack), serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.6vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.display:lang(zh),
+.display:lang(ja),
+.display:lang(ko) {
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+.display em {
+  font-weight: 400;
+}
+.portraits {
+  display: grid;
+  grid-template-columns: repeat(var(--history-columns, 4), minmax(0, 1fr));
+  gap: 1rem 0.5rem;
+  margin-block: 0.5rem 1rem;
+}
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 21rem;
+  min-width: 0;
+  margin-inline: auto;
+  text-align: center;
+  border-radius: var(--radius-control);
+}
+.receiptPortrait {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  width: 4.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+@media (min-width: 40rem) {
+  .receiptPortrait {
+    position: static;
+    width: 100%;
+  }
+}
+:is(.portrait, .receiptPortrait) canvas {
+  transition:
+    transform 0.4s var(--ease-gallery),
+    filter 0.4s;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(.portrait, .receiptPortrait):is(:hover, :focus-visible) canvas {
+    transform: scale(1.035);
+    filter: brightness(1.12);
+  }
+}
+.timeline {
+  appearance: none;
+  background: transparent;
+  min-width: 5rem;
+  height: 2.75rem;
+  cursor: ew-resize;
+  flex: 1;
+  background-image:
+    linear-gradient(to right, #e7e7fc 0 var(--playhead), #70718b var(--playhead)),
+    repeating-linear-gradient(90deg, #71718c 0 1px, transparent 1px 5px);
+  background-repeat: no-repeat;
+  background-size:
+    100% 1.5px,
+    100% 10px;
+  background-position: center;
+}
+.timeline::-webkit-slider-thumb {
+  appearance: none;
+  height: 24px;
+  width: 6px;
+  border-radius: 4px;
+  background: white;
+  box-shadow: 0 0 12px #c2beffab;
+}
+.timeline::-moz-range-thumb {
+  height: 24px;
+  width: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: white;
+}
+.stageLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: hsl(var(--foreground));
+  font-weight: 500;
+  min-height: 2.75rem;
+  border: 1px solid #515264;
+  padding: 0.5rem 0.875rem;
+  border-radius: 2rem;
+}
+.stageLink:hover {
+  background: #232335;
+}
+.play {
+  background: #f8f7ff;
+  color: #0b0b14;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 100%;
+}
+.play:hover {
+  background: #d6d3fc;
+}
+.play:disabled {
+  opacity: 0.55;
+}
+.rows {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.9fr) repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--rule-faint);
+  padding-block: 0.95rem;
+}
+.cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.25rem;
+}
+.plate {
+  background: radial-gradient(ellipse at center, #171827, #06070e 74%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: 100%;
+}
+@container (max-width:41rem) {
+  .portraits {
+    grid-template-columns: repeat(min(var(--history-columns, 4), 2), minmax(0, 1fr));
+  }
+}
+@media (max-width: 60rem) {
+  .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.625rem;
+  }
+  .rows > :first-child {
+    grid-column: 1/-1;
+  }
+  .cols {
+    display: none;
+  }
+}
+.recordHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 20%);
+  align-items: center;
+  gap: 1.5rem;
+}
+.role {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 0.8fr);
+  gap: 0.75rem 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule-faint);
+}
+@media (max-width: 52rem) {
+  .recordHeader {
+    display: block;
+  }
+  .role {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem 0.75rem;
+  }
+  .role > :first-child {
+    grid-column: 1/-1;
+  }
+  .role > :last-child {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    justify-content: flex-end;
+    max-width: 7rem;
+  }
+}
+@media print {
+  .stage {
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+  .stage::before {
+    display: none;
+  }
+}
+
+/* Keep the receipt and its next action together. On a phone the navigator
+   follows the receipt so switching wallets never pushes an action offscreen. */
+.resultsPage {
+  padding-top: calc(
+    var(--header-height) + clamp(1rem, 2.6vw, 2.25rem) + var(--banner-clearance, 0px)
+  );
+}
+.resultTitle {
+  font-size: clamp(2rem, 4.25vw, 3.5rem);
+}
+.receipt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  background:
+    radial-gradient(ellipse at 55% 10%, hsl(var(--glow-primary) / 0.09), transparent 60%),
+    hsl(var(--background));
+}
+.choices {
+  min-width: 0;
+  border-top: 1px solid hsl(var(--rule));
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  justify-content: center;
+  min-width: 0;
+  border-radius: var(--radius-control);
+  border: 1px solid hsl(var(--rule));
+  padding: 0.625rem 0.75rem;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+.choice:hover {
+  background: hsl(var(--surface));
+}
+.choice[aria-current='page'] {
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+  border-color: hsl(var(--primary) / 0.72);
+}
+@media (min-width: 64rem) {
+  .receipt {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 24%);
+    gap: clamp(1.5rem, 3.2vw, 3rem);
+  }
+  .choices {
+    border-top: 0;
+    padding-inline-start: clamp(1.25rem, 2.5vw, 2.25rem);
+    border-inline-start: 1px solid hsl(var(--rule));
+  }
+  .choices > a {
+    margin-top: -0.75rem;
+    margin-bottom: 0.35rem;
+  }
+  .choice {
+    padding: 0.95rem 1rem;
+  }
+}
+
+.walletPortrait {
+  height: 100%;
+  padding-block: 0.25rem 0.875rem;
+  border: 1px solid transparent;
+}
+.walletPortrait:hover {
+  background: hsl(var(--surface) / 0.72);
+}
+.walletPortrait[aria-current='true'] {
+  background: hsl(var(--primary) / 0.05);
+  border-color: hsl(var(--primary) / 0.5);
+}
+@media (max-width: 39.99rem) {
+  .archive {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.25rem;
+  }
+  .archive .portraits {
+    width: 100%;
+    order: 1;
+    margin-bottom: 0;
+  }
+  .archive .display {
+    width: 100%;
+  }
+  .archive .timeline {
+    min-width: 3rem;
+  }
+}

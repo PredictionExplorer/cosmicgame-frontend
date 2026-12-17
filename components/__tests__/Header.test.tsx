@@ -131,6 +131,14 @@ describe('Header', () => {
     ).toBeInTheDocument();
   });
 
+  it('links to results before connecting and marks the current results page', () => {
+    mockPathname.mockReturnValue('/my-results');
+    render(<Header />);
+    const link = screen.getByRole('link', { name: 'nav.routes.myResults.label' });
+    expect(link).toHaveAttribute('href', '/my-results');
+    expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
   it.each([
     ['/', 'nav.routes.observatory.label', 'page'],
     ['/gallery', 'nav.routes.gallery.label', 'page'],
@@ -218,6 +226,12 @@ describe('Header', () => {
     expect(
       within(menu).getByRole('link', { name: /nav\.routes\.currentCycle\.label/ }),
     ).toHaveAttribute('href', '/current-cycle');
+    expect(
+      within(menu)
+        .getAllByRole('link')
+        .slice(0, 3)
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/current-cycle', '/allocation', '/statistics']);
     expect(within(menu).getByRole('list', { name: 'nav.sections.records' })).toBeInTheDocument();
     const publicGoods = within(menu).getByRole('link', {
       name: /nav\.groups\.publicGoods\.label/,
@@ -343,6 +357,9 @@ describe('Header drawer', () => {
   it('lists every section, with the everyday ones open', async () => {
     render(<Header />);
     const { drawer } = await openDrawer();
+    expect(
+      within(drawer).getByRole('link', { name: /nav\.routes\.myResults\.label/ }),
+    ).toHaveAttribute('href', '/my-results');
     for (const section of ['participate', 'collection', 'explore', 'records', 'learn', 'trust']) {
       expect(within(drawer).getByText(`nav.sections.${section}`)).toBeInTheDocument();
     }
@@ -410,7 +427,13 @@ describe('Header drawer', () => {
     render(<Header />);
     const trigger = await screen.findByRole('button', { name: 'nav.menuLabelWithAlert' });
     expect(trigger).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /nav\.routes\.myResults\.label/ })).toHaveTextContent(
+      'wallet.account.retrieveReady',
+    );
     const { drawer } = await openDrawer();
+    expect(
+      within(drawer).getByRole('link', { name: /nav\.routes\.myResults\.label/ }),
+    ).toHaveTextContent('wallet.account.retrieveReady');
     expect(
       within(drawer).getByRole('link', { name: /nav\.routes\.myAllocations\.label/ }),
     ).toHaveTextContent('wallet.account.retrieveReady');

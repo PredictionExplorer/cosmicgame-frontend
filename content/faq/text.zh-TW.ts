@@ -1,6 +1,8 @@
+import { chaosZeroParagraphs, v4CycleIssuanceNote } from '@/content/chaos-zero/text.zh-TW';
 import { nftAllocationFacts } from '@/content/protocol-facts';
 import { cstRewardFacts, ethDistributionFacts, protocolFacts } from '@/content/protocol-facts';
 
+import { CHAOS_ZERO_PREDICTIONS_URL } from '@/config/predictions';
 import { formatCount } from '@/utils/format/numbers';
 
 import type { FAQText } from './structure';
@@ -39,7 +41,7 @@ export const faqTextZhTw = {
       },
       'how-does-the-bidding-game-work': {
         question: '演繹週期如何運作？',
-        answer: `每個週期都以首筆落筆的 ETH 校準窗口開啟。首筆落筆會啟動週期收官倒數，目前預設約為 24 小時。此後每筆 ETH 或 CST 落筆都會把目前時間增量加到鏈上收官時間；該增量初始為 1 小時，並在每個週期收官後增長 ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}%。倒數結束後，收官之筆的參與者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬收官窗口，可完成週期收官並取回簽名分配；在週期實際收官前，仍可繼續落筆。`,
+        answer: `每次落筆都會在這個週期的簽名上留下你的印記。最近一次落筆的參與者就是最後署名者。\n\n每個週期都以首筆落筆的 ETH 校準窗口開啟。首筆落筆會啟動週期收官倒數，目前預設約為 24 小時。此後每筆 ETH 或 CST 落筆都會把目前時間增量加到鏈上收官時間；該增量初始為 1 小時，並在每個週期收官後增長 ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}%。倒數歸零後，最後署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬收官窗口，可完成週期收官並取回簽名分配。在週期實際收官前，新的一筆仍可改變最後署名者並延後收官時間。`,
       },
       'what-type-of-gestures-are-available': {
         question: '可以用哪些方式落筆？',
@@ -58,12 +60,16 @@ export const faqTextZhTw = {
       },
       'how-long-does-each-round-last': {
         question: '每個演繹週期會持續多久？',
-        answer: `首筆 ETH 落筆會開啟週期，並將收官倒數設為目前時間增量的約 24 倍（協議上線時約為 1 天）。此後每筆落筆都會加入目前時間增量；該增量初始恰為 1 小時，並在每個週期收官後增長 ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}%。因此，只要在收官前持續有人落筆，一個週期就可能遠超 1 天。`,
+        answer: `首筆 ETH 落筆會將收官倒數設為目前時間增量的約 24 倍（協議上線時約為 1 天）。此後每筆落筆都會加入目前時間增量；該增量初始恰為 1 小時，並在每個週期收官後增長 ${protocolFacts.cycleTimeIncrementIncreasePercentPerCycle}%。因此，只要在收官前持續有人落筆，一個週期就可能遠超 1 天。`,
+      },
+      'when-does-the-next-cycle-open': {
+        question: '下一個週期何時可以落筆？',
+        answer: `依照目前的設定，收官交易成功並發放簽名分配後，再過 ${protocolFacts.currentNextCycleDelayDays} 天就能在下一個週期落筆。收官倒數歸零時，才可以送出收官交易。交易成功前，新的落筆仍會延後上一個週期的收官時間。\n\n等待期間，應用程式會顯示距離下個週期開放落筆還有多久。這段時間無法落筆，但仍可取回先前的分配，何時取回都不影響開放時間。合約所有者可以調整等待天數，也可以在首筆落筆前變更開放時間。\n\n週期開放時，ETH 校準窗口隨即開啟，任何人都可以立刻用 ETH 落筆。新週期的收官倒數要等到首筆 ETH 落筆才會開始。`,
       },
       'can-i-place-multiple-gestures': {
         question: '一個週期內可以多次落筆嗎？',
         answer:
-          '可以。每筆落筆都會增加星選權重，並更新堅守紀錄。下一筆執行時，會依間隔時長向上一筆的參與者銘刻參與 CST，通常不是發給這次提交者。首筆不銘刻參與 CST，收官也不會結算最後一筆之後的這項累積量。',
+          '可以。每次落筆都會增加星選權重，並更新堅守紀錄。如果你已經是最後署名者，再次落筆時，合約就會把上一筆對應的參與 CST 銘刻給你。首筆不發放參與 CST，收官也不會結算最後一筆之後的累積量。',
       },
     },
   },
@@ -73,12 +79,12 @@ export const faqTextZhTw = {
     items: {
       'what-is-the-main-allocation': {
         question: '什麼是簽名分配？',
-        answer: `簽名分配歸實際收官者。倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有收官之筆參與者可以收官；之後任何人都能收官並成為受益方。分配包含週期儲備的 ${protocolFacts.mainEthPercentage}% ETH、合計 ${cst} CST、${nftAllocationFacts.mainPrizeNftPhrase.zhHant}，以及該週期附加資產的取回權。`,
+        answer: `簽名分配歸實際收官者。倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有最後署名者可以收官；之後任何人都能收官並成為受益方。分配包含週期儲備的 ${protocolFacts.mainEthPercentage}% ETH、合計 ${cst} CST、${nftAllocationFacts.mainPrizeNftPhrase.zhHant}，以及該週期附加資產的取回權。`,
       },
       'what-rewards-per-bid': {
         question: '每次落筆會帶來什麼？',
         answer:
-          '每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。',
+          '每次落筆，你就會成為最後署名者。每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。',
       },
       'how-does-the-stellarSelection-work': {
         question: '星選如何運作？',
@@ -91,7 +97,7 @@ export const faqTextZhTw = {
       },
       'how-do-i-claim-my-allocation': {
         question: '成為獲配者後，如何取回分配？',
-        answer: `獲配者可透過應用程式與協議合約取回分配。週期收官倒數結束後，收官之筆參與者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬時間，可完成週期收官並取回簽名分配。\n\n此後進入公開收官窗口：任何人都可發起收官交易，智慧合約會把實際完成收官的人視為週期受益方——收官者將獲得整份簽名分配，包括 ETH 份額、${cst} CST 銘刻、Cosmic Signature NFT，以及對已附加資產的優先權。\n\n次級 ETH、已附加代幣與已附加 NFT 會由分配錢包託管，並採用另一項取回超時設定，目前預設為 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 週；超時後，合約允許任何人為自己取回仍未取回的分配。請及時處理。`,
+        answer: `獲配者可透過應用程式與協議合約取回分配。週期收官倒數結束後，最後署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬時間，可完成週期收官並取回簽名分配。\n\n此後進入公開收官窗口：任何人都可發起收官交易，智慧合約會把實際完成收官的人視為週期受益方——收官者將獲得整份簽名分配，包括 ETH 份額、${cst} CST 銘刻、Cosmic Signature NFT，以及對已附加資產的優先權。\n\n次級 ETH、已附加代幣與已附加 NFT 會由分配錢包託管，並採用另一項取回超時設定，目前預設為 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 週；超時後，合約允許任何人為自己取回仍未取回的分配。請及時處理。`,
       },
       'how-does-anchoring-work': {
         question: '錨定如何運作？',
@@ -103,7 +109,7 @@ export const faqTextZhTw = {
       },
       'how-many-nfts-minted': {
         question: '每個週期會銘刻多少枚 Cosmic Signature NFT？',
-        answer: `各軌道條件都成立時，收官會銘刻 ${protocolFacts.typicalNftsPerCycle} 枚 Cosmic Signature NFT：簽名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，時之勇士、堅守冠軍與 CST 收官之筆各 1 枚，參與者星選 ${protocolFacts.nftStellarSelectionRecipients} 枚，Random Walk NFT 錨定星選 ${protocolFacts.anchoredRwlkNftSelectionRecipients} 枚。簽名分配的 CST 合計只有 ${cst}，不會按其中的 NFT 枚數重複計算。沒有 CST 落筆或已錨定 Random Walk NFT 時，相關軌道會跳過。`,
+        answer: `各分配軌道條件都成立時，獲配者共獲得 ${protocolFacts.typicalNftsPerCycle} 枚 Cosmic Signature NFT：簽名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，時之勇士、堅守冠軍與最後 CST 署名者各 1 枚，參與者星選 ${protocolFacts.nftStellarSelectionRecipients} 枚，Random Walk NFT 錨定星選 ${protocolFacts.anchoredRwlkNftSelectionRecipients} 枚。簽名分配的 CST 合計只有 ${cst}，不會按其中的 NFT 枚數重複計算。沒有 CST 落筆或已錨定 Random Walk NFT 時，相關軌道會跳過。${v4CycleIssuanceNote}`,
       },
       'what-happens-to-remaining-eth': {
         question: '週期儲備中剩餘的 ETH 會怎樣處理？',
@@ -112,7 +118,7 @@ export const faqTextZhTw = {
       },
       'what-happens-to-attached-assets': {
         question: '隨落筆附加的代幣或 NFT 會怎樣處理？',
-        answer: `隨落筆附加的 ERC-20 代幣或 ERC-721 NFT 由分配錢包合約託管，不會進入 ETH 週期儲備。週期收官後，週期受益方（通常為收官之筆參與者）享有優先取回權。若超出次級取回期限仍無人取回，目前預設期限為 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 週，合約將允許任何人為自己取回這些資產。`,
+        answer: `隨落筆附加的 ERC-20 代幣或 ERC-721 NFT 由分配錢包合約託管，不會進入 ETH 週期儲備。週期收官後，週期受益方（通常為最後署名者）享有優先取回權。若超出次級取回期限仍無人取回，目前預設期限為 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 週，合約將允許任何人為自己取回這些資產。`,
       },
       'who-receives-10-percent': {
         question: '週期儲備中的公共財分配會發給誰？',
@@ -135,12 +141,12 @@ export const faqTextZhTw = {
       },
       'how-is-participation-cst-calculated': {
         question: '參與 CST 如何計算？',
-        answer: `V3 依經過秒數線性計算參與 CST：秒數乘上鏈上乘數，再除以微秒計的週期增量，向下取整到 CST 最小單位。以原始一小時增量計，約每分鐘 1 CST；週期增量變大後，速率會略降。下一筆會把全額銘刻給上一筆參與者；首筆不發放，收官也不結算最後一筆之後的累積量。\n\n原始一小時時間增量下的近似例子：${cstRewardFacts.examples.map((example) => `${ELAPSED_ZH_TW[example.elapsed]}後為 ${example.cst} CST`).join('、')}。`,
+        answer: `V3 依經過秒數線性計算參與 CST：秒數乘上鏈上乘數，再除以週期增量的微秒數，向下取整到 CST 最小單位。以原始一小時增量計，約每分鐘 1 CST；週期增量變大後，速率會略降。每次落筆時，合約會把參與 CST 全額銘刻給落筆前的最後署名者。首筆不發放。如果週期收官前沒有人再落筆，就沒有人會收到最後一段時間對應的參與 CST。\n\n原始一小時時間增量下的近似例子：${cstRewardFacts.examples.map((example) => `${ELAPSED_ZH_TW[example.elapsed]}後為 ${example.cst} CST`).join('、')}。`,
       },
       'why-minimum-cst-reward-protection': {
         question: '什麼是最低 CST 銘刻保護？',
         answer:
-          '這項下限約束本次交易向上一筆參與者銘刻的參與 CST，通常不是提交者自己收到的數量。提交者也是上一筆參與者時，下限才會保護自身這次銘刻。若其他落筆先執行，收取對象與金額都可能改變。首筆 ETH 落筆會跳過這項檢查；價格上限與網路費用另行處理。',
+          '這項下限約束本次交易向上一筆參與者銘刻的參與 CST，通常不是提交者自己收到的數量。提交者是最後署名者時，下限才會保護自身這次銘刻。若其他落筆先執行，收取對象與金額都可能改變。首筆 ETH 落筆會跳過這項檢查；價格上限與網路費用另行處理。',
       },
       'how-cst-calibration-window-changes': {
         question: '每筆落筆如何改變 CST 校準窗口？',
@@ -148,22 +154,22 @@ export const faqTextZhTw = {
           'V3 在鏈上保存 CST 價格下降速率，再由上限與速率推算窗口時長。依目前除數，ETH 落筆會嘗試將速率增加百分之一，但須通過最短窗口檢查；CST 落筆則將速率減去其 1/101。CST 落筆也會重設上限，取不含溢價的基礎花費兩倍、設定下限與新速率乘以 180 秒三者最大值。這項檢查不是落筆冷卻期。',
       },
       'what-is-open-finalization-window': {
-        question: '什麼是公開收官窗口？',
-        answer: `週期收官倒數結束後，收官之筆參與者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬收官時間。若未在該窗口內完成收官，任何人都可發起收官交易，智慧合約會把實際收官者設為週期受益方。收官者將獲得完整的簽名分配，包括 ETH 份額、${cst} CST、Cosmic Signature NFT，以及對已附加資產的優先權。因此，收官之筆參與者應在專屬窗口結束前完成收官。即使該參與者離開，公開收官機制也能讓協議繼續執行。`,
+        question: '最後署名者何時可以收官？什麼是公開收官窗口？',
+        answer: `倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有最後署名者可以收官。之後進入公開收官窗口，任何人都能收官。實際收官者取得整份簽名分配，包含 ETH 份額、合計 ${cst} CST、${nftAllocationFacts.mainPrizeNftPhrase.zhHant} 和附加資產的優先取回權。收官前仍可落筆。新的一筆會延後鏈上的收官時間，延後的時間仍可能早於當下。`,
       },
       'what-is-endurance-champion': {
         question: '什麼是堅守冠軍？',
         answer:
-          '一個週期內，保持「最近一筆落筆者」身份時間最長的參與者，即下一筆落筆出現前擁有最長連續間隔的人，會成為堅守冠軍。週期收官時，堅守冠軍將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。',
+          '在同一個週期中，單次擔任最後署名者時間最長的參與者就是堅守冠軍。每段時間從一次落筆開始，到下一次落筆或週期收官為止。即使用同一個錢包再次落筆，也會開始計算下一段時間。週期收官時，堅守冠軍將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。',
       },
       'what-is-final-cst-gesture': {
-        question: '什麼是 CST 收官之筆？',
+        question: '誰是最後 CST 署名者？',
         answer:
-          'CST 收官之筆是一個週期中最後一筆使用 CST 完成的落筆。週期收官時，完成該筆落筆的參與者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。',
+          '最後 CST 署名者是這個週期中最近一次用 CST 落筆的參與者。之後如果有人用 ETH 落筆，最後署名者可能改變，最後 CST 署名者則不變。週期收官時，最後 CST 署名者將獲得 1,000 CST 的表彰銘刻與 1 枚 Cosmic Signature NFT。如果這個週期沒有人用 CST 落筆，就會跳過這條分配軌道。',
       },
       'what-is-chrono-warrior': {
         question: '什麼是時之勇士？',
-        answer: `時之勇士是在堅守冠軍位置上連續保持最久的參與者。堅守冠軍對應保持「最近一筆落筆者」身份最久的人，時之勇士則對應保持堅守冠軍身份最久的人。週期收官時，時之勇士將獲得週期儲備中 ${ethDistributionFacts.chronoWarriorEthPercentage}% 的 ETH、${cst} CST 與 1 枚 Cosmic Signature NFT。`,
+        answer: `時之勇士是連續擔任堅守冠軍最久的參與者。堅守冠軍看的是單次擔任最後署名者的時間，時之勇士看的是這項紀錄維持了多久。週期收官時，時之勇士將獲得週期儲備中 ${ethDistributionFacts.chronoWarriorEthPercentage}% 的 ETH、${cst} CST 與 1 枚 Cosmic Signature NFT。`,
       },
       'does-time-per-bid-stay-same': {
         question: '每筆落筆增加的時間始終相同嗎？',
@@ -246,8 +252,7 @@ export const faqTextZhTw = {
       },
       'cosmic-signature-prediction-market': {
         question: 'Cosmic Signature 有預測市場嗎？',
-        answer:
-          '有。Chaos Zero（https://chaoszero.com）是專為 Cosmic Signature 構建的預測市場。每個演繹週期都會提出一個問題：本週期收官時的落筆次數是否會超過上一週期？所有頭寸以 CST 計價，並按機制完全抵押；市場依據公開的鏈上落筆次數結算，不設所有者或管理金鑰。',
+        answer: `${chaosZeroParagraphs.join('')} ${CHAOS_ZERO_PREDICTIONS_URL}`,
       },
       'participate-dao-without-bidding': {
         question: '不落筆也能參與宇宙議會嗎？',

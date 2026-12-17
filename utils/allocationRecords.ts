@@ -7,8 +7,8 @@
  *  0 Signature Allocation ETH          10 Stellar Selection ETH (participant)
  *  1 Signature Allocation CST          11 Stellar Selection CST (participant)
  *  2 Signature Allocation NFT          12 Stellar Selection NFT (participant)
- *  3 Final CST Gesture NFT             13 Stellar Selection CST (anchored NFT)
- *  4 Final CST Gesture Recognition CST 14 Stellar Selection NFT (anchored NFT)
+ *  3 Last CST Signer NFT             13 Stellar Selection CST (anchored NFT)
+ *  4 Last CST Signer Recognition CST 14 Stellar Selection NFT (anchored NFT)
  *  5 Endurance NFT                     15 Anchor Distribution ETH
  *  6 Endurance Recognition CST         16 Attached NFT retrieval
  *  7 Chrono-Warrior ETH                17 Attached ERC-20 retrieval

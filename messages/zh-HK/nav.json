@@ -82,8 +82,8 @@
       "description": "支出與獲配、各週期取回"
     },
     "allocationRecipients": {
-      "label": "分配名錄",
-      "description": "查看每個週期的儲備去向"
+      "label": "週期歷史",
+      "description": "按週期查看獲配者、落筆及作品"
     },
     "anchorDistributions": {
       "label": "錨定派發",
@@ -181,6 +181,11 @@
       "label": "網站地圖",
       "description": "按欄目排列的所有頁面"
     },
+    "myResults": {
+      "label": "我的結果",
+      "description": "按週期查閱任何錢包的分配",
+      "forCycle": "我在第 {cycle} 個週期的結果"
+    },
     "myStatistics": {
       "label": "我的統計",
       "description": "你的落筆、分配與錨定"
@@ -223,7 +228,7 @@
     },
     "chaosZero": {
       "label": "Chaos Zero",
-      "description": "獨立的預測市場"
+      "description": "週期預測市場"
     },
     "geckoTerminal": {
       "label": "GeckoTerminal",
@@ -272,7 +277,7 @@
     "descriptions": {
       "address": "該地址的落筆、分配與 NFT",
       "token": "作品、特徵與歷史",
-      "cycle": "該週期的分配名錄",
+      "cycle": "獲配者、作品及落筆重播",
       "gesture": "該落筆的價格、方式與留言",
       "transaction": "在新分頁中打開區塊瀏覽器"
     },

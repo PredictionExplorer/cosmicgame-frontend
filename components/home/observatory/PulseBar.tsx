@@ -25,7 +25,7 @@ export interface PulseBarProps {
   gestureCount: number | null;
   /** Preformatted relative age of the newest gesture ("12s ago"); null hides it. */
   lastGestureAge?: string | null;
-  /** The connected wallet holds the Last Gesture: said once, in the first viewport. */
+  /** The connected wallet is the Last Signer: said once, in the first viewport. */
   youHoldLatest?: boolean;
   className?: string;
 }

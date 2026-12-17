@@ -82,8 +82,8 @@
       "description": "Đã chi và đã nhận, nhận về theo chu kỳ"
     },
     "allocationRecipients": {
-      "label": "Người nhận phân bổ",
-      "description": "Chi tiết phân bổ dự trữ của từng chu kỳ"
+      "label": "Lịch sử chu kỳ",
+      "description": "Người nhận phân bổ, nét bút và tác phẩm theo chu kỳ"
     },
     "anchorDistributions": {
       "label": "Phân phối neo giữ",
@@ -181,6 +181,11 @@
       "label": "Sơ đồ trang",
       "description": "Mọi trang, xếp theo mục"
     },
+    "myResults": {
+      "label": "Kết quả của tôi",
+      "description": "Xem phân bổ theo chu kỳ của bất kỳ ví nào",
+      "forCycle": "Kết quả của tôi trong chu kỳ {cycle}"
+    },
     "myStatistics": {
       "label": "Thống kê của tôi",
       "description": "Nét bút, phân bổ và neo giữ của bạn"
@@ -223,7 +228,7 @@
     },
     "chaosZero": {
       "label": "Chaos Zero",
-      "description": "Thị trường dự đoán độc lập"
+      "description": "Thị trường dự đoán theo chu kỳ"
     },
     "geckoTerminal": {
       "label": "GeckoTerminal",
@@ -272,7 +277,7 @@
     "descriptions": {
       "address": "Nét bút, phân bổ và NFT của địa chỉ này",
       "token": "Tác phẩm, đặc điểm và lịch sử",
-      "cycle": "Người nhận phân bổ của chu kỳ này",
+      "cycle": "Người nhận, tác phẩm và diễn biến các nét bút",
       "gesture": "Chi phí, phương thức và lời nhắn của nét bút này",
       "transaction": "Mở trình khám phá khối trong thẻ mới"
     },

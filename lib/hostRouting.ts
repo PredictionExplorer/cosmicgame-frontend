@@ -92,6 +92,7 @@ export const APP_ONLY_PATH_PREFIXES: readonly string[] = [
   '/attached-nfts',
   '/my-allocations',
   '/my-anchors',
+  '/my-results',
   '/my-statistics',
   '/my-tokens',
   '/named-nfts',

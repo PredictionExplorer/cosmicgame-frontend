@@ -60,12 +60,27 @@ describe('historical allocation percentage', () => {
     const { result } = renderHook(() => useHistoricalAllocationPercentage(500000000), {
       wrapper: wrapper(),
     });
-    await waitFor(() => expect(mockReadContract).toHaveBeenCalledTimes(4));
+    await waitFor(() => expect(mockReadContract).toHaveBeenCalledTimes(2));
     expect(result.current).toBeNull();
   });
 
-  it('does not apply current parameters when the archive read fails', async () => {
-    mockReadContract.mockRejectedValue(new Error('Historical state unavailable'));
+  it.each(['historical state 0xabc is not available', 'missing trie node'])(
+    'caches an unavailable share without a second read on %s',
+    async (message) => {
+      const client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } });
+      mockReadContract.mockRejectedValue(new Error(message));
+      const { result } = renderHook(() => useHistoricalAllocationPercentage(500000000), {
+        wrapper: ({ children }: { children: ReactNode }) => (
+          <QueryClientProvider client={client}>{children}</QueryClientProvider>
+        ),
+      });
+      await waitFor(() => expect(client.getQueryCache().getAll()[0]?.state.status).toBe('success'));
+      expect(mockReadContract).toHaveBeenCalledTimes(2);
+      expect(result.current).toBeNull();
+    },
+  );
+  it('retries a transient failure and never substitutes current parameters', async () => {
+    mockReadContract.mockRejectedValue(new Error('Request timed out'));
     const { result } = renderHook(() => useHistoricalAllocationPercentage(500000000), {
       wrapper: wrapper(),
     });

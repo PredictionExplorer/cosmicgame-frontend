@@ -37,31 +37,36 @@ As in [glossary-zh.md §1](./glossary-zh.md#1-term-formation-rules造词规则),
 
 ## 2. Core coinages（核心術語定案）
 
-| English (lexicon)          | zh-TW                 | zh-HK differs? | Notes                                                                                       |
-| -------------------------- | --------------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| Gesture (原 bid)           | 落筆 · 一筆 / 這一筆  |                | Make a Gesture → 落筆; ETH gesture → ETH 落筆; gesture count → 落筆次數; live → 即時落筆    |
-| Gesture Cost               | 落筆價格              |                | never 成本                                                                                  |
-| Final Gesture              | 收官之筆              |                |                                                                                             |
-| Last Gesture (the role)    | 最新落筆              |                | the standings role; never 最後落筆                                                          |
-| Your cycle standing        | 你在本週期的位置      |                | the wallet's own strip beside the Gesture form                                              |
-| Performance Cycle (round)  | 演繹週期 · 週期       |                | 週 with the 辵 radical, never 周期 (mainland form); a cycle number is 第 N 個週期 / 週期 #N |
-| Finalize / Finalization    | 收官                  |                | from Go (圍棋); familiar in Taiwan media (收官戰)                                           |
-| Finalization countdown     | 收官倒數              |                | 倒數 is the Taiwan word; 倒計時 reads mainland                                              |
-| Calibration Window         | 校準窗口              |                | a period, not a GUI 視窗                                                                    |
-| Allocation (prize)         | 分配 · 一份分配       |                |                                                                                             |
-| Recipient (winner)         | 獲配者                |                |                                                                                             |
-| Stellar Selection (raffle) | 星選                  |                | eligibility → 星選資格; pool → 星選池                                                       |
-| Anchoring (staking)        | 錨定 · release → 解錨 |                | anchored NFT → 已錨定 NFT                                                                   |
-| Anchor Distribution        | **錨定配發**          | 錨定派發       | 配發 is how Taiwan finance words a distribution (配發股利); 派發 reads Hong Kong            |
-| Retrieve (withdraw/claim)  | 取回                  |                | never 領取 / 提領 / 提現                                                                    |
-| Imprint (mint)             | 銘刻                  |                | imprinted → 已銘刻                                                                          |
-| Endurance Champion         | 堅守冠軍              |                |                                                                                             |
-| Chrono-Warrior             | 時之勇士              |                |                                                                                             |
-| Cosmic Council (DAO)       | 宇宙議會              |                |                                                                                             |
-| Public Goods               | **公共財**            | 公共物品       | the Taiwan economics term (數位公共財); funding → 公共財資助                                |
-| Compounding Cycle Reserve  | 滾動儲備              |                |                                                                                             |
-| Outreach Reserve           | 推廣儲備              |                | never 行銷 (Taiwan's word for marketing — the banned concept)                               |
-| Signature (the artwork)    | 簽名                  |                | 每一筆，都在塑造簽名                                                                        |
+| English (lexicon)           | zh-TW                 | zh-HK differs? | Notes                                                                                       |
+| --------------------------- | --------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| Gesture (原 bid)            | 落筆 · 一筆 / 這一筆  |                | Make a Gesture → 落筆; ETH gesture → ETH 落筆; gesture count → 落筆次數; live → 即時落筆    |
+| Gesture Cost                | 落筆價格              |                | never 成本                                                                                  |
+| Most recent gesture (event) | 最新一筆              |                | Use for the event or timestamp.                                                             |
+| Last Signer                 | 最後署名者            |                | The participant who most recently made a 落筆.                                              |
+| Last CST Signer             | 最後 CST 署名者       |                | Only a CST 落筆 updates this role.                                                          |
+| Signature Allocation        | 簽名分配              |                | Goes to the 實際收官者, who may differ from the 最後署名者.                                 |
+| Your cycle standing         | 你在本週期的位置      |                | the wallet's own strip beside the Gesture form                                              |
+| Performance Cycle (round)   | 演繹週期 · 週期       |                | 週 with the 辵 radical, never 周期 (mainland form); a cycle number is 第 N 個週期 / 週期 #N |
+| Finalize / Finalization     | 收官                  |                | from Go (圍棋); familiar in Taiwan media (收官戰)                                           |
+| Finalization countdown      | 收官倒數              |                | 倒數 is the Taiwan word; 倒計時 reads mainland                                              |
+| Calibration Window          | 校準窗口              |                | a period, not a GUI 視窗                                                                    |
+| Allocation (prize)          | 分配 · 一份分配       |                |                                                                                             |
+| Recipient (winner)          | 獲配者                |                |                                                                                             |
+| Stellar Selection (raffle)  | 星選                  |                | eligibility → 星選資格; pool → 星選池                                                       |
+| Anchoring (staking)         | 錨定 · release → 解錨 |                | anchored NFT → 已錨定 NFT                                                                   |
+| Anchor Distribution         | **錨定配發**          | 錨定派發       | 配發 is how Taiwan finance words a distribution (配發股利); 派發 reads Hong Kong            |
+| Retrieve (withdraw/claim)   | 取回                  |                | never 領取 / 提領 / 提現                                                                    |
+| Imprint (mint)              | 銘刻                  |                | imprinted → 已銘刻                                                                          |
+| Endurance Champion          | 堅守冠軍              |                |                                                                                             |
+| Chrono-Warrior              | 時之勇士              |                |                                                                                             |
+| Cosmic Council (DAO)        | 宇宙議會              |                |                                                                                             |
+| Public Goods                | **公共財**            | 公共物品       | the Taiwan economics term (數位公共財); funding → 公共財資助                                |
+| Compounding Cycle Reserve   | 滾動儲備              |                |                                                                                             |
+| Outreach Reserve            | 推廣儲備              |                | never 行銷 (Taiwan's word for marketing — the banned concept)                               |
+| Signature (the artwork)     | 簽名                  |                | 每一筆，都在塑造簽名                                                                        |
+
+Use 署名 for the participant’s mark on the artwork. Historical editions
+retain 收官之筆 and CST 收官之筆.
 
 ## 3. General term table（通用術語速查）
 
@@ -140,7 +145,7 @@ identical in zh-HK unless noted. The wire label `Round` maps to 週期, never �
 | Fate               | 命運 — Eternal Dance 永恆之舞 · Ejection 逃逸                                                                                                                      |
 | Chaos / Syzygies   | 混沌度 / 連珠                                                                                                                                                      |
 | Imprinted (trait)  | 銘刻時間                                                                                                                                                           |
-| Allocation (trait) | 分配 — 星選 · 錨定 NFT 星選 · 收官之筆 · CST 收官之筆 · 堅守冠軍 · 時之勇士                                                                                        |
+| Allocation (trait) | 分配 — 星選 · 錨定 NFT 星選 · 簽名分配 · 最後 CST 署名者 · 堅守冠軍 · 時之勇士                                                                                     |
 | Collection DNA     | 作品集基因                                                                                                                                                         |
 
 ## 4. Keep in English（保留英文）

@@ -96,7 +96,7 @@ export const mediumQuestionsTextZh = {
     explanation:
       'V3 按经过秒数线性计算参与 CST：秒数乘以链上乘数，再除以以微秒计的周期增量，向下取整到 CST 最小单位。按原始一小时时间增量，约每分钟 1 CST；周期增量变大后，该速率会略降。下一笔落笔把计算出的全额铭刻给上一笔参与者；首笔不发放，收官也不结算最后一笔之后的累计量。',
     funFact:
-      '可以。每笔落笔都会增加星选权重，并更新坚守记录。下一笔落笔执行时，会按间隔时长向上一笔的参与者铭刻参与 CST；不是通常向本次提交者发放。首笔不铭刻参与 CST，收官也不会结算最后一笔之后的这项累计量。',
+      '两笔之间间隔越长，铭刻的参与 CST 就越多。如果最后署名者再次落笔，参与 CST 将铭刻给同一钱包。',
     referenceLabel: '白皮书 §7.1 · 铭刻规则',
   },
   'cst-max-cost-protection': {
@@ -115,13 +115,13 @@ export const mediumQuestionsTextZh = {
     prompt:
       'Ari 在一个慵懒的午后落下一笔，十个小时无人打破——这是本周期最长的静默间隔。他有望摘得哪个头衔？',
     options: {
-      a: '坚守冠军——他以最近落笔者的身份坚守了最长的连续间隔。',
+      a: '坚守冠军——他以最后署名者的身份坚守了最长的连续间隔。',
       b: '时之勇士——他把一个头衔保持了最久。',
       c: '都不是；头衔取决于落笔次数。',
-      d: '自动成为收官之笔。',
+      d: '自动成为最后署名者。',
     },
     explanation:
-      '坚守冠军是以最近落笔者身份坚守最久的参与者——单笔落笔撑过的最长静默间隔。时之勇士再上一层，衡量的是另一回事：坚守冠军这个头衔本身被保持了多久。',
+      '坚守冠军是以最后署名者身份坚守最久的参与者——单笔落笔撑过的最长静默间隔。时之勇士再上一层，衡量的是另一回事：坚守冠军这个头衔本身被保持了多久。',
     referenceLabel: '白皮书 §5.2 · 坚守冠军与时之勇士',
   },
   'chrono-definition': {
@@ -131,7 +131,7 @@ export const mediumQuestionsTextZh = {
       a: '谁连续在位坚守冠军最久——Ari 保持纪录的那两天都算在他头上。',
       b: '谁在他人落笔后反应最快。',
       c: '谁总共参与的周期最多。',
-      d: '谁落下本周期的收官之笔。',
+      d: '周期收官时谁是最后署名者。',
     },
     explanation:
       '坚守衡量你创造的间隔，时之勇士衡量纪录存活的时长。Ari 的坚守间隔是十小时，但他以坚守冠军身份在位了两天——时之勇士轨道计量的正是这段在位。两者都要到收官那一刻才尘埃落定。',
@@ -184,7 +184,7 @@ export const mediumQuestionsTextZh = {
     referenceLabel: '白皮书 §8 · 锚定',
   },
   'exclusivity-window': {
-    prompt: '收官之笔参与者的专属收官权持续多久？',
+    prompt: '最后署名者的专属收官权持续多久？',
     options: {
       a: `${protocolFacts.finalGestureExclusivityHours} 小时`,
       b: `${protocolFacts.initialCycleFinalizationHoursAtLaunch} 小时`,
@@ -192,7 +192,7 @@ export const mediumQuestionsTextZh = {
       d: `${protocolFacts.initialCstCalibrationWindowHours} 小时`,
     },
     explanation: `专属窗口为 ${protocolFacts.finalGestureExclusivityHours} 小时；窗口过后，任何人都可收官并接过受益方角色。${protocolFacts.initialCycleFinalizationHoursAtLaunch} 小时是开场落笔之后的初始倒计时——完全是另一座时钟。`,
-    funFact: `V1 只给收官之笔参与者 ${protocolFacts.initialCycleFinalizationHoursAtLaunch} 小时的专属期。线上周期证明人真的会睡过截止时间，V2 于是把它翻倍。`,
+    funFact: `V1 只给最后署名者 ${protocolFacts.initialCycleFinalizationHoursAtLaunch} 小时的专属期。线上周期证明人真的会睡过截止时间，V2 于是把它翻倍。`,
     referenceLabel: '白皮书 §3.3 · 收官与公开收官窗口',
   },
   'escrow-timeout': {

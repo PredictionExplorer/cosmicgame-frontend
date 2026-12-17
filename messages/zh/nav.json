@@ -82,8 +82,8 @@
       "description": "支出与获配、各周期取回"
     },
     "allocationRecipients": {
-      "label": "分配名录",
-      "description": "查看每个周期的储备去向"
+      "label": "周期历史",
+      "description": "逐个周期查看获配者、落笔和作品"
     },
     "anchorDistributions": {
       "label": "锚定派发",
@@ -181,6 +181,11 @@
       "label": "网站地图",
       "description": "按栏目排列的全部页面"
     },
+    "myResults": {
+      "label": "我的结果",
+      "description": "按周期查看任意钱包的分配",
+      "forCycle": "我在第 {cycle} 个周期的结果"
+    },
     "myStatistics": {
       "label": "我的统计",
       "description": "你的落笔、分配与锚定"
@@ -223,7 +228,7 @@
     },
     "chaosZero": {
       "label": "Chaos Zero",
-      "description": "独立的预测市场"
+      "description": "周期预测市场"
     },
     "geckoTerminal": {
       "label": "GeckoTerminal",
@@ -272,7 +277,7 @@
     "descriptions": {
       "address": "该地址的落笔、分配与 NFT",
       "token": "作品、特征与历史",
-      "cycle": "该周期的分配名录",
+      "cycle": "获配者、作品与落笔回放",
       "gesture": "该落笔的价格、方式与留言",
       "transaction": "在新标签页中打开区块浏览器"
     },

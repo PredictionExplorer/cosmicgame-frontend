@@ -89,8 +89,8 @@ export type GestureCycleState = 'live' | 'finalized' | 'unknown';
 
 /**
  * A gesture sits under its cycle, and its trail repeats that cycle page's own:
- * the live cycle is /current-cycle (Explore), a finalized one is its record
- * under Allocation Recipients. Until the dashboard says which cycle is live,
+ * the live cycle is /current-cycle, a finalized one is under Cycle history.
+ * Until the dashboard says which cycle is live,
  * the trail stops at Home rather than guess, and the cycle has no link yet
  * (a live cycle's allocation page does not exist); if the dashboard cannot be
  * read, the cycle is taken as finalized. `cycleHref` is where the page's
@@ -100,9 +100,9 @@ export function gestureTrail(
   cycle: number | undefined,
   liveCycle: number | undefined | null,
   dashboardFailed: boolean,
+  eventId: number,
   t: CommonTranslate,
 ): {
-  section: 'explore' | 'records';
   trail: BreadcrumbItem[];
   cycleState: GestureCycleState;
   cycleHref: string | null;
@@ -112,29 +112,28 @@ export function gestureTrail(
     cycle < 0 ||
     (!dashboardFailed && typeof liveCycle !== 'number')
   ) {
-    return { section: 'records', trail: [], cycleState: 'unknown', cycleHref: null };
+    return { trail: [], cycleState: 'unknown', cycleHref: null };
   }
   const cycleLabel = t('pageHeader.crumbs.cycle', { cycle });
   if (liveCycle === cycle) {
     return {
-      section: 'explore',
       trail: [{ label: cycleLabel, href: '/current-cycle' }],
       cycleState: 'live',
       cycleHref: '/current-cycle#gesture-history',
     };
   }
   return {
-    section: 'records',
     trail: [
       { label: t('pageHeader.crumbs.allocationRecipients'), href: '/allocation' },
       { label: cycleLabel, href: `/allocation/${cycle}` },
     ],
     cycleState: 'finalized',
-    cycleHref: `/allocation/${cycle}`,
+    // The timeline identifies a gesture by its event, independent of its position in the cycle.
+    cycleHref: `/allocation/${cycle}?gesture=${eventId}#timeline`,
   };
 }
 
-/** How long a gesture stayed the Last Gesture, as far as the page can tell. */
+/** Time as Last Signer for this gesture, as far as the page can tell. */
 export type GestureHold =
   | { state: 'known'; seconds: number }
   | { state: 'holding'; since: number }
@@ -142,9 +141,9 @@ export type GestureHold =
   | { state: 'unknown' };
 
 /**
- * A gesture holds the Last Gesture from its own time until the next gesture
- * of the cycle; the cycle's latest holds until the cycle finalized
- * (`cycleEnd`), or is still holding while the cycle is open. `pending` while
+ * A Last Signer interval starts with a gesture and ends with the next one
+ * or with finalization (`cycleEnd`). The latest interval is still growing
+ * while the cycle is open. `pending` while
  * a read it depends on is in flight; `unknown` when one failed or a time is
  * missing.
  */
@@ -321,10 +320,11 @@ const GesturePage = ({
   const moderation = useGestureModeration();
   const cycle = gestureInfo?.RoundNum;
   const liveCycle = dashboard?.CurRoundNum ?? serverLiveCycle ?? undefined;
-  const { section, trail, cycleState, cycleHref } = gestureTrail(
+  const { trail, cycleState, cycleHref } = gestureTrail(
     cycle,
     dashboardFailed ? null : liveCycle,
     dashboardFailed,
+    gestureId,
     (key, values) => tCommon(key, values),
   );
   // A finalized cycle's record: its total, its Signature, and when its latest gesture stopped holding.
@@ -368,7 +368,7 @@ const GesturePage = ({
   if (loading || !gestureInfo) {
     return (
       <PageShell variant="data" backdrop="signature">
-        <PageHeader section={section} breadcrumbs={trail} title={title} />
+        <PageHeader section="explore" breadcrumbs={trail} title={title} />
         <div className={RECORD_WIDTH_CLASS}>
           {loading ? (
             <SkeletonDetailRows rows={6} />
@@ -494,7 +494,7 @@ const GesturePage = ({
     <PageShell variant="data" backdrop="signature" className="max-sm:pb-16">
       <div>
         <PageHeader
-          section={section}
+          section="explore"
           breadcrumbs={trail}
           title={title}
           figures={[

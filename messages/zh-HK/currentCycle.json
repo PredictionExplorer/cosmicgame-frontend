@@ -63,7 +63,7 @@
     "cards": {
       "signature": {
         "name": "簽名分配",
-        "tooltip": "實際收官者取回 ETH、合共 1,000 CST、三枚編號連續的 Cosmic Signature NFT 及附加資產。收官之筆參與者享有專屬收官窗口，其後任何人均可收官並成為受益方。"
+        "tooltip": "實際收官者獲得 ETH 份額、合共 1,000 CST、三枚編號連續的 Cosmic Signature NFT 及附加資產的優先取回權。倒數歸零後的 48 小時內，只有最後署名者可以收官。其後任何人均可收官。"
       },
       "chronoWarrior": {
         "name": "時之勇士分配",
@@ -93,10 +93,10 @@
       },
       "endurance": {
         "name": "堅守冠軍",
-        "tooltip": "單次連續保持最新落筆者位置最久的參與者，將獲得一次表彰 CST 銘刻（1,000 CST），並獲配一枚 Cosmic Signature NFT。"
+        "tooltip": "單次擔任最後署名者時間最長的參與者，將獲得一次表彰 CST 銘刻（1,000 CST），並獲配一枚 Cosmic Signature NFT。"
       },
       "finalCst": {
-        "name": "CST 收官之筆",
+        "name": "最後 CST 署名者",
         "tooltip": "本週期最後一次以 CST 落筆的參與者，將獲得一次表彰 CST 銘刻（1,000 CST），並獲配一枚 Cosmic Signature NFT。"
       }
     }
@@ -119,7 +119,7 @@
     },
     "enduranceChampions": {
       "title": "堅守冠軍",
-      "tooltip": "按參與者保持最新落筆者位置的時長排序。單次連續時長最長者將獲得一次表彰 CST 銘刻（1,000 CST），並獲配一枚 Cosmic Signature NFT。"
+      "tooltip": "按參與者擔任最後署名者的時長排序。單次連續時長最長者將獲得一次表彰 CST 銘刻（1,000 CST），並獲配一枚 Cosmic Signature NFT。"
     },
     "gestureHistory": {
       "title": "落筆歷史",
@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "運作原理",
     "participation": "落筆時，你可能銘刻<em>動態的參與 CST</em>，具體數量取決於距上一筆經過的時間，並按其平方根計算。",
-    "participationV3": "下一筆落筆會向上一筆參與者銘刻<em>動態參與 CST</em>，按間隔線性計算。首筆不發放，收官亦不結算最後一筆之後的累積量。",
+    "participationV3": "首筆之後的每次落筆都會為落筆前的最後署名者銘刻<em>動態參與 CST</em>，數量隨兩筆之間的時間線性增加。收官時不會另行發放參與 CST。",
     "calibration": "ETH 落筆會使 CST 校準窗口縮短約 {decreasePercent}%；CST 落筆則使其延長約 {increasePercent}%。",
     "stellarSelection": "每一筆都計入一次星選資格。週期收官時，週期儲備的 {rafflePercent}% 將由程序化隨機選出的 {ethEntries} 位 ETH 星選獲配者均分；另有 {nftEntries} 位星選獲配者與 {anchorHolders} 位 Random Walk NFT 錨定者，各獲配一枚 Cosmic Signature NFT。",
     "stellarSelectionV3": "參與者 ETH 與 NFT 星選均按每筆當時未減免、未含溢價的 ETH 基礎價格加權，CST 落筆亦採用該價格。{ethEntries} 次選取均分儲備的 {rafflePercent}%，另有 {nftEntries} 次參與者 NFT 選取；錨定軌道另按 Random Walk NFT 資格選取 {anchorHolders} 次。容許重複獲配。",

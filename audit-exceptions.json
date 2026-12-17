@@ -1,8 +1,0 @@
-[
-  {
-    "id": "GHSA-mrhx-c7xc-m3w5",
-    "package": "zod",
-    "reason": "Rechecked 2026-12-05: latest @reown/appkit-wallet@2.0.0 still pins zod@3.22.4 and the latest zod 3.x (3.25.76) remains within the advisory range. The affected wallet SDK parses its configuration and RPC payloads in the browser. Recheck for a compatible wallet SDK or a 3.x backport before expiry.",
-    "expires": "2027-01-03"
-  }
-]

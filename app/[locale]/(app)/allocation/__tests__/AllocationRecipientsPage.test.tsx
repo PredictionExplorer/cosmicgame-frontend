@@ -39,6 +39,8 @@ beforeEach(() => {
 
 const createRound = (overrides = {}) => ({
   TimeStamp: 100,
+  RoundNum: 1,
+  TokenId: 14,
   AmountEth: 1.5,
   RecipientAddr: '0xRecipient',
   RoundStats: { TotalBids: 10 },
@@ -104,8 +106,8 @@ describe('AllocationRecipientsPage', () => {
     mockUseRoundList.mockReturnValue({
       data: [
         createRound({ TimeStamp: 100, id: 'a' }),
-        createRound({ TimeStamp: 300, id: 'c' }),
-        createRound({ TimeStamp: 200, id: 'b' }),
+        createRound({ RoundNum: 3, TimeStamp: 300, id: 'c' }),
+        createRound({ RoundNum: 2, TimeStamp: 200, id: 'b' }),
       ],
       isLoading: false,
     });
@@ -171,7 +173,12 @@ describe('AllocationRecipientsPage', () => {
       mockUseRoundList.mockReturnValue({
         data: [
           createRound({ AmountEth: 1.5, WinnerAddr: '0xA', RoundStats: { TotalBids: 10 } }),
-          createRound({ AmountEth: 2.5, WinnerAddr: '0xB', RoundStats: { TotalBids: 20 } }),
+          createRound({
+            RoundNum: 2,
+            AmountEth: 2.5,
+            WinnerAddr: '0xB',
+            RoundStats: { TotalBids: 20 },
+          }),
         ],
         isLoading: false,
       });
@@ -201,7 +208,7 @@ describe('AllocationRecipientsPage', () => {
 
   it('has no accessibility violations with data', async () => {
     mockUseRoundList.mockReturnValue({
-      data: [createRound(), createRound({ TimeStamp: 200, RecipientAddr: '0xB' })],
+      data: [createRound(), createRound({ RoundNum: 2, TimeStamp: 200, RecipientAddr: '0xB' })],
       isLoading: false,
     });
     const { container } = render(<AllocationRecipientsPage />);

@@ -38,7 +38,7 @@ describe('useHomeAnnouncer', () => {
     expect(result.current.text).toBe('');
   });
 
-  it('announces a new Last Gesture by someone else', () => {
+  it('announces a new Last Signer', () => {
     const { result, rerender } = setup({
       phase: 'live',
       latestAddress: ME,

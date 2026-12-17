@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=20.19 <21 || >=22.13 <23 || >=24 <25"
+    "node": ">=22.22.2 <23 || >=24.15.0 <25"
   },
   "scripts": {
     "dev": "next dev",
@@ -58,7 +58,7 @@
     "@rainbow-me/rainbowkit": "^2.2.10",
     "@safe-global/safe-apps-provider": "^0.18.6",
     "@safe-global/safe-apps-sdk": "^9.1.0",
-    "@sentry/nextjs": "^10.52.0",
+    "@sentry/nextjs": "^11.28.0",
     "@tailwindcss/postcss": "^4.2.1",
     "@tanstack/react-query": "^5.90.21",
     "@types/react-dom": "19",
@@ -70,7 +70,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.35.2",
     "lucide-react": "^0.577.0",
-    "next": "^16.4.3",
+    "next": "^16.5.3",
     "next-intl": "^4.13.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -81,7 +81,7 @@
     "tailwindcss": "^4.2.1",
     "viem": "^2.50.4",
     "wagmi": "^3.6.15",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.2",
@@ -90,7 +90,8 @@
     "@commitlint/config-conventional": "^20.4.3",
     "@formatjs/icu-messageformat-parser": "^3.5.17",
     "@formatjs/intl-localematcher": "^0.8.13",
-    "@next/bundle-analyzer": "^16.4.3",
+    "@jest/environment-jsdom-abstract": "^30.5.2",
+    "@next/bundle-analyzer": "^16.5.3",
     "@playwright/test": "^1.58.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -98,18 +99,19 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/jest": "^30.0.0",
     "@types/jest-axe": "^3.5.9",
+    "@types/jsdom": "^30.0.0",
     "@types/react": "19",
     "@typescript-eslint/eslint-plugin": "^8.57.0",
     "@typescript-eslint/parser": "^8.57.0",
     "@wagmi/cli": "^2.10.0",
     "babel-jest": "^30.4.0",
     "eslint": "^9.28.0",
-    "eslint-config-next": "^16.4.3",
+    "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "jest": "^30.4.0",
     "jest-axe": "^10.0.0",
-    "jest-environment-jsdom": "^30.4.0",
+    "jsdom": "^31.3.0",
     "lint-staged": "^16.3.2",
     "opencc-js": "^1.4.2",
     "postcss": "^8.5.28",
@@ -121,13 +123,31 @@
   },
   "overrides": {
     "@noble/hashes": "^1.8.0",
-    "axios": "^1.18.1",
-    "@coinbase/cdp-sdk": "1.49.1",
     "@rainbow-me/rainbowkit": {
       "wagmi": "^3.6.15"
     },
-    "glob@>=9.0.0 <14.0.2": "^14.0.6",
-    "minimatch@>=7.0.0 <11.0.10": "^11.0.10"
+    "@reown/appkit": {
+      "semver": "7.8.6"
+    },
+    "@reown/appkit-wallet": {
+      "zod": "^4.6.7"
+    },
+    "@vanilla-extract/css": {
+      "css-what": "8.1.0"
+    },
+    "@jest/reporters": {
+      "glob": "14.0.9"
+    },
+    "jest-config": {
+      "glob": "14.0.9"
+    },
+    "jest-runtime": {
+      "glob": "14.0.9"
+    },
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.15"
+    }
   },
   "lint-staged": {
     "*.{ts,tsx}": [

@@ -1,3 +1,5 @@
+import { setMediaViewport } from '@/test-utils/mediaViewport';
+
 import { deriveCollectionTraits } from '@/hooks/useNftTraits';
 import {
   TOKEN_1_METADATA_V2,
@@ -364,6 +366,7 @@ describe('GalleryView', () => {
   });
 
   it('opens the filter sheet from the toolbar below the rail breakpoint', () => {
+    setMediaViewport(390, 844);
     render(<GalleryView search="" />);
     fireEvent.click(screen.getByTestId('facets-toggle'));
     const sheet = screen.getByTestId('gallery-filter-sheet');

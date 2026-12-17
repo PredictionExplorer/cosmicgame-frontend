@@ -1,3 +1,4 @@
+import { getDashboardActivationTime } from '@/lib/cycleState';
 import type { DashboardInfo } from '@/services/api/types';
 import { toFiniteNumber } from '@/utils/finiteNumber';
 
@@ -69,7 +70,8 @@ export function dashboardMetricValue(
     case 'allocations':
       return totalAllocationsDistributed(data);
     case 'opened': {
-      const opened = toFiniteNumber(data.TsRoundStart);
+      // Gestures open at activation. The first Gesture can arrive much later.
+      const opened = getDashboardActivationTime(data) ?? toFiniteNumber(data.TsRoundStart);
       return opened && opened > 0 ? opened : null;
     }
   }

@@ -150,8 +150,9 @@ describe('locateSitePath', () => {
     ['/gallery', 'gallery', true, 'collection'],
     ['/detail/25', 'gallery', false, 'collection'],
     ['/statistics/tokens', 'statisticsTokens', true, 'explore'],
-    ['/allocation', 'allocationRecipients', true, 'records'],
-    ['/allocation/3', 'allocationRecipients', false, 'records'],
+    ['/allocation', 'allocationRecipients', true, 'explore'],
+    ['/allocation/3', 'allocationRecipients', false, 'explore'],
+    ['/my-results', 'myResults', true, 'account'],
     ['/allocation-finalized', 'retrievedAllocations', true, 'records'],
     ['/anchor-action/1/2', 'anchorDistributions', false, 'records'],
     // One NFT's distributions for one anchor-holder: a record under Anchor Distributions.
@@ -264,14 +265,13 @@ describe('surfaces', () => {
     expect(LEGAL_ROUTE_IDS).toEqual(['terms', 'privacy', 'riskDisclosures']);
   });
 
-  it('keeps the wallet’s own pages to the wallet menu and the drawer', () => {
-    // A disconnected visitor has nothing on them: the public footers and the
-    // header's panels never link them.
+  it('leads the account with the public results lookup, keeping other tools in the wallet menu', () => {
+    expect(ACCOUNT_ROUTE_IDS[0]).toBe('myResults');
     expect(ACCOUNT_ROUTE_IDS).toContain('transferCst');
     const headerRoutes = new Set(appHeaderRouteIds());
     for (const id of ACCOUNT_ROUTE_IDS) {
       expect(getSiteRoute(id).footer).toBeFalsy();
-      expect(headerRoutes.has(id)).toBe(false);
+      expect(headerRoutes.has(id)).toBe(id === 'myResults');
     }
   });
 

@@ -6,8 +6,8 @@
     },
     "routes": {
       "allocation": {
-        "heading": "分配名錄",
-        "description": "瀏覽 Cosmic Signature 已收官演繹週期的公開分配歷史，包括簽名分配、星選、錨定配發與公共財資金流。",
+        "heading": "週期歷史",
+        "description": "瀏覽已收官的週期，檢視各項分配的獲配者、關鍵落筆與生成的作品。",
         "links": {
           "statistics": "檢視協議統計",
           "learn": "了解週期如何收官",
@@ -19,7 +19,7 @@
           },
           "recipients": {
             "label": "簽名分配獲配地址",
-            "tooltip": "因寫下收官之筆而獲得簽名分配的獨立錢包地址數量。"
+            "tooltip": "因完成收官而獲得簽名分配的獨立錢包地址數量。"
           },
           "totalEth": {
             "label": "簽名分配 ETH 總額",
@@ -303,7 +303,7 @@
     "description": "正在進行的週期：倒數、席位、分配與每一次落筆，即時更新。",
     "cards": {
       "gestures": "落筆總次數",
-      "opened": "開啟時間"
+      "opened": "開放時間"
     },
     "relatedAria": "目前週期相關頁面",
     "links": {

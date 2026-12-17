@@ -94,14 +94,14 @@ export const mediumQuestionsTextKo = {
     prompt:
       '출시 매개변수 기준으로 두 제스처가 참여 CST를 각인합니다. 하나는 직전 제스처 1초 뒤에 들어오고, 다른 하나는 하루 내내 이어진 침묵을 끝냅니다. 각각 대략 얼마를 각인하나요?',
     options: {
-      a: `이전 참여자에게 약 ${oneSecondExample.cst} CST와 ${oneDayExample.cst} CST가 지급되며, 시간에 선형으로 비례합니다.`,
+      a: `해당 시점의 마지막 서명자에게 약 ${oneSecondExample.cst} CST와 ${oneDayExample.cst} CST가 지급되며, 시간에 선형으로 비례합니다.`,
       b: `타이밍과 상관없이 각각 고정 ${cst(100)} CST입니다.`,
       c: '같은 양입니다. 타이밍은 전혀 상관없습니다.',
       d: '둘 다 0입니다. CST를 각인하는 것은 마감만입니다.',
     },
-    explanation: `참여 CST의 최소 단위 수량은 ${protocolFacts.dynamicCstRewardFormula}입니다. 경과 시간은 초, 사이클 시간 증가량은 마이크로초 단위입니다. CST 수량으로 표시할 때는 결과를 10^18로 나눕니다. 다음 제스처가 이전 참여자에게 전액을 각인합니다. 첫 제스처에는 참여 CST가 없으며 마감도 마지막 구간을 추가 지급하지 않습니다.`,
+    explanation: `참여 CST의 최소 단위 수량은 ${protocolFacts.dynamicCstRewardFormula}입니다. 경과 시간은 초, 사이클 시간 증가량은 마이크로초 단위입니다. CST 수량으로 표시할 때는 결과를 10^18로 나눕니다. 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 전액이 각인됩니다. 사이클의 첫 제스처와 마감 시에는 참여 CST가 각인되지 않습니다.`,
     funFact:
-      'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+      'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
     referenceLabel: '백서 §7.1 — 각인 규칙',
   },
   'cst-max-cost-protection': {
@@ -119,28 +119,28 @@ export const mediumQuestionsTextKo = {
   },
   'endurance-definition': {
     prompt:
-      'Ari가 제스처를 남긴 뒤 열 시간 동안 새로운 제스처가 없었습니다. 이 사이클에서 가장 긴 선두 유지 기록입니다. 현재 Ari는 어떤 칭호의 대상인가요?',
+      'Ari가 제스처를 남긴 뒤 열 시간 동안 새로운 제스처가 없었습니다. 이 사이클에서 마지막 서명자 자리를 가장 오래 지킨 기록입니다. 현재 Ari는 어떤 칭호의 대상인가요?',
     options: {
-      a: '수호 챔피언. 가장 긴 구간 동안 끊기지 않고 최근 제스처의 자리를 지켰기 때문입니다.',
+      a: '수호 챔피언. 가장 긴 구간 동안 끊기지 않고 마지막 서명자 자리를 지켰기 때문입니다.',
       b: '시간의 전사. 칭호를 가장 오래 유지했기 때문입니다.',
       c: '둘 다 아닙니다. 칭호는 남긴 제스처 수로 정해집니다.',
-      d: '최종 제스처 역할. 자동으로 주어집니다.',
+      d: '자동으로 마지막 서명자가 됩니다.',
     },
     explanation:
-      '수호 챔피언은 최근 제스처의 자리를 끊기지 않고 가장 오래 지킨 참여자입니다. 제스처 하나가 버텨 낸 가장 긴 공백이라고도 할 수 있습니다. 시간의 전사 경로는 한 단계 위에 있으며 다른 것을 측정합니다. 수호 챔피언 칭호 자체가 얼마나 오래 유지되었는지입니다.',
+      '수호 챔피언은 제스처 한 번으로 마지막 서명자 자리를 가장 오래 지킨 참여자입니다. 유지 시간은 다음 제스처가 들어오거나 사이클이 마감될 때까지 측정합니다. 시간의 전사는 수호 챔피언 칭호를 가장 오래 지킨 참여자입니다.',
     referenceLabel: '백서 §5.2 — 수호 챔피언과 시간의 전사',
   },
   'chrono-definition': {
     prompt:
-      'Ari가 열 시간의 선두 유지 기록을 세우고, Bea가 이를 경신하기 전까지 이틀 동안 수호 챔피언 자리를 지켰습니다. 시간의 전사 경로는 무엇을 측정하나요?',
+      'Ari가 마지막 서명자 자리를 열 시간 동안 지켜 최장 기록을 세우고, Bea가 이를 경신하기 전까지 이틀 동안 수호 챔피언 자리를 지켰습니다. 시간의 전사 경로는 무엇을 측정하나요?',
     options: {
       a: '수호 챔피언 칭호를 끊기지 않고 가장 오래 유지한 사람입니다. Ari가 기록을 지킨 이틀은 Ari의 몫으로 셈해집니다.',
       b: '다른 참여자의 제스처 뒤에 가장 빨리 반응하는 사람입니다.',
       c: '전체적으로 가장 많은 사이클에 참여한 사람입니다.',
-      d: '사이클의 최종 제스처를 남기는 사람입니다.',
+      d: '사이클의 마지막 서명자입니다.',
     },
     explanation:
-      '수호 챔피언 경로는 만들어 낸 공백을 측정하고, 시간의 전사 경로는 그 기록이 얼마나 오래 유지되었는지를 측정합니다. Ari의 선두 유지 구간은 열 시간이었지만 수호 챔피언으로 있던 기간은 이틀이었고, 시간의 전사 경로가 셈하는 것은 바로 그 기간입니다. 둘 다 마감 시점에야 확정됩니다.',
+      '수호 챔피언 경로는 만들어 낸 공백을 측정하고, 시간의 전사 경로는 그 기록이 얼마나 오래 유지되었는지를 측정합니다. Ari의 마지막 서명자 유지 시간은 열 시간이었지만 수호 챔피언으로 있던 기간은 이틀이었고, 시간의 전사 경로가 셈하는 것은 바로 그 기간입니다. 둘 다 마감 시점에야 확정됩니다.',
     referenceLabel: '백서 §5.2 — 수호 챔피언과 시간의 전사',
   },
   'eth-selection-count': {
@@ -162,7 +162,7 @@ export const mediumQuestionsTextKo = {
       c: `${cst(protocolFacts.outreachReserveCst)} CST를 받으며, 1건이 선정됩니다.`,
       d: `NFT 1개만 받으며, ${protocolFacts.typicalNftsPerCycle}건이 선정됩니다.`,
     },
-    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
     referenceLabel: '백서 §5.1 — 마감 시 배분',
   },
   'draws-with-replacement': {
@@ -189,7 +189,7 @@ export const mediumQuestionsTextKo = {
     referenceLabel: '백서 §8 — 앵커링',
   },
   'exclusivity-window': {
-    prompt: '최종 제스처 참여자가 마감을 독점하는 시간은 얼마나 되나요?',
+    prompt: '마지막 서명자가 마감을 독점하는 시간은 얼마나 되나요?',
     options: {
       a: `${protocolFacts.finalGestureExclusivityHours}시간`,
       b: `${protocolFacts.initialCycleFinalizationHoursAtLaunch}시간`,
@@ -197,7 +197,7 @@ export const mediumQuestionsTextKo = {
       d: `${protocolFacts.initialCstCalibrationWindowHours}시간`,
     },
     explanation: `우선 마감 구간은 ${protocolFacts.finalGestureExclusivityHours}시간입니다. 그 뒤에는 누구든 마감하고 사이클 수령자 역할을 넘겨받을 수 있습니다. ${protocolFacts.initialCycleFinalizationHoursAtLaunch}시간이라는 수치는 사이클의 첫 제스처 뒤에 주어지는 초기 카운트다운으로, 전혀 다른 시계입니다.`,
-    funFact: `V1은 최종 제스처 참여자에게 ${protocolFacts.initialCycleFinalizationHoursAtLaunch}시간의 우선 마감 구간만 주었습니다. 실제 사이클에서 참여자가 정말로 기한을 자다가 놓치는 모습이 확인된 뒤, V2가 이를 두 배로 늘렸습니다.`,
+    funFact: `V1은 마지막 서명자에게 ${protocolFacts.initialCycleFinalizationHoursAtLaunch}시간의 우선 마감 구간만 주었습니다. 실제 사이클에서 참여자가 정말로 기한을 자다가 놓치는 모습이 확인된 뒤, V2가 이를 두 배로 늘렸습니다.`,
     referenceLabel: '백서 §3.3 — 마감과 공개 마감 구간',
   },
   'escrow-timeout': {
@@ -285,12 +285,12 @@ export const mediumQuestionsTextKo = {
   'typical-cst-fixed': {
     prompt: '일반적인 사이클은 고정 CST를 얼마나 각인하고, 그 구성은 어떻게 되나요?',
     options: {
-      a: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+      a: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
       b: `${cst(protocolFacts.specialAllocationCst)} CST입니다. 전부 사이클 수령자에게 갑니다.`,
       c: `${cst(protocolFacts.outreachReserveCst)} CST입니다. 전부 커뮤니티 홍보에 쓰입니다.`,
       d: '사이클마다 예측할 수 없이 달라집니다.',
     },
-    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
     referenceLabel: '백서 §7.1 — 각인 규칙',
   },
   'attached-assets-destination': {

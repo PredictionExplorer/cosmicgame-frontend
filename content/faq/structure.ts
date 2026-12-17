@@ -35,6 +35,7 @@ export const FAQ_STRUCTURE = [
       { id: 'can-i-participate-without-nfts' },
       { id: 'how-can-i-get-involved' },
       { id: 'how-long-does-each-round-last' },
+      { id: 'when-does-the-next-cycle-open' },
       { id: 'can-i-place-multiple-gestures' },
     ],
   },

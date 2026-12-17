@@ -12,17 +12,17 @@ export const hardQuestionsTextZh = {
   'late-gesture-semantics': {
     prompt: '倒计时一分钟前已经归零，但还没有人收官。Fen 悄悄落下一笔。这一笔究竟做了什么？',
     options: {
-      a: '把一个增量加到链上存储的收官时间上，并接任收官之笔——但不会让时钟从头再来。',
+      a: '把一个增量加到链上存储的收官时间上，并让落笔者成为最后署名者——但不会让时钟从头再来。',
       b: '从当下时刻起完整重启倒计时。',
       c: '交易回滚——到期后不可能再落笔。',
       d: '这一笔计入下一个周期。',
     },
     explanation:
-      '延长作用于链上存储的收官时间，而非当下时刻。倒计时已过、收官尚未执行时，落笔依然有效：它把存储值再推一个增量，并接任收官之笔。时钟永不重启——这正是到期后的接任始终如履薄冰的原因。',
+      '延长作用于链上存储的收官时间，而非当下时刻。倒计时已过、收官尚未执行时，落笔依然有效：它把存储值再推一个增量，并让落笔者成为最后署名者。时钟永不重启——这正是到期后的接任始终如履薄冰的原因。',
     referenceLabel: '白皮书 §3.2 · 收官倒计时',
   },
   'refusing-beneficiary': {
-    prompt: '一个自动化合约钱包握有收官之笔，却被写成拒收一切 ETH。它调用收官。会发生什么？',
+    prompt: '一个自动化合约钱包是最后署名者，却被写成拒收一切 ETH。它调用收官。会发生什么？',
     options: {
       a: `签名分配转账失败，它自己的交易回滚——${protocolFacts.finalGestureExclusivityHours} 小时后，其他任何人都可收官并接过受益方角色。`,
       b: '收官成功，ETH 悄然丢失。',
@@ -72,13 +72,13 @@ export const hardQuestionsTextZh = {
   'no-cst-gestures': {
     prompt: '某周期结束时没有一笔 CST 落笔。哪条分配轨道受影响？如何处理？',
     options: {
-      a: '该周期完全跳过 CST 收官之笔轨道。',
-      b: '它的 CST 与 NFT 转给最后一笔 ETH 落笔的参与者。',
+      a: '该周期完全跳过最后 CST 署名者轨道。',
+      b: '它的 CST 与 NFT 转给最后署名者。',
       c: '在有人用 CST 落笔之前，周期无法收官。',
       d: `它的 ${cst(protocolFacts.specialAllocationCst)} CST 被销毁以示抗议。`,
     },
     explanation:
-      '没有 CST 落笔的周期直接跳过 CST 收官之笔轨道——不会另立替补获配者，收官照常进行。同样的“跳过而不替补”原则也适用于没有锚定的周期里的锚定 NFT 星选。',
+      '没有 CST 落笔的周期直接跳过最后 CST 署名者轨道——不会另立替补获配者，收官照常进行。同样的“跳过而不替补”原则也适用于没有锚定的周期里的锚定 NFT 星选。',
     referenceLabel: '白皮书 §5.1 · 收官时的发放',
   },
   'randomness-sources': {
@@ -142,12 +142,12 @@ export const hardQuestionsTextZh = {
     referenceLabel: '白皮书 §12.2 · V2 升级',
   },
   'v2-exclusivity-change': {
-    prompt: 'V2 对收官之笔参与者的专属收官窗口做了什么？',
+    prompt: 'V2 对最后署名者的专属收官窗口做了什么？',
     options: {
       a: `由 ${protocolFacts.initialCycleFinalizationHoursAtLaunch} 小时延长至 ${protocolFacts.finalGestureExclusivityHours} 小时。`,
       b: `缩短到 ${protocolFacts.initialCycleTimeIncrementHours} 小时，加快周期节奏。`,
       c: '取消了——收官立即向所有人开放。',
-      d: '改为无限期——永远只有收官之笔参与者能收官。',
+      d: '改为无限期——永远只有最后署名者能收官。',
     },
     explanation: `V2 把专属窗口从 ${protocolFacts.initialCycleFinalizationHoursAtLaunch} 小时翻倍至 ${protocolFacts.finalGestureExclusivityHours} 小时——这是对真实行为的回应：人会睡觉、出行、忘记截止时间。窗口依然有限，因为协议不为任何人无限期停留。`,
     referenceLabel: '白皮书 §12.2 · V2 升级',
@@ -481,12 +481,12 @@ export const hardQuestionsTextZh = {
     prompt: '公开收官窗口期间，从未落过一笔的 Quill 完成了收官。她究竟得到什么？',
     options: {
       a: '全部签名分配：ETH 份额、一次固定 CST 数额、当前 V3 的三枚连续编号 NFT，以及附加资产受益权。',
-      b: '一笔固定的收官报酬，分配仍归收官之笔参与者。',
+      b: '一笔固定的收官报酬，分配仍归最后署名者。',
       c: '只有 NFT；ETH 滚入下一周期。',
       d: '什么也没有——收官是义务劳动。',
     },
     explanation:
-      '公开收官窗口内，合约把实际收官者视为周期受益方，一步到位——ETH 份额、CST 铭刻、NFT，以及对附加资产的优先权。Quill 从头到尾无需落过一笔。缺席的收官之笔参与者失去的是整个角色，而非其中一角。',
+      '公开收官窗口内，合约把实际收官者视为周期受益方，一步到位——ETH 份额、CST 铭刻、NFT，以及对附加资产的优先权。Quill 从头到尾无需落过一笔。缺席的最后署名者失去的是整个角色，而非其中一角。',
     referenceLabel: '白皮书 §3.3 · 收官与公开收官窗口',
   },
   'attached-priority-timeout': {
@@ -560,12 +560,12 @@ export const hardQuestionsTextZh = {
   },
   'chrono-vs-endurance-trap': {
     prompt:
-      '周期前段，Nyx 以最近落笔者身份坚守了六小时。随后 Orin 坚守了九小时，但他的纪录在收官前只保持了片刻，而 Nyx 的纪录曾保持两天。两个头衔各归谁？',
+      '周期前段，Nyx 以最后署名者身份坚守了六小时。随后 Orin 坚守了九小时，但他的纪录在收官前只保持了片刻，而 Nyx 的纪录曾保持两天。两个头衔各归谁？',
     options: {
       a: 'Orin 是坚守冠军（单段间隔最长）；Nyx 长时间保持纪录，很可能拿下时之勇士。',
       b: 'Nyx 双冠——两天胜过一切。',
       c: 'Orin 双冠——更大的间隔通吃。',
-      d: '两个头衔都归收官之笔参与者。',
+      d: '两个头衔都归最后署名者。',
     },
     explanation:
       '坚守衡量你创造的间隔——Orin 的九小时胜过 Nyx 的六小时。时之勇士衡量坚守冠军头衔被保持的时长：Nyx 在位两天才被 Orin 刷新，而 Orin 的在位只延续到收官。两条轨道刻意褒扬不同形态的坚持，并且都要到收官那一刻才尘埃落定。',

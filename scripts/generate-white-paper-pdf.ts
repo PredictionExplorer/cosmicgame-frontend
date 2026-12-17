@@ -68,7 +68,6 @@ const ROOT = resolve(process.cwd());
 
 interface LocaleBuild {
   content: WhitePaperContent;
-  dateDisplay: string;
   tocTitle: string;
   headerIncludes: readonly string[];
   /** An embeddable font, subset at body and heading weights from all of this paper's copy. */
@@ -94,13 +93,11 @@ const BASE_HEADER_INCLUDES = [
 const BUILDS: LocaleRecord<LocaleBuild> = {
   en: {
     content: whitePaperContentEn,
-    dateDisplay: whitePaperContentEn.hero.dateLabel,
     tocTitle: 'Contents',
     headerIncludes: BASE_HEADER_INCLUDES,
   },
   zh: {
     content: whitePaperContentZh,
-    dateDisplay: '2026\u5e748\u6708',
     tocTitle: '\u76ee\u5f55',
     headerIncludes: [
       ...BASE_HEADER_INCLUDES,
@@ -114,7 +111,6 @@ const BUILDS: LocaleRecord<LocaleBuild> = {
   },
   'zh-TW': {
     content: whitePaperContentZhTw,
-    dateDisplay: '2026\u5e748\u6708',
     tocTitle: '\u76ee\u9304',
     headerIncludes: [
       ...BASE_HEADER_INCLUDES,
@@ -128,7 +124,6 @@ const BUILDS: LocaleRecord<LocaleBuild> = {
   },
   'zh-HK': {
     content: whitePaperContentZhHk,
-    dateDisplay: '2026\u5e748\u6708',
     tocTitle: '\u76ee\u9304',
     headerIncludes: [
       ...BASE_HEADER_INCLUDES,
@@ -143,7 +138,6 @@ const BUILDS: LocaleRecord<LocaleBuild> = {
   },
   uk: {
     content: whitePaperContentUk,
-    dateDisplay: '\u0441\u0435\u0440\u043f\u0435\u043d\u044c 2026',
     tocTitle: '\u0417\u043c\u0456\u0441\u0442',
     lang: 'uk',
     headerIncludes: [
@@ -159,7 +153,6 @@ const BUILDS: LocaleRecord<LocaleBuild> = {
   },
   ko: {
     content: whitePaperContentKo,
-    dateDisplay: '2026\ub144 8\uc6d4',
     tocTitle: '\ubaa9\ucc28',
     embeddedCjkFont: { path: 'ofl/notosanskr/NotoSansKR[wght].ttf' },
     markdownColumns: 80,
@@ -178,7 +171,6 @@ const BUILDS: LocaleRecord<LocaleBuild> = {
   },
   ja: {
     content: whitePaperContentJa,
-    dateDisplay: '2026\u5e748\u6708',
     tocTitle: '\u76ee\u6b21',
     embeddedCjkFont: { path: 'ofl/notosansjp/NotoSansJP[wght].ttf' },
     headerIncludes: [
@@ -193,7 +185,6 @@ const BUILDS: LocaleRecord<LocaleBuild> = {
   },
   vi: {
     content: whitePaperContentVi,
-    dateDisplay: 'th\u00e1ng 8 n\u0103m 2026',
     tocTitle: 'M\u1ee5c l\u1ee5c',
     lang: 'vi',
     headerIncludes: [
@@ -241,7 +232,7 @@ async function prepareCjkFonts(build: LocaleBuild, tempDir: string): Promise<Loc
     key === 'notation' || key === 'symbol' ? undefined : value,
   );
   const text = Array.from(
-    new Set(`${copy}${build.dateDisplay}${build.tocTitle}${printableAscii}`),
+    new Set(`${copy}${build.content.hero.dateLabel}${build.tocTitle}${printableAscii}`),
   ).join('');
   for (const [style, weight] of [
     ['regular', 400],
@@ -271,7 +262,7 @@ async function prepareCjkFonts(build: LocaleBuild, tempDir: string): Promise<Loc
 function buildMarkdown(build: LocaleBuild): string {
   const metadata = {
     ...paperTitleMetadata(build.content),
-    date: `${build.content.hero.versionLabel} \\textperiodcentered\\ ${build.dateDisplay}`,
+    date: `${build.content.hero.versionLabel} \\textperiodcentered\\ ${build.content.hero.dateLabel}`,
     'toc-title': build.tocTitle,
     fontsize: '11pt',
     papersize: 'letter',

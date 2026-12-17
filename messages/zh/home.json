@@ -112,13 +112,13 @@
       "openingSoon": {
         "eyebrow": "下一周期开启倒计时",
         "label": "即将开启",
-        "status": "正在等待下一周期。倒计时归零后，即可落笔。",
-        "tooltip": "这是周期开启倒计时。归零后，第一笔即可启动收官倒计时。"
+        "status": "倒计时归零时，ETH 校准窗口开启。首笔 ETH 落笔启动收官倒计时。",
+        "tooltip": "倒计时以链上设定的开启时间为准。合约所有者可在首笔落笔前更改开启时间。"
       },
       "waitingFirstGesture": {
         "eyebrow": "周期已开启",
         "label": "等待第一笔",
-        "status": "落下第一笔，收官倒计时随之启动。",
+        "status": "首笔 ETH 落笔启动收官倒计时。",
         "tooltip": "收官倒计时尚未启动。第一笔会启动周期时钟，这幅签名也由此开始成形。",
         "display": "等待第一笔"
       },
@@ -126,7 +126,7 @@
         "eyebrow": "周期收官倒计时",
         "label": "不足 12 小时",
         "status": "每一笔都可能延长收官倒计时。",
-        "tooltip": "这是周期收官时间。归零后，最新落笔者即可收官。"
+        "tooltip": "这是周期收官时间。归零后，最后署名者即可收官。"
       },
       "finalHour": {
         "eyebrow": "最后一小时",
@@ -157,18 +157,19 @@
         "eyebrow": "周期已可收官",
         "label": "已可收官",
         "status": "已可收官。新的一笔仍能延长周期。",
-        "tooltip": "收官倒计时已归零。最新落笔者可率先收官；专属窗口结束后，任何人都可收官，并获得签名分配。在收官执行前，仍可继续落笔。",
+        "tooltip": "收官倒计时已归零。最后署名者可率先收官；专属窗口结束后，任何人都可收官，并获得签名分配。在收官执行前，仍可继续落笔。",
         "display": "00:00"
       },
       "live": {
         "eyebrow": "周期收官倒计时",
         "label": "周期进行中",
         "status": "每一笔都可能延长收官倒计时。",
-        "tooltip": "这是周期收官时间。归零后，最新落笔者即可收官。"
+        "tooltip": "这是周期收官时间。归零后，最后署名者即可收官。"
       }
     },
     "cta": {
-      "viewCycle": "查看周期"
+      "viewCycle": "查看周期",
+      "openingSchedule": "开启时间如何确定？"
     }
   },
   "phaseGuide": {
@@ -184,15 +185,15 @@
     "steps": {
       "openingSoon": {
         "label": "开启",
-        "detail": "每个周期都在排定的时间开启。"
+        "detail": "按当前设置，上一周期收官成功 7 天后开放落笔。"
       },
       "firstGesture": {
         "label": "第一笔",
-        "detail": "第一笔启动收官倒计时。"
+        "detail": "首笔 ETH 落笔启动收官倒计时。"
       },
       "open": {
         "label": "周期进行中",
-        "detail": "每一笔都让落笔者成为最新落笔者，并可能延长倒计时。"
+        "detail": "每次落笔，你都会成为最后署名者，收官时间也会随之后移。"
       },
       "finalWindow": {
         "label": "最后窗口",
@@ -200,7 +201,7 @@
       },
       "finalization": {
         "label": "收官",
-        "detail": "归零后，最新落笔者可收官并获得签名分配；短暂窗口过后，任何人都可收官。"
+        "detail": "倒计时归零后的 48 小时内，只有最后署名者可以收官。此后任何人都可收官。签名分配归实际收官者。"
       },
       "allocation": {
         "label": "分配",
@@ -231,12 +232,12 @@
     },
     "standing": {
       "title": "你在本周期的位置",
-      "tooltip": "显示你当前是否处于收官之笔位置，以及依据本周期落笔计算的星选入选频次。",
+      "tooltip": "显示你当前是否为最后署名者，以及依据本周期落笔计算的星选入选频次。",
       "leader": {
-        "base": "最新一笔由你写下。若时钟归零前无人再落笔，你收官后即可获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT）。",
-        "withNft": "最新一笔由你写下。若时钟归零前无人再落笔，你收官后即可获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，外加下方展示的 {nftCount, number} 枚已附加 NFT）。",
-        "withErc20": "最新一笔由你写下。若时钟归零前无人再落笔，你收官后即可获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，外加下方展示的 {erc20Count, number} 笔已附加的 ERC-20 代币存入）。",
-        "withBoth": "最新一笔由你写下。若时钟归零前无人再落笔，你收官后即可获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，外加下方展示的 {nftCount, number} 枚已附加 NFT 与 {erc20Count, number} 笔 ERC-20 代币存入）。"
+        "base": "你是最后署名者。只要守住这个位置，倒计时归零后就能优先收官并获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT）。",
+        "withNft": "你是最后署名者。只要守住这个位置，倒计时归零后就能优先收官并获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，外加下方展示的 {nftCount, number} 枚已附加 NFT）。",
+        "withErc20": "你是最后署名者。只要守住这个位置，倒计时归零后就能优先收官并获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，外加下方展示的 {erc20Count, number} 笔已附加的 ERC-20 代币存入）。",
+        "withBoth": "你是最后署名者。只要守住这个位置，倒计时归零后就能优先收官并获得签名分配（{amount} ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，外加下方展示的 {nftCount, number} 枚已附加 NFT 与 {erc20Count, number} 笔 ERC-20 代币存入）。"
       },
       "ethStellar": "ETH 星选",
       "nftStellar": "NFT 星选"
@@ -289,9 +290,9 @@
       "netPositive": "这一笔若落下，铭刻的 CST 将多于支出的 CST。",
       "netNegative": "多数 CST 落笔的支出会多于铭刻量。",
       "durationMismatch": "API 返回的时长为 {apiDuration}，此处以链上时长（{contractDuration}）为准。",
-      "economicsDescriptionV3": "CST 费用将从您的余额中扣除。这一笔产生的动态 CST 将全额铭刻给被您超越的参与者；您自己的 CST 会在您保持最新参与者期间持续累积，并在下一笔落笔时铭刻。",
-      "previewDescriptionV3": "这一笔预计产生的动态参与 CST。全部归被您超越的参与者所有——当有人超越您时，您将获得下一笔的全部 CST。",
-      "goesToOutbid": "全额支付给被您超越的参与者；当您被超越时，您将获得下一笔的 CST。"
+      "economicsDescriptionV3": "落笔价格会从你的 CST 余额中扣除。这次落笔产生的参与 CST 全额铭刻给落笔前的最后署名者。如果你已经是最后署名者，这笔 CST 就归你。",
+      "previewDescriptionV3": "若这次落笔成功，当前最后署名者预计收到的参与 CST。金额随上一笔至今的间隔增加。",
+      "goesToOutbid": "全额归落笔前的最后署名者。你落笔后，下一笔上链才会为你铭刻参与 CST。"
     },
     "preview": "这里可预览实时落笔选项。连接钱包后，即可撰写留言、附加资产，并在 Arbitrum 上提交这一笔。",
     "advanced": {
@@ -322,8 +323,8 @@
         "guarded": "要求不低于所示数额（减去容差）",
         "toleranceLabel": "容差",
         "toleranceHint": "允许数额在报价与交易上链之间有所浮动。",
-        "note": "落笔的 CST 铭刻会支付给被您超越的参与者，因此只有当那位参与者是您自己时，下限才有意义。若其他落笔抢先上链，设置下限可能使您的落笔回退。",
-        "autoNote": "已预先选中：您是本周期最新的参与者，这笔落笔的 CST 铭刻将回到您的钱包。"
+        "note": "参与 CST 全额铭刻给落笔前的最后署名者。只有你自己是最后署名者时，下限才能保护你的铭刻数量。若其他落笔抢先上链，你的交易可能会回退。",
+        "autoNote": "已预选下限。你是最后署名者，如果这一笔先上链，参与 CST 将铭刻到你的钱包。"
       }
     },
     "submit": {
@@ -341,7 +342,7 @@
       }
     },
     "processing": "处理中…",
-    "finalGestureMade": "本周期的最新一笔由你写下。倒计时走完后，点击下方的“收官”即可。",
+    "finalGestureMade": "你是最后署名者。倒计时归零后，可点击下方的“收官”。",
     "finalize": "收官",
     "connect": {
       "title": "连接钱包，提交这一笔",
@@ -352,7 +353,7 @@
     "message": {
       "add": "添加留言"
     },
-    "finalizeAtClock": "最新一笔由你写下。请在时钟处收官。",
+    "finalizeAtClock": "你是最后署名者。请在倒计时旁点击“收官”。",
     "lateWindow": {
       "title": "涨价时段",
       "description": "在最终确认截止前的最后 {duration} 内，ETH 落笔价格每秒上涨——起初缓慢，随后陡增，最高约为基准价的五倍。CST 落笔价格同样上涨；时段生效期间，上方报价实时刷新。",
@@ -400,7 +401,7 @@
     "cards": {
       "signature": {
         "name": "签名分配",
-        "tooltip": "倒计时归零后，写下收官之笔的参与者可取回这份分配：ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT，以及已附加的代币。"
+        "tooltip": "倒计时归零后，最后署名者可优先收官。实际收官者获得 ETH、1,000 CST、{cscNftCount, number} 枚 Cosmic Signature NFT 和附加代币的优先取回权。"
       },
       "publicGoods": {
         "name": "公共物品",
@@ -430,10 +431,10 @@
       },
       "endurance": {
         "name": "坚守冠军",
-        "tooltip": "单次连续保持最新落笔者位置最久的参与者，将获得一次表彰 CST 铭刻（1,000 CST），并获配一枚 Cosmic Signature NFT。"
+        "tooltip": "单次担任最后署名者时间最长的参与者，将获得一次表彰 CST 铭刻（1,000 CST），并获配一枚 Cosmic Signature NFT。"
       },
       "finalCst": {
-        "name": "CST 收官之笔",
+        "name": "最后 CST 署名者",
         "tooltip": "本周期最后一次以 CST 落笔的参与者，将获得一次表彰 CST 铭刻（1,000 CST），并获配一枚 Cosmic Signature NFT。"
       }
     }
@@ -478,18 +479,18 @@
     "system": {
       "cycleStart": "第 {number} 个周期开始了。第一笔启动了收官倒计时。",
       "cycleOpen": "第 {number} 个周期开放了。第一笔 ETH 落笔可启动倒计时。",
-      "enduranceGrowing": "{address} 连续保持领先 {duration} 后，开始延长坚守纪录。",
-      "enduranceRecord": "{address} 结束了长达 {duration} 的破纪录领先时段。坚守纪录将保留，直到更长的领先时段将其刷新。",
+      "enduranceGrowing": "{address} 已连续担任最后署名者 {duration}，开始刷新坚守纪录。",
+      "enduranceRecord": "{address} 以最后署名者身份创下 {duration} 的坚守纪录。只有单次坚守时间更长才能刷新这一纪录。",
       "chronoLead": "{address} 连续担任坚守冠军达 {duration}，开始延长时之勇士纪录。",
       "chronoReignEnded": "{address} 结束了长达 {duration} 的坚守冠军在位时段。时之勇士由最长的单次连续在位时长决定。",
-      "finalCstLeader": "{address} 保持 CST 收官之笔的位置。",
+      "finalCstLeader": "{address} 成为最后 CST 署名者。",
       "newParticipant": "{address} 完成了本周期的首次落笔。",
       "gestureMilestone": "本周期落笔次数达到 {count} 次。",
       "cstCalibrationReady": "CST 校准窗口已达价格下限。下一笔 CST 落笔将重启窗口；交易仍需支付 Gas 费。",
       "finalWindow": "收官倒计时剩余 {duration}。再次落笔可推迟截止时间。",
       "clockExtended": "{address} 在临近收官时将倒计时延长了 {duration}。",
       "clockReopened": "{address} 在倒计时归零后落笔，将已到期的截止时间向后延长了 {duration}。",
-      "finalizationAvailable": "收官倒计时已归零。{address} 可执行收官；交易确认前仍可落笔。",
+      "finalizationAvailable": "收官倒计时已归零。最后署名者 {address} 可收官，收官前仍可落笔。",
       "cycleFinalized": "第 {number} 个周期已收官。分配获配者现已确定。"
     },
     "pending": {
@@ -548,7 +549,7 @@
     },
     "personal": {
       "title": "你在本周期的位置",
-      "leader": "最新一笔由你写下",
+      "leader": "你是最后署名者",
       "heldFor": "已保持 {duration}",
       "extending": "正在刷新坚守纪录",
       "gestures": "{count, plural, =0 {本周期尚未落笔} other {本周期已落笔 # 次}}",
@@ -558,18 +559,18 @@
       "entryShare": "占本周期星选的 {share}"
     },
     "introByPhase": {
-      "openingSoon": "倒计时结束后，下一周期开启。周期内落下第一笔，收官倒计时随之启动。",
-      "waitingFirstGesture": "周期已开启。落下第一笔，收官倒计时随之启动；倒计时归零后，最新落笔者可收官并获得签名分配。",
-      "zero": "倒计时已归零。最新落笔者现在可以收官并获得签名分配；在收官之前，新的一笔仍能延长周期。"
+      "openingSoon": "周期间暂停落笔。你仍可取回之前周期的分配。",
+      "waitingFirstGesture": "落下第一笔，你就成为最后署名者，收官倒计时也随之启动。倒计时归零后，最后署名者可优先收官。",
+      "zero": "倒计时已归零。最后署名者现在可以收官并获得签名分配；在收官之前，新的一笔仍能延长周期。"
     },
     "console": {
       "title": "落笔",
       "methodLabel": "落笔方式",
       "reward": "CST 铭刻预览",
       "messageHint": "留言与你的落笔一同上链",
-      "finalizeOpensIn": "{duration}后你即可收官。在此之前，只有写下收官之笔的参与者可以收官。",
-      "holderWindow": "接下来的{duration}内仅你可收官。之后，任何参与者都可收官并获得签名分配。",
-      "holderWindowEnded": "你的独享时段已结束。现在任何参与者都可收官并获得签名分配。",
+      "finalizeOpensIn": "{duration}后你即可收官。在此之前，只有最后署名者可以收官。",
+      "holderWindow": "接下来的{duration}内仅你可收官。之后，任何人都可收官并获得签名分配。",
+      "holderWindowEnded": "你的独享时段已结束。现在任何人都可收官并获得签名分配。",
       "randomWalkNote": "ETH 价格减半，需一枚未使用的 Random Walk NFT"
     },
     "links": {
@@ -605,7 +606,6 @@
     },
     "standings": {
       "title": "实时席位",
-      "latestTooltip": "最新落笔者。周期收官时，仍保持这一位置的参与者可获得签名分配。",
       "cstPlusNft": "1,000 CST + NFT"
     },
     "intel": {
@@ -655,11 +655,11 @@
     "standing": {
       "title": "你在本周期的位置",
       "position": "位置",
-      "positionLatest": "最新一笔由你写下",
-      "positionOther": "最新一笔由其他参与者写下",
+      "positionLatest": "你是最后署名者",
+      "positionOther": "最后署名者另有其人",
       "positionNone": "你本周期尚未落笔",
-      "positionTaken": "你的位置已被取代",
-      "takenBy": "取代者",
+      "positionTaken": "你已不再是最后署名者",
+      "takenBy": "当前最后署名者",
       "dismiss": "关闭",
       "positionExclusive": "仅你可收官",
       "positionWindowEnded": "你的独享时段已结束",
@@ -675,7 +675,7 @@
       "waitingNfts": "{count, plural, other {# 个 NFT}}",
       "retrieveHint": "在“我的分配”中取回",
       "spent": "你本周期已花费",
-      "landed": "你的落笔已确认，最新一笔由你写下。"
+      "landed": "你的落笔已确认。你是最后署名者。"
     }
   },
   "cycleDetails": {
@@ -726,7 +726,7 @@
     "none": "尚未铭刻签名"
   },
   "announce": {
-    "newGesture": "{address} 落下新的一笔，现为最新落笔者。",
-    "placeTaken": "你的位置已被取代：{address} 现为最新落笔者。"
+    "newGesture": "{address} 落下新的一笔，现为最后署名者。",
+    "placeTaken": "{address} 已接替你成为最后署名者。"
   }
 }

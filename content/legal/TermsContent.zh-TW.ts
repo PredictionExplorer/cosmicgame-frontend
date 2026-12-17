@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.zh-TW';
 import { ethDistributionFacts, nftAllocationFacts, protocolFacts } from '@/content/protocol-facts';
 
 import type { TermsCopy } from './TermsContent';
@@ -48,12 +49,12 @@ export const termsCopyZhTw = {
         {
           id: 'protocol',
           subtitle: '協議運作方式',
-          text: 'Cosmic Signature 是去中心化的程序化鏈上藝術協議。參與者在演繹週期中使用 ETH 或 CST 代幣落筆。落筆會延長週期收官倒數、紀錄協議資格，並可能依據智慧合約公式銘刻動態參與 CST。週期收官倒數結束後，完成收官之筆的參與者可以取回簽名分配；其他分配則按照已公佈的分配軌道結構發放。',
+          text: 'Cosmic Signature 是去中心化的程序化鏈上藝術協議。參與者在演繹週期中使用 ETH 或 CST 代幣落筆。落筆會延長週期收官倒數、紀錄協議資格，並可能依據智慧合約公式銘刻動態參與 CST。週期收官倒數結束後，最近一次落筆的參與者（最後署名者）享有優先收官權。簽名分配歸實際收官者，其他分配則按照已公佈的分配軌道結構發放。',
         },
         {
           id: 'dynamic-cst',
           subtitle: '動態 CST 銘刻',
-          text: '每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。',
+          text: '參與者每次落筆後均成為最後署名者。每筆落筆會記錄一份加權星選資格、更新堅守紀錄，並可能為上一筆參與者銘刻參與 CST。V3 依間隔秒數線性計算，再以合約最小單位截斷。等待本身不是可取回餘額，須有下一筆執行才會銘刻。首筆不發放這項 CST，收官也不結算最後一筆之後的累積量。',
         },
         {
           id: 'cst-window',
@@ -84,12 +85,12 @@ export const termsCopyZhTw = {
         {
           id: 'distribution',
           subtitle: '分配發放',
-          text: `分配按照智慧合約規則自動發放。通常，每個週期會沿下列分配軌道銘刻 ${nftAllocationFacts.typicalNftsPerCycle} 枚 Cosmic Signature NFT 與 ${protocolFacts.typicalCstImprintsPerCycle.toLocaleString('zh-TW')} CST。`,
+          text: `分配按照智慧合約規則自動發放。通常，每個週期會沿下列分配軌道銘刻 ${nftAllocationFacts.typicalNftsPerCycle} 枚 Cosmic Signature NFT 與 ${protocolFacts.typicalCstImprintsPerCycle.toLocaleString('zh-TW')} CST。${v4CycleIssuanceNote}`,
         },
         {
           id: 'signature',
           subtitle: '簽名分配',
-          text: `簽名分配歸實際收官者。倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有收官之筆參與者可以收官；之後任何人都能收官並成為受益方。分配包含週期儲備的 ${protocolFacts.mainEthPercentage}% ETH、合計 ${protocolFacts.specialAllocationCst.toLocaleString('zh-TW')} CST、${nftAllocationFacts.mainPrizeNftPhrase.zhHant}，以及該週期附加資產的取回權。`,
+          text: `簽名分配歸實際收官者。倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有最後署名者可以收官；之後任何人都能收官並成為受益方。分配包含週期儲備的 ${protocolFacts.mainEthPercentage}% ETH、合計 ${protocolFacts.specialAllocationCst.toLocaleString('zh-TW')} CST、${nftAllocationFacts.mainPrizeNftPhrase.zhHant}，以及該週期附加資產的取回權。`,
         },
         {
           id: 'chrono',
@@ -99,12 +100,12 @@ export const termsCopyZhTw = {
         {
           id: 'endurance',
           subtitle: '堅守冠軍',
-          text: `連續保持「最近一筆落筆者」身份時間最長的參與者將獲得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-TW')} CST 表彰銘刻與 1 枚 Cosmic Signature NFT。`,
+          text: `單次擔任最後署名者時間最長的參與者將獲得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-TW')} CST 表彰銘刻與 1 枚 Cosmic Signature NFT。`,
         },
         {
           id: 'final-cst',
-          subtitle: 'CST 收官之筆',
-          text: `完成本週期最後一筆 CST 落筆的參與者將獲得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-TW')} CST 表彰銘刻與 1 枚 Cosmic Signature NFT。`,
+          subtitle: '最後 CST 署名者',
+          text: `本週期最近一次使用 CST 落筆的參與者是最後 CST 署名者。若本週期有 CST 落筆，最後 CST 署名者將獲得 ${protocolFacts.specialAllocationCst.toLocaleString('zh-TW')} CST 表彰銘刻與 1 枚 Cosmic Signature NFT。`,
         },
         {
           id: 'eth-selection',
@@ -144,7 +145,7 @@ export const termsCopyZhTw = {
         {
           id: 'retrieval',
           subtitle: '取回分配',
-          text: `部分分配需要透過平台手動取回。週期收官倒數結束後，簽名分配的合資格參與者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬收官時間。該窗口結束後，任何人都可完成週期收官；按照智慧合約規則，實際收官者將成為週期受益方並獲得簽名分配。次級 ETH、已附加代幣與已附加 NFT 採用另一項取回期限，預設為 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 週；期限結束後，智慧合約允許任何人為自己取回仍未取回的分配。你有責任在相應期限屆滿前取回分配。`,
+          text: `部分分配需要透過平台手動取回。週期收官倒數結束後，最後署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬收官時間。該窗口結束後，任何人都可完成週期收官；按照智慧合約規則，實際收官者將成為週期受益方並獲得簽名分配。次級 ETH、已附加代幣與已附加 NFT 採用另一項取回期限，預設為 ${protocolFacts.secondaryRetrievalTimeoutWeeks} 週；期限結束後，智慧合約允許任何人為自己取回仍未取回的分配。你有責任在相應期限屆滿前取回分配。`,
         },
         {
           id: 'no-guarantee',

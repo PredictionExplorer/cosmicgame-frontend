@@ -28,7 +28,7 @@ export const riskCopyZh: RiskCopy = {
       id: 'timing',
       heading: '时间与取回',
       risks: [
-        `完成收官之笔的参与者可在周期收官时间之后的 ${facts.finalGestureExclusivityHours} 小时内独自完成收官。此后任何人都可以完成收官，并依照合约规则成为签名分配的获配者。`,
+        `最后署名者可在周期收官时间之后的 ${facts.finalGestureExclusivityHours} 小时内独自完成收官。此后任何人都可以完成收官，并依照合约规则成为签名分配的获配者。`,
         `其他 ETH 分配与附加资产默认为获配者保留 ${facts.secondaryRetrievalTimeoutWeeks} 周。此后任何人都可以为自己取回剩余部分。`,
       ],
       source: '规则见服务条款中的<termsRetrieval>取回分配</termsRetrieval>。',

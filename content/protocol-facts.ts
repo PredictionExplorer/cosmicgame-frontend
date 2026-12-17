@@ -168,7 +168,7 @@ export const historicalV2ProtocolFacts = {
     dynamicCstRewardPerMinuteAtLaunch: 1,
     /**
      * The entire Participation CST imprint is minted to the participant being
-     * outbid (nothing is minted on a cycle's first gesture); the gesturer earns
+     * outbid (nothing is minted on a cycle's first gesture); the participant earns
      * the next gesture's full CST when someone outbids them.
      */
     cstRewardToOutbidParticipantPercent: 100,
@@ -246,12 +246,24 @@ export const protocolFacts = {
   currentNextCycleDelayDays: 7,
 } as const;
 
-/** V3 is deployed. Only an explicit V2 environment opts into historical copy. */
-export const contractMechanicsVersion: 2 | 3 =
-  process.env.NEXT_PUBLIC_CONTRACT_MECHANICS_VERSION === '2' ? 2 : 3;
+/** V3 remains the public default. V2 and the V4 release each require an explicit build setting. */
+const configuredMechanics = process.env.NEXT_PUBLIC_CONTRACT_MECHANICS_VERSION;
+export const contractMechanicsVersion: 2 | 3 | 4 =
+  configuredMechanics === '4' ? 4 : configuredMechanics === '2' ? 2 : 3;
 
-/** True once the copy should describe V3 mechanics (linear CST accrual, reward split, multi-NFT allocation). */
-export const isV3Mechanics = contractMechanicsVersion === 3;
+/** V4 inherits V3's linear accrual, distribution percentages and recognition-track counts. */
+export const isV3Mechanics = contractMechanicsVersion >= 3;
+export const isV4Mechanics = contractMechanicsVersion === 4;
+
+export const chaosZeroGrantCst = 8_000;
+export const chaosZeroQuestionCount = 8;
+export const chaosZeroCstPerQuestion = chaosZeroGrantCst / chaosZeroQuestionCount;
+
+/** Full-track V4 issuance. The eight art NFTs are separate from the 26 allocation NFTs. */
+export const v4ArtNftsPerCycle = 8;
+export const v4TypicalNftsPerCycle = protocolFacts.typicalNftsPerCycle + v4ArtNftsPerCycle;
+export const v4TypicalFixedCstPerCycle =
+  protocolFacts.typicalCstImprintsPerCycle + chaosZeroGrantCst;
 
 /**
  * Version-appropriate dynamic Participation CST facts. Static content must use
@@ -320,7 +332,7 @@ export const cstRewardFacts: {
  *
  * Only the Signature Allocation changes in V3: it mints
  * `v3.mainPrizeNftsPerCycleDefault` sequential NFTs instead of one. Every other
- * track (Endurance Champion, Chrono-Warrior, Final CST Gesture, and both
+ * track (Endurance Champion, Chrono-Warrior, Last CST Signer, and both
  * Stellar Selections) still mints exactly one, so copy describing those must
  * keep saying "one" and must not use `mainPrizeNfts`.
  *
@@ -366,7 +378,7 @@ export const nftAllocationFacts: {
     };
 
 /**
- * English edition 1.3 snapshot: Arbitrum One block 517046699,
+ * English editions 1.3 and 1.3.1 snapshot: Arbitrum One block 517046699,
  * 2026-10-21 22:29:53 UTC. V3 source: CosmicSignatureGameV3,
  * BiddingV3, MainPrizeV3 and CosmicSignatureConstants.
  * Kept separate so the published translated 1.0 editions remain citable.

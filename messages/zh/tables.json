@@ -264,7 +264,7 @@
     "viewContribution": "贡献 #{id}"
   },
   "endurance": {
-    "liveHelp": "这位参与者也是最新落笔者，因此坚守时段仍在增长。",
+    "liveHelp": "这位参与者也是最后署名者，因此坚守时段仍在增长。",
     "championTime": "坚守时长",
     "chronoWarrior": "时之勇士"
   },
@@ -288,7 +288,7 @@
   "recipientHistory": {
     "sources": {
       "signature": "签名分配",
-      "finalCstGesture": "CST 收官之笔",
+      "finalCstGesture": "最后 CST 署名者",
       "enduranceChampion": "坚守冠军",
       "chronoWarrior": "时之勇士",
       "stellarSelection": "星选",
@@ -325,7 +325,7 @@
     "firstRecordForming": "首个坚守纪录正在形成",
     "extendingRecord": "正在延长坚守冠军纪录",
     "progressAria": "成为坚守冠军的进度",
-    "lastGesture": "最新落笔",
+    "lastGesture": "最后署名者",
     "gestureDetailsSyncing": "最新一笔的详情正在由索引器同步。",
     "gestureDetailsUnavailable": "最新一笔的交易详情暂时无法获取。",
     "method": "方式",
@@ -334,11 +334,10 @@
     "growingNow": "正在增长",
     "heading": "当前特别分配人选",
     "sectionAria": "当前特别分配人选",
-    "latestParticipant": "最新参与者",
-    "latestTooltip": "最新落笔者正在累积坚守时段。连续保持这一位置的时长超过当前坚守冠军纪录后，即可取得领先。",
+    "latestParticipant": "最后署名者",
     "enduranceChampion": "坚守冠军",
     "chronoWarrior": "时之勇士",
-    "finalCstGesture": "CST 收官之笔",
+    "finalCstGesture": "最后 CST 署名者",
     "finalCstNote": "只有 CST 落笔会更新此人选；ETH 和 Random Walk 落笔不会更新。",
     "headingHelp": "这些参与者目前可能在周期收官时获得特别分配。每次新落笔都可能改变当前人选。"
   },
@@ -361,7 +360,7 @@
     "isRandomWalk": "来自 Random Walk"
   },
   "statisticsTooltips": {
-    "maxAllocationEth": "此获配者因写下收官之笔而获得的最高一笔签名分配；从未获得则显示短横线。时之勇士与星选的 ETH 只计入获配 ETH。",
+    "maxAllocationEth": "此获配者因完成收官而获得的最高一笔签名分配；从未获得则显示短横线。时之勇士与星选的 ETH 只计入获配 ETH。",
     "allocationsSumEth": "此获配者获得的全部 ETH 分配。NFT 与 CST 分配计入“获配次数（全部类型）”，但不计入此处的 ETH。",
     "cstBalance": "此钱包当前的 CST（ERC-20）余额。",
     "attachedNftContractAddress": "随落笔附加的代币所属 ERC-721 合约地址。",

@@ -75,10 +75,9 @@ const ROUTE_DEFINITIONS = {
   attachedNfts: { host: 'app', path: '/attached-nfts', section: 'collection', footer: true },
   usedRwlkNfts: { host: 'app', path: '/used-rwlk-nfts', section: 'collection', footer: true },
 
-  // Explore: the live cycle in full, protocol-wide figures, and the
-  // participant and gesture views. The header's Explore panel leads with
-  // the Current Cycle, so every surface files it here.
+  // Keep the live cycle and the archive together on every surface.
   currentCycle: { host: 'app', path: '/current-cycle', section: 'explore', footer: true },
+  allocationRecipients: { host: 'app', path: '/allocation', section: 'explore', footer: true },
   statistics: { host: 'app', path: '/statistics', section: 'explore', footer: true },
   statisticsParticipation: {
     host: 'app',
@@ -117,7 +116,6 @@ const ROUTE_DEFINITIONS = {
   },
 
   // Records: where every cycle's value went.
-  allocationRecipients: { host: 'app', path: '/allocation', section: 'records', footer: true },
   anchorDistributions: {
     host: 'app',
     path: '/anchoring',
@@ -183,7 +181,8 @@ const ROUTE_DEFINITIONS = {
   privacy: { host: 'app', path: '/privacy', section: 'trust' },
   siteMap: { host: 'app', path: '/site-map', section: 'trust', footer: true },
 
-  // Account: the connected wallet's own pages.
+  // Results also accepts a public address, even without a connected wallet.
+  myResults: { host: 'app', path: '/my-results', section: 'account' },
   myStatistics: { host: 'app', path: '/my-statistics', section: 'account' },
   myAllocations: { host: 'app', path: '/my-allocations', section: 'account' },
   myNfts: { host: 'app', path: '/my-tokens', section: 'account' },
@@ -460,11 +459,10 @@ export const APP_HEADER_NAV: readonly HeaderNavItem[] = [
     kind: 'panel',
     id: 'explore',
     sections: ['explore', 'records'],
-    primary: [entry('currentCycle'), entry('statistics')],
+    primary: [entry('currentCycle'), entry('allocationRecipients'), entry('statistics')],
     secondary: {
       section: 'records',
       entries: [
-        entry('allocationRecipients'),
         entry('anchorDistributions'),
         entry('outreachAllocations'),
         { kind: 'group', id: 'publicGoods' },
@@ -505,7 +503,7 @@ export const STATISTICS_SECTION_ROUTE_IDS: readonly SiteRouteId[] = SITE_ROUTES.
 
 /** Every route the app header links to, for the crawl-path guard. */
 export function appHeaderRouteIds(): readonly SiteRouteId[] {
-  const ids = new Set<SiteRouteId>();
+  const ids = new Set<SiteRouteId>(['myResults']);
   const add = (panelEntry: HeaderPanelEntry) => {
     if (panelEntry.kind === 'route') ids.add(panelEntry.id);
     else SITE_ROUTE_GROUPS[panelEntry.id].forEach((id) => ids.add(id));

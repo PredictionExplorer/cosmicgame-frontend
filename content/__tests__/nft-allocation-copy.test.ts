@@ -37,7 +37,7 @@ function leafStrings(value: unknown, out: string[] = []): string[] {
 }
 
 const describesSignatureAllocation = (s: string) =>
-  /Final Gesture|Signature Allocation/.test(s) && /Cosmic Signature NFT/.test(s);
+  /Signature Allocation|Last Signer can finalize/.test(s) && /Cosmic Signature NFT/.test(s);
 
 describe('Cosmic Signature NFT counts in static copy', () => {
   it('states the version-appropriate Signature Allocation phrase', () => {
@@ -75,7 +75,7 @@ describe('Cosmic Signature NFT counts in static copy', () => {
     const roles = [
       'Endurance Champion receives',
       'Chrono-Warrior receives',
-      'last CST gesture of the cycle receives',
+      'Last CST Signer receives',
     ];
     const strings = leafStrings(faqTextEn).concat(leafStrings(termsCopyEn));
 

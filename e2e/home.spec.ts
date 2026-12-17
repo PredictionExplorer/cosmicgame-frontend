@@ -179,14 +179,14 @@ test.describe('dApp home page @ app.cosmicsignature.com', () => {
     await expect(track.getByRole('link')).toHaveAttribute('href', '/public-goods-contributions-cg');
   });
 
-  test('shows detailed latest-participant intelligence', async ({ page }) => {
+  test('shows the Last Signer and the gesture behind the position', async ({ page }) => {
     await skipUnlessCycleHasGestures(page);
     const latest = page.getByTestId('latest-participant-intel').first();
     await ensureVisible(latest);
     await expect(latest).toBeVisible();
-    await expect(latest.getByRole('heading', { name: 'Last Gesture' })).toBeVisible();
-    await expect(latest.getByText('Gesture Cost', { exact: true })).toBeVisible();
-    await expect(latest.getByText('CST credit', { exact: true })).toBeVisible();
+    await expect(latest.getByRole('heading', { name: 'Last Signer' })).toBeVisible();
+    await expect(latest.getByTestId('latest-participant-paid-amount')).toBeVisible();
+    await expect(latest.getByTestId('latest-participant-gesture-id')).toBeVisible();
     await expect(page.getByTestId('clock-reserve')).toContainText('Signature Allocation');
     await expect(
       latest.getByRole('progressbar', { name: /Progress toward Endurance/ }),
@@ -259,7 +259,7 @@ test.describe('dApp home page @ app.cosmicsignature.com', () => {
     // A complete (V2) snapshot: the page trusts it as it stands. A V1 payload
     // without the segment fields is completed from the live chain, whose
     // holders would replace the mocked ones. The records are longer than any
-    // live hold, so the live Last Gesture (measured from the real dashboard)
+    // live hold, so the live Last Signer (measured from the real dashboard)
     // never takes the Endurance title from the mocked holder.
     const day = 86_400;
     const data = {

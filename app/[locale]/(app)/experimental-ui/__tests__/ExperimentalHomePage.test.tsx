@@ -27,7 +27,7 @@ jest.mock('@/hooks/useApiQuery', () => ({
   useCSTInfo: (...args: unknown[]) => mockUseCSTInfo(...args),
   useDonationsNFTByRound: (...args: unknown[]) => mockUseDonationsNFTByRound(...args),
   useDonationsERC20ByRound: (...args: unknown[]) => mockUseDonationsERC20ByRound(...args),
-  // The hidden-message list the standings' Last Gesture line is moderated by: nothing hidden.
+  // The hidden-message list the standings' Last Signer line is moderated by: nothing hidden.
   useBannedGestures: () => ({ data: [], isError: false, refetch: jest.fn() }),
 }));
 
@@ -460,7 +460,7 @@ describe('ExperimentalHomePage', () => {
     );
   });
 
-  it('keeps Endurance Champion and Final CST Gesture as peer standings', () => {
+  it('keeps Endurance Champion and Last CST Signer as peer standings', () => {
     renderPage();
 
     const board = screen.getByTestId('home-deck-board');
@@ -490,7 +490,7 @@ describe('ExperimentalHomePage', () => {
       },
     });
 
-    // (initial snapshot, latest participant evidence, enabled, page clock)
+    // (initial snapshot, Last Signer evidence, enabled, page clock)
     expect(mockChampions).toHaveBeenCalledWith(
       special,
       expect.anything(),
@@ -759,7 +759,7 @@ describe('ExperimentalHomePage', () => {
     expect(mockSetQueryData).not.toHaveBeenCalledWith(['dashboardInfo'], expect.anything());
   });
 
-  it('tells the Final Gesture participant how long only they can finalize', () => {
+  it('tells the Last Signer how long only they can finalize', () => {
     mockAccount = LATEST;
     Object.assign(mockAllocationFinalize, { allocationTime: Date.now() - 1000 });
     renderPage();

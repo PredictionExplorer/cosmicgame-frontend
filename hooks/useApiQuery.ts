@@ -255,17 +255,18 @@ export function useGestureListByCycle(
   round: number,
   sortDir: string = 'desc',
   initialData?: GestureInfo[] | null,
+  { finalized = false, enabled = true }: { finalized?: boolean; enabled?: boolean } = {},
 ) {
   const scenario = useUxScenarioSnapshot();
   const liveInterval = useLivePollInterval(10_000);
   const query = useQuery<GestureInfo[]>({
     queryKey: ['bidListByRound', round, sortDir],
     queryFn: ({ signal }) => api.get_bid_list_by_round(round, sortDir, { signal }),
-    enabled: !scenario && round >= 0,
-    staleTime: 15_000,
-    refetchInterval: liveInterval,
+    enabled: enabled && !scenario && round >= 0,
+    staleTime: finalized ? 5 * 60_000 : 15_000,
+    refetchInterval: finalized ? false : liveInterval,
     refetchIntervalInBackground: false,
-    refetchOnWindowFocus: true,
+    refetchOnWindowFocus: !finalized,
     initialData: initialData ?? undefined,
     // The ISR seed can be up to one regeneration window old; retain it for
     // first paint, then refresh immediately after hydration.

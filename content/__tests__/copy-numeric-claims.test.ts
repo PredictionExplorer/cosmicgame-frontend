@@ -13,7 +13,13 @@ import {
   getSecurityCopy,
   getTermsCopy,
 } from '@/content/legal';
-import { historicalV2ProtocolFacts, protocolFacts } from '@/content/protocol-facts';
+import {
+  chaosZeroCstPerQuestion,
+  chaosZeroGrantCst,
+  historicalV2ProtocolFacts,
+  protocolFacts,
+  v4TypicalFixedCstPerCycle,
+} from '@/content/protocol-facts';
 import { getQuizContent } from '@/content/quiz';
 import { getWhitePaperContent } from '@/content/white-paper';
 import { whitePaperV13Facts } from '@/content/protocol-facts';
@@ -110,7 +116,11 @@ function durationPatterns(unit: DurationUnit): readonly RegExp[] {
   return routing.locales.map((locale) => {
     const nouns = DURATION_NOUNS[locale];
     const guard = nouns.notAfter ? `(?<!${nouns.notAfter})` : '';
-    return new RegExp(`${guard}(\\d+(?:\\.\\d+)?)[- ]?(?:${nouns[unit]})(?![\\p{L}])`, 'giu');
+    // A calendar guard must exclude the entire date, including the 6 in 12月16日.
+    return new RegExp(
+      `(?<!\\d)${guard}(\\d+(?:\\.\\d+)?)[- ]?(?:${nouns[unit]})(?![\\p{L}])`,
+      'giu',
+    );
   });
 }
 
@@ -163,6 +173,9 @@ const allowedDayFigures = new Set<number>([
 ]);
 
 const allowedCstAmounts = new Set<number>([
+  chaosZeroGrantCst,
+  chaosZeroCstPerQuestion,
+  v4TypicalFixedCstPerCycle,
   protocolFacts.specialAllocationCst,
   protocolFacts.outreachReserveCst,
   protocolFacts.typicalCstImprintsPerCycle,
@@ -180,7 +193,7 @@ const allowedCstAmounts = new Set<number>([
   protocolFacts.v3.dynamicCstRewardPerMinuteAtLaunch,
 ]);
 
-/** English 1.3 has a dated V3 snapshot; older editions retain their V2 facts. */
+/** English 1.3.1 has a dated V3 snapshot; older editions retain their V2 facts. */
 function editionAllowlist(source: CopySource, allowed: ReadonlySet<number>, kind: string) {
   if (source.name.startsWith('white-paper-') && source.name !== 'white-paper-en') {
     const legacy =

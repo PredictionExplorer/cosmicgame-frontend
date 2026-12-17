@@ -4,7 +4,7 @@
   },
   "recipients": {
     "header": {
-      "title": "分配名錄",
+      "title": "週期歷史",
       "subtitle": "瀏覽所有已收官演繹週期的獲配紀錄、週期統計與分配流向。",
       "scope": "僅顯示已收官週期紀錄",
       "scopeTooltip": "本頁僅彙總週期 API 中已收官的演繹週期；待收官週期及不屬於這些週期的分配取回紀錄不計入統計。"
@@ -15,16 +15,13 @@
     },
     "ledgerTitle": "已收官週期",
     "loadError": "已收官的週期暫時無法載入，請稍後再試。",
-    "intro": "週期收官後，寫下收官之筆的參與者會取回簽名分配——{percentage}% 的週期儲備、1,000 CST 與{cscNftCount, number} 枚專屬 Cosmic Signature NFT。其他分配則透過時之勇士、星選、錨定配發、公共財與滾動儲備等軌道流轉。"
+    "intro": "每個演繹週期都由最後署名者優先收官。簽名分配歸實際收官者——{percentage}% 的週期儲備、1,000 CST 與 {cscNftCount, number} 枚專屬 Cosmic Signature NFT。其他分配則透過時之勇士、星選、錨定配發、公共財與滾動儲備等軌道流轉。"
   },
   "details": {
     "navigation": {
       "label": "相鄰週期",
       "previousAria": "上一週期",
       "nextAria": "下一週期"
-    },
-    "recipientCard": {
-      "recipient": "獲配者"
     },
     "share": {
       "summary": "Cosmic Signature · 第 {cycle} 個週期\n簽名分配：{amount} ETH\n獲配者：{recipient}\n落筆次數：{gestures}",
@@ -37,7 +34,7 @@
       "message": "第 {cycle} 個週期的資料載入失敗。請重試，或返回名錄。"
     },
     "breadcrumbs": {
-      "recipients": "分配名錄"
+      "recipients": "週期歷史"
     },
     "loading": "正在載入週期",
     "hero": {
@@ -51,11 +48,11 @@
     "recipientSection": {
       "title": "週期獲配者",
       "description": "以下角色獲配相應的 Cosmic Signature NFT；簽名分配的 NFT 數量由該週期合約設定決定。",
-      "rolesInfo": "簽名分配：寫下收官之筆的參與者。時之勇士：連續保持堅守冠軍身份時間最長的參與者。堅守冠軍：連續保持「最近一筆落筆者」身份時間最長的參與者。CST 收官之筆：以 CST 完成本週期最後一次落筆的參與者。",
+      "rolesInfo": "簽名分配歸實際收官者。時之勇士是連續擔任堅守冠軍最久的人。堅守冠軍是單次擔任最後署名者最久的人。最後 CST 署名者是這個週期中最近一次用 CST 落筆的人。",
       "cards": {
         "signature": {
           "title": "簽名分配",
-          "tooltip": "收官倒數歸零後，寫下收官之筆的參與者可取回 ETH、1,000 CST 與 {cscNftCount, number} 枚 Cosmic Signature NFT。"
+          "tooltip": "簽名分配歸實際收官者，包含 ETH、1,000 CST 與 {cscNftCount, number} 枚 Cosmic Signature NFT。倒數歸零後，最後署名者可優先收官。"
         },
         "chrono": {
           "title": "時之勇士"
@@ -64,20 +61,20 @@
           "title": "堅守冠軍"
         },
         "finalCst": {
-          "title": "CST 收官之筆"
+          "title": "最後 CST 署名者"
         }
       }
     },
     "distribution": {
       "title": "分配流向",
-      "tooltip": "本週期收官時，各條軌道在週期儲備中所佔的比例，與「分配名錄」頁面顯示的比例相同。未分配的部分滾入下一週期。",
+      "tooltip": "本週期收官時，各條軌道在週期儲備中所佔的比例。未分配的部分滾入下一週期。",
       "total": "本週期共發放 {amount} ETH"
     },
     "statistics": {
       "cards": {
         "signatureEth": {
           "label": "簽名分配（ETH）",
-          "tooltip": "本週期寫下收官之筆的參與者取回的簽名分配 ETH。"
+          "tooltip": "本週期實際收官者取回的簽名分配 ETH。"
         },
         "recipients": {
           "label": "獲配者",
@@ -128,9 +125,9 @@
       },
       "contributions": {
         "nfts": "已附加 NFT",
-        "nftsTooltip": "本週期隨落筆附加的 NFT 會轉給寫下收官之筆的參與者。",
+        "nftsTooltip": "實際收官者可優先取回這個週期隨落筆附加的 NFT。",
         "erc20": "已附加 ERC-20 代幣",
-        "erc20Tooltip": "參與者隨落筆附加的 ERC-20 代幣會轉給簽名分配獲配者。"
+        "erc20Tooltip": "實際收官者可優先取回這個週期隨落筆附加的 ERC-20 代幣。"
       }
     }
   },
@@ -179,9 +176,9 @@
     "result": {
       "title": "第 {cycle} 個週期的簽名分配",
       "successTitle": "恭喜！你獲得了第 {cycle} 個週期的簽名分配",
-      "lede": "週期收官時，寫下收官之筆的參與者獲得的簽名分配。",
+      "lede": "週期收官時，實際收官者獲得的簽名分配。",
       "allocation": "分配",
-      "successLede": "你寫下了第 {cycle} 個週期的收官之筆。ETH、CST 和這枚 Cosmic Signature 已在你的錢包中。",
+      "successLede": "你已完成第 {cycle} 個週期的收官。簽名分配中的 ETH、CST 和 Cosmic Signature NFT 已轉入你的錢包。",
       "componentsTitle": "分配包含的內容",
       "nft": "Cosmic Signature NFT",
       "attached": "已附加 NFT",
@@ -194,5 +191,45 @@
       "title": "接下來",
       "body": "其他星選分配可在<allocations>我的分配</allocations>中檢視；錨定配發可在<anchors>我的錨定</anchors>中檢視。"
     }
+  },
+  "history": {
+    "guide": "如何閱讀歷史紀錄",
+    "artNote": "從頂端沿圓環順時針查看。每幅圖呈現一個週期的落筆紀錄。附有編號的簽名作品是週期收官時分配的藝術作品。",
+    "shape": "<em>時間</em>的形狀",
+    "reading": "每條曲線代表一次落筆，外端表示順序，內端表示時間。選取週期即可查看紀錄。",
+    "trace": "追蹤錢包",
+    "clear": "清除選取內容",
+    "activity": "錢包活動",
+    "play": "同步播放各週期",
+    "pause": "暫停",
+    "replay": "重播週期",
+    "end": "結束",
+    "elapsedNote": "從各週期首次落筆開始計時",
+    "results": "結果",
+    "moments": "關鍵時刻",
+    "gesture": "第 {n} 次落筆",
+    "inspect": "查看{role}的歷程",
+    "explore": "查看時間軸",
+    "role": "依角色",
+    "wallet": "依錢包",
+    "participants": "活躍錢包",
+    "participant": "參與者歷程",
+    "collection": "簽名作品",
+    "showAll": "顯示全部（{count}）",
+    "less": "收合",
+    "overview": "歷史總覽與相關頁面",
+    "partial": "暫時無法取得各錢包的錨定配發紀錄。僅計入直接獲配者。",
+    "retry": "重新載入歷程",
+    "reign": "第 {n} 次落筆維持堅守冠軍頭銜達 {duration}。",
+    "hold": "第 {n} 次落筆維持最後署名者位置達 {duration}。",
+    "before": "最後一次落筆時，倒數計時還剩 {duration}。",
+    "after": "倒數歸零 {duration} 後出現最後一次落筆。",
+    "allocations": "定案時的分配",
+    "noActivity": "此錢包在本週期沒有落筆。",
+    "noAllocations": "定案時沒有分配。",
+    "findWallet": "依地址尋找獲配者",
+    "noMatches": "這些紀錄中沒有相符的獲配者",
+    "unverifiedShares": "無法核對收官時的儲備分配比例。下方顯示紀錄中的 ETH 金額。",
+    "allTotal": "所有週期合計"
   }
 }

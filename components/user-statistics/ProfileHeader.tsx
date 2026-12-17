@@ -4,6 +4,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { Link } from '@/i18n/navigation';
 import { pickByLocale, type LocaleRecord } from '@/i18n/locale';
 import {
   ChronoWarriorIcon,
@@ -106,6 +107,7 @@ export function ProfileHeader({
 }: ProfileHeaderProps) {
   const t = useTranslations('myPages');
   const tWallet = useTranslations('wallet');
+  const nav = useTranslations('nav');
   const format = useFormat();
   const trail = useParticipantTrail();
 
@@ -239,14 +241,16 @@ export function ProfileHeader({
             subtitle: t('statistics.page.userSubtitle'),
           })}
       actions={
-        isOwnProfile ? (
-          explorerLink
-        ) : (
-          <>
-            <CopyAddressAction address={address} />
-            {explorerLink}
-          </>
-        )
+        <>
+          <Link
+            href={isOwnProfile ? '/my-results' : `/allocation?address=${address}#participant`}
+            className={buttonVariants({ size: 'sm' })}
+          >
+            {isOwnProfile ? nav('routes.myResults.label') : t('results.history')}
+          </Link>
+          {!isOwnProfile && <CopyAddressAction address={address} />}
+          {explorerLink}
+        </>
       }
       figures={figures}
       className={className}

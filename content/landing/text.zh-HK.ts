@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.zh-HK';
 import { nftAllocationFacts } from '@/content/protocol-facts';
 import { ethDistributionFacts, protocolFacts } from '@/content/protocol-facts';
 
@@ -43,7 +44,7 @@ export const landingTextZhHk = {
     steps: {
       gesture: {
         title: '落筆',
-        body: 'ETH 或 CST 均可參與。每一筆都記錄在鏈上，並計入本週期的星選資格。',
+        body: '你以 ETH 或 CST 落筆，在鏈上留下印記，便會成為最後署名者，亦會增加本週期的星選權重。',
       },
       extend: {
         title: '延長倒數',
@@ -51,7 +52,7 @@ export const landingTextZhHk = {
       },
       finalize: {
         title: '收官與分配',
-        body: '倒數歸零後即可收官：新的簽名作品隨之銘刻，週期儲備沿下方各條軌道分配。',
+        body: '倒數歸零後，最後署名者可優先收官。收官時，新的簽名作品隨之銘刻，週期儲備按各條軌道分配。',
       },
     },
     gestureCtaLabel: '落筆',
@@ -109,8 +110,7 @@ export const landingTextZhHk = {
   tracks: {
     eyebrow: '分配軌道',
     heading: '每一份週期儲備，都按規則分配。',
-    description:
-      '收官時，合約按設定發放 ETH 份額，並銘刻固定 CST 與 NFT。通常約一半 ETH 儲備留至下一週期，實際留存亦受取整和條件轉賬影響。',
+    description: `收官時，合約按設定發放 ETH 份額，並銘刻固定 CST 與 NFT。通常約一半 ETH 儲備留至下一週期，實際留存亦受取整和條件轉賬影響。${v4CycleIssuanceNote}`,
     ethLabel: '每個週期儲備中的 ETH',
     fixedLabel: '每個週期的 CST 與 NFT',
     fixedEach: `每位獲配者獲配 ${protocolFacts.specialAllocationCst.toLocaleString('zh-HK')} CST 與 1 枚 Cosmic Signature NFT。`,
@@ -118,7 +118,7 @@ export const landingTextZhHk = {
     items: {
       'signature-allocation': {
         title: '簽名分配',
-        body: `歸實際收官者，通常是收官之筆參與者。包括合共 1,000 CST 與 ${nftAllocationFacts.mainPrizeNftPhrase.zhHant}；專屬窗口過後，其他收官者亦可成為受益方。`,
+        body: `簽名分配歸實際收官者，包括合共 1,000 CST 及 ${nftAllocationFacts.mainPrizeNftPhrase.zhHant}。倒數歸零後的 ${protocolFacts.finalGestureExclusivityHours} 小時內，只有最後署名者可以收官。`,
       },
       'compounding-reserve': {
         percent: '約 50%',
@@ -151,10 +151,10 @@ export const landingTextZhHk = {
       },
       'endurance-champion': {
         title: '堅守冠軍分配',
-        body: '連續堅守時間最長的參與者。',
+        body: '單次擔任最後署名者時間最長的參與者。',
       },
       'final-cst-gesture': {
-        title: 'CST 收官之筆分配',
+        title: '最後 CST 署名者分配',
         body: '本週期最後一次使用 CST 落筆的參與者。',
       },
     },
@@ -243,12 +243,16 @@ export const landingTextZhHk = {
       {
         question: '參與者實際要做什麼？',
         answer:
-          'ETH 或 CST 落筆會記錄加權星選資格，並延長已儲存的收官時間。下一筆執行時，上一筆參與者可能獲得按間隔線性計算的參與 CST。亦可錨定 Cosmic Signature NFT 參與錨定派發；提交宇宙議會提案須符合歷史委託權重門檻。',
+          '以 ETH 或 CST 落筆後，你便會成為最後署名者，並取得加權星選資格。下一筆執行時，上一筆參與者可能獲得按間隔線性計算的參與 CST。亦可錨定 Cosmic Signature NFT 參與錨定派發；提交宇宙議會提案須符合歷史委託權重門檻。',
       },
       {
         question: '這件藝術作品在技術上是什麼？',
         answer:
           '每枚 Cosmic Signature NFT 的種子與所有權紀錄保存在鏈上。圖像和影片由鏈下開源渲染器生成，呈現牛頓引力下的三體運動。重現作品需要種子、對應渲染器版本、設定與兼容工具鏈；媒體檔案並非全部儲存在合約中。',
+      },
+      {
+        question: '下一個週期何時開放？',
+        answer: `按目前設定，上一個週期收官成功 ${protocolFacts.currentNextCycleDelayDays} 天後，下一個週期便會開放落筆。合約所有者可調整等候時間。期間仍可取回早前的分配。週期開放後，任何人都可用 ETH 落下第一筆，啟動新的收官倒數。`,
       },
       {
         question: 'ETH 分配來自哪裏？',
@@ -278,7 +282,7 @@ export const landingTextZhHk = {
       {
         question: '為什麼參與 CST 的數量會變化？',
         answer:
-          'V3 按兩筆之間的時長線性計算參與 CST，下一筆執行時全額銘刻給上一筆參與者。首筆不發放這項 CST，收官亦不結算最後一筆之後的累積量。原始時間增量下約每分鐘 1 CST，實際數量以合約為準。',
+          'V3 按兩筆之間的時長線性計算參與 CST，下一筆執行時全額銘刻給該筆執行前的最後署名者。首筆不發放這項 CST，收官亦不結算最後一筆之後的累積量。原始時間增量下約每分鐘 1 CST，實際數量以合約為準。',
       },
       {
         question: 'ETH 與 CST 落筆會怎樣影響 CST 校準窗口？',

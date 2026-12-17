@@ -29,7 +29,7 @@ export interface OwnGesture {
 
 /**
  * The dashboard as every surface should read it: the wallet's own Gesture
- * counted and holding the Last Gesture until the index includes it.
+ * counted and in the Last Signer position until the index includes it.
  */
 export function overlayOwnGesture(
   dashboard: DashboardInfo | null,
@@ -69,7 +69,7 @@ export interface UseOwnGestureOverlayResult {
  *
  * An index that lags longer than OWN_GESTURE_OVERLAY_MS is not taken as
  * proof the Gesture was displaced: the chain is read again, and the overlay
- * stays while the contract still names the wallet as the Last Gesture. It
+ * stays while the contract still names the wallet as the Last Signer. It
  * goes only when the chain names someone else, the cycle moved on, or the
  * chain cannot be read, so the page never falls back to the previous holder
  * (and tells the wallet its place was taken) while it still holds it.
@@ -128,7 +128,7 @@ export function useOwnGestureOverlay({
             }
             callbacks.current.onChainSample?.(sample);
             if (sameAddress(sample.lastBidderAddress, own.address)) {
-              // Still the Last Gesture on-chain: keep standing in for the index.
+              // Still the Last Signer on-chain: keep standing in for the index.
               setOwn((current) =>
                 current === own ? { ...own, confirmedAtMs: Date.now() } : current,
               );

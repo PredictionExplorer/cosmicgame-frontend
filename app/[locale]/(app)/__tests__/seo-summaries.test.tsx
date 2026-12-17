@@ -522,7 +522,7 @@ describe('server-rendered page headers', () => {
     // The H1 names the cycle; no figure repeats its number.
     expect(document.querySelector('[data-figure="cycle"]')).toBeNull();
     expect(figureValue('gestures')).toHaveTextContent('17');
-    // The Signature Allocation is the Last Gesture's figure in the standings, shown once (V227).
+    // The Signature Allocation is the Last Signer's figure in the standings, shown once (V227).
     expect(document.querySelector('[data-figure="signatureAllocation"]')).toBeNull();
     // The opening date is set a size down and names its zone inline, once,
     // with no second zone caption under it (D082, D275, V237).
@@ -540,6 +540,24 @@ describe('server-rendered page headers', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     // The page's one freshness stamp is in the body, which follows the live cycle.
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('shows the scheduled opening even before there is a first Gesture', async () => {
+    const activationTime = Date.UTC(2026, 11, 23, 21, 30, 15) / 1000;
+    mockUseDashboardInfo.mockReturnValue({
+      data: {
+        ...dashboard,
+        CurNumBids: 0,
+        TsRoundStart: 0,
+        CurRoundStats: { ActivationTime: activationTime },
+      },
+      isLoading: false,
+    } as unknown as ReturnType<typeof useDashboardInfo>);
+    render(await CurrentCycleSeoSummary());
+    expect(document.querySelector('[data-figure="opened"] time')).toHaveAttribute(
+      'datetime',
+      expect.stringContaining('2026-12-23T21:30:15'),
+    );
   });
 
   it('holds the server-read cycle figures before the first client read', async () => {

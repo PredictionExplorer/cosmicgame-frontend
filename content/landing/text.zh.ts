@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.zh';
 import { nftAllocationFacts } from '@/content/protocol-facts';
 import { ethDistributionFacts, protocolFacts } from '@/content/protocol-facts';
 
@@ -43,7 +44,7 @@ export const landingTextZh = {
     steps: {
       gesture: {
         title: '落笔',
-        body: 'ETH 或 CST 均可参与。每一笔都记录在链上，并计入本周期的星选资格。',
+        body: '你用 ETH 或 CST 落笔，在链上留下印记，成为最后署名者，同时增加本周期的星选权重。',
       },
       extend: {
         title: '延长倒计时',
@@ -51,7 +52,7 @@ export const landingTextZh = {
       },
       finalize: {
         title: '收官与分配',
-        body: '倒计时归零后即可收官：新的签名作品随之铭刻，周期储备沿下方各条轨道分配。',
+        body: '倒计时归零后，最后署名者可优先收官。收官时，新签名作品随之铭刻，周期储备按各条轨道分配。',
       },
     },
     gestureCtaLabel: '落笔',
@@ -109,8 +110,7 @@ export const landingTextZh = {
   tracks: {
     eyebrow: '分配轨道',
     heading: '每一份周期储备，都按规则分配。',
-    description:
-      '收官时，合约按配置发放 ETH 份额，并铭刻固定 CST 与 NFT。通常约一半 ETH 储备留至下一周期，实际留存也受取整和条件转账影响。',
+    description: `收官时，合约按配置发放 ETH 份额，并铭刻固定 CST 与 NFT。通常约一半 ETH 储备留至下一周期，实际留存也受取整和条件转账影响。${v4CycleIssuanceNote}`,
     ethLabel: '每个周期储备中的 ETH',
     fixedLabel: '每个周期的 CST 与 NFT',
     fixedEach: `每位获配者获配 ${protocolFacts.specialAllocationCst.toLocaleString('zh-CN')} CST 与 1 枚 Cosmic Signature NFT。`,
@@ -118,7 +118,7 @@ export const landingTextZh = {
     items: {
       'signature-allocation': {
         title: '签名分配',
-        body: `归实际收官者，通常是收官之笔参与者。包括合计 1,000 CST 与 ${nftAllocationFacts.mainPrizeNftPhrase.zh}；专属窗口过后，其他收官者也可成为受益方。`,
+        body: `签名分配归实际收官者，包括合计 1,000 CST 与 ${nftAllocationFacts.mainPrizeNftPhrase.zh}。倒计时归零后的 ${protocolFacts.finalGestureExclusivityHours} 小时内，只有最后署名者可以收官。`,
       },
       'compounding-reserve': {
         percent: '约 50%',
@@ -151,10 +151,10 @@ export const landingTextZh = {
       },
       'endurance-champion': {
         title: '坚守冠军分配',
-        body: '连续坚守时间最长的参与者。',
+        body: '单次担任最后署名者时间最长的参与者。',
       },
       'final-cst-gesture': {
-        title: 'CST 收官之笔分配',
+        title: '最后 CST 署名者分配',
         body: '本周期最后一次使用 CST 落笔的参与者。',
       },
     },
@@ -243,12 +243,16 @@ export const landingTextZh = {
       {
         question: '参与者实际要做什么？',
         answer:
-          'ETH 或 CST 落笔会记录加权星选资格并延长已存储的收官时间。下一笔执行时，上一笔参与者可能获得按间隔线性计算的参与 CST。也可锚定 Cosmic Signature NFT 参与锚定派发；提交宇宙议会提案需满足历史委托权重门槛。',
+          '用 ETH 或 CST 落笔后，你会成为最后署名者，同时获得加权星选资格。下一笔执行时，上一笔参与者可能获得按间隔线性计算的参与 CST。也可锚定 Cosmic Signature NFT 参与锚定派发；提交宇宙议会提案需满足历史委托权重门槛。',
       },
       {
         question: '这件艺术作品在技术上是什么？',
         answer:
           '每枚 Cosmic Signature NFT 的种子与所有权记录保存在链上。图像和视频由链下开源渲染器生成，呈现牛顿引力下的三体运动。复现作品需要种子、对应渲染器版本、配置与兼容工具链；媒体文件并非全部存储在合约中。',
+      },
+      {
+        question: '下一周期何时开启？',
+        answer: `按当前设置，上一周期收官成功 ${protocolFacts.currentNextCycleDelayDays} 天后，下一周期开放落笔。合约所有者可调整等待时长。等待期间仍可取回已有分配。周期开启后，任何人都可以用 ETH 落下第一笔，启动新的收官倒计时。`,
       },
       {
         question: 'ETH 分配来自哪里？',
@@ -278,7 +282,7 @@ export const landingTextZh = {
       {
         question: '为什么参与 CST 的数量会变化？',
         answer:
-          'V3 按两笔之间的时长线性计算参与 CST，在下一笔执行时全额铭刻给上一笔参与者。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。原始时间增量下约每分钟 1 CST；实时数量以合约为准。',
+          'V3 按两笔之间的时长线性计算参与 CST，在下一笔执行时全额铭刻给该笔执行前的最后署名者。首笔不发放这项 CST，收官也不结算最后一笔之后的累计量。原始时间增量下约每分钟 1 CST；实时数量以合约为准。',
       },
       {
         question: 'ETH 与 CST 落笔会怎样影响 CST 校准窗口？',

@@ -25,7 +25,7 @@ const TOOLTIP_LABELS_AND_COPY: Array<{ label: string; expected: RegExp }> = [
   },
   {
     label: 'Finalization timeout',
-    expected: /Time the Final Gesture participant has to finalize the cycle/,
+    expected: /Time the Last Signer has to finalize the cycle/,
   },
   {
     label: 'Initial cycle duration',

@@ -18,8 +18,8 @@
     "description": "Khám phá tác phẩm Cosmic Signature NFT được tạo từ vật lý ba vật thể tất định, seed trên chuỗi, kết xuất quang phổ và dữ liệu chu kỳ trình diễn."
   },
   "allocations": {
-    "title": "Người nhận phân bổ",
-    "description": "Xem toàn bộ lịch sử người nhận phân bổ của Cosmic Signature, thống kê chu kỳ và các đợt phân phối ETH qua mọi chu kỳ trình diễn đã hoàn tất."
+    "title": "Lịch sử chu kỳ",
+    "description": "Khám phá từng chu kỳ đã hoàn tất. Xem ai nhận từng khoản phân bổ, những nét bút làm thay đổi diễn biến và tác phẩm được tạo ra."
   },
   "anchoring": {
     "title": "Phân phối neo giữ",
@@ -175,6 +175,10 @@
   "ethContributionByCycle": {
     "title": "Đóng góp của chu kỳ {cycle}",
     "description": "Các khoản ETH đóng góp trực tiếp vào dự trữ chu kỳ trong chu kỳ {cycle}."
+  },
+  "myResults": {
+    "title": "Kết quả của tôi",
+    "description": "Xem ETH, CST, NFT Cosmic Signature và các khoản phân phối neo giữ mà ví nhận được trong từng chu kỳ."
   },
   "myStatistics": {
     "title": "Thống kê của tôi",

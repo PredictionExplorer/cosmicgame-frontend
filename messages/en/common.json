@@ -49,7 +49,7 @@
     "readLess": "Show less",
     "crumbs": {
       "participants": "Participants",
-      "allocationRecipients": "Allocation recipients",
+      "allocationRecipients": "Cycle history",
       "cycle": "Cycle {cycle}"
     }
   },

@@ -24,7 +24,7 @@ describe('FAQ contract accuracy', () => {
   describe('banned inaccurate claims never reappear', () => {
     const bannedClaims: Array<[RegExp, string]> = [
       [
-        /still belongs to the Final Gesture participant/i,
+        /still belongs to the Last Signer/i,
         'claimMainPrize pays whoever finalizes after the exclusivity timeout',
       ],
       [

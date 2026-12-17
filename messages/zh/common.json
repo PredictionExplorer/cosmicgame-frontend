@@ -49,7 +49,7 @@
     "readLess": "收起",
     "crumbs": {
       "participants": "参与者",
-      "allocationRecipients": "分配名录",
+      "allocationRecipients": "周期历史",
       "cycle": "第 {cycle} 个周期"
     }
   },
@@ -84,7 +84,7 @@
     "intro": "以下选项默认全部关闭，开启后仅保存在此浏览器中。",
     "sound": {
       "label": "有人在你之后落笔时播放提示音",
-      "description": "其他参与者在你最近一次落笔之后落笔时，播放一声短提示音。需要连接钱包并保持此标签页打开。"
+      "description": "当其他参与者落笔并接替你成为最后署名者时，播放一声短提示音。需要连接钱包并保持此标签页打开。"
     },
     "alert": {
       "label": "收官前提醒",

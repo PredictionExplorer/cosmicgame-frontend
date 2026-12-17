@@ -73,8 +73,8 @@
     "allocation": {
       "stellarSelection": "Stellar Selection",
       "anchoredSelection": "Anchored Selection",
-      "finalGesture": "Final Gesture",
-      "lastCstGesture": "Final CST Gesture",
+      "finalGesture": "Signature Allocation",
+      "lastCstGesture": "Last CST Signer",
       "enduranceChampion": "Endurance Champion",
       "chronoWarrior": "Chrono-Warrior"
     },

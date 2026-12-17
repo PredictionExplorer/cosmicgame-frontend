@@ -22,8 +22,8 @@ test.describe('/current-cycle tooltips', () => {
   test('sets the header figures as plain labels, with no info buttons', async ({ page }) => {
     const header = page.getByRole('main').locator('header').first();
     await expect(header.getByText('Total gestures', { exact: true })).toBeVisible();
-    await expect(header.getByText('Opened', { exact: true })).toBeVisible();
-    // The Signature Allocation is the standings' Last Gesture figure, shown once (V227).
+    await expect(header.getByText('Opening time', { exact: true })).toBeVisible();
+    // The Signature Allocation is the standings' Last Signer figure, shown once (V227).
     await expect(header.getByText('Signature Allocation', { exact: true })).toHaveCount(0);
     await expect(header.getByRole('button', { name: /^More information/ })).toHaveCount(0);
   });

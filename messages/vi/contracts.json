@@ -21,7 +21,7 @@
     },
     "cst": {
       "name": "Token CST của Cosmic Signature",
-      "description": "Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST."
+      "description": "Trong V3, Người ký gần nhất nhận CST tham gia khi có nét bút tiếp theo. Giao thức khắc các khoản CST cố định khi chu kỳ hoàn tất và đốt số CST dùng để đặt nét bút. CST đã ủy quyền mang trọng số điều phối."
     },
     "nft": {
       "name": "Cosmic Signature NFT",
@@ -75,7 +75,7 @@
     "segments": {
       "signature": {
         "label": "Phân bổ Signature",
-        "tooltip": "Người hoàn tất nhận 3 Cosmic Signature NFT có ID liên tiếp và tổng cộng 1.000 CST. Quyền hoàn tất tuân theo thời gian độc quyền và thời gian mở."
+        "tooltip": "Người hoàn tất chu kỳ nhận một phần ETH, tổng cộng 1.000 CST, 3 Cosmic Signature NFT có ID liên tiếp và quyền ưu tiên nhận về tài sản đính kèm. Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất. Sau đó bất kỳ ai cũng có thể hoàn tất."
       },
       "chrono": {
         "label": "Chiến binh Thời gian",
@@ -113,11 +113,11 @@
       },
       "cstPreview": {
         "label": "Xem trước CST tham gia hiện tại",
-        "tooltip": "Trong V3, nét bút tiếp theo khắc cho người tham gia trước số lượng theo {formula}, tính bằng đơn vị CST nhỏ nhất. Nét bút đầu tiên không khắc và hoàn tất không thanh toán thêm."
+        "tooltip": "Ước tính số CST tham gia mà Người ký gần nhất sẽ nhận khi có nét bút tiếp theo. V3 dùng công thức {formula}, tính theo đơn vị CST nhỏ nhất. Nét bút đầu tiên và việc hoàn tất chu kỳ không tạo CST tham gia."
       },
       "finalization": {
         "label": "Thời hạn hoàn tất",
-        "tooltip": "Khoảng thời gian người đặt nét bút cuối cùng có để hoàn tất chu kỳ trước khi cửa sổ hoàn tất mở ra cho bất kỳ ai"
+        "tooltip": "Khoảng thời gian chỉ Người ký gần nhất có quyền hoàn tất chu kỳ. Sau đó bất kỳ ai cũng có thể hoàn tất."
       },
       "initial": {
         "label": "Thời lượng chu kỳ ban đầu",

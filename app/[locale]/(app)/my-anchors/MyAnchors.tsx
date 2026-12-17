@@ -54,6 +54,7 @@ const MyAnchors = ({ steps }: MyAnchorsProps) => {
   const t = useTranslations('myPages');
   const tAnchoring = useTranslations('anchoring');
   const tWallet = useTranslations('wallet');
+  const nav = useTranslations('nav');
   const { account } = useActiveWeb3React();
   const { anchor, release, txStage } = useAnchorActions();
 
@@ -202,6 +203,7 @@ const MyAnchors = ({ steps }: MyAnchorsProps) => {
         section="account"
         title={t('anchors.title')}
         subtitle={t('anchors.subtitle')}
+        related={[{ href: '/my-results', label: nav('routes.myResults.label') }]}
         figures={figures}
       />
 

@@ -117,7 +117,7 @@
       },
       "finalization": {
         "label": "專屬收官期限",
-        "tooltip": "收官之筆參與者完成週期收官的專屬時間；期限結束後，公開收官窗口將向所有人開放。"
+        "tooltip": "最後署名者完成週期收官的專屬時間；期限結束後，公開收官窗口將向所有人開放。"
       },
       "initial": {
         "label": "初始週期時長",
@@ -133,8 +133,8 @@
         "tooltip": "即時 CST 基礎價格下降速率。ETH 落筆通過檢查後可加快速率，CST 落筆減慢速率並重設上限。參與 CST 銘刻量另行計算。"
       },
       "v3SignatureNfts": {
-        "label": "簽名配額 NFT 數量",
-        "tooltip": "週期收官時為簽名配額獲配者銘刻的 Cosmic Signature NFT 數量（連續編號）。"
+        "label": "簽名分配 NFT 數量",
+        "tooltip": "週期收官時為簽名分配獲配者銘刻的 Cosmic Signature NFT 數量（連續編號）。"
       },
       "v3LateWindow": {
         "label": "臨近收官落筆窗口",

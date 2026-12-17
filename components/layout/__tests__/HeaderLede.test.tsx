@@ -27,9 +27,11 @@ function mockLayout(lines: number, { scripting = true }: { scripting?: boolean }
   const style = jest.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     const computed = computeStyle(element, pseudo);
     if (element.tagName !== 'P') return computed;
-    return Object.assign(Object.create(computed), {
-      lineHeight: `${LINE_HEIGHT}px`,
-      fontSize: '16px',
+    // Define the two test metrics without invoking CSSOM setters on a
+    // prototype wrapper, which has no native declaration of its own.
+    return Object.create(computed, {
+      lineHeight: { value: `${LINE_HEIGHT}px` },
+      fontSize: { value: '16px' },
     }) as CSSStyleDeclaration;
   });
   const originalMatchMedia = window.matchMedia;

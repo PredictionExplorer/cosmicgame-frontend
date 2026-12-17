@@ -1,4 +1,7 @@
-import { historicalV2ProtocolFacts as protocolFacts } from '@/content/protocol-facts';
+import {
+  historicalV2ProtocolFacts as protocolFacts,
+  whitePaperV13Facts,
+} from '@/content/protocol-facts';
 
 import type { WhitePaperText } from './structure';
 import { WHITE_PAPER_VERSION } from './types';
@@ -35,14 +38,15 @@ export const whitePaperTextVi = {
     eyebrow: 'Sách trắng',
     subtitle: 'Giao thức nghệ thuật tạo sinh trên chuỗi Arbitrum',
     versionLabel: `Phiên bản ${WHITE_PAPER_VERSION}`,
-    dateLabel: 'tháng 8 năm 2026',
+    dateLabel: '16 tháng 12, 2026',
     downloadLabel: 'Tải PDF',
   },
   abstract: {
     heading: 'Tóm tắt',
     paragraphs: [
+      'Bản này cập nhật thời gian chờ giữa hai chu kỳ theo cấu hình đã kiểm tra trên Arbitrum One ngày 16 tháng 12 năm 2026. Các phần khác giữ nội dung của bản tháng 8 năm 2026, khi V2 đang hoạt động và V3 còn ở giai đoạn đề xuất. Bản tiếng Anh mô tả V3 đã triển khai.',
       'Cosmic Signature là một giao thức nghệ thuật tạo sinh trên Arbitrum One. Nó vận hành như một chuỗi các chu kỳ trình diễn có giới hạn thời gian. Trong một chu kỳ, người tham gia đặt nét bút bằng ETH hoặc bằng CST, token ERC-20 của giao thức. Mỗi nét bút kéo dài đếm ngược của chu kỳ, ghi nhận một lượt trong Tinh tuyển của chu kỳ và có thể khắc CST mới. Khi đếm ngược hết hạn và chu kỳ được hoàn tất, giao thức phân phối dự trữ ETH của mình qua một nhóm luồng phân bổ cố định, khắc một thế hệ Cosmic Signature NFT mới, và chuyển một phần cố định đến Protocol Guild, cơ chế tài trợ cho hơn 170 người đóng góp cốt lõi cho Ethereum. Khoảng một nửa dự trữ được chuyển sang chu kỳ sau. Số dư mở đầu không nhất thiết tăng qua từng chu kỳ; mức dự trữ còn phụ thuộc vào ETH mới được đóng góp.',
-      'Mỗi Cosmic Signature NFT là một bản kết xuất tất định của bài toán ba vật thể hấp dẫn, được tạo từ một seed trên chuỗi và bất kỳ ai cũng có thể tái tạo đến từng điểm ảnh. Hình ảnh được tạo mà không sử dụng mạng thần kinh. Bài viết này mô tả đầy đủ cơ chế và thiết kế token, ghi lại nâng cấp V2 đang vận hành hôm nay, trình bày nâng cấp V3 dự kiến, và nêu cam kết loại bỏ mọi hình thức kiểm soát đặc quyền khỏi địa chỉ triển khai một khi thiết kế hoàn thành.',
+      'Mỗi Cosmic Signature NFT là một bản kết xuất tất định của bài toán ba vật thể hấp dẫn, được tạo từ một seed trên chuỗi và bất kỳ ai cũng có thể tái tạo đến từng điểm ảnh. Hình ảnh được tạo mà không sử dụng mạng thần kinh. Bài viết này mô tả đầy đủ cơ chế và thiết kế token, ghi lại bản nâng cấp V2, trình bày đề xuất V3 khi đó, và nêu cam kết loại bỏ mọi hình thức kiểm soát đặc quyền khỏi địa chỉ triển khai một khi thiết kế hoàn thành.',
     ],
   },
   tocHeading: 'Mục lục',
@@ -56,7 +60,7 @@ export const whitePaperTextVi = {
         },
         {
           kind: 'paragraph',
-          text: 'Kết quả là một giao thức xây quanh thời gian. Chu kỳ trình diễn mở ra, phát triển qua các nét bút và có thể được hoàn tất khi đếm ngược về 0. Một nét bút là một hành động nhỏ trên chuỗi: nó mang ETH hoặc CST, có thể mang một lời nhắn ngắn hoặc một tài sản đính kèm, và nó đẩy thời điểm hoàn tất của chu kỳ xa hơn về tương lai. Người tham gia có nét bút đứng cuối khi đếm ngược hết hạn, nét bút cuối cùng, sẽ hoàn tất chu kỳ. Hoàn tất phân phối dự trữ, khắc các NFT của chu kỳ và chuẩn bị chu kỳ tiếp theo.',
+          text: 'Kết quả là một giao thức xây quanh thời gian. Chu kỳ trình diễn mở ra, phát triển qua các nét bút và có thể được hoàn tất khi đếm ngược về 0. Một nét bút là một hành động nhỏ trên chuỗi: nó mang ETH hoặc CST, có thể mang một lời nhắn ngắn hoặc một tài sản đính kèm, và nó đẩy thời điểm hoàn tất của chu kỳ xa hơn về tương lai. Khi đồng hồ đếm ngược về 0, người đặt nét bút cuối cùng có quyền hoàn tất chu kỳ. Hoàn tất phân phối dự trữ, khắc các NFT của chu kỳ và chuẩn bị chu kỳ tiếp theo.',
         },
         {
           kind: 'paragraph',
@@ -181,7 +185,7 @@ export const whitePaperTextVi = {
             },
             {
               kind: 'paragraph',
-              text: `Sau khi hoàn tất, chu kỳ tiếp theo kích hoạt sau một độ trễ ngắn, mặc định ${protocolFacts.defaultNextCycleDelayMinutes} phút, và các cửa sổ hiệu chỉnh của nó mở ra.`,
+              text: `Khi đồng hồ đếm ngược về 0, hợp đồng vẫn chờ giao dịch hoàn tất thành công. Theo cấu hình ngày 16 tháng 12 năm 2026, chu kỳ tiếp theo được kích hoạt sau ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} ngày tính từ dấu thời gian của khối chứa giao dịch đó. Trong thời gian chờ, bạn không thể đặt nét bút nhưng vẫn có thể nhận về phần phân bổ của chu kỳ trước. Thời điểm nhận về không ảnh hưởng đến lịch kích hoạt. Chủ sở hữu hợp đồng có thể điều chỉnh thời gian chờ. Khi chu kỳ mới chưa có nét bút nào, chủ sở hữu cũng có thể dời giờ kích hoạt sớm hơn hoặc muộn hơn. Ngay khi cửa sổ hiệu chỉnh ETH mở vào giờ kích hoạt, bất kỳ ai cũng có thể đặt nét bút bằng ETH. Đồng hồ đếm ngược hoàn tất của chu kỳ mới chỉ chạy khi hợp đồng ghi nhận nét bút ETH đầu tiên.`,
             },
           ],
         },
@@ -654,11 +658,11 @@ export const whitePaperTextVi = {
           ],
         },
         v2: {
-          heading: 'Nâng cấp V2, đang vận hành hôm nay',
+          heading: 'Phiên bản V2 vào tháng 8 năm 2026',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'V2 là bản triển khai đang chạy hôm nay. Nó thực hiện năm thay đổi, mỗi thay đổi là một phản hồi trước hành vi quan sát được hoặc dự kiến.',
+              text: 'V2 là phiên bản hoạt động vào tháng 8 năm 2026. Nó thực hiện năm thay đổi, mỗi thay đổi là một phản hồi trước hành vi quan sát được hoặc dự kiến.',
             },
             {
               kind: 'list',
@@ -673,11 +677,11 @@ export const whitePaperTextVi = {
           ],
         },
         v3: {
-          heading: 'Nâng cấp V3 dự kiến',
+          heading: 'Đề xuất V3 tháng 8 năm 2026',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'V3, hiện đang được phát triển trong kho mã công khai, thay đổi đúng một điều: giá của việc hành động muộn. Trong 20 phút cuối trước thời điểm hoàn tất chu kỳ, mọi chi phí nét bút, dù ETH, ETH kèm Random Walk NFT hay CST, được nhân với một hệ số cộng thêm tăng theo đa thức từ 1 lần lên 10 lần, chạm 10 lần tại thời hạn và giữ ở đó cho bất kỳ nét bút nào đặt sau thời hạn.',
+              text: 'Đề xuất V3 khi ấy tập trung vào chi phí đặt nét bút cuối chu kỳ. Trong 20 phút cuối trước thời điểm hoàn tất chu kỳ, mọi chi phí nét bút, dù ETH, ETH kèm Random Walk NFT hay CST, được nhân với một hệ số cộng thêm tăng theo đa thức từ 1 lần lên 10 lần, chạm 10 lần tại thời hạn và giữ ở đó cho bất kỳ nét bút nào đặt sau thời hạn.',
             },
             {
               kind: 'formula',
@@ -691,7 +695,7 @@ export const whitePaperTextVi = {
             },
             {
               kind: 'paragraph',
-              text: 'Ý định là thay đổi giai đoạn cuối. Dưới V2, chờ đến những giây cuối để đặt nét bút gần như không tốn gì, nên một chu kỳ có thể kết thúc trong nhiều nét bút được dồn vào những giây cuối. Dưới V3, một nét bút phút chót là một thao tác có chi phí cao hơn, sự tham gia bền vững xuyên chu kỳ tương đối rẻ, và các luồng bền bỉ của Mục 5.2 ít bị thay đổi bởi các nét bút dồn dập vào phút cuối. Các tham số chính xác có thể còn được tinh chỉnh trước khi triển khai; cơ chế đúng như đã mô tả.',
+              text: 'Ý định là thay đổi giai đoạn cuối. Dưới V2, chờ đến những giây cuối để đặt nét bút gần như không tốn gì, nên một chu kỳ có thể kết thúc trong nhiều nét bút được dồn vào những giây cuối. Dưới V3, một nét bút phút chót là một thao tác có chi phí cao hơn, sự tham gia bền vững xuyên chu kỳ tương đối rẻ, và các luồng bền bỉ của Mục 5.2 ít bị thay đổi bởi các nét bút dồn dập vào phút cuối. Các con số trên lấy từ đề xuất lúc đó. Bản tiếng Anh nêu các tham số đã triển khai.',
             },
           ],
         },
@@ -706,7 +710,7 @@ export const whitePaperTextVi = {
         },
         {
           kind: 'paragraph',
-          text: 'Trong khi một chu kỳ đang chạy, các tham số cốt lõi bị khóa. Chủ sở hữu không thể thay đổi tỷ lệ, mức tăng hay chi phí giữa chu kỳ, và không thể nâng cấp hợp đồng; hành động của chủ sở hữu nằm ở khoảng trống giữa các chu kỳ. Ba quyền kiểm soát hẹp hơn vẫn khả dụng bất cứ lúc nào: lùi thời điểm kích hoạt của một chu kỳ sắp tới, nhưng chỉ đến khi nét bút đầu tiên của nó xuất hiện; điều chỉnh độ trễ trước chu kỳ tiếp theo; và quản lý các hợp đồng ngoại vi, tức đơn vị thụ hưởng của Kho Hàng hóa công, URI siêu dữ liệu NFT và thời hạn nhận về của ký quỹ. Không quyền nào của chủ sở hữu chạm tới phân bổ ký quỹ, NFT đã khắc, seed đã ghi hay số dư CST của bất kỳ ai, và không ví nào của đội ngũ nhận ETH từ nét bút.',
+          text: 'Trong khi một chu kỳ đang chạy, các tham số cốt lõi bị khóa. Chủ sở hữu không thể thay đổi tỷ lệ, mức tăng hay chi phí giữa chu kỳ, và không thể nâng cấp hợp đồng; hành động của chủ sở hữu nằm ở khoảng trống giữa các chu kỳ. Ba quyền kiểm soát hẹp hơn vẫn khả dụng bất cứ lúc nào: dời thời điểm kích hoạt sớm hơn hoặc muộn hơn khi chu kỳ tiếp theo chưa có nét bút nào; điều chỉnh độ trễ trước chu kỳ tiếp theo; và quản lý các hợp đồng ngoại vi, tức đơn vị thụ hưởng của Kho Hàng hóa công, URI siêu dữ liệu NFT và thời hạn nhận về của ký quỹ. Không quyền nào của chủ sở hữu chạm tới phân bổ ký quỹ, NFT đã khắc, seed đã ghi hay số dư CST của bất kỳ ai, và không ví nào của đội ngũ nhận ETH từ nét bút.',
         },
         {
           kind: 'paragraph',
@@ -871,7 +875,7 @@ export const whitePaperTextVi = {
               ],
               [
                 'Độ trễ trước chu kỳ tiếp theo',
-                `mặc định ${protocolFacts.defaultNextCycleDelayMinutes} phút, chủ sở hữu có thể điều chỉnh`,
+                `${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} ngày theo cấu hình ngày 16/12/2026, có thể điều chỉnh. Giá trị mặc định trong mã là ${protocolFacts.defaultNextCycleDelayMinutes} phút.`,
               ],
             ],
             footnote:
@@ -931,16 +935,17 @@ export const whitePaperTextVi = {
   figures: {
     cycle: {
       title: 'Một chu kỳ trình diễn, từ lúc mở đến chu kỳ tiếp theo',
-      caption: 'Thời lượng là tham số lúc ra mắt; các mục 3.1 đến 3.3 nêu các quy tắc chính xác.',
+      caption:
+        'Mức tăng thời gian tính theo cấu hình lúc ra mắt. Thời gian chờ giữa hai chu kỳ tính theo cấu hình ngày 16/12/2026. Xem các mục 3.1 đến 3.3.',
       steps: [
         {
           label: 'Mở chu kỳ',
           detail:
-            'Cửa sổ hiệu chỉnh ETH hạ dần chi phí mở cho đến khi có người đặt nét bút đầu tiên.',
+            'Bạn có thể đặt nét bút ngay khi cửa sổ hiệu chỉnh ETH mở. Nét bút ETH đầu tiên khởi động đồng hồ đếm ngược.',
         },
         {
           label: 'Nét bút',
-          detail: `Mỗi nét bút cộng thêm mức tăng thời gian vào đếm ngược: ${protocolFacts.initialCycleTimeIncrementHours} giờ lúc ra mắt.`,
+          detail: `Mỗi nét bút tiếp theo kéo dài thời gian đếm ngược. Lúc ra mắt, mỗi nét bút này cộng thêm ${protocolFacts.initialCycleTimeIncrementHours} giờ.`,
         },
         {
           label: 'Cửa sổ nét bút cuối',
@@ -952,7 +957,7 @@ export const whitePaperTextVi = {
         },
         {
           label: 'Chu kỳ tiếp theo',
-          detail: `Chu kỳ tiếp theo mở sau một độ trễ ngắn, mặc định ${protocolFacts.defaultNextCycleDelayMinutes} phút.`,
+          detail: `Trong ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} ngày sau khi giao dịch hoàn tất thành công, bạn không thể đặt nét bút. Hết thời gian chờ, cửa sổ hiệu chỉnh ETH mở.`,
         },
       ],
     },

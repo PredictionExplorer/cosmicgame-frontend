@@ -27,7 +27,7 @@ When a new English coinage appears, coin the Chinese with these rules:
    or gambling (奖、彩) registers.
 3. Test every candidate in three places before adopting: a button label, a full sentence,
    and its compounds (e.g. a candidate for _Gesture_ must also work in _Gesture Cost_,
-   _ETH gesture_, _Final Gesture_, _gesture count_).
+   _ETH gesture_, _Last Signer_, _gesture count_).
 4. Check collocations and homophones for unwanted flavors (e.g. anything that commonly
    collocates with 奖、赌、赚 is out).
 5. Established crypto-Chinese terms are used where they are neutral (钱包、代币、合约、
@@ -52,12 +52,19 @@ compose perfectly: 每一笔，都在塑造签名 ("Every Gesture Shapes the Sig
 | a gesture / this gesture           | 一笔 / 这一笔       |
 | ETH gesture / CST gesture          | ETH 落笔 / CST 落笔 |
 | Gesture Cost                       | 落笔价格            |
-| Final Gesture                      | 收官之笔            |
-| Last Gesture (the role)            | 最新落笔            |
+| Most recent gesture (event)        | 最新一笔            |
+| Last Signer                        | 最后署名者          |
+| Last CST Signer                    | 最后 CST 署名者     |
 | Your cycle standing (personal)     | 你在本周期的位置    |
 | gesture count / Number of Gestures | 落笔次数            |
 | Live gestures                      | 实时落笔            |
 | Gestures with CST                  | CST 落笔            |
+
+Use 署名 for the participant’s mark on the artwork. A successful 落笔 makes that
+participant the 最后署名者. Only a CST 落笔 updates the 最后 CST 署名者 role.
+Use 实际收官者 for the person who receives the 签名分配, since someone else
+can finalize once the exclusive window expires. Keep 最新一笔 for the event
+and its timestamp. Historical editions retain 收官之笔 and CST 收官之笔.
 
 Runner-up considered: 姿态 (rejected: posturing idiom); 手势 (rejected: touch-UI flavor);
 参与 (rejected: too bland, already used for _participation_).
@@ -109,17 +116,17 @@ Technical, precise, zero auction flavor. 拍卖 / 竞拍 / 荷兰拍 are banned.
 (the counter 份 keeps it a "share handed over," not a prize). 奖 / 奖励 / 奖金 / 奖品
 are banned in all forms.
 
-| English                       | 中文             |
-| ----------------------------- | ---------------- |
-| Allocation                    | 分配             |
-| Signature Allocation          | 签名分配         |
-| Chrono-Warrior Allocation     | 时之勇士分配     |
-| Endurance Champion Allocation | 坚守冠军分配     |
-| Final CST Gesture Allocation  | CST 收官之笔分配 |
-| Public Goods Allocation       | 公共物品分配     |
-| allocation tracks             | 分配轨道         |
-| Allocations Distributed       | 已发放分配       |
-| My Allocations                | 我的分配         |
+| English                       | 中文                |
+| ----------------------------- | ------------------- |
+| Allocation                    | 分配                |
+| Signature Allocation          | 签名分配            |
+| Chrono-Warrior Allocation     | 时之勇士分配        |
+| Endurance Champion Allocation | 坚守冠军分配        |
+| Last CST Signer Allocation    | 最后 CST 署名者分配 |
+| Public Goods Allocation       | 公共物品分配        |
+| allocation tracks             | 分配轨道            |
+| Allocations Distributed       | 已发放分配          |
+| My Allocations                | 我的分配            |
 
 Note: 轨道 (orbit/track) for _track_ reinforces the cosmic theme — more than ten
 allocation tracks → 十余条分配轨道.
@@ -368,7 +375,7 @@ The wire label `Round` maps to 周期, never 轮/轮次.
 | Chaos (index)                  | 混沌度              | 0–100                                                                                                                                                                    |
 | Syzygies                       | 连珠                | three-body alignments; 连珠 is the classical astronomical term                                                                                                           |
 | Imprinted (trait)              | 铭刻时间            |                                                                                                                                                                          |
-| Allocation (trait)             | 分配                | values reuse §2: 星选 · 锚定 NFT 星选 · 收官之笔 · CST 收官之笔 · 坚守冠军 · 时之勇士                                                                                    |
+| Allocation (trait)             | 分配                | values reuse §2: 星选 · 锚定 NFT 星选 · 签名分配 · 最后 CST 署名者 · 坚守冠军 · 时之勇士                                                                                 |
 | structure vocabulary values    | 见 traits.json      | Orbit Ribbons 轨道绸带 · Time Chords 时间和弦 · Harmonic Weave 谐波织纹 · Tangent Caustics 切线焦散 · Stipple Constellation 点彩星群 · Nebula Veil 星云薄纱              |
 | Collection DNA (gallery strip) | 作品集基因          |                                                                                                                                                                          |
 | quick view                     | 快速预览            |                                                                                                                                                                          |

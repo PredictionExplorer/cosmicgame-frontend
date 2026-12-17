@@ -53,7 +53,7 @@ test.describe('zh Sprint 6 — FAQ, legal, trust, contracts, code, and imprint',
           .find((value) => value['@type'] === 'FAQPage'),
       );
     expect(faqJson.inLanguage).toBe('zh-Hans');
-    expect(faqJson.mainEntity).toHaveLength(67);
+    expect(faqJson.mainEntity).toHaveLength(68);
     expect(faqJson.mainEntity[0].name).toContain('Cosmic Signature');
   });
 

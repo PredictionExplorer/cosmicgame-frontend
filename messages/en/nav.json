@@ -82,8 +82,8 @@
       "description": "Spent and received, retrievals by cycle"
     },
     "allocationRecipients": {
-      "label": "Allocation recipients",
-      "description": "Where each cycle’s reserves went"
+      "label": "Cycle history",
+      "description": "Allocation recipients, gestures and artwork by cycle"
     },
     "anchorDistributions": {
       "label": "Anchor Distributions",
@@ -181,6 +181,11 @@
       "label": "Site map",
       "description": "Every page, grouped by section"
     },
+    "myResults": {
+      "label": "My results",
+      "description": "Check any wallet’s allocations by cycle",
+      "forCycle": "My results for Cycle {cycle}"
+    },
     "myStatistics": {
       "label": "My statistics",
       "description": "Your gestures, allocations and anchors"
@@ -223,7 +228,7 @@
     },
     "chaosZero": {
       "label": "Chaos Zero",
-      "description": "Independent prediction market"
+      "description": "Cycle prediction markets"
     },
     "geckoTerminal": {
       "label": "GeckoTerminal",
@@ -272,7 +277,7 @@
     "descriptions": {
       "address": "Gestures, allocations and NFTs of this address",
       "token": "The artwork, its traits and its history",
-      "cycle": "Allocation recipients of this cycle",
+      "cycle": "Recipients, artwork and gesture replay",
       "gesture": "Cost, method and message of this gesture",
       "transaction": "Opens the block explorer in a new tab"
     },

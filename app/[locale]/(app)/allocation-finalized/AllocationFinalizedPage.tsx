@@ -22,6 +22,7 @@ import { TxExplorerLink } from '@/components/ui/tx-status';
 import { isRenderPending, signatureMedia, signatureSources } from '@/components/nft/signatureArt';
 import { useLiveCycle, useMissingCycle } from '@/components/winnings/missingCycle';
 import { AllocationSignatureCard } from '@/components/winnings/AllocationSignatureCard';
+import { CycleResultsLink } from '@/components/winnings/CycleResultsLink';
 import { SignatureReveal } from '@/components/winnings/SignatureReveal';
 import { SignatureWallLabel } from '@/components/ui/signature-label';
 import { SpecList, SpecRow } from '@/components/ui/spec-list';
@@ -89,6 +90,7 @@ const AllocationFinalizedPage = ({
   seoSummary,
 }: AllocationFinalizedPageProps) => {
   const t = useTranslations('allocation');
+  const tNav = useTranslations('nav');
   const { account } = useActiveWeb3React();
 
   const { data: allocationInfo, isLoading, isError, error, refetch } = useRoundInfo(cycle ?? -1);
@@ -148,6 +150,10 @@ const AllocationFinalizedPage = ({
           subtitle={t('finalized.pending.successBody')}
           related={[
             { href: `/allocation/${cycle}`, label: t('finalized.links.viewCycle', { cycle }) },
+            {
+              href: `/my-results?cycle=${cycle}`,
+              label: tNav('routes.myResults.forCycle', { cycle }),
+            },
             { href: '/my-allocations', label: t('finalized.links.myAllocations') },
           ]}
         >
@@ -352,6 +358,7 @@ function FinalizedSignature({
             {t('finalized.links.viewCycle', { cycle: allocation.RoundNum })}
             <ArrowRight aria-hidden className="size-4" />
           </Link>
+          <CycleResultsLink cycle={allocation.RoundNum} />
           <FinalizedCycleNavigation cycle={allocation.RoundNum} />
           {allocation.TxHash ? (
             <TxExplorerLink

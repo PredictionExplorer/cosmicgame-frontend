@@ -63,25 +63,25 @@ export const basicQuestionsTextKo = {
   'final-gesture-role': {
     prompt: '카운트다운이 막 만료되었습니다. 누가 먼저 사이클을 마감할 수 있나요?',
     options: {
-      a: '가장 나중에 제스처를 남긴 참여자, 즉 최종 제스처 참여자',
+      a: '가장 나중에 제스처를 남긴 참여자, 즉 마지막 서명자',
       b: '사이클 동안 제스처를 가장 많이 남긴 참여자',
       c: '프로토콜 소유자',
       d: '사이클의 첫 제스처를 남긴 참여자',
     },
     explanation:
-      '사이클 마감 시각이 지나면 최종 제스처 참여자가 마감할 수 있게 되고, 처음에는 이 참여자만 마감할 수 있습니다. 제스처를 몇 번 남겼는지는 전혀 중요하지 않습니다. 때맞춰 맨 마지막 자리를 차지한 제스처 하나가 그보다 앞선 제스처 백 건보다 우선합니다.',
+      '마감 시각이 되면 처음에는 마지막 서명자만 사이클을 마감할 수 있습니다. 제스처 횟수와 관계없이 가장 최근에 제스처를 남긴 참여자가 마지막 서명자입니다.',
     referenceLabel: '백서 §3.3 — 마감과 공개 마감 구간',
   },
   'sleepy-beneficiary': {
     prompt:
-      '카운트다운이 이틀 전에 만료되었는데 최종 제스처 참여자는 잠잠합니다. 내 지갑에서 마감을 호출하면 어떻게 되나요?',
+      '카운트다운이 이틀 전에 만료되었는데 마지막 서명자가 아직 마감하지 않았습니다. 내 지갑에서 마감을 호출하면 어떻게 되나요?',
     options: {
       a: '사이클이 마감되고 마감을 호출한 사람이 사이클 수령자가 되어 ETH 몫, CST, NFT를 모두 받습니다.',
-      b: '트랜잭션이 실패합니다. 마감은 오직 최종 제스처 참여자만 할 수 있습니다.',
-      c: '사이클은 마감되지만, 모든 것은 여전히 최종 제스처 참여자가 받습니다.',
+      b: '트랜잭션이 실패합니다. 마감은 오직 마지막 서명자만 할 수 있습니다.',
+      c: '사이클은 마감되지만, 모든 것은 여전히 마지막 서명자가 받습니다.',
       d: '우주 평의회가 개입하기로 표결하기 전까지는 아무 일도 일어나지 않습니다.',
     },
-    explanation: `최종 제스처 참여자는 ${protocolFacts.finalGestureExclusivityHours}시간 동안 이 권리를 독점합니다. 그 뒤에는 공개 마감 구간이 시작됩니다. 누구든 마감할 수 있고, 컨트랙트는 마감한 사람을 사이클 수령자로 간주하여 그 역할에 딸린 모든 것을 넘깁니다. 이 규칙은 최종 참여자가 마감하지 않아도 프로토콜을 계속 진행할 수 있게 합니다.`,
+    explanation: `마지막 서명자는 ${protocolFacts.finalGestureExclusivityHours}시간 동안 이 권리를 독점합니다. 그 뒤에는 공개 마감 구간이 시작됩니다. 누구든 마감할 수 있고, 컨트랙트는 마감한 사람을 사이클 수령자로 간주하여 그 역할에 딸린 모든 것을 넘깁니다. 이 규칙은 마지막 서명자가 마감하지 않아도 프로토콜을 계속 진행할 수 있게 합니다.`,
     funFact:
       '프로토콜의 어떤 것도 자리를 비운 참여자를 영원히 기다리지 않습니다. 모든 기한은 결국 가장 먼저 호출하는 사람에게 열립니다.',
     referenceLabel: '백서 §3.3 — 마감과 공개 마감 구간',
@@ -252,7 +252,7 @@ export const basicQuestionsTextKo = {
       c: `${protocolFacts.nftStellarSelectionRecipients}개`,
       d: '100개',
     },
-    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
     referenceLabel: '백서 §5.1 — 마감 시 배분',
   },
   'chrono-endurance-exist': {
@@ -264,7 +264,7 @@ export const basicQuestionsTextKo = {
       d: '사이클이 열릴 때 누가 먼저 제스처를 남겼는지 측정합니다.',
     },
     explanation:
-      '두 경로는 위치가 아니라 얼마나 오래 버텼는지를 측정합니다. 수호 챔피언은 최근 제스처의 자리를 끊기지 않고 가장 오래 지킨 참여자이고, 시간의 전사는 수호 챔피언 칭호 자체를 가장 오래 지킨 참여자입니다. ETH를 더 많이 쓰거나 제스처를 더 많이 남긴다고 해서 어느 쪽 칭호가 정해지는 것은 아닙니다.',
+      '두 경로는 위치가 아니라 얼마나 오래 버텼는지를 측정합니다. 수호 챔피언은 제스처 한 번으로 마지막 서명자 자리를 가장 오래 지킨 참여자이고, 시간의 전사는 수호 챔피언 칭호 자체를 가장 오래 지킨 참여자입니다. ETH를 더 많이 쓰거나 제스처를 더 많이 남긴다고 해서 어느 쪽 칭호가 정해지는 것은 아닙니다.',
     referenceLabel: '백서 §5.2 — 수호 챔피언과 시간의 전사',
   },
   'stellar-selection-what': {
@@ -289,7 +289,7 @@ export const basicQuestionsTextKo = {
       d: 'CST 제스처만 가능하고 ETH 제스처는 남길 수 없습니다.',
     },
     explanation:
-      '컨트랙트를 둘러싼 생태계, 곧 앱, Axiom Zero, Uniswap 유동성, Chaos Zero는 편의일 뿐 의존 대상이 아닙니다. 어느 것도 필수가 아닙니다. 제스처, 마감, 앵커링, 회수는 모두 검증된 컨트랙트를 직접 호출해 실행할 수 있습니다.',
+      '웹사이트가 중단되어도 컨트랙트를 직접 호출해 제스처, 마감, NFT 앵커링, 배분 회수를 진행할 수 있습니다.',
     referenceLabel: '백서 §2 — 프로토콜 개요',
   },
   'what-it-is-not': {

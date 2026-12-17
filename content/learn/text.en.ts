@@ -1,4 +1,6 @@
+import { chaosZeroParagraphs } from '@/content/chaos-zero/text.en';
 import { AUDIT_FINDINGS_TOTAL, HACKEN_AUDIT } from '@/content/legal/audit';
+import { protocolFacts } from '@/content/protocol-facts';
 
 import type { LearnText } from './structure';
 
@@ -120,14 +122,22 @@ export const learnTextEn = {
           heading: 'Cycle opening',
           body: [
             'A cycle opens at its on-chain activation time. The first gesture must use ETH and ends its opening ETH Calibration Window. The carried CST ceiling and decline rate determine the first CST window; V3 has no fixed reference duration for it.',
-            'The first gesture starts the deadline. Later gestures extend the stored deadline, including after expiry. ETH gestures can increase the CST decline rate subject to a minimum-window safeguard; CST gestures reduce that rate and restart the ceiling using the premium-free base cost and on-chain minimums.',
+            'The first gesture starts the finalization countdown. Later gestures extend the stored deadline, including after expiry. ETH gestures can increase the CST decline rate subject to a minimum-window safeguard; CST gestures reduce that rate and restart the ceiling using the premium-free base cost and on-chain minimums.',
           ],
         },
         {
           heading: 'Finalization',
           body: [
-            'When the Cycle Finalization Time expires, the participant who made the Final Gesture may finalize the cycle. After the exclusivity window, open finalization becomes available.',
+            'The participant who made the most recent gesture is the Last Signer. When the clock reaches zero, the Last Signer can finalize first. After the exclusive window, anyone can finalize and receive the Signature Allocation.',
             'Finalization imprints the cycle result, updates protocol history, and distributes the Cycle Reserve across allocation tracks such as Signature Allocation, Anchor Distribution, Stellar Selection, and Public Goods Allocation.',
+          ],
+        },
+        {
+          heading: 'When the next cycle opens',
+          body: [
+            `The transaction that finalizes a cycle also schedules the next opening. The current delay is ${protocolFacts.currentNextCycleDelayDays} days. If the countdown reaches zero on Tuesday and someone finalizes on Wednesday, count from Wednesday.`,
+            'Check [Current cycle](currentCycle) for the scheduled opening. The contract owner can adjust the delay and can reschedule the opening before the first gesture. While you wait, the contract rejects gestures. You can still retrieve allocations from earlier cycles without affecting the schedule.',
+            'At opening, the ETH Calibration Window begins and the opening cost starts to fall. Anyone can make the first ETH gesture right away. Until someone does, the cycle stays open and the finalization countdown has yet to start.',
           ],
         },
         {
@@ -160,7 +170,7 @@ export const learnTextEn = {
         {
           heading: 'What a gesture does',
           body: [
-            'A gesture records weighted selection participation and updates the stored deadline. V3 Participation CST is linear in elapsed time and is credited to the previous participant when the next gesture arrives. The opening gesture credits none; finalization does not settle an additional dynamic amount for the final participant.',
+            'A gesture records weighted selection participation and updates the stored deadline. V3 Participation CST is linear in elapsed time and is credited to the previous participant when the next gesture arrives. The opening gesture credits none; finalization does not settle an additional dynamic amount for the Last Signer.',
             'ETH and CST base costs follow different paths. CST base cost declines using an on-chain rate; ETH and CST gestures adjust that rate. A CST gesture resets its ceiling from the largest of twice the premium-free base cost, the configured minimum, and the updated rate times the safeguard interval. Both currencies can carry a late premium, which does not increase later base costs or selection weights.',
           ],
         },
@@ -174,7 +184,7 @@ export const learnTextEn = {
         {
           heading: 'Gestures as public signals',
           body: [
-            'A gesture is a public protocol action. It records that a participant interacted with the active Performance Cycle, and it changes the cycle context that ultimately surrounds the final Signature. The gesture may use ETH or CST, but in both cases it is part of the public sequence of cycle activity.',
+            'A gesture is how you leave your mark on a Performance Cycle. Each gesture is recorded on-chain and makes you the Last Signer. A CST gesture also makes you the Last CST Signer until another CST gesture arrives. The gesture may use ETH or CST, but in both cases it is part of the public sequence of cycle activity.',
             'Because gestures are on-chain, the app can show them as more than UI events. They can be connected to participant addresses, timing, CST participation, attached tokens, cycle extensions, and the later allocation history that explains how a cycle resolved.',
           ],
         },
@@ -420,10 +430,7 @@ export const learnTextEn = {
         },
         {
           heading: 'The Chaos Zero prediction market',
-          body: [
-            'Chaos Zero is a prediction market built specifically for Cosmic Signature. Every Performance Cycle it opens a single question: will this cycle finalize with more gestures than the previous one? Positions are denominated in CST and are fully collateralized by construction \u2014 one CST always converts into one YES plus one NO token, and a matching pair always redeems for one CST.',
-            'Markets resolve from the public on-chain gesture count. The moment the count crosses the previous cycle\u2019s total, the outcome is certain, trading halts in the same block, and the market becomes withdraw-only. Chaos Zero has no owner, no admin keys, and no upgrade path.',
-          ],
+          body: chaosZeroParagraphs,
         },
         {
           heading: 'Anchor status and collector context',
@@ -436,7 +443,7 @@ export const learnTextEn = {
           heading: 'How to verify venues and addresses',
           body: [
             'Before trading, confirm the official contract addresses on the contracts page in the app and compare them with the collection or token pair you are viewing on a marketplace or exchange. Cosmic Signature links its ecosystem venues \u2014 Axiom Zero, Chaos Zero, and Uniswap \u2014 from the app header, footer, and site map so there is always an official navigation path to the correct destination.',
-            'The same caution applies to CST swaps and prediction positions: check that the token address matches the published CST contract, and remember that Chaos Zero positions resolve from public gesture counts recorded by the protocol, so every input to the market can be independently inspected on Arbitrum.',
+            'Check that the CST address matches the published token contract. The outcome source reads the cycle statistics directly from Cosmic Signature on Arbitrum.',
           ],
         },
       ],

@@ -129,7 +129,7 @@ describe('EnduranceChampionsTable', () => {
     expect(userLink).toBeInTheDocument();
   });
 
-  it('marks the row matching the latest participant as live', () => {
+  it('marks the row matching the Last Signer as live', () => {
     const addr = '0x1234567890abcdef1234567890abcdef12345678';
     render(
       <EnduranceChampionsTable
@@ -153,7 +153,7 @@ describe('EnduranceChampionsTable', () => {
     expect(screen.getByText('tables.status.live')).toBeInTheDocument();
   });
 
-  it('does not mark rows live without a latest participant address', () => {
+  it('does not mark rows live without a Last Signer address', () => {
     render(<EnduranceChampionsTable championList={[createChampion()]} />);
     expect(screen.queryByText('tables.status.live')).not.toBeInTheDocument();
   });

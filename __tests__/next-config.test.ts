@@ -1,9 +1,11 @@
 import type { NextConfig } from 'next';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 import config from '@/next.config';
 
-jest.mock('@sentry/nextjs');
+jest.mock('@sentry/nextjs/config', () => ({
+  withSentryConfig: jest.fn((config: unknown) => config),
+}));
 
 // The real plugin resolves i18n/request.ts via createRequire(import.meta.url),
 // which jsdom cannot satisfy. The identity mock keeps the config chain

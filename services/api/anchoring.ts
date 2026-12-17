@@ -154,10 +154,14 @@ export function get_staking_cst_rewards_by_round(
   round: number,
   opts?: ApiRequestOptions,
 ): Promise<CSTAnchorDistribution[]> {
-  return apiCall(async () => {
+  // Missing data must never silently remove a wallet from a finalized record.
+  return apiCallRequired(async () => {
     const { data } = await apiGet(getAPIUrl(`staking/cst/rewards/by_round/${round}`), opts);
+    if (data.Rewards !== null && !Array.isArray(data.Rewards)) {
+      throw new Error('Missing anchor distributions');
+    }
     return flattenTxArray<CSTAnchorDistribution>(data.Rewards);
-  }, []);
+  });
 }
 
 /**

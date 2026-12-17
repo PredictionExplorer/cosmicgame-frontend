@@ -101,7 +101,7 @@ test.describe('Sprint 8 deterministic Chinese journeys', () => {
     await expect(async () => {
       await search.fill('');
       await search.fill('锚定');
-      await expect(page.getByText(/共 67 个问题，当前显示 \d+ 个/)).toBeVisible({ timeout: 2_000 });
+      await expect(page.getByText(/共 68 个问题，当前显示 \d+ 个/)).toBeVisible({ timeout: 2_000 });
     }).toPass({ timeout: 30_000 });
     await expect(page.getByRole('button', { name: '锚定如何运作？', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: '清除搜索' })).toBeVisible();
@@ -143,7 +143,7 @@ test.describe('Sprint 8 deterministic Chinese journeys', () => {
 
   test('navigates from a localized data list to deterministic cycle details', async ({ page }) => {
     await page.goto('/zh/allocation', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByText('分配名录', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('周期历史', { exact: true }).first()).toBeVisible();
     await expect(page.getByRole('table', { name: '已收官周期' })).toBeVisible();
 
     const cycleLink = page.locator(`a[href="/zh/allocation/${cycle}"]:visible`).first();

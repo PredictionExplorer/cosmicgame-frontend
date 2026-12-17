@@ -73,8 +73,8 @@
     "allocation": {
       "stellarSelection": "星選",
       "anchoredSelection": "係留星選",
-      "finalGesture": "最後の一筆",
-      "lastCstGesture": "最後のCST一筆",
+      "finalGesture": "シグネチャー配分",
+      "lastCstGesture": "最後のCST署名者",
       "enduranceChampion": "持久チャンピオン",
       "chronoWarrior": "時の戦士"
     },

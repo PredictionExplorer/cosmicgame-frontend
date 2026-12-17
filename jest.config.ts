@@ -12,7 +12,7 @@ const config: Config = {
   ],
   modulePathIgnorePatterns: ['<rootDir>/.claude/'],
   watchPathIgnorePatterns: ['<rootDir>/.claude/'],
-  testEnvironment: 'jsdom',
+  testEnvironment: '<rootDir>/jest.environment.mjs',
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': '<rootDir>/__mocks__/styleMock.ts',
     '\\.(jpg|jpeg|png|gif|webp|svg|wav|mp3)$': '<rootDir>/__mocks__/fileMock.ts',

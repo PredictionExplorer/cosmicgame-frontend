@@ -58,24 +58,24 @@ export const basicQuestionsTextZhHk = {
   'final-gesture-role': {
     prompt: '倒數剛剛歸零。誰最先有資格收官？',
     options: {
-      a: '最後落下那一筆的參與者——收官之筆。',
+      a: '最後署名者，即本週期內最近一次落筆的參與者。',
       b: '本週期落筆次數最多的參與者。',
       c: '協議所有者。',
       d: '本週期開場落筆的參與者。',
     },
     explanation:
-      '週期收官時間一到，收官之筆參與者即可收官，且起初這項權利專屬於他。落筆數量在這裏毫無作用：一筆恰到好處、堅持到最後的落筆，勝過此前的一百筆。',
+      '倒數歸零後，最後署名者享有優先收官權。關鍵在於誰最近一次落筆，與過往落筆次數無關。',
     referenceLabel: '白皮書 §3.3 · 收官與公開收官窗口',
   },
   'sleepy-beneficiary': {
-    prompt: '倒數兩天前就已歸零，收官之筆參與者卻杳無音訊。你用自己的錢包調用收官。會發生什麼？',
+    prompt: '倒數兩天前就已歸零，最後署名者卻杳無音訊。你用自己的錢包調用收官。會發生什麼？',
     options: {
       a: '週期完成收官，而你成為週期受益方——ETH 份額、CST 與 NFT 都歸你。',
-      b: '交易回滾；永遠只有收官之筆參與者才能收官。',
-      c: '週期完成收官，但一切仍歸收官之筆參與者。',
+      b: '交易回滾；永遠只有最後署名者才能收官。',
+      c: '週期完成收官，但一切仍歸最後署名者。',
       d: '在宇宙議會表決介入之前，什麼也不會發生。',
     },
-    explanation: `這項權利在 ${protocolFacts.finalGestureExclusivityHours} 小時內專屬於收官之筆參與者。窗口過後進入公開收官：任何人都可收官，合約會把實際收官者視為週期受益方，該角色的一切隨之歸屬。這條規則刻意不留情面——參與者消失協議照樣前行，疏忽也有價格。`,
+    explanation: `這項權利在 ${protocolFacts.finalGestureExclusivityHours} 小時內專屬於最後署名者。窗口過後進入公開收官：任何人都可收官，合約會把實際收官者視為週期受益方，該角色的一切隨之歸屬。這條規則刻意不留情面——參與者消失協議照樣前行，疏忽也有價格。`,
     funFact: '協議不為缺席者無限期停留。每一條截止時間，最終都會向第一位來者敞開。',
     referenceLabel: '白皮書 §3.3 · 收官與公開收官窗口',
   },
@@ -242,7 +242,7 @@ export const basicQuestionsTextZhHk = {
       c: `${protocolFacts.nftStellarSelectionRecipients} 枚`,
       d: '100 枚',
     },
-    explanation: `全部軌道均存在時，共 ${protocolFacts.typicalNftsPerCycle} 枚 NFT：簽名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，其餘角色各一枚，另有參與者與 Random Walk NFT 錨定星選。簽名分配的 CST 只發放一次，不按其中的 NFT 枚數重複計算；缺少相關參與或錨定時，條件軌道會略過。`,
+    explanation: `全部軌道均存在時，共 ${protocolFacts.typicalNftsPerCycle} 枚 NFT：簽名分配 ${protocolFacts.mainPrizeNftsPerCycle} 枚，時之勇士、堅守冠軍與最後 CST 署名者各 1 枚，另有參與者與 Random Walk NFT 錨定星選。簽名分配的 CST 只發放一次，不按其中的 NFT 枚數重複計算；缺少相關參與或錨定時，條件軌道會略過。`,
     referenceLabel: '白皮書 §5.1 · 收官時的發放',
   },
   'chrono-endurance-exist': {
@@ -254,7 +254,7 @@ export const basicQuestionsTextZhHk = {
       d: '週期開啟時誰落筆最早。',
     },
     explanation:
-      '兩條軌道衡量的都是堅持，而非位置：堅守冠軍以最近落筆者身份堅守了最長的連續間隔，時之勇士則是連續在位堅守冠軍最久的人。花得多、落得多，都不直接決定這兩個頭銜。',
+      '兩條軌道衡量的都是堅持，而非位置：堅守冠軍單次擔任最後署名者的時間最長，時之勇士則是連續在位堅守冠軍最久的人。花得多、落得多，都不直接決定這兩個頭銜。',
     referenceLabel: '白皮書 §5.2 · 堅守冠軍與時之勇士',
   },
   'stellar-selection-what': {
@@ -277,8 +277,7 @@ export const basicQuestionsTextZhHk = {
       c: '只能取回分配，不能落筆。',
       d: '只能用 CST 落筆，不能用 ETH。',
     },
-    explanation:
-      '合約之外的生態——應用程式、Axiom Zero、Uniswap 流動性、Chaos Zero——是便利，不是依賴。它們都不是必需的：落筆、收官、錨定與取回，都可以直接調用已驗證的合約完成。',
+    explanation: '即使網站離線，仍可直接調用合約來落筆、收官、錨定 NFT 和取回分配。',
     referenceLabel: '白皮書 §2 · 協議概覽',
   },
   'what-it-is-not': {

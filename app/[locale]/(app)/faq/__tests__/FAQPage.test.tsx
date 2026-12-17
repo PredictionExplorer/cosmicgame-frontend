@@ -33,7 +33,7 @@ const searchbox = () =>
   screen.getByRole('searchbox', { name: /search frequently asked questions/i });
 
 /**
- * Enters a query as one input event. Typing it key by key re-renders all 67
+ * Enters a query as one input event. Typing it key by key re-renders all
  * answers per keystroke, which is slow enough to time out on a busy machine;
  * FAQSearch's own tests cover typing.
  */
@@ -207,6 +207,6 @@ describe('FAQPage', () => {
         region: { enabled: false },
       },
     });
-    // axe walks all 67 answers and the glossary.
+    // axe walks all answers and the glossary.
   }, 30_000);
 });

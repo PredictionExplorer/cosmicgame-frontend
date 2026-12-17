@@ -728,6 +728,13 @@ describe('rounds API', () => {
       expect(mockedAxios.get).toHaveBeenCalledWith(expect.stringMatching(/get_banned_bids/));
     });
 
+    it('rejects malformed lists and records without a gesture ID', async () => {
+      for (const data of [{}, [null], [{ bid_id: 'bad' }]]) {
+        mockedAxios.get.mockResolvedValue({ data });
+        await expect(get_banned_bids()).rejects.toThrow();
+      }
+    });
+
     // Moderation fails closed: a refused or failed read is never "nothing hidden".
     it.each([
       ['400', make400],

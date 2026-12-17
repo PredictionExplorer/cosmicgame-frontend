@@ -73,8 +73,8 @@
     "allocation": {
       "stellarSelection": "星選",
       "anchoredSelection": "錨定 NFT 星選",
-      "finalGesture": "收官之筆",
-      "lastCstGesture": "CST 收官之筆",
+      "finalGesture": "簽名分配",
+      "lastCstGesture": "最後 CST 署名者",
       "enduranceChampion": "堅守冠軍",
       "chronoWarrior": "時之勇士"
     },

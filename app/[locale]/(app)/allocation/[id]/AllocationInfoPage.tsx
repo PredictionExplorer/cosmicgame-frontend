@@ -1,10 +1,29 @@
 'use client';
 
-import { useMemo, type ReactNode } from 'react';
+import { useRef, useState, useEffect, useMemo, Suspense, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import dynamic from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
+import { Play, ArrowDown, Search, X } from 'lucide-react';
 
-import { getEnduranceChampions } from '@/utils';
-
+import { useNearViewport } from '@/hooks/useNearViewport';
+import { useHistoricalGestures } from '@/hooks/useHistoricalGestures';
+import { buildTimeline, type CycleTimeline } from '@/lib/cycle-history/timeline';
+import {
+  allocationLedger,
+  championRows,
+  cycleTokens,
+  cycleHref,
+} from '@/lib/cycle-history/summary';
+import { RoleSummary } from '@/components/cycle-history/RoleSummary';
+import { RecordPortrait } from '@/components/cycle-history/RecordPortrait';
+import { SignatureCollection } from '@/components/cycle-history/Artwork';
+import { CycleMoments } from '@/components/cycle-history/CycleArchive';
+import { WalletResultStrip } from '@/components/cycle-history/results/WalletResultStrip';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { Input } from '@/components/ui/input';
+import { buttonVariants } from '@/components/ui/button';
+import styles from '@/components/cycle-history/History.module.css';
 import { ALLOCATION_TRACK_COPY_KEYS, type AllocationTrackId } from '@/config/allocationTracks';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -14,9 +33,8 @@ import {
   PageHeaderFigures,
   type PageHeaderFigure,
 } from '@/components/layout/PageHeader';
-import { AddressChip } from '@/components/ui/address-chip';
 import { Amount } from '@/components/ui/amount';
-import { PendingPlate, WallLabelMeta } from '@/components/ui/art-frame';
+import { PendingPlate } from '@/components/ui/art-frame';
 import { AllocationSplitBar, type AllocationSplitSegment } from '@/components/ui/allocation-split';
 import { Badge } from '@/components/ui/badge';
 import { DateTime } from '@/components/ui/date-time';
@@ -38,12 +56,12 @@ import AttachedERC20Table, {
 import RecipientHistoryTable, {
   type WinningHistoryEntry,
 } from '@/components/tables/RecipientHistoryTable';
-import { AllocationSignatureCard } from '@/components/winnings/AllocationSignatureCard';
 import {
   cycleReserveSplit,
   type DistributedTrackId,
 } from '@/components/winnings/cycleReserveSplit';
 import { useHistoricalAllocationPercentage } from '@/components/winnings/useHistoricalAllocationPercentage';
+import { participantAddress } from '@/components/winnings/participantAddress';
 import { cycleRoles, type CycleRole } from '@/components/winnings/cycleRoles';
 import { useLiveCycle, useMissingCycle } from '@/components/winnings/missingCycle';
 import { ShareCycleButton } from '@/components/winnings/ShareCycleButton';
@@ -60,16 +78,11 @@ import { isRecordNotFound } from '@/services/api/readError';
 import type { RoundInfo } from '@/services/api/types';
 import { countRecipients } from '@/utils/allocationRecords';
 import { toFiniteNumber } from '@/utils/finiteNumber';
-import { formatAddress, formatAmount } from '@/utils/format';
-import { formatId } from '@/utils/format/ids';
-
-/** What a role received besides its Signature, as wall-label facts ("3.5397 ETH", "1,000 CST"). */
-function roleAmounts(role: CycleRole): ReactNode[] {
-  return [
-    role.eth !== null && role.eth > 0 ? <Amount key="eth" value={role.eth} unit="ETH" /> : null,
-    role.cst !== null && role.cst > 0 ? <Amount key="cst" value={role.cst} unit="CST" /> : null,
-  ];
-}
+import { formatAddress, formatAmount, isZeroAddress } from '@/utils/format';
+const CycleExplorer = dynamic(
+  () => import('@/components/cycle-history/explorer/CycleExplorer').then((m) => m.CycleExplorer),
+  { loading: () => <Skeleton className="h-[35rem] w-full" /> },
+);
 
 /** The ETH each distributed track of a finalized cycle carried, as the API reports it. */
 function distributedEth(cycle: RoundInfo): Record<DistributedTrackId, number | null> {
@@ -150,15 +163,17 @@ function TabBody<T>({
  * and no next link until the live cycle is known.
  */
 function CycleNavigation({
+  publicAddress,
   cycle,
   lastFinalized,
 }: {
+  publicAddress?: string;
   cycle: number;
   lastFinalized: number | null;
 }) {
   const t = useTranslations('allocation');
   const target = (to: number) => ({
-    href: `/allocation/${to}`,
+    href: cycleHref(to, publicAddress),
     label: t('formats.cycle', { cycle: to }),
   });
   return (
@@ -213,6 +228,22 @@ function CycleSection({
   );
 }
 
+// Read URL state in this small boundary so the public record can still
+// be rendered and cached without ever including wallet-specific data.
+function CycleLookup({
+  cycle,
+  onLookup,
+}: {
+  cycle: number;
+  onLookup: (address: string | undefined) => void;
+}) {
+  const params = useSearchParams();
+  const address = participantAddress(params?.get('wallet'));
+  const valid = address && !isZeroAddress(address) ? address : undefined;
+  useEffect(() => onLookup(valid), [valid, onLookup]);
+  return <WalletResultStrip cycle={cycle} publicAddress={valid} />;
+}
+
 interface AllocationInfoPageProps {
   roundNum: number;
   /**
@@ -236,9 +267,10 @@ interface AllocationInfoPageProps {
  */
 const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) => {
   const t = useTranslations('allocation');
+  const [publicAddress, setPublicAddress] = useState<string>();
   const tContracts = useTranslations('contracts');
   const tCommon = useTranslations('common');
-  const tDetail = useTranslations('detail');
+
   const locale = useLocale();
   const format = useFormat();
 
@@ -252,7 +284,23 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
   const missingCycle = useMissingCycle(roundNum);
   const liveCycle = useLiveCycle();
   const lastFinalized = liveCycle === null ? null : liveCycle - 1;
-  const gestures = useGestureListByCycle(roundNum, 'desc');
+  const [nearData, dataRef] = useNearViewport<HTMLElement>();
+  const fullRead = useGestureListByCycle(roundNum, 'desc', undefined, {
+    finalized: true,
+    enabled: nearData && !!allocationInfo,
+  });
+  const gestures = {
+    ...fullRead,
+    isLoading: fullRead.isLoading || (!nearData && !fullRead.data && !fullRead.isError),
+  };
+  const history = useHistoricalGestures(allocationInfo ?? undefined);
+  const model = useMemo(
+    () =>
+      history.data?.length && allocationInfo
+        ? buildTimeline(history.data, allocationInfo.TimeStamp)
+        : undefined,
+    [history.data, allocationInfo],
+  );
   const nfts = useDonationsNFTByRound(roundNum);
   const anchorDistributions = useCSTAnchorDistributionsByCycle(roundNum);
   const erc20 = useDonationsERC20ByRound(roundNum);
@@ -264,25 +312,23 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
   // Each plate's seed: the server's read, else the record's own (its Signature's), else the
   // collection index, which is read only for a token neither of the others has.
   const roles = useMemo(() => (allocationInfo ? cycleRoles(allocationInfo) : []), [allocationInfo]);
+  const tokens = useMemo(
+    () => (allocationInfo ? cycleTokens(allocationInfo) : []),
+    [allocationInfo],
+  );
   const knownSeed = (tokenId: number) =>
     roleSeeds?.[String(tokenId)]?.seed ??
     (tokenId === allocationInfo?.TokenId ? allocationInfo?.TokenSeed : undefined);
   const signatures = useSignatureIndex({
-    enabled: roles.some((role) => role.tokenId >= 0 && knownSeed(role.tokenId) === undefined),
+    enabled: tokens.some(([id]) => knownSeed(id) === undefined),
   });
 
-  const championList = useMemo(() => {
-    if (gestureHistory.length > 0 && allocationInfo) {
-      const champions = getEnduranceChampions(gestureHistory, allocationInfo.TimeStamp);
-      return champions.sort((a, b) => b.chronoWarrior - a.chronoWarrior);
-    }
-    return [];
-  }, [gestureHistory, allocationInfo]);
-
-  const cycleAllocationLedger = useMemo(
-    () => (allocationInfo?.AllPrizes ?? []) as WinningHistoryEntry[],
-    [allocationInfo?.AllPrizes],
+  const championList = useMemo(() => (model ? championRows(model) : []), [model]);
+  const distribution = useMemo(
+    () => (allocationInfo ? allocationLedger(allocationInfo, anchorDistributions.data) : undefined),
+    [allocationInfo, anchorDistributions.data],
   );
+  const cycleAllocationLedger = distribution?.ledger ?? [];
 
   const breadcrumbs = [{ label: t('details.breadcrumbs.recipients'), href: '/allocation' }];
   const title = t('formats.cycle', { cycle: roundNum });
@@ -294,9 +340,13 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
     (!loadingRound && !roundFailed && !allocationInfo);
   if (missing) {
     return (
-      <PageShell variant="data" backdrop="signature">
+      <PageShell
+        variant="data"
+        backdrop="signature"
+        className="pt-[calc(var(--header-height)+2rem+var(--banner-clearance,0px))] max-sm:pt-[calc(var(--header-height)+1rem+var(--banner-clearance,0px))]"
+      >
         <PageHeader
-          section="records"
+          section="explore"
           breadcrumbs={breadcrumbs}
           title={missingCycle.title}
           subtitle={missingCycle.body}
@@ -318,8 +368,12 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
 
   if (roundFailed) {
     return (
-      <PageShell variant="data" backdrop="signature">
-        <PageHeader section="records" breadcrumbs={breadcrumbs} title={title} />
+      <PageShell
+        variant="data"
+        backdrop="signature"
+        className="pt-[calc(var(--header-height)+2rem+var(--banner-clearance,0px))] max-sm:pt-[calc(var(--header-height)+1rem+var(--banner-clearance,0px))]"
+      >
+        <PageHeader section="explore" breadcrumbs={breadcrumbs} title={title} />
         <ErrorState
           headingLevel={2}
           title={t('details.error.title')}
@@ -351,66 +405,115 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
       value: allocationInfo ? format.count(allocationInfo.RoundStats.TotalBids) : pending,
     },
     {
+      id: 'participants',
+      label: t('history.participants'),
+      value: model ? format.count(model.counts.size) : history.isLoading ? pending : null,
+    },
+    {
       id: 'recipients',
       label: t('details.statistics.cards.recipients.label'),
       // No wallet in the ledger yet (still indexing) reads as unknown, never
       // "0" above the recipient cards.
-      value: allocationInfo ? (recipientCount > 0 ? format.count(recipientCount) : null) : pending,
+      value:
+        !allocationInfo || anchorDistributions.isLoading
+          ? pending
+          : recipientCount > 0
+            ? format.count(recipientCount)
+            : null,
+      caption:
+        distribution?.holders === null && allocationInfo?.StakingDepositAmountEth
+          ? t('history.partial')
+          : undefined,
       info: t('details.statistics.cards.recipients.tooltip'),
     },
   ];
 
   return (
-    <PageShell variant="data" backdrop="signature">
-      <PageHeader
-        section="records"
-        breadcrumbs={breadcrumbs}
-        title={title}
-        titleId="cycle-heading"
-        actions={
-          <>
-            {allocationInfo ? (
-              <ShareCycleButton
-                title={title}
-                text={t('details.share.summary', {
-                  cycle: roundNum,
-                  amount: formatAmount(allocationInfo.AmountEth, {
-                    unit: 'ETH',
-                    locale,
-                    withUnit: false,
-                  }),
-                  recipient: formatAddress(allocationInfo.WinnerAddr),
-                  gestures: format.count(allocationInfo.RoundStats.TotalBids),
-                })}
-              />
-            ) : null}
-            <CycleNavigation cycle={roundNum} lastFinalized={lastFinalized} />
-          </>
-        }
-        figures={figures}
-        meta={
-          allocationInfo ? (
+    <PageShell
+      variant="data"
+      backdrop="signature"
+      className="pt-[calc(var(--header-height)+2rem+var(--banner-clearance,0px))] max-sm:pt-[calc(var(--header-height)+1rem+var(--banner-clearance,0px))]"
+    >
+      {allocationInfo ? (
+        <Suspense fallback={<Skeleton className="my-4 h-12 w-full" />}>
+          <CycleLookup cycle={roundNum} onLookup={setPublicAddress} />
+        </Suspense>
+      ) : null}
+      <div className={cn(styles.recordHeader, 'mb-6 border-b border-rule pb-6')}>
+        <PageHeader
+          className="mb-0 border-0 pb-0 sm:mb-0 sm:pb-0"
+          section="explore"
+          breadcrumbs={breadcrumbs}
+          title={title}
+          titleId="cycle-heading"
+          actions={
             <>
-              <span>
-                {t.rich('details.hero.finalized', {
-                  // A record's date stands alone: the year and the reader's zone, always.
-                  dateTime: () => (
-                    <DateTime timestamp={allocationInfo.TimeStamp} year="always" showZone />
-                  ),
-                })}
-              </span>
-              {allocationInfo.TxHash ? (
-                <TxExplorerLink
-                  hash={allocationInfo.TxHash}
-                  label={t('details.hero.viewTransaction')}
-                  className={cn('type-caption', TOUCH_TARGET_TEXT_LINK_CLASS)}
+              {allocationInfo ? (
+                <ShareCycleButton
+                  title={title}
+                  text={t('details.share.summary', {
+                    cycle: roundNum,
+                    amount: formatAmount(allocationInfo.AmountEth, {
+                      unit: 'ETH',
+                      locale,
+                      withUnit: false,
+                    }),
+                    recipient: formatAddress(allocationInfo.WinnerAddr),
+                    gestures: format.count(allocationInfo.RoundStats.TotalBids),
+                  })}
                 />
               ) : null}
+              <CycleNavigation
+                publicAddress={publicAddress}
+                cycle={roundNum}
+                lastFinalized={lastFinalized}
+              />
             </>
-          ) : null
-        }
-      />
-
+          }
+          figures={figures}
+          meta={
+            allocationInfo ? (
+              <>
+                <span>
+                  {t.rich('details.hero.finalized', {
+                    // A record's date stands alone: the year and the reader's zone, always.
+                    dateTime: () => (
+                      <DateTime timestamp={allocationInfo.TimeStamp} year="always" showZone />
+                    ),
+                  })}
+                </span>
+                {allocationInfo.TxHash ? (
+                  <TxExplorerLink
+                    hash={allocationInfo.TxHash}
+                    label={t('details.hero.viewTransaction')}
+                    className={cn('type-caption', TOUCH_TARGET_TEXT_LINK_CLASS)}
+                  />
+                ) : null}
+              </>
+            ) : null
+          }
+        >
+          {allocationInfo ? (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Link
+                className={buttonVariants()}
+                prefetch={false}
+                href={cycleHref(roundNum, publicAddress, 'view=replay')}
+              >
+                <Play aria-hidden />
+                {t('history.replay')}
+              </Link>
+              <a className={buttonVariants({ variant: 'outline' })} href="#timeline">
+                {t('history.explore')}
+                <ArrowDown aria-hidden />
+              </a>
+            </div>
+          ) : null}
+        </PageHeader>
+        <div className={cn(styles.plate, 'hidden min-[833px]:block')}>
+          {allocationInfo ? <RecordPortrait cycle={allocationInfo} /> : null}
+        </div>
+      </div>
       {!allocationInfo ? (
         <div role="status" aria-label={t('details.loading')}>
           <RecipientPlatesSkeleton />
@@ -418,6 +521,12 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
         </div>
       ) : (
         <CycleRecord
+          key={roundNum}
+          model={model}
+          publicAddress={publicAddress}
+          historyLoading={history.isLoading}
+          tokens={tokens}
+          anchoredTokens={distribution?.tokens}
           cycle={allocationInfo}
           roles={roles}
           ledger={cycleAllocationLedger}
@@ -426,7 +535,7 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
               ? undefined
               : unread(anchorDistributions)
                 ? null
-                : (anchorDistributions.data ?? []).length
+                : (distribution?.holders ?? null)
           }
           signatureSeed={(tokenId) => knownSeed(tokenId) ?? signatures.get(tokenId)?.seed}
           artState={(tokenId) => (knownSeed(tokenId) !== undefined ? 'ready' : signatures.state)}
@@ -437,12 +546,11 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
             tContracts(`funds.segments.${ALLOCATION_TRACK_COPY_KEYS[id]}.tooltip`)
           }
           unavailable={tCommon('status.unavailable')}
-          artworkUnavailable={tDetail('image.artworkUnavailable')}
         />
       )}
 
       {/* The audit trail: a panel-size heading, a level under the story above it. */}
-      <section aria-labelledby="cycle-data" className="scroll-mt-28">
+      <section ref={dataRef} aria-labelledby="cycle-data" className="scroll-mt-28">
         <SectionHeader headingId="cycle-data" size="panel" title={t('details.data.divider')} />
         <Tabs defaultValue="gestures" className="w-full">
           <TabsList variant="underline" scroll>
@@ -456,8 +564,8 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
             <TabsTrigger value="endurance">
               {t('details.data.tabs.endurance')}
               <TabCount
-                count={unread(gestures) ? null : championList.length}
-                loading={gestures.isLoading || !allocationInfo}
+                count={unread(history) ? null : championList.length}
+                loading={history.isLoading || !allocationInfo}
               />
             </TabsTrigger>
             <TabsTrigger value="anchoring">
@@ -499,7 +607,7 @@ const AllocationInfoPage = ({ roundNum, roleSeeds }: AllocationInfoPageProps) =>
               <SkeletonTable rows={5} columns={5} />
             ) : (
               <TabBody
-                read={gestures}
+                read={history}
                 skeleton={<SkeletonTable rows={5} columns={5} />}
                 empty={<EmptyState headingLevel={3} title={t('details.data.empty.endurance')} />}
               >
@@ -576,8 +684,14 @@ function CycleRecord({
   trackLabel,
   trackDefinition,
   unavailable,
-  artworkUnavailable,
+  model,
+  tokens,
+  anchoredTokens,
+  publicAddress,
+  historyLoading,
 }: {
+  historyLoading: boolean;
+  publicAddress?: string;
   cycle: RoundInfo;
   roles: readonly CycleRole[];
   ledger: WinningHistoryEntry[];
@@ -594,12 +708,39 @@ function CycleRecord({
   trackLabel: (id: AllocationTrackId) => string;
   trackDefinition: (id: AllocationTrackId) => string;
   unavailable: string;
-  artworkUnavailable: string;
+  model?: CycleTimeline;
+  tokens: ReturnType<typeof cycleTokens>;
+  anchoredTokens: number | null | undefined;
 }) {
   const t = useTranslations('allocation');
   const locale = useLocale();
   const format = useFormat();
 
+  const [by, setBy] = useState<'role' | 'wallet'>('role');
+  const [filter, setFilter] = useState('');
+  const filterRef = useRef<HTMLInputElement>(null);
+  const search = filter.trim().toLowerCase().replaceAll('\u2060', '');
+  const matching = useMemo(
+    () =>
+      !search
+        ? ledger
+        : ledger.filter((row) => {
+            const address = row.WinnerAddr;
+            return (
+              address &&
+              (address.toLowerCase().includes(search) ||
+                formatAddress(address).toLowerCase().replaceAll('\u2060', '').includes(search))
+            );
+          }),
+    [ledger, search],
+  );
+  const openLedger = () => {
+    setBy('wallet');
+    requestAnimationFrame(() => {
+      filterRef.current?.focus({ preventScroll: true });
+      document.getElementById('cycle-recipients')?.scrollIntoView({ block: 'start' });
+    });
+  };
   const historicalPercentage = useHistoricalAllocationPercentage(cycle.BlockNum);
   const split = cycleReserveSplit(distributedEth(cycle), historicalPercentage);
   const knownTotal = split.distributed;
@@ -629,7 +770,9 @@ function CycleRecord({
     {
       id: 'anchoredTokens',
       label: t('details.statistics.cards.anchoredTokens.label'),
-      value: count(cycle.StakingNumStakedTokens),
+      // The summary field can lag the final deposit. Only show its reconciled ledger.
+      value:
+        anchorHolders === undefined ? <Skeleton className="h-6 w-10" /> : count(anchoredTokens),
     },
     {
       id: 'uniqueAnchorHolders',
@@ -656,18 +799,29 @@ function CycleRecord({
     },
   ];
 
-  const anyArtFailed = artFailed && roles.some((role) => artState(role.tokenId) === 'failed');
+  const anyArtFailed = artFailed && tokens.some(([id]) => artState(id) === 'failed');
 
   return (
     <>
-      {/* One explanation of the four roles for the section; each card's title is the way to
-          its Signature, like every other card of a Signature. */}
-      <CycleSection
-        id="cycle-recipients"
-        title={t('details.recipientSection.title')}
-        description={t('details.recipientSection.description')}
-        info={t('details.recipientSection.rolesInfo')}
-      >
+      <section aria-labelledby="cycle-recipients" className="mb-[var(--block-gap)]">
+        <SectionHeader
+          headingId="cycle-recipients"
+          title={t('details.recipientSection.title')}
+          info={t('details.recipientSection.rolesInfo')}
+          actions={
+            <SegmentedControl
+              label={t('details.recipientSection.title')}
+              hideLabel
+              value={by}
+              onValueChange={setBy}
+              options={[
+                { value: 'role', label: t('history.role') },
+                { value: 'wallet', label: t('history.wallet') },
+              ]}
+            />
+          }
+          className="mb-3 sm:mb-4"
+        />
         {anyArtFailed ? (
           <ErrorState
             variant="inline"
@@ -678,79 +832,108 @@ function CycleRecord({
             className="mb-6"
           />
         ) : null}
-        {/* Each card spans four shared rows (plate, role, amounts, recipient),
-            so a role whose amounts wrap on a phone does not push its
-            recipient line below its neighbour's. The cards' bottom padding
-            spaces the rows of cards; the list hands the last one back. */}
-        <ul className="-mb-7 grid grid-cols-2 gap-x-4 gap-y-1 sm:-mb-9 sm:gap-x-6 lg:grid-cols-4">
-          {roles.map((role, index) => {
-            const hasToken = role.tokenId >= 0;
-            const id = hasToken ? formatId(role.tokenId) : null;
-            // V3 imprints several sequential Signatures for the Signature
-            // Allocation; the meta line then links each one by id.
-            const extraTokenIds = role.tokenIds?.length ? role.tokenIds : null;
-            return (
-              <li
-                key={role.id}
-                data-testid={`recipient-card-${role.id}`}
-                className="row-span-4 grid grid-cols-1 grid-rows-subgrid pb-7 sm:pb-9"
-              >
-                {hasToken ? (
-                  <AllocationSignatureCard
-                    tokenId={role.tokenId}
-                    seed={signatureSeed(role.tokenId)}
-                    artState={artState(role.tokenId)}
-                    title={t(`details.recipientSection.cards.${role.id}.title`)}
-                    titleAs="h3"
-                    meta={[
-                      extraTokenIds ? (
-                        <span key="token" className="type-mono">
-                          {extraTokenIds.map((tokenId, tokenIndex) => (
-                            <span key={tokenId}>
-                              {tokenIndex > 0 ? ' ' : null}
-                              <Link href={`/detail/${tokenId}`} className="link-quiet">
-                                {formatId(tokenId)}
-                              </Link>
-                            </span>
-                          ))}
-                        </span>
-                      ) : (
-                        <span key="token" className="type-mono">
-                          {id}
-                        </span>
-                      ),
-                      ...roleAmounts(role),
-                    ]}
-                    sizes="(min-width: 1024px) 18rem, 50vw"
-                    priority={index < 2}
-                    unavailableLabel={artworkUnavailable}
-                    unavailableDetail={id}
-                    subgrid
+        <div hidden={by !== 'role'}>
+          <RoleSummary
+            roles={roles}
+            publicAddress={publicAddress}
+            cycle={cycle.RoundNum}
+            model={model}
+            seed={signatureSeed}
+            artState={artState}
+          />
+          <div className="border-t border-rule-faint pt-3">
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center gap-2 type-label hover:underline"
+              onClick={openLedger}
+              aria-controls="cycle-ledger"
+            >
+              {t('details.ledger.title')}
+              <ArrowDown aria-hidden className="size-4" />
+            </button>
+          </div>
+        </div>
+        <div id="cycle-ledger" hidden={by !== 'wallet'}>
+          {ledger.length ? (
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <div className="relative min-w-0 max-w-lg flex-1 basis-60">
+                <Search
+                  aria-hidden
+                  className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-subtle"
+                />
+                <Input
+                  ref={filterRef}
+                  type="text"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  autoComplete="off"
+                  placeholder={t('history.findWallet')}
+                  aria-label={t('history.findWallet')}
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setFilter('');
+                  }}
+                  className="ps-10 pe-12"
+                />
+                {filter && (
+                  <button
+                    aria-label={t('history.clear')}
+                    type="button"
+                    onClick={() => {
+                      setFilter('');
+                      filterRef.current?.focus();
+                    }}
+                    className="absolute end-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center text-muted-foreground hover:text-foreground"
                   >
-                    {role.address ? (
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 type-caption text-subtle">
-                        <span>{t('details.recipientCard.recipient')}</span>
-                        {/* A protocol name ("Cosmic Signature Protocol") wraps in the narrow card. */}
-                        <AddressChip address={role.address} wrapLabel />
-                      </p>
-                    ) : null}
-                  </AllocationSignatureCard>
-                ) : (
-                  <div className="row-span-4 grid grid-cols-1 grid-rows-subgrid">
-                    <PendingPlate density="compact" label={artworkUnavailable} className="mb-2" />
-                    <h3 className="type-body-md font-medium text-foreground">
-                      {t(`details.recipientSection.cards.${role.id}.title`)}
-                    </h3>
-                    <WallLabelMeta items={roleAmounts(role)} />
-                    <AddressChip address={role.address} wrapLabel />
-                  </div>
+                    <X aria-hidden className="size-4" />
+                  </button>
                 )}
-              </li>
-            );
-          })}
-        </ul>
-      </CycleSection>
-
+              </div>
+              <span role="status" className="type-caption text-muted-foreground">
+                {t('details.statistics.cards.recipients.label')} ·{' '}
+                {format.count(countRecipients(matching))}
+              </span>
+            </div>
+          ) : null}
+          {anchorHolders === null && cycle.StakingDepositAmountEth > 0 ? (
+            <p className="mb-3 type-label text-attention">{t('history.partial')}</p>
+          ) : null}
+          {matching.length ? (
+            <RecipientHistoryTable
+              allocationRecords={matching}
+              showRoundColumn={false}
+              groupBy="recipient"
+              participantCycle={cycle.RoundNum}
+            />
+          ) : (
+            <EmptyState
+              headingLevel={3}
+              title={search ? t('history.noMatches') : t('details.ledger.empty')}
+            />
+          )}
+        </div>
+      </section>
+      {model || historyLoading ? (
+        <CycleSection id="cycle-moments" title={t('history.moments')}>
+          {model ? (
+            <CycleMoments cycle={cycle} model={model} publicAddress={publicAddress} />
+          ) : (
+            <Skeleton className="h-36 sm:h-16 w-full" />
+          )}
+        </CycleSection>
+      ) : null}
+      <div id="timeline" className="mb-[var(--block-gap)]">
+        <Suspense fallback={<Skeleton className="h-[35rem] w-full" />}>
+          <CycleExplorer cycle={cycle} />
+        </Suspense>
+      </div>
+      <SignatureCollection
+        cycle={cycle.RoundNum}
+        tokens={tokens}
+        seed={signatureSeed}
+        artState={artState}
+      />
       <CycleSection
         id="cycle-distribution"
         title={t('details.distribution.title')}
@@ -763,6 +946,9 @@ function CycleRecord({
         }
         info={t('details.distribution.tooltip')}
       >
+        {!historicalPercentage && (
+          <p className="mb-4 type-body-sm text-muted-foreground">{t('history.unverifiedShares')}</p>
+        )}
         <AllocationSplitBar
           segments={segments}
           label={t('details.distribution.title')}
@@ -772,22 +958,6 @@ function CycleRecord({
           figures={facts}
           className="mt-8 sm:mt-10 lg:[&>div>dd:first-of-type]:type-figure-md"
         />
-      </CycleSection>
-
-      <CycleSection
-        id="cycle-ledger"
-        title={t('details.ledger.title')}
-        description={t('details.ledger.description')}
-      >
-        {ledger.length > 0 ? (
-          <RecipientHistoryTable
-            allocationRecords={ledger}
-            showRoundColumn={false}
-            groupBy="recipient"
-          />
-        ) : (
-          <EmptyState headingLevel={3} title={t('details.ledger.empty')} />
-        )}
       </CycleSection>
     </>
   );

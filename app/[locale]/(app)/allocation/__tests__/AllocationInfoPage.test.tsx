@@ -7,6 +7,11 @@ import { checkA11y, render, screen, within } from '@/test-utils';
 
 import AllocationInfoPage from '../[id]/AllocationInfoPage';
 
+// The independently fetched replay has its own loading and error coverage.
+jest.mock('@/hooks/useHistoricalGestures', () => ({
+  useHistoricalGestures: () => ({ isLoading: true }),
+}));
+
 const mockHistoricalPercentage = jest.fn<number | null, [number | undefined]>();
 jest.mock('@/components/winnings/useHistoricalAllocationPercentage', () => ({
   useHistoricalAllocationPercentage: (block: number | undefined) => mockHistoricalPercentage(block),
@@ -540,13 +545,17 @@ describe('AllocationInfoPage', () => {
       expect(split.querySelector('div[data-track="signature"]')).not.toHaveTextContent('20%');
     });
 
-    it('keeps the cycle’s other facts with the split, one heading fewer', () => {
+    it('keeps the cycle’s other facts with the split and uses the reconciled anchor count', () => {
+      mockUseCSTAnchorDistributionsByCycle.mockReturnValue({
+        data: [{ StakerAddr: CHRONO, StakerNumStakedNFTs: 91, StakerAmountEth: 0.5 }],
+        isLoading: false,
+      });
       const { container } = renderCycle();
       const distribution = screen.getByRole('region', {
         name: 'allocation.details.distribution.title',
       });
       expect(figure(distribution, 'attachedNfts')).toHaveTextContent('3');
-      expect(figure(distribution, 'anchoredTokens')).toHaveTextContent('100');
+      expect(figure(distribution, 'anchoredTokens')).toHaveTextContent('91');
       expect(figure(container, 'distributed')).toBeNull();
       expect(
         screen.getByText(/allocation\.details\.distribution\.total\(amount=2\.5/),
@@ -571,9 +580,23 @@ describe('AllocationInfoPage', () => {
         refetch: jest.fn(),
       });
       const { container } = renderCycle();
+      expect(figure(container, 'anchoredTokens')).toHaveTextContent('common.status.unavailable');
       expect(figure(container, 'uniqueAnchorHolders')).toHaveTextContent(
         'common.status.unavailable',
       );
+    });
+
+    it('filters the grouped ledger by part of an address and clears it with Escape', async () => {
+      const user = userEvent.setup();
+      renderCycle();
+      await user.click(screen.getByRole('radio', { name: 'allocation.history.wallet' }));
+      const input = screen.getByRole('textbox', { name: 'allocation.history.findWallet' });
+      await user.type(input, '22222');
+      expect(screen.getByTestId('cycle-allocation-ledger-table')).toHaveTextContent('records: 2');
+      await user.type(input, 'bb');
+      expect(screen.getByText('allocation.history.noMatches')).toBeVisible();
+      await user.keyboard('{Escape}');
+      expect(screen.getByTestId('cycle-allocation-ledger-table')).toHaveTextContent('records: 3');
     });
 
     it('lists every allocation record, grouped by recipient', () => {
@@ -643,7 +666,12 @@ describe('AllocationInfoPage', () => {
     it('asks every query for the cycle it shows', () => {
       renderCycle(7);
       expect(mockUseRoundInfo).toHaveBeenCalledWith(7);
-      expect(mockUseGestureListByCycle).toHaveBeenCalledWith(7, 'desc');
+      expect(mockUseGestureListByCycle).toHaveBeenCalledWith(
+        7,
+        'desc',
+        undefined,
+        expect.objectContaining({ finalized: true }),
+      );
       expect(mockUseDonationsNFTByRound).toHaveBeenCalledWith(7);
       expect(mockUseCSTAnchorDistributionsByCycle).toHaveBeenCalledWith(7);
       expect(mockUseDonationsERC20ByRound).toHaveBeenCalledWith(7);

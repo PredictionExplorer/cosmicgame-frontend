@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.en';
 import { ethDistributionFacts, nftAllocationFacts, protocolFacts } from '@/content/protocol-facts';
 
 import type { TermsCopy } from './TermsContent';
@@ -49,12 +50,12 @@ export const termsCopyEn = {
         {
           id: 'protocol',
           subtitle: 'How the protocol works',
-          text: 'Cosmic Signature is a decentralized, procedural on-chain art protocol where participants make gestures with ETH or CST tokens during a Performance Cycle. Gestures extend the Cycle Finalization Time, record protocol entries, and may imprint dynamic Participation CST according to the smart contract formula. When the Cycle Finalization Time expires, the participant who made the Final Gesture may retrieve the Signature Allocation. Additional allocations are distributed according to the published allocation-track structure.',
+          text: 'Cosmic Signature is a decentralized, procedural on-chain art protocol where participants make gestures with ETH or CST tokens during a Performance Cycle. Gestures extend the Cycle Finalization Time, record protocol entries, and may imprint dynamic Participation CST according to the smart contract formula. The participant who made the most recent gesture is the Last Signer. When the Cycle Finalization Time expires, the Last Signer has the first right to finalize the cycle and receive the Signature Allocation. Additional allocations are distributed according to the published allocation-track structure.',
         },
         {
           id: 'dynamic-cst',
           subtitle: 'Dynamic CST imprints',
-          text: 'V3 Participation CST grows linearly with elapsed time and is credited entirely to the previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional dynamic CST for the final participant. This amount is separate from fixed recognition allocations.',
+          text: 'V3 Participation CST grows linearly with elapsed time and is credited entirely to the previous participant when the next gesture executes. The opening gesture credits none. Finalization does not settle additional dynamic CST for the Last Signer. This amount is separate from fixed recognition allocations.',
         },
         {
           id: 'cst-window',
@@ -85,12 +86,12 @@ export const termsCopyEn = {
         {
           id: 'distribution',
           subtitle: 'Allocation distribution',
-          text: `A successful finalization distributes allocations according to the contracts. With every track present, it creates ${nftAllocationFacts.typicalNftsPerCycle} Cosmic Signature NFTs and ${protocolFacts.typicalCstImprintsPerCycle.toLocaleString('en-US')} fixed CST. A cycle without CST gestures or active Random Walk anchors omits the relevant track. Dynamic Participation CST is separate.`,
+          text: `A successful finalization distributes allocations according to the contracts. With every allocation track present, recipients receive ${nftAllocationFacts.typicalNftsPerCycle} Cosmic Signature NFTs and ${protocolFacts.typicalCstImprintsPerCycle.toLocaleString('en-US')} fixed CST. A cycle without CST gestures or active Random Walk anchors omits the relevant track. Dynamic Participation CST is separate.${v4CycleIssuanceNote}`,
         },
         {
           id: 'signature',
           subtitle: 'Signature Allocation',
-          text: `The finalization caller receives ${ethDistributionFacts.mainEthPercentage}% ETH, ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} Recognition CST in total, ${nftAllocationFacts.mainPrizeNftPhrase.en}, and attached-asset beneficiary rights. Only the Final Gesture participant can finalize during the exclusive window; afterwards any caller can.`,
+          text: `The finalization caller receives ${ethDistributionFacts.mainEthPercentage}% ETH, ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} Recognition CST in total, ${nftAllocationFacts.mainPrizeNftPhrase.en}, and attached-asset beneficiary rights. Only the Last Signer can finalize during the exclusive window; afterwards any caller can.`,
         },
         {
           id: 'chrono',
@@ -100,12 +101,12 @@ export const termsCopyEn = {
         {
           id: 'endurance',
           subtitle: 'Endurance Champion',
-          text: `The participant with the longest uninterrupted most-recent-gesture interval receives ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} Recognition CST and one Cosmic Signature NFT.`,
+          text: `The participant who held the Last Signer position longest on a single gesture receives ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} Recognition CST and one Cosmic Signature NFT.`,
         },
         {
           id: 'final-cst',
-          subtitle: 'Final CST Gesture',
-          text: `The participant who made the last CST gesture of the cycle receives ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} Recognition CST and one Cosmic Signature NFT.`,
+          subtitle: 'Last CST Signer',
+          text: `The Last CST Signer is the participant who made the most recent CST gesture. If there was a CST gesture in the cycle, the Last CST Signer receives ${protocolFacts.specialAllocationCst.toLocaleString('en-US')} Recognition CST and one Cosmic Signature NFT.`,
         },
         {
           id: 'eth-selection',

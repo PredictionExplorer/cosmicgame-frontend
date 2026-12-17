@@ -8,6 +8,8 @@ import { act, renderHook } from '@/test-utils';
 
 const mockNotify = jest.fn();
 const mockFetchStatusData = jest.fn();
+const mockQueryClient = { invalidateQueries: jest.fn() };
+jest.mock('@tanstack/react-query', () => ({ useQueryClient: () => mockQueryClient }));
 const mockTx = createFakeTxFlow();
 // A stable translator (like next-intl's) so callback identities can be checked.
 const mockTranslate = (key: string) => `toasts.${key}`;
@@ -134,6 +136,9 @@ describe('useClaimAllocations', () => {
       ]);
       expect(mockTx.runs).toHaveLength(1);
       expect(mockTx.lastSuccessMessage()).toBe('Everything retrieved.');
+      expect(mockQueryClient.invalidateQueries).toHaveBeenCalledWith({
+        queryKey: ['walletResults'],
+      });
       expect(mockFetchStatusData).toHaveBeenCalledTimes(1);
       expect(onSuccess).toHaveBeenCalledTimes(1);
       expect(result.current.isClaiming.everything).toBe(false);

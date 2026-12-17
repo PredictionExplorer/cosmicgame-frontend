@@ -6,7 +6,12 @@ import { isAddress, zeroAddress } from 'viem';
 import { protocolFacts } from '@/content/protocol-facts';
 
 import { OUTBOUND_LINKS, classifyHref } from '@/config/siteNav';
-import { PageHeader, PageHeaderFacts, type PageHeaderFigure } from '@/components/layout/PageHeader';
+import {
+  PageHeader,
+  PageHeaderFacts,
+  PageHeaderFigures,
+  type PageHeaderFigure,
+} from '@/components/layout/PageHeader';
 import type { PageSectionId } from '@/components/layout/pageSections';
 import { SiteLink } from '@/components/layout/SiteLink';
 import { SnapshotStamp } from '@/components/layout/SnapshotStamp';
@@ -86,7 +91,7 @@ const PROTOCOL_GUILD_URL = OUTBOUND_LINKS.find((link) => link.id === 'protocolGu
 
 const routeDefinitions: Record<SeoSummaryRoute, RouteDefinition> = {
   allocation: {
-    section: 'records',
+    section: 'explore',
     links: [
       { href: '/statistics', key: 'statistics' },
       { href: '/how-it-works', key: 'learn' },
@@ -631,6 +636,8 @@ function snapshotTime(reads: readonly TimedRead<unknown>[]): number | null {
 }
 
 export interface PublicDataRouteSeoSummaryProps {
+  /** The archive leads with the portraits. Put its totals in a native disclosure. */
+  overviewLabel?: string;
   route: SeoSummaryRoute;
   /** A footnote for the meta line, such as the records' scope. */
   note?: ReactNode;
@@ -651,6 +658,7 @@ export interface PublicDataRouteSeoSummaryProps {
  */
 export async function PublicDataRouteSeoSummary({
   route,
+  overviewLabel,
   note,
   actions,
   tabs,
@@ -724,6 +732,45 @@ export async function PublicDataRouteSeoSummary({
     };
   });
 
+  if (overviewLabel) {
+    return (
+      <header className="mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 id={`${route}-heading`} className="type-display-sm">
+            {heading}
+          </h1>
+          {actions}
+        </div>
+        <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 type-caption text-subtle">
+            {note}
+            {snapshot}
+          </div>
+          <details className="open:w-full">
+            <summary className="w-fit cursor-pointer py-2 type-label text-muted-foreground hover:text-foreground">
+              {overviewLabel}
+            </summary>
+            <p className="max-w-prose type-body-md text-muted-foreground">
+              {t(`${prefix}.description`)}
+            </p>
+            <PageHeaderFigures figures={headerFigures} />
+            <nav aria-label={relatedLabel} className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {related.map((link) => (
+                <SiteLink
+                  key={link.href}
+                  href={link.href}
+                  kind={classifyHref(link.href, 'app')}
+                  className="link-quiet type-label"
+                >
+                  {link.label}
+                </SiteLink>
+              ))}
+            </nav>
+          </details>
+        </div>
+      </header>
+    );
+  }
   return (
     <PageHeader
       section={definition.section}

@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { Menu } from 'lucide-react';
+import { useEffect, useRef, useState, useTransition } from 'react';
+import dynamic from 'next/dynamic';
+import { Loader2, Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import {
@@ -14,16 +15,24 @@ import {
 import { Link, usePathname } from '@/i18n/navigation';
 import { publicPathname } from '@/lib/hostRouting';
 import { cn } from '@/lib/utils';
-import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
-import { NavSheet } from '@/components/layout/NavSheet';
 import { useSiteNavCopy } from '@/components/layout/useSiteNav';
 import { Wordmark } from '@/components/layout/Wordmark';
-import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { jumpToSection } from '@/lib/jumpToSection';
 
 import { OpenAppLink } from './OpenAppLink';
 import { followSectionLink, isModifiedClick } from './SectionLink';
 import { useCollapseWhenCrowded } from './useCollapseWhenCrowded';
+
+// Keep preference triggers in the server HTML and split their menu code
+// from the hero. Only a visitor opening the drawer needs its dialog tree.
+const ThemeSwitcher = dynamic(() =>
+  import('@/components/theme/ThemeSwitcher').then((m) => m.ThemeSwitcher),
+);
+const LanguageSwitcher = dynamic(() =>
+  import('@/components/layout/LanguageSwitcher').then((m) => m.LanguageSwitcher),
+);
+const loadSheet = () => import('@/components/layout/NavSheet').then((m) => m.NavSheet);
+const NavSheet = dynamic(loadSheet);
 
 export type LandingSectionLabels = Readonly<Record<LandingSectionAnchor, string>>;
 
@@ -106,6 +115,8 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
   const inView = useSectionInView(onHome && !!sections);
   const pastHero = usePastHero(onHome);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuRequested, setMenuRequested] = useState(false);
+  const [opening, startOpening] = useTransition();
   // When "Open the app" joins the bar, long names (Ukrainian, Vietnamese …)
   // no longer fit beside it: the section anchors give way first.
   const navRef = useRef<HTMLElement>(null);
@@ -148,6 +159,34 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
   // so the header's is an outline, and on phones it waits in the menu, which
   // leaves the wordmark its place.
   const openApp = <OpenAppLink variant={onHome ? 'default' : 'outline'} />;
+  const warmMenu = () => void loadSheet().catch(() => undefined);
+  const menuTrigger = (
+    <button
+      type="button"
+      aria-label={t('menuLabel')}
+      aria-haspopup="dialog"
+      aria-busy={opening || undefined}
+      aria-expanded={menuOpen}
+      onPointerEnter={warmMenu}
+      onFocus={warmMenu}
+      onClick={
+        menuRequested
+          ? undefined
+          : () =>
+              startOpening(() => {
+                setMenuRequested(true);
+                setMenuOpen(true);
+              })
+      }
+      className="-mr-2 inline-flex size-11 items-center justify-center rounded-control text-foreground transition-colors duration-150 hover:bg-muted lg:hidden"
+    >
+      {opening ? (
+        <Loader2 aria-hidden className="size-5 motion-safe:animate-spin" />
+      ) : (
+        <Menu aria-hidden className="size-5" />
+      )}
+    </button>
+  );
 
   return (
     <header className="glass sticky top-0 z-40 border-b border-rule">
@@ -211,56 +250,52 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
               {openApp}
             </div>
           ) : null}
-          <NavSheet
-            open={menuOpen}
-            onOpenChange={setMenuOpen}
-            trigger={
-              <button
-                type="button"
-                aria-label={t('menuLabel')}
-                className="-mr-2 inline-flex size-11 items-center justify-center rounded-control text-foreground transition-colors duration-150 hover:bg-muted lg:hidden"
-              >
-                <Menu aria-hidden className="size-5" />
-              </button>
-            }
-            onCloseAutoFocus={(event) => {
-              const section = pendingSection.current;
-              if (!section) return;
-              pendingSection.current = null;
-              event.preventDefault();
-              jumpToSection(section);
-            }}
-          >
-            <ul className="flex flex-col">
-              {[...anchorLinks, ...pageLinks].map((link, index) => (
-                <li
-                  key={link.key}
-                  className={cn(
-                    index === anchorLinks.length && 'mt-2 border-t border-rule-faint pt-2',
-                  )}
-                >
-                  <Link
-                    href={link.href}
-                    aria-current={link.current}
-                    onClick={(event) => {
-                      if ('section' in link && link.section && !isModifiedClick(event)) {
-                        event.preventDefault();
-                        pendingSection.current = link.section;
-                      }
-                      setMenuOpen(false);
-                    }}
+          {menuRequested ? (
+            <NavSheet
+              open={menuOpen}
+              onOpenChange={setMenuOpen}
+              trigger={menuTrigger}
+              onCloseAutoFocus={(event) => {
+                const section = pendingSection.current;
+                if (!section) return;
+                pendingSection.current = null;
+                event.preventDefault();
+                jumpToSection(section);
+              }}
+            >
+              <ul className="flex flex-col">
+                {[...anchorLinks, ...pageLinks].map((link, index) => (
+                  <li
+                    key={link.key}
                     className={cn(
-                      'flex min-h-11 items-center rounded-control px-2 text-sm no-underline transition-colors duration-150 hover:bg-muted',
-                      link.current ? 'text-primary' : 'text-foreground',
+                      index === anchorLinks.length && 'mt-2 border-t border-rule-faint pt-2',
                     )}
                   >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 px-2">{openApp}</div>
-          </NavSheet>
+                    <Link
+                      href={link.href}
+                      aria-current={link.current}
+                      onClick={(event) => {
+                        if ('section' in link && link.section && !isModifiedClick(event)) {
+                          event.preventDefault();
+                          pendingSection.current = link.section;
+                        }
+                        setMenuOpen(false);
+                      }}
+                      className={cn(
+                        'flex min-h-11 items-center rounded-control px-2 text-sm no-underline transition-colors duration-150 hover:bg-muted',
+                        link.current ? 'text-primary' : 'text-foreground',
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 px-2">{openApp}</div>
+            </NavSheet>
+          ) : (
+            menuTrigger
+          )}
         </div>
       </div>
     </header>

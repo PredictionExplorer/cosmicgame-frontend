@@ -102,6 +102,9 @@ describe('StandingsLedger', () => {
       'final-cst-role-summary',
     ]);
     expect(
+      within(rows[0]!).getByRole('heading', { level: 3 }).querySelector('[data-term]'),
+    ).toHaveAttribute('data-term', 'lastSigner');
+    expect(
       within(rows[1]!).getByRole('heading', { level: 3 }).querySelector('[data-term]'),
     ).toHaveAttribute('data-term', 'enduranceChampion');
     expect(
@@ -150,7 +153,7 @@ describe('StandingsLedger', () => {
     expect(within(latest).queryByRole('progressbar')).not.toBeInTheDocument();
   });
 
-  it('measures the Last Gesture against the Endurance record on a 2px rule', () => {
+  it('measures the Last Signer against the Endurance record on a 2px rule', () => {
     render(<StandingsLedger {...baseProps} />);
     const progress = screen.getByRole('progressbar', {
       name: 'tables.specialAllocation.progressAria',
@@ -235,7 +238,7 @@ describe('StandingsLedger', () => {
     expect(screen.getByTestId('latest-participant-intel')).not.toHaveAttribute('data-current');
   });
 
-  it('marks the landing of the wallet own Gesture on the Last Gesture row', () => {
+  it('marks the landing of the wallet own Gesture on the Last Signer row', () => {
     render(
       <StandingsLedger
         {...baseProps}
@@ -328,7 +331,7 @@ describe('StandingsLedger', () => {
     expect(within(ledger).getByText('common.status.loading')).toHaveClass('sr-only');
   });
 
-  it('names the Signature Allocation in the Last Gesture row until a page gives its figure', () => {
+  it('names the Signature Allocation in the Last Signer row until a page gives its figure', () => {
     const { rerender } = render(<StandingsLedger {...baseProps} />);
     const latestRow = () => screen.getByTestId('latest-participant-intel');
     // Without a figure the row names the allocation.

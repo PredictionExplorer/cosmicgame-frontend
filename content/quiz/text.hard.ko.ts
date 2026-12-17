@@ -16,18 +16,18 @@ export const hardQuestionsTextKo = {
     prompt:
       '카운트다운이 1분 전에 끝났지만 아직 아무도 마감하지 않았습니다. 이때 Fen이 슬쩍 제스처를 남깁니다. 이 제스처는 정확히 무엇을 하나요?',
     options: {
-      a: '저장된 마감 시각에 시간 증가량 한 단위를 더하고 최종 제스처 자리를 넘겨받습니다. 시계를 다시 시작하지는 않습니다.',
+      a: '저장된 마감 시각에 시간 증가량 한 단위가 더해지고, 제스처를 남긴 참여자가 마지막 서명자가 됩니다. 시계를 다시 시작하지는 않습니다.',
       b: '현재 시점부터 카운트다운을 처음부터 다시 시작합니다.',
       c: '트랜잭션이 되돌려집니다. 카운트다운이 끝난 뒤의 제스처는 불가능합니다.',
       d: '다음 사이클의 제스처로 대신 집계됩니다.',
     },
     explanation:
-      '연장은 현재 시점이 아니라 저장된 시각에 적용됩니다. 카운트다운이 끝난 뒤, 마감이 실행되기 전에 남긴 제스처는 저장된 값에 시간 증가량 한 단위를 더하고 최종 제스처 자리를 넘겨받습니다. 시계는 결코 다시 시작되지 않기 때문에, 막판에 자리를 넘겨받는 일은 언제나 아슬아슬한 순간이 됩니다.',
+      '연장은 현재 시점이 아니라 저장된 시각에 적용됩니다. 카운트다운이 끝난 뒤에도 마감이 실행되기 전에 제스처를 남기면 마지막 서명자가 됩니다. 저장된 마감 시각에 시간 증가량 한 단위만 더해지므로 연장 후에도 마감 시각이 이미 지났을 수 있습니다.',
     referenceLabel: '백서 §3.2 — 마감 카운트다운',
   },
   'refusing-beneficiary': {
     prompt:
-      '자동화된 컨트랙트 지갑이 최종 제스처 자리에 있는데, 이 지갑은 들어오는 ETH를 모두 거부하도록 만들어져 있습니다. 이 지갑이 마감을 호출하면 어떻게 되나요?',
+      '마지막 서명자는 ETH 수신을 모두 거부하는 자동화된 컨트랙트 지갑입니다. 이 지갑이 마감을 호출하면 어떻게 되나요?',
     options: {
       a: `시그니처 배분 전송이 실패하면서 자기 트랜잭션이 되돌려집니다. 그리고 ${protocolFacts.finalGestureExclusivityHours}시간이 지나면 다른 누구든 마감하고 시그니처 배분 수령자 자리를 대신 차지할 수 있습니다.`,
       b: '마감은 성공하고 ETH는 소리 없이 사라집니다.',
@@ -79,13 +79,13 @@ export const hardQuestionsTextKo = {
     prompt:
       'CST 제스처가 하나도 없이 사이클이 끝납니다. 어느 배분 경로가 영향을 받고, 어떻게 되나요?',
     options: {
-      a: '그 사이클에서는 최종 CST 제스처 경로를 완전히 건너뜁니다.',
+      a: '그 사이클에서는 마지막 CST 서명자 배분 경로를 완전히 건너뜁니다.',
       b: '해당 CST와 NFT는 대신 최종 ETH 제스처를 남긴 참여자에게 갑니다.',
       c: '누군가 CST로 제스처를 남기기 전까지 사이클을 마감할 수 없습니다.',
       d: `해당 ${cst(protocolFacts.specialAllocationCst)} CST는 항의의 뜻으로 소각됩니다.`,
     },
     explanation:
-      'CST 제스처가 없는 사이클은 최종 CST 제스처 경로를 그냥 건너뜁니다. 대체 수령자를 세우지 않으며, 마감은 평소대로 진행됩니다. 앵커링된 NFT가 하나도 없을 때의 앵커링 Random Walk NFT 별빛 선정에도 같은 원칙이 적용됩니다. 대체하지 않고 건너뜁니다.',
+      'CST 제스처가 없는 사이클은 마지막 CST 서명자 배분 경로를 그냥 건너뜁니다. 대체 수령자를 세우지 않으며, 마감은 평소대로 진행됩니다. 앵커링된 NFT가 하나도 없을 때의 앵커링 Random Walk NFT 별빛 선정에도 같은 원칙이 적용됩니다. 대체하지 않고 건너뜁니다.',
     referenceLabel: '백서 §5.1 — 마감 시 배분',
   },
   'randomness-sources': {
@@ -151,12 +151,12 @@ export const hardQuestionsTextKo = {
     referenceLabel: '백서 §12.2 — 과거 V2 업그레이드',
   },
   'v2-exclusivity-change': {
-    prompt: 'V2는 최종 제스처 참여자의 우선 마감 구간을 어떻게 바꾸었나요?',
+    prompt: 'V2는 마지막 서명자의 우선 마감 구간을 어떻게 바꾸었나요?',
     options: {
       a: `${protocolFacts.initialCycleFinalizationHoursAtLaunch}시간에서 ${protocolFacts.finalGestureExclusivityHours}시간으로 늘어났습니다.`,
       b: `사이클을 빠르게 돌리기 위해 ${protocolFacts.initialCycleTimeIncrementHours}시간으로 줄었습니다.`,
       c: '없어졌습니다. 마감이 곧바로 누구에게나 열립니다.',
-      d: '무기한이 되었습니다. 최종 제스처 참여자만 마감할 수 있습니다.',
+      d: '무기한이 되었습니다. 마지막 서명자만 마감할 수 있습니다.',
     },
     explanation: `V2는 우선 마감 구간을 ${protocolFacts.initialCycleFinalizationHoursAtLaunch}시간에서 ${protocolFacts.finalGestureExclusivityHours}시간으로 두 배 늘렸습니다. 실제 사람은 잠을 자고, 여행을 하고, 마감 시한을 잊는다는 관찰에 따른 조치였습니다. 그래도 구간은 여전히 유한합니다. 프로토콜 안의 어떤 것도 영원히 기다리지는 않기 때문입니다.`,
     referenceLabel: '백서 §12.2 — 과거 V2 업그레이드',
@@ -497,13 +497,13 @@ export const hardQuestionsTextKo = {
     prompt:
       '공개 마감 구간에 Quill이 사이클을 마감합니다. Quill은 제스처를 한 번도 남기지 않았습니다. 정확히 무엇을 받나요?',
     options: {
-      a: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각 이후 첫 ${protocolFacts.finalGestureExclusivityHours}시간에는 최종 제스처 참여자만 실행할 수 있고, 그 뒤에는 누구나 실행하여 자기 몫으로 받을 수 있습니다.`,
-      b: '고정된 마감 수수료만 받고, 배분은 그대로 최종 제스처 참여자에게 갑니다.',
+      a: `마감을 성공적으로 실행한 주소는 사이클 준비금의 ${protocolFacts.mainEthPercentage}%, 총 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST, 연속 ID의 Cosmic Signature NFT ${protocolFacts.mainPrizeNftsPerCycle}개를 받습니다. 마감 시각부터 ${protocolFacts.finalGestureExclusivityHours}시간 동안은 마지막 서명자만 사이클을 마감할 수 있습니다. 이후에는 누구나 마감하고 시그니처 배분을 받을 수 있습니다.`,
+      b: '고정된 마감 수수료만 받고, 배분은 그대로 마지막 서명자에게 갑니다.',
       c: 'NFT만 받고, ETH는 이월됩니다.',
       d: '없습니다. 마감은 공공 서비스입니다.',
     },
     explanation:
-      '컨트랙트는 공개 마감 구간에 마감한 사람을 그 사이클의 시그니처 배분 수령자로 취급합니다. 예외는 없습니다. ETH 몫, CST 각인, NFT, 첨부 자산 우선권까지 모두입니다. Quill은 제스처를 남길 필요가 전혀 없었습니다. 자리를 비운 최종 제스처 참여자는 역할의 일부가 아니라 전부를 잃습니다.',
+      '컨트랙트는 공개 마감 구간에 마감한 사람을 그 사이클의 시그니처 배분 수령자로 취급합니다. 예외는 없습니다. ETH 몫, CST 각인, NFT, 첨부 자산 우선권까지 모두입니다. Quill은 제스처를 남길 필요가 전혀 없었습니다. 마지막 서명자에게는 이 배분의 몫이 남지 않습니다.',
     referenceLabel: '백서 §3.3 — 마감과 공개 마감 구간',
   },
   'attached-priority-timeout': {
@@ -561,7 +561,7 @@ export const hardQuestionsTextKo = {
       c: '팀이 제스처마다 조정할 수 있는 참여 CST입니다.',
       d: '세 흐름 모두 팀이 방향을 정합니다.',
     },
-    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다. V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.`,
+    explanation: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다. V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.`,
     referenceLabel: '백서 §7.1 — 각인 규칙',
   },
   'finalization-actions': {
@@ -578,12 +578,12 @@ export const hardQuestionsTextKo = {
   },
   'chrono-vs-endurance-trap': {
     prompt:
-      '사이클 초반에 Nyx가 최근 제스처 자리를 여섯 시간 동안 지킵니다. 나중에 Orin이 그 자리를 아홉 시간 동안 지킵니다. Orin의 기록은 마감 전 잠시만 유지되었고, Nyx의 기록은 이틀 동안 유지되었습니다. 누가 어떤 칭호를 받나요?',
+      '사이클 초반에 Nyx가 마지막 서명자 자리를 여섯 시간 동안 지킵니다. 나중에 Orin이 그 자리를 아홉 시간 동안 지킵니다. Orin의 기록은 마감 전 잠시만 유지되었고, Nyx의 기록은 이틀 동안 유지되었습니다. 누가 어떤 칭호를 받나요?',
     options: {
       a: 'Orin이 수호 챔피언(가장 긴 단일 간격)이고, 기록 보유자로 오랫동안 자리를 지킨 Nyx가 시간의 전사가 될 가능성이 높습니다.',
       b: 'Nyx가 두 칭호를 모두 가져갑니다. 이틀이 모든 것을 이깁니다.',
       c: 'Orin이 두 칭호를 모두 가져갑니다. 더 긴 간격이 언제나 모두 휩쓸어 갑니다.',
-      d: '칭호는 최종 제스처를 남긴 사람에게 갑니다.',
+      d: '칭호는 마지막 서명자에게 갑니다.',
     },
     explanation:
       '수호 챔피언 경로는 참여자가 만들어 낸 간격을 잽니다. Orin의 아홉 시간이 Nyx의 여섯 시간을 앞섭니다. 시간의 전사 경로는 수호 챔피언 칭호를 얼마나 오래 지켰는지를 잽니다. Nyx는 Orin이 추월하기 전까지 이틀 동안 그 칭호를 지켰고, Orin의 유지 기간은 마감까지 잠시뿐이었습니다. 두 경로는 의도적으로 서로 다른 모양의 꾸준함을 기리며, 둘 다 마감 시점에야 확정됩니다.',

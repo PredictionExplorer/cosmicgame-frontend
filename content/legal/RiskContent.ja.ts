@@ -29,7 +29,7 @@ export const riskCopyJa: RiskCopy = {
       id: 'timing',
       heading: 'タイミングと受け取り',
       risks: [
-        `最後の一筆を入れた参加者は、サイクル確定時刻から${facts.finalGestureExclusivityHours}時間、単独でサイクルを確定できます。その後は誰でも確定でき、コントラクトのルールにより、確定した人がシグネチャー配分の受領者になります。`,
+        `最後の署名者は、サイクル確定時刻から${facts.finalGestureExclusivityHours}時間、単独でサイクルを確定できます。その後は誰でも確定でき、コントラクトのルールにより、確定した人がシグネチャー配分の受領者になります。`,
         `その他のETHの配分と添付された資産は、既定では受領者のために${facts.secondaryRetrievalTimeoutWeeks}週間保持されます。その後は、残ったものを誰でも自分で受け取れます。`,
       ],
       source: 'ルールは利用規約の<termsRetrieval>配分の受け取り</termsRetrieval>にあります。',

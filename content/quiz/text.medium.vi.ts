@@ -97,14 +97,14 @@ export const mediumQuestionsTextVi = {
     prompt:
       'Hai nét bút khắc CST tham gia với các tham số lúc ra mắt: một nét đến 1 giây sau nét bút trước, nét kia kết thúc trọn một ngày yên lặng. Mỗi nét khắc khoảng bao nhiêu?',
     options: {
-      a: `Khoảng ${formatNumber(Number(oneSecondExample.cst.replaceAll(',', '')), 'vi', { maximumFractionDigits: 6 })} CST và ${formatNumber(Number(oneDayExample.cst.replaceAll(',', '')), 'vi', { maximumFractionDigits: 6 })} CST cho người tham gia trước; lượng tăng tuyến tính.`,
+      a: `Khoảng ${formatNumber(Number(oneSecondExample.cst.replaceAll(',', '')), 'vi', { maximumFractionDigits: 6 })} CST và ${formatNumber(Number(oneDayExample.cst.replaceAll(',', '')), 'vi', { maximumFractionDigits: 6 })} CST cho Người ký gần nhất. Số lượng tăng tuyến tính.`,
       b: `Mỗi nét một mức cố định ${cst(100)} CST, bất kể thời điểm.`,
       c: 'Bằng nhau \u2014 thời điểm không bao giờ quan trọng.',
       d: 'Không cho cả hai \u2014 chỉ hoàn tất mới khắc CST.',
     },
-    explanation: `Số đơn vị nhỏ nhất của CST tham gia bằng ${protocolFacts.dynamicCstRewardFormula}. Thời gian đã trôi qua tính bằng giây, còn mức tăng thời gian của chu kỳ tính bằng micro giây. Chia kết quả cho 10^18 để biểu diễn bằng CST. Nét bút tiếp theo khắc toàn bộ cho người tham gia trước. Nét bút đầu tiên không tạo CST tham gia; hoàn tất cũng không thanh toán thêm khoảng thời gian cuối.`,
+    explanation: `Số đơn vị nhỏ nhất của CST tham gia bằng ${protocolFacts.dynamicCstRewardFormula}. Thời gian đã trôi qua tính bằng giây, còn mức tăng thời gian của chu kỳ tính bằng micro giây. Chia kết quả cho 10^18 để biểu diễn bằng CST. Khi có nét bút tiếp theo, Người ký gần nhất nhận toàn bộ số này. Nét bút đầu tiên không tạo CST tham gia. Giao thức cũng không khắc CST tham gia cho thời gian từ nét bút cuối cùng đến khi chu kỳ hoàn tất.`,
     funFact:
-      'Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST.',
+      'Trong V3, Người ký gần nhất chỉ nhận toàn bộ CST tham gia cho thời gian giữ vị trí khi có nét bút tiếp theo. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Cả hai nét bút có thể đến từ cùng một địa chỉ. Nét bút đầu tiên và việc hoàn tất chu kỳ đều không tạo CST tham gia.',
     referenceLabel: 'Sách trắng \u00a77.1 \u2014 Quy tắc khắc',
   },
   'cst-max-cost-protection': {
@@ -124,26 +124,26 @@ export const mediumQuestionsTextVi = {
     prompt:
       'Ari đặt nét bút vào một buổi chiều chậm rãi và không ai thay thế anh trong mười giờ liền \u2014 khoảng lặng dài nhất của chu kỳ. Anh hiện đủ điều kiện nhận danh hiệu nào?',
     options: {
-      a: 'Quán quân Bền bỉ \u2014 anh giữ vị trí người đặt nét bút gần nhất trong khoảng liên tục dài nhất.',
+      a: 'Quán quân Bền bỉ – anh giữ vị trí Người ký gần nhất lâu nhất với một nét bút.',
       b: 'Chiến binh Thời gian \u2014 anh giữ một danh hiệu trong thời gian dài nhất.',
       c: 'Không danh hiệu nào; danh hiệu phụ thuộc vào số nét bút đã đặt.',
-      d: 'Vai trò nét bút cuối cùng, một cách tự động.',
+      d: 'Anh tự động giữ vị trí Người ký gần nhất đến hết chu kỳ.',
     },
     explanation:
-      'Quán quân Bền bỉ là người tham gia giữ vị trí người đặt nét bút gần nhất trong khoảng liên tục dài nhất \u2014 khoảng lặng dài nhất mà một nét bút đơn lẻ trụ qua. Luồng Chiến binh Thời gian ở một tầng cao hơn và đo điều khác: chính danh hiệu Quán quân Bền bỉ được giữ trong bao lâu.',
+      'Quán quân Bền bỉ là người giữ vị trí Người ký gần nhất lâu nhất chỉ với một nét bút. Để xác định Chiến binh Thời gian, giao thức xét thời gian giữ danh hiệu Quán quân Bền bỉ.',
     referenceLabel: 'Sách trắng \u00a75.2 \u2014 Quán quân Bền bỉ và Chiến binh Thời gian',
   },
   'chrono-definition': {
     prompt:
-      'Ari lập kỷ lục giữ vị trí nét bút gần nhất trong mười giờ và giữ danh hiệu Quán quân Bền bỉ hai ngày trước khi Bea vượt qua. Khoảng thời gian nào được tính cho danh hiệu Chiến binh Thời gian?',
+      'Ari lập kỷ lục giữ vị trí Người ký gần nhất trong mười giờ với một nét bút. Anh giữ danh hiệu Quán quân Bền bỉ hai ngày trước khi Bea vượt qua. Khoảng thời gian nào được tính cho danh hiệu Chiến binh Thời gian?',
     options: {
       a: 'Bất kỳ ai giữ danh hiệu Quán quân Bền bỉ trong khoảng liên tục dài nhất \u2014 hai ngày Ari giữ kỷ lục được tính cho anh.',
       b: 'Bất kỳ ai phản ứng nhanh nhất sau nét bút của người tham gia khác.',
       c: 'Bất kỳ ai tham gia nhiều chu kỳ nhất tính chung.',
-      d: 'Bất kỳ ai đặt nét bút cuối cùng của chu kỳ.',
+      d: 'Thời gian của Người ký gần nhất khi chu kỳ hoàn tất.',
     },
     explanation:
-      'Quán quân Bền bỉ được tính theo thời gian giữ vị trí nét bút gần nhất; Chiến binh Thời gian được tính theo thời gian giữ danh hiệu Quán quân Bền bỉ. Khoảng bền bỉ của Ari là mười giờ, nhưng thời gian anh giữ vị trí Quán quân Bền bỉ kéo dài hai ngày \u2014 và chính thời gian giữ vị trí đó là điều luồng Chiến binh Thời gian chấm điểm. Cả hai chỉ được quyết định khi hoàn tất.',
+      'Ari giữ vị trí Người ký gần nhất trong mười giờ với một nét bút. Nhờ đó anh trở thành Quán quân Bền bỉ và giữ danh hiệu này trong hai ngày. Chính hai ngày đó được tính cho danh hiệu Chiến binh Thời gian. Cả hai danh hiệu đều được xác định khi chu kỳ hoàn tất.',
     referenceLabel: 'Sách trắng \u00a75.2 \u2014 Quán quân Bền bỉ và Chiến binh Thời gian',
   },
   'eth-selection-count': {
@@ -165,7 +165,7 @@ export const mediumQuestionsTextVi = {
       c: `${cst(protocolFacts.outreachReserveCst)} CST, chọn một lần.`,
       d: `Chỉ một NFT, chọn ${protocolFacts.typicalNftsPerCycle} lần.`,
     },
-    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
+    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
     referenceLabel: 'Sách trắng \u00a75.1 \u2014 Phân phối khi hoàn tất',
   },
   'draws-with-replacement': {
@@ -193,7 +193,7 @@ export const mediumQuestionsTextVi = {
     referenceLabel: 'Sách trắng \u00a78 \u2014 Neo giữ',
   },
   'exclusivity-window': {
-    prompt: 'Người đặt nét bút cuối cùng giữ quyền hoàn tất độc quyền trong bao lâu?',
+    prompt: 'Quyền hoàn tất chu kỳ dành riêng cho Người ký gần nhất kéo dài bao lâu?',
     options: {
       a: `${protocolFacts.finalGestureExclusivityHours} giờ`,
       b: `${protocolFacts.initialCycleFinalizationHoursAtLaunch} giờ`,
@@ -201,7 +201,7 @@ export const mediumQuestionsTextVi = {
       d: `${protocolFacts.initialCstCalibrationWindowHours} giờ`,
     },
     explanation: `Cửa sổ độc quyền là ${protocolFacts.finalGestureExclusivityHours} giờ; sau đó bất kỳ ai cũng có thể hoàn tất và tiếp quản vai trò người nhận. Con số ${protocolFacts.initialCycleFinalizationHoursAtLaunch} giờ là đếm ngược ban đầu sau nét bút mở của một chu kỳ \u2014 một đồng hồ hoàn toàn khác.`,
-    funFact: `V1 chỉ cho người đặt nét bút cuối cùng ${protocolFacts.initialCycleFinalizationHoursAtLaunch} giờ độc quyền. V2 gấp đôi lên sau khi các chu kỳ thực tế cho thấy người ta thực sự ngủ quên qua thời hạn.`,
+    funFact: `Trong V1, Người ký gần nhất có ${protocolFacts.initialCycleFinalizationHoursAtLaunch} giờ ưu tiên hoàn tất. V2 tăng gấp đôi khoảng thời gian này để người tham gia có thêm thời gian hoàn tất chu kỳ.`,
     referenceLabel: 'Sách trắng \u00a73.3 \u2014 Hoàn tất',
   },
   'escrow-timeout': {
@@ -289,12 +289,12 @@ export const mediumQuestionsTextVi = {
   'typical-cst-fixed': {
     prompt: 'Một chu kỳ điển hình khắc bao nhiêu CST cố định, và cơ cấu ra sao?',
     options: {
-      a: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
+      a: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
       b: `${cst(protocolFacts.specialAllocationCst)} CST, toàn bộ cho người nhận chu kỳ.`,
       c: `${cst(protocolFacts.outreachReserveCst)} CST, toàn bộ cho truyền thông cộng đồng.`,
       d: 'Nó thay đổi khó lường từ chu kỳ này sang chu kỳ khác.',
     },
-    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
+    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
     referenceLabel: 'Sách trắng \u00a77.1 \u2014 Quy tắc khắc',
   },
   'attached-assets-destination': {

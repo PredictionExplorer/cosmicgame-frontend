@@ -84,7 +84,7 @@
     "failed": "未能完成周期收官。请检查钱包与网络连接后重试。",
     "contractErrors": {
       "mainPrizeEarlyClaim": "尚未到达可取回签名分配的时间。",
-      "mainPrizeClaimDenied": "只有写下收官之笔的参与者可以取回签名分配。",
+      "mainPrizeClaimDenied": "现在仍在专属收官窗口内，只有最后署名者可以收官。",
       "noGestures": "当前周期内尚无落笔。"
     }
   },

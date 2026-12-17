@@ -74,8 +74,8 @@ test.describe('zh Sprint 4 — transactions and holdings routes', () => {
   });
 
   test('/zh/allocation renders localized allocation records and metadata', async ({ page }) => {
-    await openZhRoute(page, '/zh/allocation', '分配名录 · Cosmic Signature');
-    await expect(page.getByText('分配名录', { exact: true }).first()).toBeVisible();
+    await openZhRoute(page, '/zh/allocation', '周期历史 · Cosmic Signature');
+    await expect(page.getByText('周期历史', { exact: true }).first()).toBeVisible();
     await expect(page.getByText('仅显示已收官周期记录', { exact: true })).toBeVisible();
     // Every finalized cycle is one row of the ledger, named by its section title.
     await expect(page.getByRole('table', { name: '已收官周期' })).toBeVisible();
@@ -91,8 +91,9 @@ test.describe('zh Sprint 4 — transactions and holdings routes', () => {
       page.getByRole('heading', { level: 1, name: `第 ${SPRINT4_MOCK_CYCLE} 个周期` }),
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: '周期获配者' })).toBeVisible();
-    // The story first (recipients, split and facts), then every allocation record.
-    await expect(page.getByRole('heading', { name: '本周期全部分配' })).toBeVisible();
+    // The role summary opens the complete ledger grouped by wallet.
+    await page.getByRole('button', { name: '本周期全部分配' }).click();
+    await expect(page.locator('#cycle-ledger')).toBeVisible();
   });
 
   test('/zh/allocation-finalized renders localized retrieval details and metadata', async ({
@@ -239,7 +240,7 @@ test.describe('zh Sprint 4 — transactions and holdings routes', () => {
   });
 
   test('opens representative Chinese allocation tooltips', async ({ page }) => {
-    await openZhRoute(page, '/zh/allocation', '分配名录 · Cosmic Signature');
+    await openZhRoute(page, '/zh/allocation', '周期历史 · Cosmic Signature');
     // The triggers answer only once the page has hydrated, as in the English tooltip specs.
     await page.waitForLoadState('networkidle');
     // The split is a constant, explained in one sentence under its heading, after the ledger.

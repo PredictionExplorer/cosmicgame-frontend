@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.ko';
 import { protocolFacts } from '@/content/protocol-facts';
 
 import { formatCount } from '@/utils/format/numbers';
@@ -43,7 +44,7 @@ export const landingTextKo = {
     steps: {
       gesture: {
         title: '제스처 남기기',
-        body: 'ETH 또는 CST로 참여합니다. 모든 제스처는 온체인에 기록되고 사이클의 별빛 선정 자격이 됩니다.',
+        body: 'ETH 또는 CST로 제스처를 남기면 마지막 서명자가 됩니다. 모든 제스처는 온체인에 기록되고 사이클의 별빛 선정 자격이 됩니다.',
       },
       extend: {
         title: '마감 시각 연장',
@@ -51,7 +52,7 @@ export const landingTextKo = {
       },
       finalize: {
         title: '마감과 배분',
-        body: '시계가 0이 되면 사이클을 마감할 수 있습니다. 마감하면 새 시그니처가 각인되고 사이클 준비금이 아래의 배분 경로로 배분됩니다.',
+        body: '시계가 0이 되면 마지막 서명자가 먼저 사이클을 마감할 수 있습니다. 마감하면 새 시그니처가 각인되고 사이클 준비금이 아래의 배분 경로로 배분됩니다.',
       },
     },
     gestureCtaLabel: '제스처 남기기',
@@ -109,7 +110,7 @@ export const landingTextKo = {
   tracks: {
     eyebrow: '배분 경로',
     heading: '모든 사이클 준비금은 규칙에 따라 배분됩니다.',
-    description: `모든 경로가 있으면 한 사이클에서 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 각인됩니다. 시그니처 배분은 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 최종 CST 제스처는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.`,
+    description: `모든 배분 경로가 활성화되면 수령자에게 Cosmic Signature NFT ${protocolFacts.typicalNftsPerCycle}개와 고정 배분 CST ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ko')}개가 배분됩니다. 시그니처 배분 수령자는 NFT ${protocolFacts.mainPrizeNftsPerCycle}개에 대해 CST ${formatCount(protocolFacts.specialAllocationCst, 'ko')}개를 합계로 한 번 받습니다. 시간의 전사, 수호 챔피언, 마지막 CST 서명자는 각각 NFT 1개와 해당 CST를 받으며, 두 NFT 선정 경로가 나머지를 더합니다. CST 제스처나 앵커링된 Random Walk NFT가 없으면 해당 경로는 생략합니다. 참여 CST는 별도입니다.${v4CycleIssuanceNote}`,
     ethLabel: '각 사이클 준비금의 ETH',
     fixedLabel: '사이클마다 배분되는 CST와 NFT',
     fixedEach: `수령자마다 ${formatCount(protocolFacts.specialAllocationCst, 'ko')} CST와 Cosmic Signature NFT 1개를 받습니다.`,
@@ -117,7 +118,7 @@ export const landingTextKo = {
     items: {
       'signature-allocation': {
         title: '시그니처 배분',
-        body: '마감 수령자는 연속 ID의 Cosmic Signature NFT 3개와 총 1,000 CST를 받습니다. 마감 권한에는 우선 마감 구간과 공개 마감 구간이 적용됩니다.',
+        body: '사이클을 마감한 사람이 ETH와 연속된 ID의 Cosmic Signature NFT 3개, 총 1,000 CST를 받습니다. 우선 마감 구간에는 마지막 서명자만 마감할 수 있습니다.',
       },
       'compounding-reserve': {
         percent: '약 50%',
@@ -150,10 +151,10 @@ export const landingTextKo = {
       },
       'endurance-champion': {
         title: '수호 챔피언 배분',
-        body: '가장 오랫동안 끊기지 않고 선두를 지킨 참여자입니다.',
+        body: '제스처 한 번으로 마지막 서명자 자리를 가장 오래 지킨 참여자입니다.',
       },
       'final-cst-gesture': {
-        title: '최종 CST 제스처 배분',
+        title: '마지막 CST 서명자 배분',
         body: '사이클에서 마지막으로 CST 제스처를 남긴 참여자입니다.',
       },
     },
@@ -243,12 +244,16 @@ export const landingTextKo = {
       {
         question: '참여자로서 실제로 무엇을 하나요?',
         answer:
-          'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+          '제스처를 남기면 작품에 한 획을 더하고 해당 사이클의 ‘마지막 서명자’가 됩니다. V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
       },
       {
         question: '작품은 어떤 기술로 만들어지나요?',
         answer:
           'NFT 시드는 온체인에 저장되고 이미지와 영상은 오프체인에서 생성됩니다. 재현하려면 같은 시드, 해당 렌더러 버전과 설정, 호환되는 도구가 필요합니다. 시드만 같다고 서로 다른 버전의 결과가 동일하다는 보장은 없습니다.',
+      },
+      {
+        question: '다음 사이클은 언제 열립니까?',
+        answer: `현재 설정에서는 이전 사이클의 마감 트랜잭션이 성공한 뒤 ${protocolFacts.currentNextCycleDelayDays}일이 지나면 다음 사이클이 열립니다. 컨트랙트 소유자는 이 기간을 조정할 수 있습니다. 대기 중에도 이전 배분은 회수할 수 있습니다. 사이클이 열리면 누구나 첫 ETH 제스처를 남길 수 있으며 이때 마감 카운트다운이 시작됩니다.`,
       },
       {
         question: 'ETH 배분은 어디에서 나오나요?',
@@ -278,7 +283,7 @@ export const landingTextKo = {
       {
         question: '참여 CST의 양은 왜 달라지나요?',
         answer:
-          'V3에서는 다음 제스처가 이전 제스처 참여자에게 참여 CST 전액을 각인합니다. 수량은 두 제스처 사이의 시간에 선형으로 비례합니다. 사이클의 첫 제스처는 이 규칙으로 CST를 각인하지 않으며, 마감도 최종 제스처 참여자의 마지막 구간에 추가 참여 CST를 지급하지 않습니다. 두 제스처의 주소가 같으면 해당 주소가 직접 받습니다.',
+          'V3에서는 새 제스처가 기록되면 그 직전까지 마지막 서명자였던 참여자에게 두 제스처 사이의 시간에 비례해 참여 CST 전액이 각인됩니다. 같은 주소에서 연이어 제스처를 남기면 그 주소가 받습니다. 사이클의 첫 제스처에서는 참여 CST가 각인되지 않으며, 마감할 때도 최종 제스처 이후의 시간에 대한 참여 CST는 지급되지 않습니다.',
       },
       {
         question: 'ETH 제스처와 CST 제스처는 CST 보정 구간에 어떤 영향을 주나요?',

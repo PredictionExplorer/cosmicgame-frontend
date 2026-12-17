@@ -62,6 +62,7 @@ function WinningHistory() {
         title={t('recipientHistory.pageTitle')}
         subtitle={t('recipientHistory.connectedDescription')}
         related={[
+          { href: '/my-results', label: nav.routeLabel('myResults') },
           { href: '/my-allocations', label: nav.routeLabel('myAllocations') },
           { href: '/allocation', label: nav.routeLabel('allocationRecipients') },
         ]}

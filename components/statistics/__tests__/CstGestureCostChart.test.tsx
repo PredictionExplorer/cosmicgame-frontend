@@ -1,5 +1,7 @@
 import userEvent from '@testing-library/user-event';
 
+import { setMediaViewport } from '@/test-utils/mediaViewport';
+
 import type { GestureInfo } from '@/services/api/types';
 
 import { checkA11y, render, screen, within } from '@/test-utils';
@@ -181,7 +183,7 @@ describe('CstGestureCostView', () => {
   });
 
   it('draws smaller dots on a phone, where a joined run merges into a band', () => {
-    // jsdom has no matchMedia: the chart takes the narrow screen.
+    setMediaViewport(390, 844);
     const { container } = render(<CstGestureCostView gestures={gestures} label="CST cost" />);
     for (const dot of container.querySelectorAll('circle')) {
       expect(dot).toHaveAttribute('r', '2');
@@ -189,20 +191,10 @@ describe('CstGestureCostView', () => {
   });
 
   it('keeps full dots on a wide screen with a short series', () => {
-    const matchMedia = jest.fn((query: string) => ({
-      matches: query === '(min-width: 640px)',
-      media: query,
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-    }));
-    Object.defineProperty(window, 'matchMedia', { configurable: true, value: matchMedia });
-    try {
-      const { container } = render(<CstGestureCostView gestures={gestures} label="CST cost" />);
-      for (const dot of container.querySelectorAll('circle')) {
-        expect(dot).toHaveAttribute('r', '3');
-      }
-    } finally {
-      delete (window as { matchMedia?: unknown }).matchMedia;
+    setMediaViewport(1280, 800);
+    const { container } = render(<CstGestureCostView gestures={gestures} label="CST cost" />);
+    for (const dot of container.querySelectorAll('circle')) {
+      expect(dot).toHaveAttribute('r', '3');
     }
   });
 

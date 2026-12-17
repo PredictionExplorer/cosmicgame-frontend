@@ -82,8 +82,8 @@
       "description": "지출과 수령, 사이클별 회수"
     },
     "allocationRecipients": {
-      "label": "배분 수령자",
-      "description": "사이클마다 준비금이 흘러간 곳"
+      "label": "사이클 기록",
+      "description": "사이클별 배분 수령자, 제스처와 작품"
     },
     "anchorDistributions": {
       "label": "앵커링 지급",
@@ -181,6 +181,11 @@
       "label": "사이트맵",
       "description": "섹션별로 정리한 모든 페이지"
     },
+    "myResults": {
+      "label": "내 결과",
+      "description": "지갑 주소로 사이클별 배분 확인",
+      "forCycle": "사이클 {cycle} 내 결과"
+    },
     "myStatistics": {
       "label": "내 통계",
       "description": "내 제스처, 배분, 앵커링"
@@ -223,7 +228,7 @@
     },
     "chaosZero": {
       "label": "Chaos Zero",
-      "description": "독립적인 예측 시장"
+      "description": "사이클 예측 시장"
     },
     "geckoTerminal": {
       "label": "GeckoTerminal",
@@ -272,7 +277,7 @@
     "descriptions": {
       "address": "이 주소의 제스처, 배분, NFT",
       "token": "작품과 특성, 이력",
-      "cycle": "이 사이클의 배분 수령자",
+      "cycle": "수령자, 작품과 제스처 다시 보기",
       "gesture": "이 제스처의 비용, 방식, 메시지",
       "transaction": "새 탭에서 블록 탐색기를 엽니다"
     },

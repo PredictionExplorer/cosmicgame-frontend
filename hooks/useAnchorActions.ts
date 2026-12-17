@@ -32,6 +32,7 @@ const ANCHORING_QUERY_KEYS = [
   'stakingCSTRewardsCollected',
   'stakingCSTByUserByDeposit',
   'notifyRedBox',
+  'walletResults',
 ] as const;
 
 const NOT_RUN: TxResult = { status: 'aborted' };

@@ -191,6 +191,11 @@ export async function mockSprint4Api(page: Page): Promise<void> {
     }
 
     // lexicon-allow-start: backend route paths and wire keys are sealed API contracts.
+    // Gesture details and cycle history both consume the raw moderation list.
+    if (path.endsWith('/get_banned_bids')) {
+      await route.fulfill({ json: [] });
+      return;
+    }
     if (path.includes('/rounds/list/')) {
       await route.fulfill({ json: { Rounds: [roundInfo] } });
       return;

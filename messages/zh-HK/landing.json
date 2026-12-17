@@ -28,7 +28,7 @@
       "ready": {
         "title": "{cycle}已可收官",
         "state": "已可收官",
-        "body": "新的落筆仍可延長本週期。最後一次落筆的參與者現在即可收官。"
+        "body": "新的落筆仍可延長本週期。最後署名者現在即可收官。"
       },
       "confirming": {
         "title": "{cycle}倒數已歸零",
@@ -84,7 +84,7 @@
     "unavailable": "作品暫不可用"
   },
   "whitePaperHistorical": {
-    "body": "這是歷史版本 {version}，說明較早的機制。目前英文版 {currentVersion} 反映已部署的 V3。",
+    "body": "這是介紹早期機制的歷史版本 {version}。文中寫下「收官之筆」的參與者現稱「最後署名者」，寫下「CST 收官之筆」的參與者則稱「最後 CST 署名者」。目前英文版 {currentVersion} 說明已部署的 V3。",
     "link": "閱讀目前英文版"
   }
 }

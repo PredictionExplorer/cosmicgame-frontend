@@ -187,7 +187,7 @@ export async function performGestureWithNftAttachment(
 }
 
 /**
- * Finalize the current cycle. When `by` is omitted the last gesturer (if it
+ * Finalize the current cycle. When `by` is omitted the Last Signer (if it
  * is one of our personas) finalizes; pass another persona to exercise the
  * post-exclusivity open finalization path.
  */

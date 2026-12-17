@@ -1,5 +1,7 @@
 import * as Sentry from '@sentry/nextjs';
 
+import { sentryOptions } from './sentry.options';
+
 /**
  * Client Sentry stays error-capture-only at boot.
  *
@@ -13,10 +15,10 @@ import * as Sentry from '@sentry/nextjs';
  * sentry.server.config.ts / sentry.edge.config.ts).
  */
 Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  ...sentryOptions(process.env.NEXT_PUBLIC_VERCEL_ENV),
+  integrations: [Sentry.browserSessionIntegration({ lifecycle: 'route' })],
   replaysSessionSampleRate: 0,
   replaysOnErrorSampleRate: 1.0,
-  enabled: !!process.env.NEXT_PUBLIC_SENTRY_DSN,
 });
 
 if (process.env.NEXT_PUBLIC_SENTRY_DSN && typeof window !== 'undefined') {
@@ -28,7 +30,15 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN && typeof window !== 'undefined') {
   scheduleIdle(() => {
     Sentry.lazyLoadIntegration('replayIntegration')
       .then((replayIntegration) => {
-        Sentry.addIntegration(replayIntegration());
+        // Replay has separate privacy controls from error events.
+        Sentry.addIntegration(
+          replayIntegration({
+            maskAllText: true,
+            maskAllInputs: true,
+            blockAllMedia: true,
+            networkCaptureBodies: false,
+          }),
+        );
       })
       .catch(() => {
         // Replay is a nice-to-have; error capture works without it.

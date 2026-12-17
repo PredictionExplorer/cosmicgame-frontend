@@ -63,25 +63,25 @@ export const basicQuestionsTextJa = {
   'final-gesture-role': {
     prompt: 'カウントダウンがちょうど切れました。最初にサイクルを確定できるのは誰ですか？',
     options: {
-      a: '最後に一筆を入れた参加者。',
+      a: '最後の署名者。',
       b: 'サイクル中に最も多く一筆を入れた参加者。',
       c: 'プロトコルの所有者。',
       d: 'サイクルの最初の一筆を入れた参加者。',
     },
     explanation:
-      '確定時刻を過ぎると、最後に一筆を入れた参加者が優先的にサイクルを確定できます。この権利は筆数ではなく、誰が最後に一筆を入れたかで決まります。',
+      '確定時刻を過ぎると、最後の署名者が優先的にサイクルを確定できます。この権利は筆数ではなく、誰が最後に一筆を入れたかで決まります。',
     referenceLabel: 'ホワイトペーパー §3.3——確定',
   },
   'sleepy-beneficiary': {
     prompt:
-      'カウントダウンは二日前に切れ、最後の一筆の参加者は沈黙しています。自分のウォレットからfinalizeを呼び出すと、何が起こりますか？',
+      'カウントダウンは二日前に切れ、最後の署名者はまだサイクルを確定していません。自分のウォレットからfinalizeを呼び出すと、何が起こりますか？',
     options: {
       a: 'サイクルは確定し、自分がその受領者になる。ETHの分も、CSTも、NFTも自分のもの。',
-      b: 'トランザクションは取り消される。確定できるのは永遠に最後の一筆の参加者だけ。',
-      c: 'サイクルは確定するが、最後の一筆の参加者がすべてを受け取る。',
+      b: 'トランザクションは取り消される。いつまでも最後の署名者しか確定できない。',
+      c: 'サイクルは確定するが、最後の署名者がすべてを受け取る。',
       d: '宇宙評議会が介入を決めるまで何も起こらない。',
     },
-    explanation: `最後の一筆の参加者が権利を独占的に持つのは${protocolFacts.finalGestureExclusivityHours}時間です。その後は公開確定期間が始まります。誰でも確定でき、コントラクトは確定した人を、その役割が携えるすべてとともにサイクルの受領者として扱います。このルールにより、最後の参加者が手続きしなくてもプロトコルを進められます。`,
+    explanation: `最後の署名者だけがサイクルを確定できるのは${protocolFacts.finalGestureExclusivityHours}時間です。その後は公開確定期間が始まります。誰でも確定でき、確定した人がシグネチャー配分をすべて受け取ります。このルールにより、最後の署名者が手続きしなくてもプロトコルを進められます。`,
     funFact:
       'プロトコルの中に、不在の参加者を永遠に待つものはありません。すべての期限は、いずれ最初に呼び出す人に開かれます。',
     referenceLabel: 'ホワイトペーパー §3.3——確定',
@@ -252,7 +252,7 @@ export const basicQuestionsTextJa = {
       c: `${protocolFacts.nftStellarSelectionRecipients}`,
       d: '100',
     },
-    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
     referenceLabel: 'ホワイトペーパー §5.1——確定時の分配',
   },
   'chrono-endurance-exist': {
@@ -264,7 +264,7 @@ export const basicQuestionsTextJa = {
       d: 'サイクルが開いたとき最初に一筆を入れたのは誰か。',
     },
     explanation:
-      'どちらのトラックも、位置ではなく持続を測ります。持久チャンピオンは最新の一筆の位置を最も長く途切れずに保った参加者で、時の戦士は持久チャンピオンの称号そのものを最も長く保った参加者です。より多く使うことや、より多く一筆を入れることは、どちらも直接には決めません。',
+      'どちらのトラックも、位置ではなく持続を測ります。持久チャンピオンは一筆で最後の署名者の座を最も長く保った参加者で、時の戦士は持久チャンピオンの称号そのものを最も長く保った参加者です。より多く使うことや、より多く一筆を入れることは、どちらも直接には決めません。',
     referenceLabel: 'ホワイトペーパー §5.2——持久チャンピオンと時の戦士',
   },
   'stellar-selection-what': {
@@ -289,7 +289,7 @@ export const basicQuestionsTextJa = {
       d: 'CSTでの一筆だけで、ETHでは入れられない。',
     },
     explanation:
-      'コントラクトを取り巻くエコシステム——アプリ、Axiom Zero、Uniswapの流動性、Chaos Zero——は便宜であって依存ではありません。どれも必須ではなく、一筆、確定、係留、受け取りはすべて、検証済みのコントラクトを直接呼び出すことで動きます。',
+      'サイトが停止している間も、コントラクトを直接呼び出して一筆、確定、係留、配分の受け取りができます。',
     referenceLabel: 'ホワイトペーパー §2——プロトコルの概要',
   },
   'what-it-is-not': {

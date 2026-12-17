@@ -135,7 +135,7 @@ export const LANDING_STRUCTURE = {
         id: 'anchored-nft-stellar-selection',
         recipients: protocolFacts.anchoredRwlkNftSelectionRecipients,
       },
-      // One Endurance Champion and one Final CST Gesture participant per cycle, by definition.
+      // One Endurance Champion and, if the cycle includes a CST gesture, one Last CST Signer.
       { id: 'endurance-champion', recipients: 1 },
       { id: 'final-cst-gesture', recipients: 1 },
     ],

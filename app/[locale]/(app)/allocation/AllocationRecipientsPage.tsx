@@ -1,7 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 
 import { useLiveAllocationFacts } from '@/hooks/useLiveAllocationFacts';
@@ -13,17 +14,19 @@ import { SectionHeader } from '@/components/ui/section-header';
 import { AllocationTable } from '@/components/tables/AllocationTable';
 import { AllocationSplitBar } from '@/components/ui/allocation-split';
 import { useRoundList } from '@/hooks/useApiQuery';
+import { CycleArchive } from '@/components/cycle-history/CycleArchive';
+
+const ParticipantHistory = dynamic(() =>
+  import('@/components/cycle-history/ParticipantHistory').then((m) => m.ParticipantHistory),
+);
 
 /**
  * The finalized cycles and how each cycle's reserve is split.
  *
  * `seoSummary` is the server-rendered page header, the page's only header: it
  * carries the cycle, recipient, ETH and gesture totals, so the body does not
- * repeat them. The ledger of finalized cycles, each shown by its Signature,
- * comes first, since it is what a visitor comes back for; the protocol's
- * split, a constant, follows once: one proportional bar in the track colours
- * every chart of the split uses, one sentence, and a legend whose terms
- * explain themselves.
+ * repeat them. Compare a bounded set of portraits and roles first, then
+ * retain the complete historical ledger and today's reference split.
  */
 const AllocationRecipientsPage = ({ seoSummary }: { seoSummary?: ReactNode }) => {
   const t = useTranslations('allocation');
@@ -60,16 +63,28 @@ const AllocationRecipientsPage = ({ seoSummary }: { seoSummary?: ReactNode }) =>
   );
 
   return (
-    <PageShell variant="data" backdrop="signature">
+    <PageShell
+      variant="data"
+      backdrop="signature"
+      className="pt-[calc(var(--header-height)+2rem+var(--banner-clearance,0px))] max-sm:pt-[calc(var(--header-height)+1rem+var(--banner-clearance,0px))]"
+    >
       {seoSummary ?? (
         <PageHeader
-          section="records"
+          section="explore"
           title={t('recipients.header.title')}
           subtitle={t('recipients.header.subtitle')}
           meta={<AllocationScopeNote />}
         />
       )}
 
+      {allocationFinalizations.length > 0 && (
+        <>
+          <Suspense fallback={null}>
+            <ParticipantHistory cycles={allocationFinalizations} />
+          </Suspense>
+          <CycleArchive cycles={allocationFinalizations} />
+        </>
+      )}
       <AllocationTable
         list={allocationFinalizations}
         loading={loading}

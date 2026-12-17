@@ -201,8 +201,16 @@ export function pickTurbopackRouteAssets(
   return legacyAssets.length > 0 ? [...new Set(legacyAssets)] : null;
 }
 
-/** Resolves the app-home JS chunk files for a build, preferring the manifest. */
+// Next 16.5 compresses the client-reference manifest into a JS closure.
+// Use the same first-load diagnostics as the reading pages. Keep older
+// manifest readers for builds without diagnostics, without executing JS.
+function hasRouteStats(nextDir: string) {
+  return existsSync(path.join(nextDir, 'diagnostics', 'route-bundle-stats.json'));
+}
+
+/** Resolves the app-home JS chunk files for a production build. */
 export async function getHomeJsFiles(nextDir: string): Promise<string[]> {
+  if (hasRouteStats(nextDir)) return getRouteJsFilesFromStats(nextDir, '/[locale]');
   const assets =
     pickHomeAssets(readManifest(nextDir)) ??
     pickTurbopackRouteAssets(
@@ -222,11 +230,12 @@ export async function getHomeJsFiles(nextDir: string): Promise<string[]> {
     return (await listJsFiles(appChunksDir)).filter((file) => /(?:^|\/)page-[^/]+\.js$/.test(file));
   }
 
-  throw new Error('Could not find Next.js build manifests. Run `yarn build` before this check.');
+  throw new Error('Could not find Next.js build manifests. Run `npm run build` before this check.');
 }
 
 /** Resolves the landing-home JS chunk files for a build. */
 export function getLandingJsFiles(nextDir: string): string[] {
+  if (hasRouteStats(nextDir)) return getRouteJsFilesFromStats(nextDir, '/[locale]/landing-site');
   const assets = pickTurbopackRouteAssets(
     nextDir,
     [
@@ -271,7 +280,7 @@ export function evaluateBudget(
 ): BudgetResult {
   const existing = files.filter(existsSync);
   if (existing.length === 0) {
-    throw new Error('No home-page JavaScript chunks found. Run `yarn build` before this check.');
+    throw new Error('No home-page JavaScript chunks found. Run `npm run build` before this check.');
   }
   const gzipKb = computeGzipKb(existing);
   return {

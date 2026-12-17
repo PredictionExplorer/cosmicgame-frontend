@@ -172,6 +172,9 @@ describe('AllocationFinalizedPage', () => {
     roundInfo(ALLOCATION);
     render(<Page />);
     expect(
+      screen.getByRole('link', { name: 'nav.routes.myResults.forCycle(cycle=5)' }),
+    ).toHaveAttribute('href', '/my-results?cycle=5');
+    expect(
       screen.getByRole('heading', { level: 1, name: 'allocation.finalized.result.title(cycle=5)' }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/successTitle/)).not.toBeInTheDocument();

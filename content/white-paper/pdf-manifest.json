@@ -1,34 +1,34 @@
 {
   "en": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.3.pdf",
-    "sourceSha256": "e5c46e59c9e5a7e0b98efe39b51afc88189dfe8200198231ad2a8af8538787a8"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.3.1.pdf",
+    "sourceSha256": "1c85a74c39abd62b58e986a80978837b1aa037267837c7a5d5f09b07abf77848"
   },
   "zh": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-zh.pdf",
-    "sourceSha256": "4362bc27ead82d3910c8c6cc951f1d3a835bcfca222dfa81b766febf4bf88b0b"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-zh.pdf",
+    "sourceSha256": "0571b33f5ef1c33f6ccdbda350574ac15f9feec46d2b8fe61330954aa240d7e3"
   },
   "zh-TW": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-zh-TW.pdf",
-    "sourceSha256": "5284861e6d8f83fb500053fce85fc2d3b9f2d96d5430aa4f9396e0126c916604"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-zh-TW.pdf",
+    "sourceSha256": "475238ca0812836173922cf54a0fef1e804638acdd9dd580935d57aa8098f209"
   },
   "zh-HK": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-zh-HK.pdf",
-    "sourceSha256": "c34128bc9a22ea657a9a3f682735c2f8d308f7e7beed23153104519341542f73"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-zh-HK.pdf",
+    "sourceSha256": "b73e01146e438034b746c8f46a98b6e696b8c3158710a08716d0a9014e8daba3"
   },
   "uk": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-uk.pdf",
-    "sourceSha256": "53ea75a7a15db10bd8d0ad276185e68cc4869355f4c8d35766612a4b202d3b90"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-uk.pdf",
+    "sourceSha256": "642cc5162c5532c8ca5cc586a1bfb9218fac7029893d7ddd58aab2d86c94b676"
   },
   "ko": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-ko.pdf",
-    "sourceSha256": "11ba975b4a38db99e5e9b14ab2ec45477f2b2110908cab643769ad1a435ddb53"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-ko.pdf",
+    "sourceSha256": "2a327a9fec767a7701b5565c712c0b002bde156a1fa484493e2e6a849ace3a8a"
   },
   "ja": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-ja.pdf",
-    "sourceSha256": "1b754e01eba28e39d5b86fa291d66b919a1aa1b6abaac8b08edb6df77abdbdfa"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-ja.pdf",
+    "sourceSha256": "e15130c79edc0f9caefca78a1941585739046bee0b1a1ac801d257561fb24721"
   },
   "vi": {
-    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0-vi.pdf",
-    "sourceSha256": "ee1d6ea5fe5a964ddd8a91e33b1b455f2cefbff205f722fea6a67683f60e7da2"
+    "pdf": "/white-paper/cosmic-signature-white-paper-v1.0.1-vi.pdf",
+    "sourceSha256": "71f94c4eeeb93d189aba7fc482ab9ecb8ab8f8cfc28fb20aef560da904fbe421"
   }
 }

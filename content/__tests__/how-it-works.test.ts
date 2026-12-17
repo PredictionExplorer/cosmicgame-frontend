@@ -7,6 +7,8 @@ import {
   howItWorksContentEn,
   howItWorksContentZh,
 } from '@/content/how-it-works';
+import { getLandingContent } from '@/content/landing';
+import { getLearnArticle, learnLinkKeys } from '@/content/learn';
 import { protocolFacts } from '@/content/protocol-facts';
 
 import { routing } from '@/i18n/routing';
@@ -62,10 +64,10 @@ describe('how-it-works content', () => {
     }
   });
 
-  it('gives the Signature to whoever finalizes, never only the Final Gesture participant (V077)', () => {
+  it('gives the Signature to whoever finalizes, never only the Last Signer (V077)', () => {
     const { payoff, gameCycle } = howItWorksContentEn;
     expect(payoff.body).toMatch(/to whoever finalizes the cycle/);
-    expect(payoff.body).not.toMatch(/goes to the Final Gesture participant/);
+    expect(payoff.body).not.toMatch(/goes to the Last Signer/);
     // Every locale states the exclusive window the stages describe, from the facts.
     for (const locale of routing.locales) {
       expect(getHowItWorksContent(locale).payoff.body).toContain(
@@ -234,6 +236,23 @@ describe('how-it-works content', () => {
 });
 
 describe('how-it-works protocol-fact interpolation', () => {
+  it.each(routing.locales)('%s: explains the pause between cycles across both sites', (locale) => {
+    const delay = String(protocolFacts.currentNextCycleDelayDays);
+    const answer = findFaqItemByHash(getFaqContent(locale), '#when-does-the-next-cycle-open')!.item
+      .answer;
+    const timeline = getHowItWorksContent(locale).gameCycle.phases[5].description;
+    const landing = getLandingContent(locale).faq.items[2]!.answer;
+    const guide = getLearnArticle('how-the-performance-cycle-works', locale)!;
+    const opening = guide.sections.find(({ body }) =>
+      body.flatMap(learnLinkKeys).includes('currentCycle'),
+    )!;
+
+    for (const text of [answer, timeline, landing, opening.body.join(' ')]) {
+      expect(text.match(/\d+/g)).toContain(delay);
+      expect(text).toContain('ETH');
+    }
+  });
+
   it('describes V3 rate-based calibration and interpolates its safeguards', () => {
     expect(howItWorksContentEn.gameCycle.phases[0].description).toContain(
       'carried CST ceiling and decline rate',
@@ -283,10 +302,12 @@ describe('how-it-works protocol-fact interpolation', () => {
 
   it('explains Participation CST without the contract identifiers', () => {
     const { description } = howItWorksContentEn.rewardBreakdown.items[0];
-    expect(description).toMatch(/previous participant/);
-    expect(description).toMatch(/linearly with elapsed time/);
-    expect(description).toMatch(/opening gesture credits none/);
-    expect(description).toMatch(/finalization does not settle/);
+    expect(description).toContain('While you’re the Last Signer');
+    expect(description).toContain('grows linearly over time');
+    expect(description).toContain('only if another gesture follows, even if you make it yourself');
+    expect(description).toContain(
+      'Neither the opening gesture nor finalization creates Participation CST',
+    );
     expect(description).not.toContain('bidCstRewardAmountMultiplier');
   });
 

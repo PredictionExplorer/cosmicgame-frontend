@@ -19,12 +19,14 @@ import {
   countdownSeconds,
 } from '@/components/ui/countdown-figures';
 import { Duration } from '@/components/ui/duration';
+import { DateTime } from '@/components/ui/date-time';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
 import { useHydrated } from '@/hooks/useHydrated';
 import { Term } from '@/components/ui/term';
 import { UnknownValue } from '@/components/ui/unknown-value';
 import { ChainGuard } from '@/components/wallet/NetworkGuard';
 import { Link } from '@/i18n/navigation';
+import { CycleResultsLink } from '@/components/winnings/CycleResultsLink';
 import { buildCalendarInviteDataUri } from '@/lib/calendarInvite';
 import { getCycleState } from '@/lib/cycleState';
 import { APP_ORIGIN, localeHref } from '@/lib/hostRouting';
@@ -42,13 +44,15 @@ export interface CycleClockProps {
   loading: boolean;
   allocationTime: number;
   activationTime: number;
+  /** UTC seconds, before adjusting the countdown for the visitor's device clock. */
+  openingTimestamp?: number | null;
   now: number;
   finalizationConfirmed?: boolean;
   account?: string | null;
   /** True once the deadline passed, on-chain state confirms it, and the cycle can close. */
   canClaim: boolean;
   isClaiming: boolean;
-  /** Timestamp (ms) after which any wallet, not only the Last Gesture holder, may finalize. */
+  /** Timestamp (ms) after which any wallet, not only the Last Signer, may finalize. */
   claimWait: number;
   onFinalize: () => void;
   /** ETH price in USD for the allocation conversion; 0 hides the USD line. */
@@ -119,6 +123,7 @@ export function CycleClock({
   loading,
   allocationTime,
   activationTime,
+  openingTimestamp,
   now,
   finalizationConfirmed,
   account = null,
@@ -156,6 +161,7 @@ export function CycleClock({
     ? (cycleState.activationTime ?? activationTime) * 1000
     : allocationTime;
   const showCountdown = cycleState.isOpeningSoon || cycleState.isFinalizationCountdownActive;
+  const opensAt = cycleState.isOpeningSoon ? (openingTimestamp ?? cycleState.activationTime) : null;
   const isRoundActive =
     cycleState.isGestureOpen || cycleState.isReadyToFinalize || cycleState.isConfirmingFinalization;
 
@@ -172,7 +178,7 @@ export function CycleClock({
   const reserveEth = toFiniteNumber(data?.PrizeAmountEth ?? data?.CurPrizeAmountEth);
   const reserveUsd = reserveEth != null && ethUsdPrice > 0 ? reserveEth * ethUsdPrice : null;
 
-  // At zero the Last Gesture holder has an exclusive window; after it, anyone
+  // At zero the Last Signer has an exclusive window; after it, anyone
   // may finalize. Both facts are stated, with the time, for every viewer.
   const isHolder = sameAddress(account, data?.LastBidderAddr);
   const windowOpen = claimWait > now;
@@ -183,8 +189,7 @@ export function CycleClock({
     <section
       id="cycle-clock"
       tabIndex={-1}
-      // The region keeps one stable name; its visible heading is the phase.
-      aria-label={t('chrono.sectionAria')}
+      aria-label={cycleState.isOpeningSoon ? eyebrow : t('chrono.sectionAria')}
       className={cn(
         'print-motion-visible relative min-w-0 scroll-mt-24 focus:outline-none',
         className,
@@ -250,6 +255,15 @@ export function CycleClock({
         </div>
       </div>
 
+      {opensAt != null && (
+        <DateTime
+          timestamp={opensAt}
+          showZone
+          seconds
+          data-testid="clock-opens-at"
+          className="mt-3 block type-label text-foreground"
+        />
+      )}
       <p
         data-testid="clock-status"
         className={cn(
@@ -258,6 +272,14 @@ export function CycleClock({
         )}
       >
         {status}
+        {cycleState.isOpeningSoon && (
+          <>
+            {' '}
+            <Link href="/faq#when-does-the-next-cycle-open" className="link">
+              {t('chrono.cta.openingSchedule')}
+            </Link>
+          </>
+        )}
       </p>
 
       {cycleState.isReadyToFinalize && (
@@ -373,7 +395,10 @@ export function CycleClock({
       {/* Between cycles: a calendar invite and the cycle-details path. */}
       {!loading && !isRoundActive && (
         <div className="mt-4 flex flex-col items-start gap-1">
-          {cycleState.isOpeningSoon && (cycleState.activationTime ?? 0) > 0 && (
+          {cycleState.isOpeningSoon && data && data.CurRoundNum > 0 && (
+            <CycleResultsLink cycle={data.CurRoundNum - 1} />
+          )}
+          {opensAt != null && opensAt > 0 && (
             <a
               data-testid="clock-calendar-link"
               href={buildCalendarInviteDataUri({
@@ -384,7 +409,7 @@ export function CycleClock({
                 description: t('observatory.clock.calendarBody'),
                 // The home in the viewer's own language, on this build's app host.
                 url: localeHref(APP_ORIGIN, '/', locale),
-                startSeconds: cycleState.activationTime ?? 0,
+                startSeconds: opensAt,
               })}
               download={`cosmic-cycle-${data?.CurRoundNum ?? 'next'}-opening.ics`}
               className={cn(
@@ -406,6 +431,18 @@ export function CycleClock({
             {t('chrono.cta.viewCycle')}
             <ArrowRight className="size-4" aria-hidden />
           </Link>
+          {cycleState.isOpeningSoon && data && data.CurRoundNum > 0 && (
+            <Link
+              href={`/allocation/${data.CurRoundNum - 1}`}
+              className={cn(
+                'link-quiet inline-flex items-center gap-2 text-sm font-medium text-primary',
+                TOUCH_TARGET_TEXT_LINK_CLASS,
+              )}
+            >
+              {t('hero.console.previousAllocations', { number: String(data.CurRoundNum - 1) })}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          )}
         </div>
       )}
     </section>

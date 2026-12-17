@@ -52,6 +52,7 @@ function makeForm(overrides: Partial<ConsoleFormState> = {}): ConsoleFormState {
     ethGestureInfo: { AuctionDuration: 3600, SecondsElapsed: 900, ETHPrice: 0.10211 },
     gestureCstRewardAmount: 186.18,
     isCstRewardLoading: false,
+    cstRewardToPreviousGesturer: false,
     isGesturing: false,
     gestureTxStage: { status: 'idle' },
     ...overrides,
@@ -189,6 +190,17 @@ describe('GestureConsole', () => {
     expect(visibleText(preview)).not.toContain('home.form.reward.previewDescription');
   });
 
+  it.each(['CST', 'ETH'] as const)(
+    'identifies the Last Signer as the V3 credit recipient for %s',
+    (method) => {
+      renderConsole({ form: makeForm({ gestureType: method, cstRewardToPreviousGesturer: true }) });
+      const preview = screen.getByTestId('gesture-reward-preview');
+      expect(visibleText(preview)).toContain('home.form.reward.goesToOutbid');
+      expect(visibleText(preview)).not.toContain('home.form.reward.netLabel');
+      expect(visibleText(preview)).not.toContain('home.form.reward.netNegative');
+    },
+  );
+
   it('shows reward, cost and net for a CST Gesture', () => {
     renderConsole({ form: makeForm({ gestureType: 'CST' }) });
 
@@ -256,7 +268,7 @@ describe('GestureConsole', () => {
     expect(submit).not.toBeDisabled();
   });
 
-  it('says when the connected wallet made the Final Gesture', () => {
+  it('says when the connected wallet is the Last Signer', () => {
     renderConsole({ canGesture: false });
 
     expect(screen.queryByTestId('gesture-submit')).not.toBeInTheDocument();
@@ -311,7 +323,7 @@ describe('GestureConsole', () => {
     expect(onFinalize).toHaveBeenCalledTimes(1);
   });
 
-  it('tells the Final Gesture participant how long only they can finalize', () => {
+  it('tells the Last Signer how long only they can finalize', () => {
     renderConsole({
       canGesture: false,
       cycleTimerEnded: true,

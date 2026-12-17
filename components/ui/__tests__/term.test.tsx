@@ -203,11 +203,11 @@ describe('ExplainedTerm', () => {
       <p>
         Held by{' '}
         <ExplainedTerm definition="The newest participant." placement="standalone">
-          Last Gesture
+          Last Signer
         </ExplainedTerm>
       </p>,
     );
-    expect(screen.getByRole('button', { name: 'Last Gesture' })).toHaveClass('touch-hit-area');
+    expect(screen.getByRole('button', { name: 'Last Signer' })).toHaveClass('touch-hit-area');
   });
 });
 
@@ -276,6 +276,31 @@ describe('glossary catalog', () => {
       }
     }
   });
+
+  it.each(routing.locales)(
+    '%s uses the glossary names for standings and allocation records',
+    (locale) => {
+      const read = (namespace: string) =>
+        JSON.parse(readFileSync(join(messagesDir, locale, namespace + '.json'), 'utf8'));
+      const { lastSigner, finalCstGesture, signatureAllocation } = read('glossary').terms;
+      const { specialAllocation, recipientHistory } = read('tables');
+      const traits = read('traits').values.allocation;
+
+      expect(specialAllocation.lastGesture).toBe(lastSigner.term);
+      expect(specialAllocation.latestParticipant).toBe(lastSigner.term);
+      expect(specialAllocation.finalCstGesture).toBe(finalCstGesture.term);
+      expect(recipientHistory.sources.finalCstGesture).toBe(finalCstGesture.term);
+      expect(read('home').allocation.cards.finalCst.name).toBe(finalCstGesture.term);
+      expect(read('currentCycle').allocations.cards.finalCst.name).toBe(finalCstGesture.term);
+      expect(read('allocation').details.recipientSection.cards.finalCst.title).toBe(
+        finalCstGesture.term,
+      );
+      expect(read('myPages').statistics.titles.finalCstGesture).toBe(finalCstGesture.term);
+      expect(traits.lastCstGesture).toBe(finalCstGesture.term);
+      // The finalizer can differ from the Last Signer once the exclusive window expires.
+      expect(traits.finalGesture).toBe(signatureAllocation.term);
+    },
+  );
 
   it('ships for every locale in the routing table', () => {
     const locales = readdirSync(messagesDir).filter((entry) =>

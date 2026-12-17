@@ -37,6 +37,7 @@ export const CYCLE_REGION_CLASS = 'border-t border-rule pt-5';
 export interface CycleClockProps {
   data: DashboardInfo;
   phase: CyclePhaseView;
+  openingTimestamp?: number | null;
   /** Browser clock (epoch ms); 0 before the first tick. */
   nowMs: number;
   /**
@@ -55,7 +56,14 @@ export interface CycleClockProps {
  * action. The phase comes from `cyclePhaseView`, so it names the zero-cross
  * exactly as the home clock does.
  */
-export function CycleClock({ data, phase, nowMs, liveStatus = false, className }: CycleClockProps) {
+export function CycleClock({
+  data,
+  phase,
+  openingTimestamp,
+  nowMs,
+  liveStatus = false,
+  className,
+}: CycleClockProps) {
   const t = useTranslations('currentCycle');
   const tHome = useTranslations('home');
   const locale = useLocale();
@@ -121,9 +129,17 @@ export function CycleClock({ data, phase, nowMs, liveStatus = false, className }
       </p>
       {state.isOpeningSoon && state.activationTime ? (
         <p className="mt-1 type-body-sm text-muted-foreground">
-          <DateTime timestamp={state.activationTime} showZone>
+          <DateTime
+            timestamp={openingTimestamp ?? state.activationTime}
+            seconds
+            showZone
+            className="whitespace-normal"
+          >
             {(date) => t('hero.countdown.opensAt', { n: data.CurRoundNum, date })}
-          </DateTime>
+          </DateTime>{' '}
+          <Link href="/faq#when-does-the-next-cycle-open" className="link">
+            {tHome('chrono.cta.openingSchedule')}
+          </Link>
         </p>
       ) : null}
       {clockCaveat ? (

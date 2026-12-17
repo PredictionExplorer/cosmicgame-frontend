@@ -18,8 +18,8 @@
     "description": "Explore Cosmic Signature NFT artwork generated from deterministic three-body physics, on-chain seeds, spectral rendering, and Performance Cycle data."
   },
   "allocations": {
-    "title": "Allocation recipients",
-    "description": "View the complete history of Cosmic Signature allocation recipients, cycle statistics, and ETH distributions across all finalized Performance Cycles."
+    "title": "Cycle history",
+    "description": "Explore each finalized cycle. See who received each allocation, which gestures shaped the cycle and the artwork it produced."
   },
   "anchoring": {
     "title": "Anchor Distributions",
@@ -175,6 +175,10 @@
   "ethContributionByCycle": {
     "title": "Cycle {cycle} contributions",
     "description": "Direct ETH contributions to the Cycle Reserve during Cycle {cycle}."
+  },
+  "myResults": {
+    "title": "My results",
+    "description": "See what a wallet received in each cycle, including ETH, CST, Cosmic Signature NFTs and Anchor Distributions."
   },
   "myStatistics": {
     "title": "My statistics",

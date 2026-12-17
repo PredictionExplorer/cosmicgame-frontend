@@ -20,14 +20,17 @@ const ALLOCATION_LIST_TERMS = [
     label: 'Signature Allocation',
     expected: /ETH share received by the finalization caller/,
   },
-  { label: 'Stellar Selection', expected: /undiscounted, premium-free ETH base-cost weights/ },
+  {
+    label: 'Stellar Selection',
+    expected: /Participant ETH selections use undiscounted, premium-free ETH base-cost weights/,
+  },
   { label: 'Compounding Cycle Reserve', expected: /roll forward into the next cycle/ },
 ];
 
 const ALLOCATION_DETAIL_TOOLTIPS = [
   {
     label: 'Signature Allocation',
-    expected: /ETH portion of the Signature Allocation retrieved by the participant/,
+    expected: /ETH portion of the Signature Allocation received by the participant who finalized/,
   },
   {
     label: 'Recipients',
@@ -35,7 +38,7 @@ const ALLOCATION_DETAIL_TOOLTIPS = [
   },
   {
     label: 'Cycle recipients',
-    expected: /Chrono-Warrior: held the Endurance Champion position/,
+    expected: /Chrono-Warrior held the Endurance Champion title/,
   },
   {
     label: 'Allocation distribution',
@@ -50,7 +53,10 @@ const ALLOCATION_DETAIL_TOOLTIPS = [
 /** The distribution legend's track names explain themselves. */
 const ALLOCATION_DETAIL_TERMS = [
   { label: 'Chrono-Warrior', expected: /ETH allocation to the Chrono-Warrior/ },
-  { label: 'Public Goods', expected: /Public Goods Vault for a separate permissionless transfer/ },
+  {
+    label: 'Public Goods',
+    expected: /Allocated to the Public Goods Vault for a separate permissionless transfer/,
+  },
 ];
 
 async function expectTermTooltips(

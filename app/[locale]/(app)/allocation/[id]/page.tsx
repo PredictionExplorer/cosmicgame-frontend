@@ -66,7 +66,10 @@ export default async function Page({ params }: PageProps) {
         'contracts',
         'detail',
         'glossary',
+        'gesture',
         'marketing',
+        'myPages',
+        'statistics',
         'tables',
         'traits',
       ]}

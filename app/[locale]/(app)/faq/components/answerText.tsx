@@ -19,6 +19,7 @@ export const EXPLAINED_GLOSSARY_IDS = [
   'calibrationWindow',
   'cycleReserve',
   'signatureAllocation',
+  'lastSigner',
   'finalCstGesture',
   'enduranceChampion',
   'chronoWarrior',

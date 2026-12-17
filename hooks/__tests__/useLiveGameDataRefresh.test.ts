@@ -85,6 +85,7 @@ describe('EVENT_QUERY_ROUTES', () => {
   it('refreshes claim- and round-scoped queries on MainPrizeClaimed', () => {
     const keys = EVENT_QUERY_ROUTES.MainPrizeClaimed.map((key) => JSON.stringify(key));
     expect(keys).toContain(JSON.stringify(['claimHistory']));
+    expect(keys).toContain(JSON.stringify(['walletResults']));
     expect(keys).toContain(JSON.stringify(['roundList']));
     expect(keys).toContain(JSON.stringify(['allocationTime']));
   });

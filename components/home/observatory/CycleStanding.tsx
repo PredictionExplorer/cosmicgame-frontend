@@ -16,12 +16,12 @@ import { cn } from '@/lib/utils';
 import { ValuePending } from './ValuePending';
 
 export interface CycleStandingProps {
-  /** The wallet holds the Last Gesture. */
+  /** The wallet is the Last Signer. */
   isLatest: boolean;
   /** The clock reached zero and on-chain state confirms it. */
   isReadyToFinalize: boolean;
   isConfirmingFinalization: boolean;
-  /** The Last Gesture holder's exclusive finalization window is still running. */
+  /** The Last Signer's exclusive finalization window is still running. */
   exclusiveWindowOpen: boolean;
   /** The current hold in seconds, or null while it cannot be measured. */
   holdSeconds: number | null;

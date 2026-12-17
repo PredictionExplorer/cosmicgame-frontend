@@ -60,5 +60,7 @@ export function cycleRoles(cycle: RoundInfo): CycleRole[] {
     },
   ];
   // A role nobody filled (no CST gesture in the cycle, say) has neither holder nor token.
-  return roles.filter((role) => Boolean(role.address) || role.tokenId >= 0);
+  // Some list versions serialize an absent optional role with zero-valued
+  // fields. Token 0 belongs to an actual wallet in Cycle 0.
+  return roles.filter((role) => Boolean(role.address) && !/^0x0{40}$/i.test(role.address));
 }

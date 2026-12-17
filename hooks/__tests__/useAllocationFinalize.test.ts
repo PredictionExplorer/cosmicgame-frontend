@@ -618,6 +618,7 @@ describe('useAllocationFinalize', () => {
     });
 
     expect(renderResult.result.current.activationTime).toBe(1500);
+    expect(renderResult.result.current.openingTimestamp).toBe(2500);
     // Restore default
     mockReadActivationTime.mockResolvedValue(BigInt(1000));
   });

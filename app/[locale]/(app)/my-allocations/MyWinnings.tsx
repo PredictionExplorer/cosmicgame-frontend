@@ -184,6 +184,7 @@ export default function MyWinnings() {
       title={t('allocations.title')}
       subtitle={t('allocations.subtitle')}
       related={[
+        { href: '/my-results', label: nav.routeLabel('myResults') },
         { href: '/recipient-history', label: nav.routeLabel('allocationHistory') },
         { href: '/my-anchors', label: nav.routeLabel('myAnchors') },
       ]}

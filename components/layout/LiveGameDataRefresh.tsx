@@ -33,7 +33,12 @@ function showsLiveData(queryClient: QueryClient): boolean {
 export function LiveGameDataRefreshGate() {
   const queryClient = useQueryClient();
   const subscribe = useCallback(
-    (onChange: () => void) => queryClient.getQueryCache().subscribe(onChange),
+    (onChange: () => void) =>
+      queryClient.getQueryCache().subscribe((event) => {
+        // Building a query can notify the cache synchronously during another
+        // component's render. Only attaching a reader can start this gate.
+        if (event.type === 'observerAdded' && isLiveGameQueryKey(event.query.queryKey)) onChange();
+      }),
     [queryClient],
   );
   const live = useSyncExternalStore(

@@ -17,7 +17,7 @@ The app serves two hosts from one codebase: the marketing site (`cosmicsignature
 
 ## Prerequisites
 
-- Node.js 20+ (see `.nvmrc`)
+- Node.js 24.15.0+ on the 24.x line (see `.nvmrc`) or 22.22.2+ on the 22.x line
 - npm 10+ (bundled with Node)
 - A Web3 wallet (e.g. MetaMask) for blockchain features
 
@@ -97,6 +97,8 @@ The app serves two hosts from one codebase: the marketing site (`cosmicsignature
 | `NEXT_PUBLIC_SENTRY_DSN`               | No            | —                   | Sentry DSN for error reporting                        |
 | `COSMICGAME_API_UPSTREAM`              | No            | —                   | Enables same-origin `/api/cosmicgame/*` proxying      |
 
+The public build defaults to V3. For a local V4 rehearsal, set `NEXT_PUBLIC_CONTRACT_MECHANICS_VERSION=4` before building. This enables the eight-question Chaos Zero funding description in each locale. At cutover, regenerate the static AI-facing documents with the same variable set when running `npm run llms:build`. The checked-in documents describe the current public deployment.
+
 ## Project Structure
 
 ```
@@ -147,6 +149,12 @@ The app supports three networks configured in `config/networks.ts`:
 - **mainnet** — Arbitrum One (chain ID 42161)
 
 Contract addresses come from the backend dashboard API at runtime (`contexts/ContractAddressesContext.tsx`). Switch networks via the `NEXT_PUBLIC_NETWORK` env var.
+
+## Participant terminology
+
+A **Gesture** is the action a participant takes on-chain. The **Last Signer** made the most recent Gesture in a cycle. The **Last CST Signer** made the most recent one with CST. An ETH Gesture leaves the latter role unchanged. These roles require a successful Gesture, so connecting a wallet or signing a message alone does not qualify.
+
+Only the Last Signer can finalize during the exclusive window. After that, anyone can finalize. The **Signature Allocation recipient** is whoever successfully finalizes. Use the [copy guide](docs/design-system.md#copy) for display labels and keep the contract and indexer field names intact.
 
 ## Development
 
@@ -203,14 +211,15 @@ There is no standing list of accepted advisories. Fix them in this order, and st
 
 Every override is a debt with a reason and a retirement condition:
 
-| Override                         | Why it exists                                                                                                                                                                                                                                                                   | Retire when                                                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `@noble/hashes`                  | Dedupes the wallet stack onto one copy; `@base-org/account` and `@walletconnect/relay-auth` pin older 1.x releases that would otherwise nest.                                                                                                                                   | Both consumers declare a range that meets at one version.                                                          |
-| `axios`                          | `@coinbase/cdp-sdk` (via `@base-org/account`) pins `axios@1.16.0` exactly, which carries a high advisory; the app's own axios is already patched.                                                                                                                               | `@coinbase/cdp-sdk` declares a patched axios range.                                                                |
-| `@coinbase/cdp-sdk`              | Advisory-patched releases (1.56.0+) statically import optional `@x402/*` packages that are not installed, breaking the Turbopack build. 1.49.1 predates both the advisory range (1.49.2–1.55.0) and the x402 imports, and sits inside `@base-org/account`'s declared `^1.48.3`. | Upstream guards its `@x402/*` imports behind resolvable modules, or `@base-org/account` bumps past such a release. |
-| `@rainbow-me/rainbowkit > wagmi` | RainbowKit 2.x declares `wagmi@^2.9.0` as a peer and the app runs wagmi 3; the override repeats the root spec so npm places one wagmi.                                                                                                                                          | RainbowKit publishes a release whose peer range includes wagmi 3.                                                  |
-| `glob@>=9.0.0 <14.0.2`           | GHSA-3g3m-2fjr-6pw4 (AbortSignal cancellation bypass) is patched only in 14.0.2+; `@sentry/bundler-plugins` pins `^13` and jest 30 pins `^10`. The range key leaves the non-vulnerable `glob@7` copy under `test-exclude` untouched.                                            | Sentry and jest declare `glob@>=14.0.2`.                                                                           |
-| `minimatch@>=7.0.0 <11.0.10`     | `@typescript-eslint/typescript-estree` requires minimatch 10. The override selects 11.0.10, which fixes both GHSA-g3hv-75wg-m249 and GHSA-3924-r96c-gp9w.                                                                                                                       | typescript-eslint supports a patched version and the dependency audit passes without this override.                |
+| Override                                                  | Why it exists                                                                                                                                                       | Retire when                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `@noble/hashes`                                           | Keeps the wallet stack on one copy. `@base-org/account` and `@walletconnect/relay-auth` pin older 1.x releases.                                                     | Both consumers accept the same version.                              |
+| `@rainbow-me/rainbowkit > wagmi`                          | RainbowKit 2.x declares `wagmi@^2.9.0` as a peer. The override repeats the app’s wagmi 3 spec.                                                                      | RainbowKit’s peer range includes wagmi 3.                            |
+| `@reown/appkit > semver`                                  | AppKit 1.8.19 pins 7.7.2. [The range parser fix](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) requires 7.8.6 on this line.                                    | AppKit permits semver 7.8.6 or newer.                                |
+| `@reown/appkit-wallet > zod`                              | The wallet pins 3.22.4. Its frame schemas use the app’s Zod 4 range for the [collection validation fix](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5).         | The wallet accepts a patched release (4.6.6+).                       |
+| `@vanilla-extract/css > css-what`                         | Vanilla Extract restricts its selector parser to 6.x. [The selector fixes](https://github.com/advisories/GHSA-4x64-245j-54h4) require 8.1.0.                        | Vanilla Extract accepts css-what 8.1.0 or newer.                     |
+| `@jest/reporters`, `jest-config`, `jest-runtime` → `glob` | Jest 30.5.2 restricts glob to 13.x, below the fixed 14.0.6.                                                                                                         | Remove each override when its consumer permits glob 14.0.6 or newer. |
+| `test-exclude > glob`, `test-exclude > minimatch`         | Istanbul’s test-exclude 7 uses glob 10 and minimatch 10. The fixes require glob 14.0.6+ and [minimatch 11.0.8+](https://github.com/advisories/GHSA-c859-jr93-m5j4). | Remove each override when test-exclude accepts the patched line.     |
 
 ### Testing
 

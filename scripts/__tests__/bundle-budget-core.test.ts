@@ -10,6 +10,7 @@ import {
   computeGzipKb,
   evaluateBudget,
   getHomeJsFiles,
+  getLandingJsFiles,
   getRouteJsFilesFromStats,
   pickHomeAssets,
   pickTurbopackRouteAssets,
@@ -148,7 +149,7 @@ describe('bundle budget core', () => {
 
   describe('getHomeJsFiles', () => {
     it('throws a helpful error when there is no build output', async () => {
-      await expect(getHomeJsFiles(tempDir)).rejects.toThrow(/Run `yarn build`/);
+      await expect(getHomeJsFiles(tempDir)).rejects.toThrow(/Run `npm run build`/);
     });
 
     it('resolves manifest assets to absolute chunk paths', async () => {
@@ -225,7 +226,7 @@ describe('bundle budget core', () => {
       expect(result.fileCount).toBe(1);
 
       expect(() => evaluateBudget([path.join(tempDir, 'missing.js')], 10)).toThrow(
-        /Run `yarn build`/,
+        /Run `npm run build`/,
       );
     });
   });
@@ -240,6 +241,24 @@ describe('bundle budget core', () => {
   });
 
   describe('getRouteJsFilesFromStats', () => {
+    it('measures both home routes from Next 16.5 diagnostics without evaluating generated code', async () => {
+      const nextDir = path.join(tempDir, '.next');
+      mkdirSync(path.join(nextDir, 'diagnostics'), { recursive: true });
+      writeFileSync(
+        path.join(nextDir, 'diagnostics', 'route-bundle-stats.json'),
+        JSON.stringify([
+          { route: '/[locale]', firstLoadChunkPaths: ['.next/shared.js', '.next/app.js'] },
+          {
+            route: '/[locale]/landing-site',
+            firstLoadChunkPaths: ['.next/shared.js', '.next/public.js', '.next/style.css'],
+          },
+        ]),
+      );
+      const shared = path.join(nextDir, 'shared.js');
+      expect(await getHomeJsFiles(nextDir)).toEqual([shared, path.join(nextDir, 'app.js')]);
+      expect(getLandingJsFiles(nextDir)).toEqual([shared, path.join(nextDir, 'public.js')]);
+    });
+
     it('reads a route’s first-load chunks from the build diagnostics', () => {
       const nextDir = path.join(tempDir, '.next');
       mkdirSync(path.join(nextDir, 'diagnostics'), { recursive: true });

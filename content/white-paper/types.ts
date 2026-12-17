@@ -3,25 +3,25 @@ import { routing } from '@/i18n/routing';
 
 export const WHITE_PAPER_PATH = '/white-paper';
 
-/** Retained edition used by translations that have not yet been revised. */
-export const WHITE_PAPER_VERSION = '1.0';
+/** Timing revision of the August 2026 translations. The original PDFs stay available. */
+export const WHITE_PAPER_VERSION = '1.0.1';
 
 /** ISO date of this version of the paper. */
-export const WHITE_PAPER_DATE_ISO = '2026-08-24';
+export const WHITE_PAPER_DATE_ISO = '2026-12-16';
 
 /** Human-readable date shown on the title block and the PDF cover. */
-export const WHITE_PAPER_DATE_DISPLAY = 'August 2026';
+export const WHITE_PAPER_DATE_DISPLAY = 'December 16, 2026';
 
-const LEGACY_EDITION = { version: WHITE_PAPER_VERSION, dateIso: WHITE_PAPER_DATE_ISO };
+const TRANSLATED_EDITION = { version: WHITE_PAPER_VERSION, dateIso: WHITE_PAPER_DATE_ISO };
 const WHITE_PAPER_EDITIONS: LocaleRecord<{ version: string; dateIso: string }> = {
-  en: { version: '1.3', dateIso: '2026-10-21' },
-  zh: LEGACY_EDITION,
-  'zh-TW': LEGACY_EDITION,
-  'zh-HK': LEGACY_EDITION,
-  uk: LEGACY_EDITION,
-  ko: LEGACY_EDITION,
-  ja: LEGACY_EDITION,
-  vi: LEGACY_EDITION,
+  en: { version: '1.3.1', dateIso: '2026-12-16' },
+  zh: TRANSLATED_EDITION,
+  'zh-TW': TRANSLATED_EDITION,
+  'zh-HK': TRANSLATED_EDITION,
+  uk: TRANSLATED_EDITION,
+  ko: TRANSLATED_EDITION,
+  ja: TRANSLATED_EDITION,
+  vi: TRANSLATED_EDITION,
 };
 
 /** Translations retain their published edition until separately revised. */
@@ -32,7 +32,7 @@ export function getWhitePaperEdition(locale: string) {
 /**
  * The committed, versioned PDF artifacts under `public/`, one per locale:
  * the default locale is unsuffixed, every other locale carries its code
- * (`…-v1.0-zh.pdf`, `…-v1.0-uk.pdf`). Regenerate with `npm run white-paper:pdf`
+ * (`…-v1.0.1-zh.pdf`, `…-v1.0.1-uk.pdf`). Regenerate with `npm run white-paper:pdf`
  * whenever a content module changes, and update that locale's entry in
  * WHITE_PAPER_EDITIONS for substantive revisions.
  */

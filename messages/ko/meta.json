@@ -18,8 +18,8 @@
     "description": "결정론적 삼체 물리, 온체인 시드, 스펙트럼 렌더링, 퍼포먼스 사이클 데이터로 생성된 Cosmic Signature NFT 작품을 감상할 수 있습니다."
   },
   "allocations": {
-    "title": "배분 수령자",
-    "description": "마감된 모든 퍼포먼스 사이클에 걸친 Cosmic Signature 배분 수령자 전체 내역과 사이클 통계, ETH 배분 현황을 확인할 수 있습니다."
+    "title": "사이클 기록",
+    "description": "마감된 사이클마다 각 배분의 수령자, 주요 제스처와 생성된 작품을 살펴봅니다."
   },
   "anchoring": {
     "title": "앵커링 지급",
@@ -175,6 +175,10 @@
   "ethContributionByCycle": {
     "title": "사이클 {cycle}의 기여",
     "description": "사이클 {cycle} 동안 사이클 준비금에 직접 기여한 ETH입니다."
+  },
+  "myResults": {
+    "title": "내 결과",
+    "description": "사이클별로 지갑에서 받은 ETH, CST, Cosmic Signature NFT와 앵커링 지급 내역을 확인합니다."
   },
   "myStatistics": {
     "title": "내 통계",

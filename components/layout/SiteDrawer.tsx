@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import {
   FOOTER_SECTIONS,
+  getSiteRoute,
   outboundLinks,
   resolveRouteHref,
   routesInSection,
@@ -237,6 +238,13 @@ export function SiteDrawer({
         <span className="truncate">{t('search.triggerLabel')}</span>
       </button>
 
+      {/* A public address lookup also works before connecting. Once connected,
+          the same link leads the expanded account section immediately below. */}
+      {!showAccount && (
+        <ul className="border-b border-rule-faint pb-1">
+          <DrawerRow route={getSiteRoute('myResults')} location={location} onNavigate={close} />
+        </ul>
+      )}
       {sections.map((section) => (
         <DrawerSection
           key={section}

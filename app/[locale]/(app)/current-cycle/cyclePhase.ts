@@ -54,13 +54,13 @@ export interface CyclePhaseInput extends Omit<CycleStateInput, 'loading'> {
   account?: string | null;
   /**
    * Epoch ms from which anyone may finalize (the finalization time plus the
-   * contract's timeout for the latest participant), or null while unknown.
+   * contract's timeout for the Last Signer), or null while unknown.
    */
   openFinalizationMs?: number | null;
 }
 
 /**
- * Whether this viewer can finalize now: the latest participant as soon as
+ * Whether this viewer can finalize now: the Last Signer as soon as
  * the clock reaches zero, anyone once open finalization begins.
  */
 function mayFinalize({
@@ -103,7 +103,7 @@ export function cyclePhaseView({
       ? input.allocationTime
       : null;
 
-  // At zero only the latest participant may finalize until open finalization
+  // At zero only the Last Signer may finalize until open finalization
   // begins; everyone else is sent to the home clock, which counts down to it.
   const homeClock = { key: 'viewHomeClock', href: '/', emphasis: 'neutral' } as const;
   const cta: CyclePhaseView['cta'] = state.isOpeningSoon

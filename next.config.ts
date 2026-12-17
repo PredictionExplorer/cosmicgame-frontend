@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 
 import type { NextConfig } from 'next';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import withBundleAnalyzer from '@next/bundle-analyzer';
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -118,14 +118,13 @@ const nextConfig: NextConfig = {
      */
     globalNotFound: true,
     /**
-     * Pages each build worker prerenders at once (Next's default is 8). Every
-     * prerender reads the public API, which rate-limits bursts: at 8 pages on
-     * each of a build machine's workers the last build was turned away 91
-     * times. Server reads also retry a 429 (services/api/rateLimit.ts); this
-     * keeps the burst smaller in the first place. Prerendering waits on the
-     * network, so the build stays within seconds of the default.
+     * Bound concurrent reads during prerendering. With 512 localized pages,
+     * 15 workers still exhausted the public API's retries even at four
+     * pages per worker. Larger batches keep high-core builds from caching
+     * missing figures after a rate-limited read (services/api/rateLimit.ts).
      */
     staticGenerationMaxConcurrency: 4,
+    staticGenerationMinPagesPerWorker: 128,
     optimizePackageImports: [
       'lucide-react',
       'framer-motion',
@@ -258,4 +257,14 @@ export default withSentryConfig(bundleAnalyzer(withNextIntl(nextConfig)), {
   silent: true,
   org: process.env.SENTRY_ORG,
   project: process.env.SENTRY_PROJECT,
+  // Match the existing vercel-* environments on Sentry 11 deploy records.
+  release: {
+    deploy:
+      process.env.VERCEL && process.env.VERCEL_TARGET_ENV
+        ? {
+            env: `vercel-${process.env.VERCEL_TARGET_ENV}`,
+            url: process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+          }
+        : false,
+  },
 });

@@ -6,8 +6,8 @@
     },
     "routes": {
       "allocation": {
-        "heading": "Người nhận phân bổ",
-        "description": "Lịch sử phân bổ của các chu kỳ Cosmic Signature đã hoàn tất: phân bổ Signature, Tinh tuyển, phân phối neo giữ và phần dành cho Hàng hóa công.",
+        "heading": "Lịch sử chu kỳ",
+        "description": "Khám phá từng chu kỳ đã hoàn tất. Xem ai nhận từng khoản phân bổ, những nét bút làm thay đổi diễn biến và tác phẩm được tạo ra.",
         "links": {
           "statistics": "Xem thống kê giao thức",
           "learn": "Tìm hiểu cách chu kỳ hoàn tất",
@@ -19,7 +19,7 @@
           },
           "recipients": {
             "label": "Người nhận phân bổ Signature",
-            "tooltip": "Các ví riêng biệt đã nhận phân bổ Signature nhờ đặt nét bút cuối cùng."
+            "tooltip": "Các ví riêng biệt đã hoàn tất chu kỳ và nhận phân bổ Signature."
           },
           "totalEth": {
             "label": "Tổng ETH phân bổ Signature",
@@ -303,7 +303,7 @@
     "description": "Đồng hồ, thứ hạng, phân bổ và mọi nét bút của chu kỳ đang diễn ra, cập nhật trực tiếp.",
     "cards": {
       "gestures": "Tổng số nét bút",
-      "opened": "Ngày mở"
+      "opened": "Giờ mở"
     },
     "relatedAria": "Các trang liên quan đến chu kỳ hiện tại",
     "links": {

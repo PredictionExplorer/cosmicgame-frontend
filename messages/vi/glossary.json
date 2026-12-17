@@ -3,7 +3,12 @@
     "gesture": {
       "term": "Nét bút",
       "short": "Hành động trên chuỗi của người tham gia trong một chu kỳ, bằng ETH hoặc CST, giúp kéo dài đồng hồ và thêm một nét cho Signature.",
-      "long": "Mỗi nét bút cộng mức tăng thời gian hiện tại vào thời điểm hoàn tất chu kỳ, ghi nhận một lượt Tinh tuyển và có thể khắc CST tham gia. Nét bút đầu tiên của mỗi chu kỳ phải dùng ETH; sau đó bạn có thể xen kẽ nét bút ETH và CST tùy ý."
+      "long": "Mỗi lần đặt nét bút, bạn trở thành Người ký gần nhất. Mỗi nét bút kéo dài thời gian, ghi nhận một lượt Tinh tuyển và có thể khắc CST tham gia. Nét bút đầu tiên của mỗi chu kỳ phải dùng ETH. Sau đó bạn có thể xen kẽ nét bút ETH và CST tùy ý."
+    },
+    "lastSigner": {
+      "term": "Người ký gần nhất",
+      "short": "Người tham gia đã đặt nét bút gần nhất trong chu kỳ này.",
+      "long": "Mỗi lần đặt nét bút, bạn trở thành Người ký gần nhất. Trong 48 giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau đó ai cũng có thể hoàn tất. Bạn vẫn có thể đặt nét bút cho đến khi chu kỳ hoàn tất."
     },
     "cycle": {
       "term": "Chu kỳ trình diễn",
@@ -13,7 +18,7 @@
     "cycleFinalizationTime": {
       "term": "Thời điểm hoàn tất chu kỳ",
       "short": "Thời điểm chu kỳ có thể hoàn tất. Nét bút đầu tiên khởi động đồng hồ, và mỗi nét bút sau đó kéo dài nó.",
-      "long": "Khi đồng hồ về không, người đang giữ Nét bút gần nhất có thể hoàn tất chu kỳ và nhận về Phân bổ Signature. Bạn vẫn có thể đặt nét bút cho đến khi chu kỳ thật sự hoàn tất, và mỗi nét bút lại đẩy thời điểm lùi về sau."
+      "long": "Khi đồng hồ về 0, Người ký gần nhất có thể hoàn tất chu kỳ để nhận phân bổ Signature. Bạn vẫn có thể đặt nét bút cho đến khi chu kỳ hoàn tất. Mỗi nét bút mới lại lùi thời điểm hoàn tất."
     },
     "calibrationWindow": {
       "term": "Cửa sổ hiệu chỉnh",
@@ -27,23 +32,23 @@
     },
     "signatureAllocation": {
       "term": "Phân bổ Signature",
-      "short": "Người hoàn tất nhận 3 Cosmic Signature NFT có ID liên tiếp và tổng cộng 1.000 CST. Quyền hoàn tất tuân theo thời gian độc quyền và thời gian mở.",
-      "long": "Người đang giữ Nét bút gần nhất có thể hoàn tất chu kỳ và nhận về phân bổ này, kèm quyền ưu tiên với các token và NFT đính kèm nét bút. Nếu người đó không hoàn tất trong khoảng thời gian dành riêng, người thực hiện hoàn tất sẽ nhận phân bổ."
+      "short": "Người hoàn tất chu kỳ nhận một phần ETH, tổng cộng 1.000 CST và 3 Cosmic Signature NFT có ID liên tiếp.",
+      "long": "Ban đầu, chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Sau cửa sổ ưu tiên, bất kỳ ai cũng có thể hoàn tất. Người hoàn tất còn có quyền ưu tiên nhận về các token và NFT đính kèm nét bút."
     },
     "finalCstGesture": {
-      "term": "Nét bút CST cuối cùng",
-      "short": "Nét bút cuối cùng được đặt bằng CST trong một chu kỳ.",
-      "long": "Khi chu kỳ hoàn tất, người tham gia đặt nét bút đó nhận CST ghi nhận và một Cosmic Signature NFT."
+      "term": "Người ký bằng CST gần nhất",
+      "short": "Người đặt nét bút bằng CST gần nhất trong chu kỳ này.",
+      "long": "Nét bút ETH có thể thay đổi Người ký gần nhất. Chỉ nét bút CST mới thay đổi Người ký bằng CST gần nhất. Khi chu kỳ hoàn tất, Người ký bằng CST gần nhất nhận CST ghi nhận và một Cosmic Signature NFT."
     },
     "enduranceChampion": {
       "term": "Quán quân Bền bỉ",
-      "short": "Người tham gia giữ vị trí nét bút gần nhất trong khoảng thời gian liên tục dài nhất của một chu kỳ.",
-      "long": "Khoảng thời gian này là quãng chờ dài nhất trước khi có nét bút tiếp theo. Khi chu kỳ hoàn tất, Quán quân Bền bỉ nhận CST ghi nhận và một Cosmic Signature NFT."
+      "short": "Người giữ vị trí Người ký gần nhất lâu nhất trong chu kỳ chỉ với một nét bút.",
+      "long": "Mỗi nét bút bắt đầu một khoảng thời gian mới, kể cả khi cùng một ví đặt hai nét bút liên tiếp. Thời gian được tính đến nét bút tiếp theo hoặc đến khi chu kỳ hoàn tất. Khi đó, Quán quân Bền bỉ nhận CST ghi nhận và một Cosmic Signature NFT."
     },
     "chronoWarrior": {
       "term": "Chiến binh Thời gian",
       "short": "Người tham gia giữ vị trí Quán quân Bền bỉ trong khoảng thời gian liên tục dài nhất của một chu kỳ.",
-      "long": "Quán quân Bền bỉ là người giữ nét bút gần nhất lâu nhất; Chiến binh Thời gian là người giữ vị trí Quán quân Bền bỉ lâu nhất. Khi hoàn tất, Chiến binh Thời gian nhận một phần Dự trữ chu kỳ bằng ETH, CST ghi nhận và một Cosmic Signature NFT."
+      "long": "Quán quân Bền bỉ giữ vị trí Người ký gần nhất lâu nhất với một nét bút. Chiến binh Thời gian giữ danh hiệu Quán quân Bền bỉ lâu nhất. Khi chu kỳ hoàn tất, Chiến binh Thời gian nhận một phần Dự trữ chu kỳ bằng ETH, CST ghi nhận và một Cosmic Signature NFT."
     },
     "stellarSelection": {
       "term": "Tinh tuyển",
@@ -88,7 +93,7 @@
     "cst": {
       "term": "CST",
       "short": "Cosmic Signature Token, token ERC-20 của giao thức.",
-      "long": "Trong V3, nét bút tiếp theo khắc toàn bộ CST tham gia cho người đặt nét bút trước. Số lượng tăng tuyến tính theo thời gian giữa hai nét bút. Nét bút đầu tiên của chu kỳ không khắc CST theo quy tắc này, và hoàn tất không thanh toán thêm khoảng thời gian cuối cho người đặt nét bút cuối cùng. Nếu cả hai nét bút thuộc cùng một địa chỉ, địa chỉ đó nhận CST."
+      "long": "Trong V3, Người ký gần nhất nhận CST tham gia khi có nét bút tiếp theo. Giao thức khắc các khoản CST cố định khi chu kỳ hoàn tất và đốt số CST dùng để đặt nét bút. CST đã ủy quyền mang trọng số điều phối."
     }
   }
 }

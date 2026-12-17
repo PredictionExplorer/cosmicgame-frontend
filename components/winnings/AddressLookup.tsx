@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, useTransition, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -9,59 +9,84 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
+import { isZeroAddress } from '@/utils/format';
 
 import { participantAddress } from './participantAddress';
 
-/**
- * A way forward for a visitor without a wallet on an account page: every
- * address's allocations are public, so any address can be looked up. A full
- * address opens its participant profile (checksummed); anything else says
- * how to fix it, beside the field.
- */
-export function AddressLookup({ className }: { className?: string }) {
+export function publicAddress(raw?: string) {
+  const value = participantAddress(raw);
+  return value && !isZeroAddress(value) ? value : null;
+}
+
+export function resultsHref(cycle?: number | null, address?: string | null) {
+  const params = new URLSearchParams();
+  if (cycle != null) params.set('cycle', String(cycle));
+  if (address) params.set('address', address);
+  return '/my-results' + (params.size ? '?' + params.toString() : '');
+}
+
+/** Public lookups from account and cycle pages open the same receipt.
+ * Connected wallets only enter a URL after an explicit address lookup. */
+export function AddressLookup({
+  className,
+  cycle,
+  invalidParam,
+  onClose,
+}: {
+  className?: string;
+  cycle?: number | null;
+  invalidParam?: boolean;
+  onClose?: () => void;
+}) {
   const t = useTranslations('myPages');
   const router = useRouter();
-  const [value, setValue] = useState('');
-  const [invalid, setInvalid] = useState(false);
-
+  const [submitting, start] = useTransition();
+  const [invalid, setInvalid] = useState(!!invalidParam);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const address = participantAddress(value);
-    if (address === null) {
+    const address = publicAddress(String(new FormData(event.currentTarget).get('address') ?? ''));
+    if (!address) {
       setInvalid(true);
       return;
     }
-    router.push(`/user/${address}`);
+    start(() => {
+      router.push(resultsHref(cycle, address));
+      onClose?.();
+    });
   };
-
   return (
     <form
       onSubmit={submit}
-      noValidate
-      className={cn('w-full max-w-md border-t border-rule-faint pt-6 text-start', className)}
+      className={cn('mt-4 max-w-2xl', className)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && onClose) {
+          e.preventDefault();
+          onClose();
+        }
+      }}
     >
       <FormField
         label={t('allocations.lookup.label')}
-        hint={t('allocations.lookup.hint')}
-        error={invalid ? t('allocations.lookup.invalid') : undefined}
+        error={invalid ? t('allocations.lookup.invalid') : null}
+        hint={t('results.lookupHint')}
       >
         {(control) => (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Input
               {...control}
-              value={value}
-              onChange={(event) => {
-                setValue(event.target.value);
-                setInvalid(false);
-              }}
+              name="address"
+              autoFocus={!!onClose}
+              enterKeyHint="search"
+              type="text"
               placeholder="0x…"
-              autoComplete="off"
               autoCapitalize="off"
-              autoCorrect="off"
+              autoComplete="off"
               spellCheck={false}
-              className="min-w-0 flex-1 font-mono"
+              autoCorrect="off"
+              onChange={() => setInvalid(false)}
+              className="min-h-11 min-w-0 flex-1 basis-44 font-mono max-sm:text-base"
             />
-            <Button type="submit" variant="outline" className="shrink-0">
+            <Button type="submit" loading={submitting} className="min-h-11" variant="outline">
               {t('allocations.lookup.submit')}
               <ArrowRight aria-hidden />
             </Button>

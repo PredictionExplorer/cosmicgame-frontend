@@ -29,8 +29,8 @@ export function CycleRules({ data, headingId }: { data: DashboardInfo; headingId
   const publicGoodsEth = balance !== null && charity !== null ? (balance * charity) / 100 : null;
 
   const rules = [
-    // V3 accrues dynamic Participation CST to the previous gesturer; V2 paid a
-    // elapsed-time square-root amount to the gesturer directly.
+    // V3 accrues dynamic Participation CST to the previous participant; V2 paid a
+    // elapsed-time square-root amount to the participant directly.
     t.rich(isV3Mechanics ? 'rules.participationV3' : 'rules.participation', {
       em: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong>,
     }),

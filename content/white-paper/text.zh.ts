@@ -1,4 +1,7 @@
-import { historicalV2ProtocolFacts as protocolFacts } from '@/content/protocol-facts';
+import {
+  historicalV2ProtocolFacts as protocolFacts,
+  whitePaperV13Facts,
+} from '@/content/protocol-facts';
 
 import type { WhitePaperText } from './structure';
 import { WHITE_PAPER_VERSION } from './types';
@@ -33,14 +36,15 @@ export const whitePaperTextZh = {
     eyebrow: '白皮书',
     subtitle: 'Arbitrum 上的程序化链上艺术协议',
     versionLabel: `版本 ${WHITE_PAPER_VERSION}`,
-    dateLabel: '2026年8月',
+    dateLabel: '2026年12月16日',
     downloadLabel: '下载 PDF',
   },
   abstract: {
     heading: '摘要',
     paragraphs: [
+      '本次修订补充了两个周期之间的时间安排，依据是2026年12月16日核对的 Arbitrum One 合约设置。其余内容沿用2026年8月版，介绍当时已上线的 V2 和规划中的 V3。已部署的 V3 机制详见英文版。',
       'Cosmic Signature 是部署在 Arbitrum One 上的程序化艺术协议，以一个个限时的演绎周期运转。周期进行中，参与者以 ETH 或协议的 ERC-20 代币 CST 落笔：每一笔都会延长收官倒计时，计入一次星选资格，还可能铭刻新的 CST。倒计时结束、周期收官后，协议将 ETH 储备分配至一组固定的轨道，铭刻新一代 Cosmic Signature NFT，并把固定份额转拨给 Protocol Guild，即 170 余位以太坊核心贡献者的资助机制。约一半储备滚入下一周期，储备规模还取决于各周期新加入的 ETH。',
-      '每枚 Cosmic Signature NFT 都是对引力三体问题的确定性渲染：作品由链上种子生成，任何人都能逐像素复现，全程没有神经网络参与。本文完整阐述协议机制与代币设计，记录已上线的 V2 升级，介绍规划中的 V3 升级，并阐明一项承诺：待设计定稿，部署者地址将交出全部特权控制。',
+      '每枚 Cosmic Signature NFT 都是对引力三体问题的确定性渲染：作品由链上种子生成，任何人都能逐像素复现，全程没有神经网络参与。本文完整阐述协议机制与代币设计，记录 V2 升级，介绍当时的 V3 方案，并阐明一项承诺：待设计定稿，部署者地址将交出全部特权控制。',
     ],
   },
   tocHeading: '目录',
@@ -54,7 +58,7 @@ export const whitePaperTextZh = {
         },
         {
           kind: 'paragraph',
-          text: '由此而来的，是一个围绕时间构建的协议。演绎周期开启，在一次次落笔中延展，倒计时归零后落幕。落笔是一次小小的链上行为：携带 ETH 或 CST，可附上一句短消息或一份资产，并把周期的收官时间向后推。倒计时结束时，最后落下的那一笔就是收官之笔，其参与者可完成收官：发放储备、铭刻本周期的 NFT，并为下一周期做好准备。',
+          text: '由此而来的，是一个围绕时间构建的协议。演绎周期开启，在一次次落笔中延展，收官交易成功后落幕。落笔是一次小小的链上行为：携带 ETH 或 CST，可附上一句短消息或一份资产，并把周期的收官时间向后推。倒计时结束时，最后落下的那一笔就是收官之笔，其参与者可完成收官：发放储备、铭刻本周期的 NFT，并为下一周期做好准备。',
         },
         {
           kind: 'paragraph',
@@ -164,7 +168,7 @@ export const whitePaperTextZh = {
             },
             {
               kind: 'paragraph',
-              text: `收官之后，下一周期经过一段短暂延迟启用（默认 ${protocolFacts.defaultNextCycleDelayMinutes} 分钟），校准窗口随之开启。`,
+              text: `收官倒计时归零后，必须等收官交易成功，下一周期的等待期才开始。按2026年12月16日的链上设置，合约将启用时间定在该交易所在区块的时间戳之后 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} 天。等待期间无法落笔，获配者仍可取回上个周期的分配。取回进度不影响启用时间。合约所有者可以调整等待期。在下一周期尚无人落笔时，所有者也可以把启用时间提前或推迟。到达启用时间，ETH 校准窗口开启，任何人都可以立即用 ETH 落笔。第一笔 ETH 落笔成功时，新的收官倒计时才开始。`,
             },
           ],
         },
@@ -632,11 +636,11 @@ export const whitePaperTextZh = {
           ],
         },
         v2: {
-          heading: 'V2 升级：现已上线',
+          heading: '2026年8月运行的 V2 版本',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'V2 是当前部署的实现，共有五项改动，每一项都回应了已观察到或可预见的行为。',
+              text: '2026年8月，合约运行的是 V2，共有五项改动，每一项都回应了已观察到或可预见的行为。',
             },
             {
               kind: 'list',
@@ -651,11 +655,11 @@ export const whitePaperTextZh = {
           ],
         },
         v3: {
-          heading: '规划中的 V3 升级',
+          heading: '2026年8月的 V3 方案',
           blocks: [
             {
               kind: 'paragraph',
-              text: '正在公开仓库中开发的 V3 只改一件事：晚出手的代价。周期收官时间前的最后 20 分钟内，一切落笔价格（ETH、附加 Random Walk NFT 的 ETH、CST）都会乘上一个溢价系数，从 1 倍按多项式攀升至 10 倍：到点即达 10 倍，超时落笔同样按 10 倍计。',
+              text: '当时的 V3 方案重点调整了临近收官时的落笔价格。周期收官时间前的最后 20 分钟内，一切落笔价格（ETH、附加 Random Walk NFT 的 ETH、CST）都会乘上一个溢价系数，从 1 倍按多项式攀升至 10 倍：到点即达 10 倍，超时落笔同样按 10 倍计。',
             },
             {
               kind: 'formula',
@@ -668,7 +672,7 @@ export const whitePaperTextZh = {
             },
             {
               kind: 'paragraph',
-              text: '意图是改写终局。V2 之下，拖到最后几秒落笔近乎零成本，周期可能在一阵低信号的卡点操作中收场。V3 之下，压哨一笔成了昂贵的表态，贯穿周期的持续参与相对便宜，想在第 5.2 节的坚守轨道上偷袭得手，也难得多。参数在部署前仍可能微调，机制则如上所述。',
+              text: '意图是改写终局。V2 之下，拖到最后几秒落笔近乎零成本，周期可能在一阵低信号的卡点操作中收场。V3 之下，压哨一笔成了昂贵的表态，贯穿周期的持续参与相对便宜，想在第 5.2 节的坚守轨道上偷袭得手，也难得多。以上数字来自当时的方案，实际部署参数见英文版。',
             },
           ],
         },
@@ -683,7 +687,7 @@ export const whitePaperTextZh = {
         },
         {
           kind: 'paragraph',
-          text: '周期运行期间，核心参数全部锁定：所有者不能在周期中途更改比例、增量或价格，也不能升级合约；所有者的操作只存在于周期与周期之间的缝隙里。另有三项范围更窄的权限随时可用：把下一周期的启用时间向后推（仅限其首笔落笔到来之前）、调整下一周期前的延迟，以及管理外围合约，即公共物品金库受益方、NFT 元数据 URI 与托管取回期限。任何所有者权限都触不到托管中的分配、已铭刻的 NFT、已记录的种子或任何人的 CST 余额；也没有任何团队钱包从落笔中收取 ETH。',
+          text: '周期运行期间，核心参数全部锁定：所有者不能在周期中途更改比例、增量或价格，也不能升级合约；所有者的操作只存在于周期与周期之间的缝隙里。另有三项范围更窄的权限随时可用：把下一周期的启用时间提前或推迟（仅限首次落笔前）、调整下一周期前的延迟，以及管理外围合约，即公共物品金库受益方、NFT 元数据 URI 与托管取回期限。任何所有者权限都触不到托管中的分配、已铭刻的 NFT、已记录的种子或任何人的 CST 余额；也没有任何团队钱包从落笔中收取 ETH。',
         },
         {
           kind: 'paragraph',
@@ -836,7 +840,7 @@ export const whitePaperTextZh = {
               ],
               [
                 '下一周期前延迟',
-                `默认 ${protocolFacts.defaultNextCycleDelayMinutes} 分钟，所有者可调整`,
+                `链上 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} 天（2026年12月16日，可调），代码默认 ${protocolFacts.defaultNextCycleDelayMinutes} 分钟`,
               ],
             ],
             footnote: '会演变或可调整的参数以上线值列出；实时数值以合约为准。',
@@ -894,15 +898,16 @@ export const whitePaperTextZh = {
   figures: {
     cycle: {
       title: '一个演绎周期：从开场到下一周期',
-      caption: '时长为上线参数；具体规则见第 3.1 至 3.3 节。',
+      caption:
+        '时间增量采用上线时的参数，周期间隔采用2026年12月16日的链上设置。详见第 3.1 至 3.3 节。',
       steps: [
         {
           label: '开场',
-          detail: 'ETH 校准窗口逐步压低开场价格，直到有人落下第一笔。',
+          detail: 'ETH 校准窗口开启后即可落笔。第一笔 ETH 落笔启动收官倒计时。',
         },
         {
           label: '落笔',
-          detail: `每一笔都为倒计时加上一个时间增量，上线时为 ${protocolFacts.initialCycleTimeIncrementHours} 小时。`,
+          detail: `此后每次落笔都会延长倒计时，上线时每笔增加 ${protocolFacts.initialCycleTimeIncrementHours} 小时。`,
         },
         {
           label: '专属收官窗口',
@@ -914,7 +919,7 @@ export const whitePaperTextZh = {
         },
         {
           label: '下一周期',
-          detail: `短暂延迟后下一周期开启，默认 ${protocolFacts.defaultNextCycleDelayMinutes} 分钟。`,
+          detail: `收官交易成功后等待 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} 天，期间无法落笔。期满即开启 ETH 校准窗口。`,
         },
       ],
     },

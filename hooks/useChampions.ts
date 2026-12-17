@@ -43,8 +43,8 @@ export interface LatestGestureState {
   address: string | null;
   /**
    * Whether the hold figures below are measured: a real clock and a known
-   * time of the Last Gesture. Before hydration the shared ticker reads 0, and
-   * while the Last Gesture's transaction is still indexing its time is null;
+   * time of the Last Signer. Before hydration the shared ticker reads 0, and
+   * while the Last Signer's transaction is still indexing its time is null;
    * either way the hold, the seconds to the Endurance record and the
    * progress are unknown, so render a pending value, never a confident "0s"
    * or a "record forming" caption. `deriveChampionsState` always sets it; a
@@ -130,7 +130,7 @@ function sourceText(source: ChampionsState['source']): string {
 /**
  * Derives source-backed live champion state from the API-first snapshot.
  *
- * Latest Participant and Endurance Champion can be extrapolated from the V1 API.
+ * Last Signer and Endurance Champion can be extrapolated from the V1 API.
  * Chrono-Warrior requires the contract segment fields supplied by API V2 or the
  * public-chain fallback; otherwise it remains a confirmed snapshot value.
  */

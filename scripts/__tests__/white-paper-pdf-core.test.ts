@@ -40,7 +40,9 @@ describe('white paper PDFs (V043)', () => {
   it.each(routing.locales)('%s: typesets the formula notation and its legend', (locale) => {
     const body = renderPaperBody(getWhitePaperContent(locale));
     const facts =
-      getWhitePaperEdition(locale).version === '1.3' ? whitePaperV13Facts : protocolFacts;
+      getWhitePaperEdition(locale).version === getWhitePaperEdition(routing.defaultLocale).version
+        ? whitePaperV13Facts
+        : protocolFacts;
     expect(body).toContain(`$$${notationLatex(facts.participationCstNotation)}$$`);
     expect(body).toContain(
       facts.participationCstSymbols[0] === 't' ? '$t$ & ' : String.raw`$\Delta t$ & `,

@@ -69,8 +69,8 @@ export interface GestureChimeInput {
 /**
  * Plays a short chime when the viewer's Gesture has just been followed:
  * sound is on (attention preferences, off by default), a wallet is connected,
- * the connected wallet WAS the latest participant, a new Gesture arrived, and
- * the latest participant is now someone else. Visitors and anyone who did not
+ * the connected wallet WAS the Last Signer, a new Gesture arrived, and
+ * the Last Signer is now someone else. Visitors and anyone who did not
  * opt in never hear anything.
  */
 export function useGestureChime({ account, lastGestureAddress, gestureCount }: GestureChimeInput) {

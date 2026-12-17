@@ -171,7 +171,7 @@ describe('ActionDock', () => {
     expect(open).toHaveTextContent('toasts.tx.button.confirm');
   });
 
-  it('says the wallet holds the Last Gesture instead of repeating the allocation', () => {
+  it('says the wallet is the Last Signer instead of repeating the allocation', () => {
     render(<ActionDock {...baseProps} data={makeData({ LastBidderAddr: HOLDER })} />);
     expect(screen.getByTestId('action-dock-status')).toHaveTextContent(
       'home.observatory.standing.positionLatest',
@@ -185,7 +185,7 @@ describe('ActionDock', () => {
     );
   });
 
-  it('turns into Finalize for the Last Gesture holder at zero', async () => {
+  it('turns into Finalize for the Last Signer at zero', async () => {
     const user = userEvent.setup();
     render(
       <ActionDock

@@ -23,6 +23,7 @@ const routes = [
   '/public-goods-retrievals',
   '/my-tokens',
   '/my-anchors',
+  '/my-results',
   '/my-allocations',
   '/my-statistics',
   '/gesture/1',

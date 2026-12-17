@@ -18,8 +18,8 @@
     "description": "浏览 Cosmic Signature NFT 作品：由确定性三体物理、链上种子与光谱渲染生成，并融入演绎周期数据。"
   },
   "allocations": {
-    "title": "分配名录",
-    "description": "查看 Cosmic Signature 所有已收官演绎周期的获配记录、周期统计与 ETH 发放情况。"
+    "title": "周期历史",
+    "description": "浏览已收官的周期，查看每项分配的获配者、关键落笔和生成的作品。"
   },
   "anchoring": {
     "title": "锚定派发",
@@ -61,6 +61,10 @@
   "allocationRetrieved": {
     "title": "已收官的分配",
     "description": "每个已收官的 Cosmic Signature 周期的签名分配，以及 ETH、CST 与 Cosmic Signature NFT 分配记录的汇总。"
+  },
+  "myResults": {
+    "title": "我的结果",
+    "description": "按周期查看钱包获配的 ETH、CST 和 Cosmic Signature NFT，以及锚定派发。"
   },
   "myStatistics": {
     "title": "我的统计",

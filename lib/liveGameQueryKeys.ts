@@ -49,7 +49,13 @@ export const ETH_DONATION_QUERY_KEYS: readonly (readonly unknown[])[] = [
 export const EVENT_QUERY_ROUTES: Record<WatchedCosmicEventName, readonly (readonly unknown[])[]> = {
   BidPlaced: LIVE_GAME_QUERY_KEYS,
   FirstBidPlacedInRound: [...LIVE_GAME_QUERY_KEYS, ['roundList'], ['roundInfo']],
-  MainPrizeClaimed: [...LIVE_GAME_QUERY_KEYS, ['claimHistory'], ['roundList'], ['roundInfo']],
+  MainPrizeClaimed: [
+    ...LIVE_GAME_QUERY_KEYS,
+    ['claimHistory'],
+    ['roundList'],
+    ['roundInfo'],
+    ['walletResults'],
+  ],
   EthDonated: ETH_DONATION_QUERY_KEYS,
   EthDonatedWithInfo: ETH_DONATION_QUERY_KEYS,
 };

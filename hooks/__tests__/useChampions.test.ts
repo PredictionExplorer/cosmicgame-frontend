@@ -163,7 +163,7 @@ describe('deriveChampionsState', () => {
     expect(state.latestGesture.isExtendingEnduranceRecord).toBe(true);
   });
 
-  it('computes latest participant progress toward the endurance record', () => {
+  it('computes Last Signer progress toward the endurance record', () => {
     const state = deriveChampionsState({
       data: {
         ...baseSnapshot,
@@ -209,7 +209,7 @@ describe('deriveChampionsState', () => {
     expect(thresholdState.latestGesture.progressToEnduranceChampion).toBe(100);
   });
 
-  it('does not mark a matching latest participant as live below or at the stored record', () => {
+  it('does not mark a matching Last Signer as live below or at the stored record', () => {
     const belowState = deriveChampionsState({
       data: {
         ...baseSnapshot,
@@ -242,7 +242,7 @@ describe('deriveChampionsState', () => {
     expect(equalState.latestGesture.progressToEnduranceChampion).toBeLessThan(100);
   });
 
-  it('marks a matching latest participant as extending the record above threshold', () => {
+  it('marks a matching Last Signer as extending the record above threshold', () => {
     const state = deriveChampionsState({
       data: {
         ...baseSnapshot,
@@ -260,7 +260,7 @@ describe('deriveChampionsState', () => {
     expect(state.latestGesture.progressToEnduranceChampion).toBe(100);
   });
 
-  it('promotes a different latest participant to live endurance at the strict threshold', () => {
+  it('promotes a different Last Signer to live endurance at the strict threshold', () => {
     const challenger = '0x3333333333333333333333333333333333333333';
     const tiedState = deriveChampionsState({
       data: {

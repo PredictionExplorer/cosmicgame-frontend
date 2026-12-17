@@ -163,6 +163,7 @@ export function AddressChip({
       {linkTarget ? (
         <Link
           href={linkTarget}
+          prefetch={false}
           title={title}
           className={cn(
             textClass,

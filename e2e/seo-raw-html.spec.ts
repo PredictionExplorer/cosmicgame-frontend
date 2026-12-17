@@ -120,7 +120,7 @@ const publicPages: PublicPage[] = [
     jsonLd: ['WebPage', 'BreadcrumbList'],
   },
   { path: '/anchoring', host: APP_HOST, h1: 'Anchor Distributions' },
-  { path: '/allocation', host: APP_HOST, h1: 'Allocation recipients' },
+  { path: '/allocation', host: APP_HOST, h1: 'Cycle history' },
   {
     path: '/contracts',
     host: APP_HOST,
@@ -692,6 +692,7 @@ test.describe('raw HTML SEO', () => {
 
     expect(xml).toContain('https://app.cosmicsignature.com/statistics');
     expect(xml).not.toContain('https://app.cosmicsignature.com/recipient-history');
+    expect(xml).not.toContain('https://app.cosmicsignature.com/my-results');
   });
 
   test('invalid token detail routes return a real 404', async ({ request }) => {

@@ -4,7 +4,7 @@
   },
   "recipients": {
     "header": {
-      "title": "Người nhận phân bổ",
+      "title": "Lịch sử chu kỳ",
       "subtitle": "Lịch sử người nhận phân bổ, thống kê và chi tiết phân bổ của mọi chu kỳ trình diễn đã hoàn tất.",
       "scope": "Chỉ gồm các bản ghi chu kỳ đã hoàn tất",
       "scopeTooltip": "Số liệu chỉ bao gồm các chu kỳ trình diễn đã hoàn tất. Chu kỳ đang chờ và các lần nhận về không liên quan không được tính vào tổng."
@@ -15,16 +15,13 @@
     },
     "ledgerTitle": "Các chu kỳ đã hoàn tất",
     "loadError": "Không tải được các chu kỳ đã hoàn tất. Hãy thử lại sau giây lát.",
-    "intro": "Khi một chu kỳ trình diễn hoàn tất, người tham gia đặt nét bút cuối cùng nhận về phân bổ Signature — {percentage}% Dự trữ chu kỳ, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT độc nhất. Các phân bổ khác chảy qua Chiến binh Thời gian, Tinh tuyển, phân phối neo giữ, Hàng hóa công và Dự trữ tích lũy."
+    "intro": "Người hoàn tất chu kỳ trình diễn nhận phân bổ Signature gồm {percentage}% Dự trữ chu kỳ, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT độc nhất. Người ký gần nhất có quyền ưu tiên hoàn tất. Các luồng khác gồm Chiến binh Thời gian, Tinh tuyển, phân phối neo giữ, Hàng hóa công và Dự trữ tích lũy."
   },
   "details": {
     "navigation": {
       "label": "Các chu kỳ liền kề",
       "previousAria": "Chu kỳ trước",
       "nextAria": "Chu kỳ sau"
-    },
-    "recipientCard": {
-      "recipient": "Người nhận"
     },
     "share": {
       "summary": "Chu kỳ {cycle} — Cosmic Signature\nPhân bổ Signature: {amount} ETH\nNgười nhận: {recipient}\nNét bút: {gestures}",
@@ -37,7 +34,7 @@
       "message": "Không tải được dữ liệu chu kỳ {cycle}. Hãy thử lại, hoặc quay về danh sách người nhận."
     },
     "breadcrumbs": {
-      "recipients": "Người nhận phân bổ"
+      "recipients": "Lịch sử chu kỳ"
     },
     "loading": "Đang tải chu kỳ",
     "hero": {
@@ -51,11 +48,11 @@
     "recipientSection": {
       "title": "Người nhận của chu kỳ",
       "description": "Mỗi vai trò dưới đây đã nhận một Cosmic Signature NFT khi chu kỳ hoàn tất.",
-      "rolesInfo": "Phân bổ Signature: người tham gia đặt nét bút cuối cùng. Chiến binh Thời gian: giữ vị trí Quán quân Bền bỉ trong khoảng thời gian liên tục dài nhất. Quán quân Bền bỉ: giữ vị trí nét bút gần nhất trong khoảng thời gian liên tục dài nhất. Nét bút CST cuối cùng: người đặt nét bút cuối cùng của chu kỳ bằng CST.",
+      "rolesInfo": "Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Người hoàn tất nhận phân bổ Signature. Quán quân Bền bỉ giữ vị trí Người ký gần nhất lâu nhất với một nét bút. Chiến binh Thời gian giữ danh hiệu Quán quân Bền bỉ liên tục lâu nhất. Người ký bằng CST gần nhất là người đặt nét bút CST sau cùng trong chu kỳ.",
       "cards": {
         "signature": {
           "title": "Phân bổ Signature",
-          "tooltip": "Khi đếm ngược về 0, người đặt nét bút cuối cùng có thể hoàn tất chu kỳ và nhận về phân bổ Signature: ETH, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT."
+          "tooltip": "Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ. Người hoàn tất nhận phân bổ Signature gồm ETH, 1.000 CST và {cscNftCount, number} Cosmic Signature NFT."
         },
         "chrono": {
           "title": "Chiến binh Thời gian"
@@ -64,20 +61,20 @@
           "title": "Quán quân Bền bỉ"
         },
         "finalCst": {
-          "title": "Nét bút CST cuối cùng"
+          "title": "Người ký bằng CST gần nhất"
         }
       }
     },
     "distribution": {
       "title": "Cơ cấu phân bổ",
-      "tooltip": "Tỷ lệ của từng luồng trong dự trữ chu kỳ khi chu kỳ này hoàn tất, cùng cách chia như trang “Người nhận phân bổ”. Phần chưa được phân bổ chuyển sang chu kỳ tiếp theo.",
+      "tooltip": "Tỷ lệ của từng luồng trong dự trữ chu kỳ khi chu kỳ này hoàn tất. Phần chưa được phân bổ chuyển sang chu kỳ tiếp theo.",
       "total": "Đã phân bổ {amount} ETH trong chu kỳ này"
     },
     "statistics": {
       "cards": {
         "signatureEth": {
           "label": "ETH phân bổ Signature",
-          "tooltip": "Phần ETH của phân bổ Signature được người tham gia đặt nét bút cuối cùng của chu kỳ này nhận về."
+          "tooltip": "Phần ETH trong phân bổ Signature mà địa chỉ hoàn tất chu kỳ này đã nhận."
         },
         "recipients": {
           "label": "Người nhận",
@@ -128,7 +125,7 @@
       },
       "contributions": {
         "nfts": "NFT đính kèm",
-        "nftsTooltip": "Các NFT đính kèm vào nét bút trong chu kỳ này, được chuyển đến người tham gia đặt nét bút cuối cùng.",
+        "nftsTooltip": "Người hoàn tất chu kỳ có quyền ưu tiên nhận về những NFT đính kèm các nét bút trong chu kỳ này.",
         "erc20": "Token ERC-20 đính kèm",
         "erc20Tooltip": "Các token ERC-20 người tham gia đính kèm vào nét bút, được chuyển đến người nhận phân bổ Signature."
       }
@@ -179,9 +176,9 @@
     "result": {
       "title": "Phân bổ Signature của chu kỳ {cycle}",
       "successTitle": "Chúc mừng! Phân bổ Signature của chu kỳ {cycle} là của bạn",
-      "lede": "Những gì người đặt nét bút cuối cùng nhận được khi chu kỳ hoàn tất.",
+      "lede": "Những gì người hoàn tất chu kỳ đã nhận.",
       "allocation": "Phân bổ",
-      "successLede": "Bạn đã đặt nét bút cuối cùng của chu kỳ {cycle}. ETH, CST và Cosmic Signature này đã có trong ví của bạn.",
+      "successLede": "Bạn đã hoàn tất chu kỳ {cycle} và nhận phân bổ Signature.",
       "componentsTitle": "Phân bổ gồm những gì",
       "nft": "Cosmic Signature NFT",
       "attached": "NFT đính kèm",
@@ -194,5 +191,45 @@
       "title": "Bước tiếp theo",
       "body": "Cũng có thể có thêm phân bổ từ Tinh tuyển. Để xem phân bổ của bạn, hãy vào trang <allocations>Phân bổ của tôi</allocations>. Với phân phối neo giữ, hãy xem trang <anchors>Neo giữ của tôi</anchors>."
     }
+  },
+  "history": {
+    "guide": "Cách đọc lịch sử",
+    "artNote": "Bắt đầu từ đỉnh và đi theo chiều kim đồng hồ. Mỗi hình thể hiện các nét bút trong một chu kỳ. Các Signature có số là những tác phẩm được phân bổ khi chu kỳ hoàn tất.",
+    "shape": "Hình hài <em>thời gian</em>",
+    "reading": "Mỗi đường cong ứng với một nét bút. Đầu ngoài cho biết thứ tự, đầu trong cho biết thời điểm. Chọn chu kỳ để xem chi tiết.",
+    "trace": "Theo dõi ví",
+    "clear": "Xóa lựa chọn",
+    "activity": "Hoạt động của ví",
+    "play": "Phát đồng thời các chu kỳ",
+    "pause": "Tạm dừng",
+    "replay": "Phát lại chu kỳ",
+    "end": "Kết thúc",
+    "elapsedNote": "Thời gian từ nét bút đầu tiên của mỗi chu kỳ",
+    "results": "Kết quả",
+    "moments": "Các thời điểm chính",
+    "gesture": "Nét bút {n}",
+    "inspect": "Xem vai trò {role}",
+    "explore": "Xem dòng thời gian",
+    "role": "Theo vai trò",
+    "wallet": "Theo ví",
+    "participants": "Ví hoạt động",
+    "participant": "Lịch sử người tham gia",
+    "collection": "Các Signature",
+    "showAll": "Xem tất cả ({count})",
+    "less": "Thu gọn",
+    "overview": "Tổng hợp và trang liên quan",
+    "partial": "Chưa có dữ liệu phân phối neo giữ của từng ví. Chỉ tính người nhận trực tiếp.",
+    "retry": "Tải lại lịch sử",
+    "reign": "Nét bút {n} giữ danh hiệu Quán quân Bền bỉ trong {duration}.",
+    "hold": "Nét bút {n} giữ vị trí Người ký gần nhất trong {duration}.",
+    "before": "Khi có nét bút cuối cùng, đồng hồ còn {duration}.",
+    "after": "Nét bút cuối cùng xuất hiện {duration} sau khi đồng hồ về 0.",
+    "allocations": "Phân bổ khi chốt",
+    "noActivity": "Ví này không thực hiện nét bút nào trong chu kỳ này.",
+    "noAllocations": "Không có phân bổ khi chốt.",
+    "findWallet": "Tìm người nhận theo địa chỉ",
+    "noMatches": "Không có người nhận phù hợp trong các bản ghi này",
+    "unverifiedShares": "Chưa xác minh được tỷ lệ phân bổ quỹ dự trữ khi chu kỳ hoàn tất. Các khoản ETH đã ghi nhận được hiển thị bên dưới.",
+    "allTotal": "Tổng cộng mọi chu kỳ"
   }
 }

@@ -38,8 +38,8 @@ describe('localized FAQ content', () => {
     expect(itemShape(faqContentZh)).toEqual(itemShape(faqContentEn));
     expect(faqContentZh.popularQuestionIds).toEqual(faqContentEn.popularQuestionIds);
     expect(faqContentEn.categories).toHaveLength(6);
-    expect(getAllFaqItems(faqContentEn)).toHaveLength(67);
-    expect(getAllFaqItems(faqContentZh)).toHaveLength(67);
+    expect(getAllFaqItems(faqContentEn)).toHaveLength(68);
+    expect(getAllFaqItems(faqContentZh)).toHaveLength(68);
   });
 
   it('ships Chinese for every question and answer', () => {
@@ -107,7 +107,7 @@ describe('localized FAQ content', () => {
     const items = getAllFaqItems(faqContentZh);
     const jsonLd = faqPageJsonLd(items, 'zh-Hans');
     expect(jsonLd.inLanguage).toBe('zh-Hans');
-    expect(jsonLd.mainEntity).toHaveLength(67);
+    expect(jsonLd.mainEntity).toHaveLength(68);
     expect(jsonLd.mainEntity[0]?.name).toBe(items[0]?.question);
     expect(jsonLd.mainEntity[0]?.acceptedAnswer.text).toBe(items[0]?.answer);
   });

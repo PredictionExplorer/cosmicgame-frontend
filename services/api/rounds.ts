@@ -186,7 +186,7 @@ export function get_bid_list_by_round(
   });
 }
 
-/** Fetches the current round's special-allocation recipients (endurance champion, last CST bidder, chrono warrior). */
+/** Fetches the current round's special-allocation recipients (endurance champion, Last CST Signer, chrono warrior). */
 export function get_current_special_winners(
   opts?: ApiRequestOptions,
 ): Promise<SpecialRecipients | null> {
@@ -238,6 +238,8 @@ export function get_prize_deposits_by_round(
 export function get_banned_bids(opts?: ApiRequestOptions): Promise<BannedGesture[]> {
   return apiCallRequired(async () => {
     const { data } = await apiGet(getAPIUrl('get_banned_bids'), opts);
+    if (!Array.isArray(data) || data.some((entry) => !Number.isSafeInteger(entry?.bid_id)))
+      throw new Error('Invalid moderation list');
     return data as BannedGesture[];
   });
 }

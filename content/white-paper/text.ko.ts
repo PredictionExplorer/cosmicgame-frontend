@@ -1,4 +1,7 @@
-import { historicalV2ProtocolFacts as protocolFacts } from '@/content/protocol-facts';
+import {
+  historicalV2ProtocolFacts as protocolFacts,
+  whitePaperV13Facts,
+} from '@/content/protocol-facts';
 
 import type { WhitePaperText } from './structure';
 import { WHITE_PAPER_VERSION } from './types';
@@ -33,14 +36,15 @@ export const whitePaperTextKo = {
     eyebrow: '백서',
     subtitle: 'Arbitrum 위의 절차적 온체인 아트 프로토콜',
     versionLabel: `버전 ${WHITE_PAPER_VERSION}`,
-    dateLabel: '2026년 8월',
+    dateLabel: '2026년 12월 16일',
     downloadLabel: 'PDF 다운로드',
   },
   abstract: {
     heading: '요약',
     paragraphs: [
+      '이번 개정판에서는 2026년 12월 16일 Arbitrum One에서 확인한 설정에 따라 마감 후 다음 사이클이 열리기까지의 일정을 업데이트했습니다. 그 밖의 내용은 2026년 8월판과 동일하며 당시 운영하던 V2와 당시의 V3 계획을 설명합니다. 실제 배포된 V3의 작동 원리는 영문판에서 확인할 수 있습니다.',
       'Cosmic Signature는 Arbitrum One 위에서 작동하는 절차적 아트 프로토콜입니다. 정해진 시간 동안 이어지는 퍼포먼스 사이클이 연속해서 진행됩니다. 사이클이 진행되는 동안 참여자는 ETH 또는 프로토콜의 ERC-20 토큰인 CST로 제스처를 남깁니다. 모든 제스처는 사이클의 카운트다운을 연장하고, 사이클의 별빛 선정에 자격 한 건을 기록하며, 새 CST를 각인할 수 있습니다. 카운트다운이 끝나고 사이클이 마감되면 프로토콜은 ETH 준비금을 정해진 배분 경로로 배분하고, 새 세대의 Cosmic Signature NFT를 각인하며, 고정된 몫을 이더리움 핵심 기여자 170여 명을 지원하는 자금 지원 메커니즘인 Protocol Guild로 전달합니다. 준비금의 약 절반은 다음 사이클로 이월됩니다. 이후 준비금의 규모는 참여 상황과 배분에 따라 달라집니다.',
-      '각 Cosmic Signature NFT는 중력 삼체 문제를 결정론적으로 렌더링한 작품입니다. 온체인 시드에서 생성되며, 누구든 픽셀 단위까지 똑같이 재현할 수 있습니다. 어떤 신경망도 이미지에 관여하지 않습니다. 이 백서는 프로토콜의 메커니즘과 토큰 설계를 빠짐없이 설명하고, 현재 적용 중인 V2 업그레이드를 기록하며, 예정된 V3 업그레이드를 소개하고, 설계가 완성되는 즉시 배포 주소에서 모든 형태의 특권적 통제를 제거하겠다는 약속을 밝힙니다.',
+      '각 Cosmic Signature NFT는 중력 삼체 문제를 결정론적으로 렌더링한 작품입니다. 온체인 시드에서 생성되며, 누구든 픽셀 단위까지 똑같이 재현할 수 있습니다. 어떤 신경망도 이미지에 관여하지 않습니다. 이 백서는 프로토콜의 메커니즘과 토큰 설계를 빠짐없이 설명하고, V2 업그레이드와 당시 V3 계획을 소개하고, 설계가 완성되는 즉시 배포 주소에서 모든 형태의 특권적 통제를 제거하겠다는 약속을 밝힙니다.',
     ],
   },
   tocHeading: '목차',
@@ -176,7 +180,7 @@ export const whitePaperTextKo = {
             },
             {
               kind: 'paragraph',
-              text: `마감 뒤에는 짧은 지연(기본값 ${protocolFacts.defaultNextCycleDelayMinutes}분)을 거쳐 다음 사이클이 활성화되고, 그 보정 구간이 시작됩니다.`,
+              text: `마감 카운트다운이 끝난 뒤 마감 트랜잭션이 성공해야 대기 기간이 시작됩니다. 2026년 12월 16일 기준으로 다음 사이클의 활성화 시각은 해당 트랜잭션을 포함한 블록의 시각으로부터 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot}일 뒤입니다. 대기 중에는 제스처를 남길 수 없지만 이전 사이클의 배분은 회수할 수 있습니다. 회수 시점은 활성화 시각에 영향을 주지 않습니다. 컨트랙트 소유자는 대기 기간을 조정할 수 있으며, 다음 사이클의 첫 제스처가 들어오기 전까지 활성화 시각을 앞당기거나 늦출 수 있습니다. 활성화 시각에 ETH 보정 구간이 열리면 누구나 바로 ETH 제스처를 남길 수 있습니다. 다음 마감 카운트다운은 첫 ETH 제스처가 처리되는 순간 시작됩니다.`,
             },
           ],
         },
@@ -648,11 +652,11 @@ export const whitePaperTextKo = {
           ],
         },
         v2: {
-          heading: '현재 적용 중인 V2 업그레이드',
+          heading: '2026년 8월 당시의 V2',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'V2는 현재 배포되어 있는 구현입니다. 다섯 가지를 변경했으며, 각각 관찰되었거나 예상되는 행동에 대응한 것입니다.',
+              text: '2026년 8월 당시 운영하던 버전은 V2입니다. 다섯 가지를 변경했으며, 각각 관찰되었거나 예상되는 행동에 대응한 것입니다.',
             },
             {
               kind: 'list',
@@ -667,11 +671,11 @@ export const whitePaperTextKo = {
           ],
         },
         v3: {
-          heading: '예정된 V3 업그레이드',
+          heading: '2026년 8월의 V3 계획',
           blocks: [
             {
               kind: 'paragraph',
-              text: '공개 저장소에서 개발 중인 V3는 정확히 한 가지, 늦게 행동하는 비용만 바꿉니다. 사이클 마감 시각 전 마지막 20분 동안 ETH, Random Walk NFT를 첨부한 ETH, CST를 가리지 않고 모든 제스처 비용에 1배에서 10배까지 다항식으로 상승하는 할증 배수가 곱해집니다. 배수는 마감 시각에 10배에 도달하며, 마감 시각을 넘긴 뒤에 남기는 모든 제스처에도 10배가 그대로 적용됩니다.',
+              text: '당시 V3 계획은 마감 직전의 제스처 비용을 다음과 같이 변경하는 것이었습니다. 사이클 마감 시각 전 마지막 20분 동안 ETH, Random Walk NFT를 첨부한 ETH, CST를 가리지 않고 모든 제스처 비용에 1배에서 10배까지 다항식으로 상승하는 할증 배수가 곱해집니다. 배수는 마감 시각에 10배에 도달하며, 마감 시각을 넘긴 뒤에 남기는 모든 제스처에도 10배가 그대로 적용됩니다.',
             },
             {
               kind: 'formula',
@@ -684,7 +688,7 @@ export const whitePaperTextKo = {
             },
             {
               kind: 'paragraph',
-              text: '의도는 사이클의 종반을 바꾸는 데 있습니다. V2에서는 마지막 몇 초까지 기다렸다가 제스처를 남기는 데 거의 비용이 들지 않아, 사이클이 의미 없는 시점 노리기의 연속으로 끝날 수 있습니다. V3에서는 마지막 순간의 제스처가 값비싼 선언이 되고, 사이클 내내 이어진 참여는 상대적으로 저렴해지며, 5.2절의 선두 유지 경로를 기습하기가 훨씬 어려워집니다. 정확한 매개변수는 배포 전에 조정될 수 있지만, 메커니즘은 설명한 대로입니다.',
+              text: '의도는 사이클의 종반을 바꾸는 데 있습니다. V2에서는 마지막 몇 초까지 기다렸다가 제스처를 남기는 데 거의 비용이 들지 않아, 사이클이 의미 없는 시점 노리기의 연속으로 끝날 수 있습니다. V3에서는 마지막 순간의 제스처가 값비싼 선언이 되고, 사이클 내내 이어진 참여는 상대적으로 저렴해지며, 5.2절의 선두 유지 경로를 기습하기가 훨씬 어려워집니다. 이 수치는 당시 계획에 따른 값입니다. 실제 배포된 매개변수는 영문판에서 확인할 수 있습니다.',
             },
           ],
         },
@@ -699,7 +703,7 @@ export const whitePaperTextKo = {
         },
         {
           kind: 'paragraph',
-          text: '사이클이 진행되는 동안 핵심 매개변수는 잠깁니다. 소유자는 사이클 도중에 비율, 시간 증가량, 비용을 바꿀 수 없고 컨트랙트를 업그레이드할 수도 없습니다. 소유자의 행동은 사이클과 사이클 사이의 틈에서만 이루어집니다. 더 좁은 세 가지 권한은 언제든 사용할 수 있습니다. 다가오는 사이클의 활성화를 연기하는 것(단, 첫 제스처가 들어오기 전까지만), 다음 사이클 전의 지연 시간을 조정하는 것, 그리고 주변 컨트랙트(공공재 금고의 수령처, NFT 메타데이터 URI, 에스크로 회수 기한)를 관리하는 것입니다. 어떤 소유자 권한도 에스크로에 보관된 배분, 각인된 NFT, 기록된 시드, 누구의 CST 잔액에도 미치지 않으며, 어떤 팀 지갑도 제스처에서 나온 ETH를 받지 않습니다.',
+          text: '사이클이 진행되는 동안 핵심 매개변수는 잠깁니다. 소유자는 사이클 도중에 비율, 시간 증가량, 비용을 바꿀 수 없고 컨트랙트를 업그레이드할 수도 없습니다. 소유자의 행동은 사이클과 사이클 사이의 틈에서만 이루어집니다. 더 좁은 세 가지 권한은 언제든 사용할 수 있습니다. 다음 사이클의 활성화 시각을 앞당기거나 늦추는 것(첫 제스처가 들어오기 전까지), 다음 사이클 전의 지연 시간을 조정하는 것, 그리고 주변 컨트랙트(공공재 금고의 수령처, NFT 메타데이터 URI, 에스크로 회수 기한)를 관리하는 것입니다. 어떤 소유자 권한도 에스크로에 보관된 배분, 각인된 NFT, 기록된 시드, 누구의 CST 잔액에도 미치지 않으며, 어떤 팀 지갑도 제스처에서 나온 ETH를 받지 않습니다.',
         },
         {
           kind: 'paragraph',
@@ -852,7 +856,7 @@ export const whitePaperTextKo = {
               ],
               [
                 '다음 사이클 전 지연',
-                `기본 ${protocolFacts.defaultNextCycleDelayMinutes}분, 소유자 조정 가능`,
+                `${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot}일(2026년 12월 16일 기준, 조정 가능). 코드의 기본값은 ${protocolFacts.defaultNextCycleDelayMinutes}분입니다.`,
               ],
             ],
             footnote:
@@ -912,15 +916,17 @@ export const whitePaperTextKo = {
   figures: {
     cycle: {
       title: '퍼포먼스 사이클의 흐름: 시작부터 다음 사이클까지',
-      caption: '시간은 출시 당시 매개변수 기준입니다. 정확한 규칙은 3.1~3.3절에 있습니다.',
+      caption:
+        '시간 증가량은 출시 당시 기준이며, 대기 기간은 2026년 12월 16일의 설정을 따릅니다. 자세한 규칙은 3.1~3.3절에서 설명합니다.',
       steps: [
         {
           label: '시작',
-          detail: 'ETH 보정 구간은 첫 제스처가 나올 때까지 시작 비용을 낮춥니다.',
+          detail:
+            'ETH 보정 구간이 열리면 바로 제스처를 남길 수 있습니다. 첫 ETH 제스처로 마감 카운트다운이 시작됩니다.',
         },
         {
           label: '제스처',
-          detail: `제스처마다 카운트다운에 시간 증가량이 더해집니다. 출시 당시에는 ${protocolFacts.initialCycleTimeIncrementHours}시간입니다.`,
+          detail: `이후 제스처마다 남은 시간이 늘어납니다. 출시 당시 증가량은 ${protocolFacts.initialCycleTimeIncrementHours}시간입니다.`,
         },
         {
           label: '우선 마감 구간',
@@ -932,7 +938,7 @@ export const whitePaperTextKo = {
         },
         {
           label: '다음 사이클',
-          detail: `짧은 지연 뒤에 다음 사이클이 시작됩니다. 기본값은 ${protocolFacts.defaultNextCycleDelayMinutes}분입니다.`,
+          detail: `마감 트랜잭션이 성공한 뒤 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot}일 동안은 제스처를 남길 수 없습니다. 대기 기간이 끝나면 ETH 보정 구간이 열립니다.`,
         },
       ],
     },

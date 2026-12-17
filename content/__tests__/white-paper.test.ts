@@ -15,7 +15,9 @@ import { getLandingContent } from '@/content/landing';
 import { routing } from '@/i18n/routing';
 
 const editionFacts = (locale: string) =>
-  getWhitePaperEdition(locale).version === '1.3' ? whitePaperV13Facts : historicalV2ProtocolFacts;
+  getWhitePaperEdition(locale).version === getWhitePaperEdition(routing.defaultLocale).version
+    ? whitePaperV13Facts
+    : historicalV2ProtocolFacts;
 
 /**
  * Structural guard for the white paper.
@@ -128,27 +130,33 @@ describe('web edition of the white paper', () => {
     expect(formula.notation).not.toMatch(/bid|prize/i);
   });
 
-  it('publishes English 1.3 while preserving each translated 1.0 edition', () => {
-    expect(whitePaperContentEn.hero.versionLabel).toBe('Version 1.3');
+  it('publishes the timing clarification in English 1.3.1 and translated 1.0.1 editions', () => {
+    expect(whitePaperContentEn.hero.versionLabel).toBe('Version 1.3.1');
     expect(whitePaperContentEn.hero.downloadHref).toBe(
-      '/white-paper/cosmic-signature-white-paper-v1.3.pdf',
+      '/white-paper/cosmic-signature-white-paper-v1.3.1.pdf',
     );
-    expect(getWhitePaperEdition('en').dateIso).toBe('2026-10-21');
+    expect(getWhitePaperEdition('en').dateIso).toBe('2026-12-16');
     for (const locale of routing.locales.filter((value) => value !== routing.defaultLocale)) {
-      expect(getWhitePaperEdition(locale)).toEqual({ version: '1.0', dateIso: '2026-08-24' });
-      expect(whitePaperPdfPath(locale)).toContain(`-v1.0-${locale}.pdf`);
-      expect(getWhitePaperContent(locale).citation).toContain('Version 1.0.');
+      expect(getWhitePaperEdition(locale)).toEqual({ version: '1.0.1', dateIso: '2026-12-16' });
+      expect(whitePaperPdfPath(locale)).toContain(`-v1.0.1-${locale}.pdf`);
+      expect(getWhitePaperContent(locale).citation).toContain('Version 1.0.1.');
     }
   });
 
   it('distinguishes V3 recognition recipients, units and conditional allocations', () => {
     const text = JSON.stringify(whitePaperContentEn);
+    expect(text).toContain('The participant who made the most recent Gesture is the Last Signer');
+    expect(text).toContain('A CST Gesture also makes its sender the Last CST Signer');
+    expect(text).not.toMatch(/(?:Final|Last) (?:CST )?Gesture\b/);
     expect(text).toContain("Bob's transaction credits Alice");
     expect(text).toContain('Finalization does not settle additional Participation CST');
     expect(text).toContain('1,000 CST total and 3 NFTs');
     expect(text).toContain('26 Cosmic Signature NFTs and 27,000 CST');
     expect(text).toContain('undiscounted, premium-free ETH base cost');
-    expect(text).toContain('7 days');
+    expect(text).toContain(
+      `${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} days after successful finalization`,
+    );
+    expect(text).toContain('The first ETH Gesture starts the cycle countdown');
     expect(text).not.toContain('1 + 9');
   });
 

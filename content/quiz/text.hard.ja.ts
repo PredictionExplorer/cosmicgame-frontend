@@ -16,18 +16,18 @@ export const hardQuestionsTextJa = {
     prompt:
       'カウントダウンは1分前に切れましたが、まだ誰も確定していません。Fenが一筆を入れました。サイクルにはどのような変化が起きますか？',
     options: {
-      a: '保存された確定時刻に1増分を加え、最後の一筆の位置を引き継ぐ。時計をやり直すことはない。',
+      a: '保存された確定時刻が1増分延び、Fenが最後の署名者になる。',
       b: '現在の瞬間からカウントダウンを完全にやり直す。',
       c: '取り消される。期限切れ後の一筆は不可能。',
       d: '代わりに次のサイクルに数えられる。',
     },
     explanation:
-      '延長は現在の瞬間ではなく、保存された時刻に適用されます。期限切れの後、確定が実行される前に入れられた一筆は、保存された値に1増分を加え、最後の一筆の位置を引き継ぎます。時計が再始動することは決してありません。遅い一筆を入れても、新たなカウントダウンが最初から始まるわけではありません。',
+      '時計がゼロになっても、サイクルを確定する前に一筆を入れると、その人が最後の署名者になります。保存された確定時刻に1増分が加わるだけなので、延長後の時刻がすでに過ぎていることもあります。',
     referenceLabel: 'ホワイトペーパー §3.2——カウントダウン',
   },
   'refusing-beneficiary': {
     prompt:
-      '自動化されたコントラクトウォレットが最後の一筆を保持していますが、それは受け取るETHをすべて拒むように作られています。それがfinalizeを呼び出しました。何が起こりますか？',
+      '最後の署名者はETHの受け取りを拒否する自動化されたコントラクトウォレットです。このウォレットがfinalizeを呼び出すとどうなりますか？',
     options: {
       a: `シグネチャー配分の送金が失敗して、自身のトランザクションが取り消される。そして${protocolFacts.finalGestureExclusivityHours}時間後には、他の誰でも確定して受領者の役割を引き継げる。`,
       b: '確定は成功し、ETHは静かに失われる。',
@@ -79,13 +79,13 @@ export const hardQuestionsTextJa = {
     prompt:
       'CST一筆が一つもないままサイクルが終わりました。影響を受ける配分トラックはどれで、どう影響しますか？',
     options: {
-      a: 'そのサイクルでは最後のCST一筆のトラックが完全に飛ばされる。',
+      a: 'そのサイクルでは最後のCST署名者への配分が省かれる。',
       b: 'そのCSTとNFTは代わりに最後のETH一筆の主へ行く。',
       c: '誰かがCSTで一筆を入れるまでサイクルは確定できない。',
       d: `その${cst(protocolFacts.specialAllocationCst)} CSTは抗議として焼却される。`,
     },
     explanation:
-      'CST一筆のないサイクルは、最後のCST一筆のトラックを単に飛ばします。代わりの受領者が指名されることはなく、確定は通常どおり進みます。何も係留されていないときの係留Random Walk星選にも、同じ「代替せず飛ばす」原則が当てはまります。',
+      'CST一筆のないサイクルは、最後のCST署名者への配分を省きます。代わりの受領者が指名されることはなく、確定は通常どおり進みます。何も係留されていないときの係留Random Walk星選にも、同じ「代替せず飛ばす」原則が当てはまります。',
     referenceLabel: 'ホワイトペーパー §5.1——確定時の分配',
   },
   'randomness-sources': {
@@ -151,12 +151,12 @@ export const hardQuestionsTextJa = {
     referenceLabel: 'ホワイトペーパー §12.2——V2アップグレード',
   },
   'v2-exclusivity-change': {
-    prompt: 'V2は最後の一筆の参加者の優先確定期間に何をしましたか？',
+    prompt: 'V2では最後の署名者の優先確定期間がどう変わりましたか？',
     options: {
       a: `${protocolFacts.initialCycleFinalizationHoursAtLaunch}時間から${protocolFacts.finalGestureExclusivityHours}時間に延びた。`,
       b: `サイクルを速めるために${protocolFacts.initialCycleTimeIncrementHours}時間に縮んだ。`,
       c: '取り除かれた。確定はすぐに誰にでも開かれる。',
-      d: '無限になった。確定できるのは永遠に最後の一筆の参加者だけ。',
+      d: '無限になった。確定できるのは永遠に最後の署名者だけ。',
     },
     explanation: `V2は優先期間を${protocolFacts.initialCycleFinalizationHoursAtLaunch}時間から${protocolFacts.finalGestureExclusivityHours}時間に倍にしました。観察された振る舞いへの応答です：睡眠や外出などで、参加者が期限までに手続きできないことがあります。期間はなお有限です。プロトコルの中に永遠に待つものはないからです。`,
     referenceLabel: 'ホワイトペーパー §12.2——V2アップグレード',
@@ -499,13 +499,13 @@ export const hardQuestionsTextJa = {
     prompt:
       '公開確定期間の間に、Quill（一度も一筆を入れていない）がサイクルを確定しました。彼女は正確には何を受け取りますか？',
     options: {
-      a: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
-      b: '固定の確定手数料。配分は引き続き最後の一筆の参加者へ。',
+      a: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。`,
+      b: '固定の確定手数料。配分は引き続き最後の署名者へ。',
       c: 'NFTだけ。ETHは累積する。',
       d: '何も。確定は公共へのサービス。',
     },
     explanation:
-      'コントラクトは、公開の期間の間に確定した人をサイクルの受領者として扱います。それだけです——ETHの分、CSTの刻印、NFT、添付されたアセットへの優先権。Quillが一筆を入れる必要は一度もありませんでした。不在の最後の一筆の参加者は、役割の一部ではなく全体を失います。',
+      '公開確定期間にサイクルを確定したQuillが、シグネチャー配分のETH、CST、NFT、添付アセットの優先受け取り権をすべて受け取ります。Quillは一筆を入れていなくても確定できます。最後の署名者にこの配分の取り分は残りません。',
     referenceLabel: 'ホワイトペーパー §3.3——確定',
   },
   'attached-priority-timeout': {
@@ -564,7 +564,7 @@ export const hardQuestionsTextJa = {
       c: 'チームが一筆ごとに調整できる参加CST。',
       d: '三つの流れすべてがチームによって振り向けられる。',
     },
-    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。`,
+    explanation: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。`,
     referenceLabel: 'ホワイトペーパー §7.1——刻印のルール',
   },
   'finalization-actions': {
@@ -581,12 +581,12 @@ export const hardQuestionsTextJa = {
   },
   'chrono-vs-endurance-trap': {
     prompt:
-      'Nyxはサイクルの序盤に最新の一筆の位置を六時間保ちました。後にOrinはそれを九時間保ちました。Orinの記録は確定前に短い間しか立たなかったのに対し、Nyxの記録は二日間立っていました。誰がどの称号を手にしますか？',
+      'Nyxはサイクルの序盤に最後の署名者の座を六時間保ちました。後にOrinはそれを九時間保ちました。Orinの記録は確定前に短い間しか立たなかったのに対し、Nyxの記録は二日間立っていました。誰がどの称号を手にしますか？',
     options: {
       a: 'Orinが持久チャンピオン（最長の単一の間隔）。Nyxの記録保持者としての長い在位が、彼女を時の戦士にする見込みが高い。',
       b: 'Nyxが両方の称号を取る。二日はすべてに勝る。',
       c: 'Orinが両方の称号を取る。より大きな間隔が常にすべてを取る。',
-      d: '称号は最後の一筆を入れた人へ行く。',
+      d: '称号は最後の署名者へ行く。',
     },
     explanation:
       '持久は自分が作った間隔を測ります。Orinの九時間はNyxの六時間に勝ります。時の戦士のトラックは持久チャンピオンの称号がどれだけ長く保たれたかを測ります。NyxはOrinが上回るまで二日間それを保ちましたが、Orinの在位は確定までしか続きませんでした。二つのトラックは意図的に異なる形の持続を認め、どちらも確定時にだけ決着します。',

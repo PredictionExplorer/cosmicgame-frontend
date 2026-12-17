@@ -11,8 +11,8 @@ import { routing } from '../routing';
  *   contract's name only.
  * - In English the common noun "gesture" is lower case after the start of a
  *   sentence ("Make a gesture", "ETH and CST gestures"). The named quantities
- *   and roles keep their capitals: Gesture Cost, Gesture Chat, the Last
- *   Gesture, the Final CST Gesture.
+ *   and roles keep their capitals: Gesture Cost, Gesture Chat, Last Signer
+ *   and Last CST Signer.
  *
  * The allowlists hold strings another change still owned when the rules
  * landed. They may only shrink: fix a string, then delete its entry.
@@ -72,6 +72,8 @@ const COINED_TERMS = [
   'Outreach Reserve',
   'Anchor Distribution',
   'Endurance Champion',
+  'Last Signer',
+  'Last CST Signer',
   'Stellar Selection',
   'Signature Allocation',
   'Calibration Window',
@@ -101,13 +103,11 @@ function lowercasedCoinedTerms(value: string): string[] {
   return found;
 }
 
-/** A capitalised common-noun gesture: not the role or a named quantity. */
+/** A capitalised common-noun gesture: outside a named quantity. */
 function capitalisedGestures(value: string): string[] {
   const found: string[] = [];
   for (const match of value.matchAll(/(?<=[a-z,;:)+] |(?:ETH|CST) )Gestures?\b/g)) {
-    const before = value.slice(0, match.index);
     const after = value.slice(match.index + match[0].length);
-    if (/(?:Last|Final|Final CST|Final ETH|Last CST) $/.test(before)) continue;
     if (/^(?: Cost| Chat|-Cost)/.test(after)) continue;
     found.push(value.slice(Math.max(0, match.index - 20), match.index + match[0].length));
   }
@@ -185,6 +185,16 @@ describe('copy conventions', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('reserves gesture for actions and uses signer for the two roles', () => {
+    const oldRole = /\b(?:Last|Final) (?:CST )?Gesture\b|\b(?:last|latest|final) gesturer\b/;
+    const stale = NAMESPACES.flatMap((namespace) =>
+      readCatalog(routing.defaultLocale, namespace)
+        .filter(([, value]) => oldRole.test(value))
+        .map(([key]) => `${namespace}:${key}`),
+    );
+    expect(stale).toEqual([]);
+  });
+
   it('writes the common noun gesture in lower case in English', () => {
     const offenders: string[] = [];
     for (const namespace of NAMESPACES) {
@@ -199,6 +209,10 @@ describe('copy conventions', () => {
 
   it('recognises a coined name in lower case, but not the protocol or a verb', () => {
     expect(lowercasedCoinedTerms('Where the cycle reserve goes')).toEqual(['cycle reserve']);
+    expect(lowercasedCoinedTerms('Last signer and last CST signer')).toEqual([
+      'Last signer',
+      'last CST signer',
+    ]);
     expect(lowercasedCoinedTerms('Cycle reserve split')).toEqual(['Cycle reserve']);
     expect(lowercasedCoinedTerms('Learn about public goods')).toEqual(['public goods']);
     expect(lowercasedCoinedTerms('Cosmic Signature allocation history')).toEqual([]);

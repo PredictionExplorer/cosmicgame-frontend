@@ -16,6 +16,7 @@ import { PageShell } from '@/components/ui/page-shell';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { useActiveWeb3React } from '@/hooks/web3';
 import { CyclePhaseGuide, PHASE_GUIDE_LINK_CLASS } from '@/components/home/CyclePhaseGuide';
+import { CycleResultsLink } from '@/components/winnings/CycleResultsLink';
 import { GestureMessageChat } from '@/components/home/GestureMessageChat';
 import { deriveFeedSystemEvents } from '@/components/home/deck/feedSystemEvents';
 import { ActionDock } from '@/components/home/observatory/ActionDock';
@@ -166,7 +167,7 @@ const HomePage = ({
 
   // The wallet's own confirmed Gesture until the index includes it (F221):
   // every surface reads the dashboard through this overlay, so the count, the
-  // Last Gesture, the hold, the dock and the standing agree the moment the
+  // Last Signer, the hold, the dock and the standing agree the moment the
   // receipt arrives, and stay so while the chain still names the wallet.
   const readChain = useMemo(
     () => (cosmicGame ? () => fetchEndgameChainSample(cosmicGame) : null),
@@ -256,7 +257,7 @@ const HomePage = ({
   );
   const latestGesture = latestResolution.gesture;
   // Until the wallet's own Gesture is indexed, its block time is the evidence
-  // for the hold, so the Last Gesture never reads "held 0s" after it lands.
+  // for the hold, so the Last Signer never reads "held 0s" after it lands.
   const latestEvidence = useMemo<LatestParticipantEvidence | undefined>(() => {
     if (
       ownGesture &&
@@ -419,9 +420,9 @@ const HomePage = ({
   });
   const isRoundActive =
     cycleState.isGestureOpen || cycleState.isReadyToFinalize || cycleState.isConfirmingFinalization;
-  // A non-zero latest participant means a Gesture exists in this cycle even
+  // A non-zero Last Signer means a Gesture exists in this cycle even
   // if activation-time/indexer fields momentarily disagree about the phase.
-  // Never let that cross-source race hide Last Gesture.
+  // Never let that cross-source race hide Last Signer.
   const showLastGesture = hasCurrentGesture;
   const cycleTimerEnded = cycleState.isReadyToFinalize || cycleState.isConfirmingFinalization;
   const isFinalWindow =
@@ -463,7 +464,7 @@ const HomePage = ({
   const signatureEth = toFiniteNumber(data?.PrizeAmountEth ?? data?.CurPrizeAmountEth);
   const reserveEth = toFiniteNumber(data?.CosmicGameBalanceEth);
 
-  // The wallet's place in this cycle: its own moment when the Last Gesture
+  // The wallet's place in this cycle: its own moment when the Last Signer
   // changes hands, what it has spent, and what waits to be retrieved.
   const position = usePositionMoment({
     account,
@@ -693,6 +694,7 @@ const HomePage = ({
               loading={loading}
               allocationTime={allocationTime}
               activationTime={activationTime}
+              openingTimestamp={allocationFinalize.openingTimestamp}
               now={now}
               finalizationConfirmed={finalizationConfirmed}
               account={account}
@@ -709,11 +711,13 @@ const HomePage = ({
             />
           }
           calibration={
-            <CalibrationStatus
-              data={data}
-              ethGestureInfo={ethGestureInfo}
-              cstGestureData={liveCstGestureData}
-            />
+            !cycleState.isOpeningSoon && (
+              <CalibrationStatus
+                data={data}
+                ethGestureInfo={ethGestureInfo}
+                cstGestureData={liveCstGestureData}
+              />
+            )
           }
           standings={
             <StandingsLedger
@@ -723,7 +727,7 @@ const HomePage = ({
               showLastGesture={showLastGesture}
               account={account}
               chronoEth={data ? trackAmounts.chronoEth : null}
-              // The Last Gesture's figure, like every other role's.
+              // The Last Signer's figure, like every other role's.
               signatureEth={signatureEth}
               moment={position.moment}
             />
@@ -802,6 +806,11 @@ const HomePage = ({
                     <ArrowRight className="size-3.5" aria-hidden />
                   </Link>
                 </li>
+                {hasPreviousCycle && !cycleState.isOpeningSoon && (
+                  <li>
+                    <CycleResultsLink cycle={previousCycle} className={PHASE_GUIDE_LINK_CLASS} />
+                  </li>
+                )}
                 {hasPreviousCycle && (
                   <li>
                     <Link

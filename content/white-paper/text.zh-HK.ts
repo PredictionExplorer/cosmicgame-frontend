@@ -1,4 +1,7 @@
-import { historicalV2ProtocolFacts as protocolFacts } from '@/content/protocol-facts';
+import {
+  historicalV2ProtocolFacts as protocolFacts,
+  whitePaperV13Facts,
+} from '@/content/protocol-facts';
 
 import type { WhitePaperText } from './structure';
 import { WHITE_PAPER_VERSION } from './types';
@@ -33,14 +36,15 @@ export const whitePaperTextZhHk = {
     eyebrow: '白皮書',
     subtitle: 'Arbitrum 上的程序化鏈上藝術協議',
     versionLabel: `版本 ${WHITE_PAPER_VERSION}`,
-    dateLabel: '2026年8月',
+    dateLabel: '2026年12月16日',
     downloadLabel: '下載 PDF',
   },
   abstract: {
     heading: '摘要',
     paragraphs: [
+      '本版按2026年12月16日核實的 Arbitrum One 合約設定，更新了收官至下個週期啟用之間的時間安排。其餘內容沿用2026年8月版，介紹當時已上線的 V2 及規劃中的 V3。已部署的 V3 機制詳見英文版。',
       'Cosmic Signature 是部署在 Arbitrum One 上的程序化藝術協議，以一個個限時的演繹週期運轉。週期進行中，參與者以 ETH 或協議的 ERC-20 代幣 CST 落筆：每一筆都會延長收官倒數，計入一次星選資格，還可能銘刻新的 CST。倒數結束、週期收官後，協議將 ETH 儲備分配至一組固定的軌道，銘刻新一代 Cosmic Signature NFT，並把固定份額轉撥給 Protocol Guild，即 170 餘位以太坊核心貢獻者的資助機制。約一半儲備滾入下一週期，儲備規模還取決於各週期新加入的 ETH。',
-      '每枚 Cosmic Signature NFT 都是對引力三體問題的確定性渲染：作品由鏈上種子生成，任何人都能逐像素復現，全程沒有神經網絡參與。本文完整闡述協議機制與代幣設計，記錄已上線的 V2 升級，介紹規劃中的 V3 升級，並闡明一項承諾：待設計定稿，部署者地址將交出全部特權控制。',
+      '每枚 Cosmic Signature NFT 都是對引力三體問題的確定性渲染：作品由鏈上種子生成，任何人都能逐像素復現，全程沒有神經網絡參與。本文完整闡述協議機制與代幣設計，記錄 V2 升級，介紹當時的 V3 方案，並闡明一項承諾：待設計定稿，部署者地址將交出全部特權控制。',
     ],
   },
   tocHeading: '目錄',
@@ -54,7 +58,7 @@ export const whitePaperTextZhHk = {
         },
         {
           kind: 'paragraph',
-          text: '由此而來的，是一個圍繞時間構建的協議。演繹週期開啟，在一次次落筆中延展，倒數歸零後落幕。落筆是一次小小的鏈上行為：攜帶 ETH 或 CST，可附上一句短訊息或一份資產，並把週期的收官時間向後推。倒數結束時，最後落下的那一筆就是收官之筆，其參與者可完成收官：發放儲備、銘刻本週期的 NFT，並為下一週期做好準備。',
+          text: '由此而來的，是一個圍繞時間構建的協議。演繹週期開啟，在一次次落筆中延展，收官交易成功後落幕。落筆是一次小小的鏈上行為：攜帶 ETH 或 CST，可附上一句短訊息或一份資產，並把週期的收官時間向後推。倒數結束時，最後落下的那一筆就是收官之筆，其參與者可完成收官：發放儲備、銘刻本週期的 NFT，並為下一週期做好準備。',
         },
         {
           kind: 'paragraph',
@@ -164,7 +168,7 @@ export const whitePaperTextZhHk = {
             },
             {
               kind: 'paragraph',
-              text: `收官之後，下一週期經過一段短暫延遲啟用（預設 ${protocolFacts.defaultNextCycleDelayMinutes} 分鐘），校準窗口隨之開啟。`,
+              text: `收官倒數歸零後，須待收官交易成功，等候期才開始。按2026年12月16日的鏈上設定，合約由該筆交易所在區塊的時間戳起計，${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} 天後啟用下一週期。等候期間無法落筆，獲配者仍可取回上個週期的分配。取回的時間不影響啟用安排。合約所有者可調整等候期，亦可在下一週期尚未有人落筆時，把啟用時間提前或押後。到達啟用時間，ETH 校準窗口隨即開啟，任何人都可以即時用 ETH 落筆。直至第一筆 ETH 落筆成功，新的收官倒數才開始。`,
             },
           ],
         },
@@ -632,11 +636,11 @@ export const whitePaperTextZhHk = {
           ],
         },
         v2: {
-          heading: 'V2 升級：現已上線',
+          heading: '2026年8月運作中的 V2 版本',
           blocks: [
             {
               kind: 'paragraph',
-              text: 'V2 是目前部署的實現，共有五項改動，每一項都回應了已觀察到或可預見的行為。',
+              text: '2026年8月，合約採用 V2 版本，共有五項改動，每一項都回應了已觀察到或可預見的行為。',
             },
             {
               kind: 'list',
@@ -651,11 +655,11 @@ export const whitePaperTextZhHk = {
           ],
         },
         v3: {
-          heading: '規劃中的 V3 升級',
+          heading: '2026年8月的 V3 方案',
           blocks: [
             {
               kind: 'paragraph',
-              text: '正在公開儲存庫中開發的 V3 只改一件事：晚出手的代價。週期收官時間前的最後 20 分鐘內，一切落筆價格（ETH、附加 Random Walk NFT 的 ETH、CST）都會乘上一個溢價係數，從 1 倍按多項式攀升至 10 倍：到點即達 10 倍，超時落筆同樣按 10 倍計。',
+              text: '當時的 V3 方案着重調整臨近收官時的落筆價格。週期收官時間前的最後 20 分鐘內，一切落筆價格（ETH、附加 Random Walk NFT 的 ETH、CST）都會乘上一個溢價係數，從 1 倍按多項式攀升至 10 倍：到點即達 10 倍，超時落筆同樣按 10 倍計。',
             },
             {
               kind: 'formula',
@@ -668,7 +672,7 @@ export const whitePaperTextZhHk = {
             },
             {
               kind: 'paragraph',
-              text: '意圖是改寫終局。V2 之下，拖到最後幾秒落筆近乎零成本，週期可能在一陣低信號的卡點操作中收場。V3 之下，壓哨一筆成了昂貴的表態，貫穿週期的持續參與相對便宜，想在第 5.2 節的堅守軌道上偷襲得手，也難得多。參數在部署前仍可能微調，機制則如上所述。',
+              text: '意圖是改寫終局。V2 之下，拖到最後幾秒落筆近乎零成本，週期可能在一陣低信號的卡點操作中收場。V3 之下，壓哨一筆成了昂貴的表態，貫穿週期的持續參與相對便宜，想在第 5.2 節的堅守軌道上偷襲得手，也難得多。以上數字來自當時的方案，實際部署參數見英文版。',
             },
           ],
         },
@@ -683,7 +687,7 @@ export const whitePaperTextZhHk = {
         },
         {
           kind: 'paragraph',
-          text: '週期運行期間，核心參數全部鎖定：所有者不能在週期中途更改比例、增量或價格，也不能升級合約；所有者的操作只存在於週期與週期之間的縫隙裏。另有三項範圍更窄的權限隨時可用：把下一週期的啟用時間向後推（僅限其首筆落筆到來之前）、調整下一週期前的延遲，以及管理外圍合約，即公共物品金庫受益方、NFT 元數據 URI 與託管取回期限。任何所有者權限都觸不到託管中的分配、已銘刻的 NFT、已記錄的種子或任何人的 CST 餘額；也沒有任何團隊錢包從落筆中收取 ETH。',
+          text: '週期運行期間，核心參數全部鎖定：所有者不能在週期中途更改比例、增量或價格，也不能升級合約；所有者的操作只存在於週期與週期之間的縫隙裏。另有三項範圍更窄的權限隨時可用：把下一週期的啟用時間提前或押後（只限首次落筆前）、調整下一週期前的延遲，以及管理外圍合約，即公共物品金庫受益方、NFT 元數據 URI 與託管取回期限。任何所有者權限都觸不到託管中的分配、已銘刻的 NFT、已記錄的種子或任何人的 CST 餘額；也沒有任何團隊錢包從落筆中收取 ETH。',
         },
         {
           kind: 'paragraph',
@@ -836,7 +840,7 @@ export const whitePaperTextZhHk = {
               ],
               [
                 '下一週期前延遲',
-                `預設 ${protocolFacts.defaultNextCycleDelayMinutes} 分鐘，所有者可調整`,
+                `鏈上 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} 天（2026年12月16日，可調），代碼預設 ${protocolFacts.defaultNextCycleDelayMinutes} 分鐘`,
               ],
             ],
             footnote: '會演變或可調整的參數以上線值列出；即時數值以合約為準。',
@@ -894,15 +898,16 @@ export const whitePaperTextZhHk = {
   figures: {
     cycle: {
       title: '一個演繹週期：由開場到下一週期',
-      caption: '時長為上線參數；具體規則見第 3.1 至 3.3 節。',
+      caption:
+        '時間增量按上線時的參數計算，週期間隔按2026年12月16日的鏈上設定。詳見第 3.1 至 3.3 節。',
       steps: [
         {
           label: '開場',
-          detail: 'ETH 校準窗口逐步壓低開場價格，直至有人落下第一筆。',
+          detail: 'ETH 校準窗口一開啟即可落筆。第一筆 ETH 落筆啟動收官倒數。',
         },
         {
           label: '落筆',
-          detail: `每一筆都為倒數加上一個時間增量，上線時為 ${protocolFacts.initialCycleTimeIncrementHours} 小時。`,
+          detail: `其後每次落筆都會延長倒數，上線時每筆增加 ${protocolFacts.initialCycleTimeIncrementHours} 小時。`,
         },
         {
           label: '專屬收官窗口',
@@ -914,7 +919,7 @@ export const whitePaperTextZhHk = {
         },
         {
           label: '下一週期',
-          detail: `短暫延遲後下一週期開啟，預設 ${protocolFacts.defaultNextCycleDelayMinutes} 分鐘。`,
+          detail: `收官交易成功後須等候 ${whitePaperV13Facts.nextCycleDelayDaysAtSnapshot} 天，期間無法落筆。期滿即開啟 ETH 校準窗口。`,
         },
       ],
     },

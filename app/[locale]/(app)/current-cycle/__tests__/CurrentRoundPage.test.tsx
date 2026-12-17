@@ -165,9 +165,12 @@ describe('CurrentRoundPage', () => {
   it('sets the clock and its commit action beside the header, in the first screen (V227)', () => {
     setupLoaded();
     render(<CurrentRoundPage seoSummary={<header data-testid="summary" />} />);
-    const hero = screen.getByTestId('summary').closest('.grid')!;
+    const hero = screen.getByTestId('summary').closest<HTMLElement>('.grid')!;
     const clock = screen.getByTestId('cycle-clock');
     expect(hero).toContainElement(clock);
+    expect(
+      within(hero).getByRole('link', { name: 'nav.routes.myResults.forCycle(cycle=41)' }),
+    ).toHaveAttribute('href', '/my-results?cycle=41');
     expect(within(clock).getByRole('timer')).toBeInTheDocument();
     expect(
       within(clock).getByRole('link', { name: /currentCycle\.hero\.cta\.makeGesture/ }),
@@ -291,7 +294,7 @@ describe('CurrentRoundPage', () => {
     expect(announcer).toBeEmptyDOMElement();
   });
 
-  it('announces a new Last Gesture by someone else', () => {
+  it('announces a new Last Signer', () => {
     jest.useFakeTimers();
     try {
       setupLoaded();
@@ -346,7 +349,7 @@ describe('CurrentRoundPage', () => {
     expect(screen.queryByRole('timer')).not.toBeInTheDocument();
   });
 
-  it('offers the latest participant the finalize action at zero, on the home clock', () => {
+  it('offers the Last Signer the finalize action at zero, on the home clock', () => {
     setupLoaded();
     clock(NOW_SEC - 60);
     mockAccount.mockReturnValue(PARTICIPANT);
@@ -373,7 +376,7 @@ describe('CurrentRoundPage', () => {
     ).toHaveAttribute('href', '/');
     unmount();
 
-    // The latest participant's window (the contract timeout) has passed.
+    // The Last Signer's window (the contract timeout) has passed.
     clock(NOW_SEC - 120, NOW_SEC - 3600, 60);
     render(<CurrentRoundPage />);
     expect(
@@ -395,6 +398,22 @@ describe('CurrentRoundPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('timer')).toBeInTheDocument();
     expect(screen.queryByTestId('special-allocation-recipients')).not.toBeInTheDocument();
+  });
+
+  it('uses the indexed opening when the contract read is still on the previous cycle', () => {
+    setupLoaded({
+      TsRoundStart: 0,
+      LastBidderAddr: ZERO,
+      CurRoundStats: { ...baseDashboardData.CurRoundStats, ActivationTime: NOW_SEC + 7 * 86400 },
+    });
+    clock(NOW_SEC - 60, NOW_SEC - 3600);
+    render(<CurrentRoundPage />);
+    expect(screen.getByTestId('cycle-clock')).toHaveAttribute('data-phase', 'opening-soon');
+    expect(screen.getByRole('link', { name: /openingSchedule/ })).toHaveAttribute(
+      'href',
+      '/faq#when-does-the-next-cycle-open',
+    );
+    expect(screen.queryByRole('link', { name: /makeFirstGesture/ })).not.toBeInTheDocument();
   });
 
   it('asks for the first gesture when the open cycle has none', () => {
@@ -452,7 +471,7 @@ describe('CurrentRoundPage', () => {
     // Inside the status section the ledger's heading is an H3.
     expect(standings).toHaveAttribute('data-heading-level', '3');
     expect(standings).toHaveAttribute('data-heading-id', 'cycle-standings-heading');
-    // The holders are read with the dashboard's latest participant as evidence.
+    // The holders are read with the dashboard's Last Signer as evidence.
     expect(mockUseChampions).toHaveBeenLastCalledWith(
       undefined,
       expect.objectContaining({ address: PARTICIPANT }),

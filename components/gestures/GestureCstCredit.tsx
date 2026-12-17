@@ -13,7 +13,7 @@ import { getGestureCstCredits } from '@/utils/gestureCstCredit';
 
 export interface GestureCstCreditProps {
   gesture: GestureInfo;
-  /** A quiet, full-width block within the Last Gesture record. */
+  /** A quiet, full-width block within the Last Signer record. */
   compact?: boolean;
   className?: string;
 }

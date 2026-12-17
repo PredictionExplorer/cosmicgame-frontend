@@ -29,7 +29,7 @@ export const howItWorksTextZhHk = {
   hero: {
     heading: 'Cosmic Signature 運作原理',
     paragraph:
-      '參與者在演繹週期中落筆，每一筆都在塑造本週期的簽名；收官倒數歸零後，週期即可收官，儲備將沿一組固定的分配軌道發放——簽名分配、錨定派發與 Protocol Guild 都在其中。',
+      '每次落筆，你都會為本週期的簽名添上一筆，成為最後署名者。收官倒數歸零後，週期即可收官，儲備將沿一組固定的分配軌道發放——簽名分配、錨定派發與 Protocol Guild 都在其中。',
     primaryCtaLabel: '落筆',
     secondaryCtaLabel: '查看目前週期',
   },
@@ -40,7 +40,7 @@ export const howItWorksTextZhHk = {
       {
         title: '動態參與 CST',
         description:
-          '下一筆執行時，按間隔時長線性計算的參與 CST 會全額銘刻給上一筆參與者。首筆不發放，收官亦不結算最後一筆之後的累積量。',
+          '擔任最後署名者期間，預覽中的參與 CST 會隨時間線性增加。你須待下一筆上鏈才會收到這筆 CST，即使由你再次落筆亦一樣。收官時不會另行發放。',
       },
       {
         title: '星選資格',
@@ -52,7 +52,7 @@ export const howItWorksTextZhHk = {
       },
       {
         title: '簽名分配',
-        description: `實際收官者獲得 ${protocolFacts.mainEthPercentage}% ETH、合共 ${cst} CST 與 ${nftAllocationFacts.mainPrizeNftPhrase.zhHant}；收官之筆參與者享有專屬收官窗口。`,
+        description: `實際收官者獲得 ${protocolFacts.mainEthPercentage}% ETH、合共 ${cst} CST 與 ${nftAllocationFacts.mainPrizeNftPhrase.zhHant}；最後署名者享有專屬收官窗口。`,
       },
     ],
   },
@@ -82,7 +82,7 @@ export const howItWorksTextZhHk = {
     legend: {
       gestures: '落筆',
       finalization: '收官',
-      exclusiveWindow: `${protocolFacts.finalGestureExclusivityHours} 小時窗口：僅寫下收官之筆的參與者可收官`,
+      exclusiveWindow: `${protocolFacts.finalGestureExclusivityHours} 小時窗口：僅最後署名者可收官`,
       allocations: '分配軌道',
     },
     phases: [
@@ -98,7 +98,7 @@ export const howItWorksTextZhHk = {
       },
       {
         label: '收官倒數歸零',
-        description: `倒數歸零後，寫下收官之筆的參與者有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬時間收官；此後任何人都可收官，收官者獲得簽名分配。收官執行之前仍可落筆，新的一筆會延長倒數，並成為新的收官之筆。`,
+        description: `倒數歸零後，最後署名者有 ${protocolFacts.finalGestureExclusivityHours} 小時的專屬時間收官；此後任何人都可收官，收官者獲得簽名分配。收官執行之前仍可落筆，每一筆都會延後收官時間，落筆的參與者便會成為最後署名者。`,
       },
       {
         label: '週期收官',
@@ -109,14 +109,14 @@ export const howItWorksTextZhHk = {
         description: `參與者 ETH 與 NFT 星選均按每筆當時的 ETH 基礎價格加權，並容許重複選取。ETH 軌道選取 ${eth} 次，NFT 軌道選取 ${nft} 次。Random Walk NFT 錨定軌道另按已錨定 NFT 資格選取 ${anchored} 次，沒有此類錨定時略過。`,
       },
       {
-        label: '下一週期',
-        description: `通常約 ${protocolFacts.compoundingReservePercentage}% 儲備留至下一週期，另受取整與條件轉賬影響。下次啟用按收官時設定的延遲安排，目前為 ${protocolFacts.currentNextCycleDelayDays} 天，可由所有者調整。`,
+        label: '週期之間的等候時間',
+        description: `約有 ${protocolFacts.compoundingReservePercentage}% 的週期儲備留待下個週期使用，實際金額視乎取整及轉賬條件。按目前設定，收官交易成功後會暫停落筆 ${protocolFacts.currentNextCycleDelayDays} 天，合約所有者可調整等候時間。期間仍可取回早前的分配。下個週期開放後，任何人都可用 ETH 落下第一筆，啟動收官倒數。`,
       },
     ],
   },
   payoff: {
     heading: '每個週期都以一幅簽名收官',
-    body: `收官時會銘刻各軌道的 NFT。簽名分配包括 ${protocolFacts.mainPrizeNftsPerCycle} 枚編號連續的 NFT 及合共 ${cst} CST。收官之筆參與者享有 ${protocolFacts.finalGestureExclusivityHours} 小時專屬窗口，其後任何人均可收官並取得此分配。`,
+    body: `收官時會銘刻各軌道的 NFT。簽名分配包括 ${protocolFacts.mainPrizeNftsPerCycle} 枚編號連續的 NFT 及合共 ${cst} CST。最後署名者享有 ${protocolFacts.finalGestureExclusivityHours} 小時專屬窗口，其後任何人均可收官並取得此分配。`,
     linkLabel: '查看這幅簽名',
   },
   stepByStep: {
@@ -137,7 +137,7 @@ export const howItWorksTextZhHk = {
         title: '查看落筆價格',
         highlights: [
           '落筆前，先確認目前的 ETH 或 CST 落筆價格。',
-          '核對參與 CST 的收取對象：V3 在你的下一筆執行時向上一筆參與者發放，不保證即時向你銘刻。',
+          '核對誰會收到參與 CST。你的落筆上鏈前，誰是最後署名者，誰便會收到這筆參與 CST。',
           '確保錢包中除落筆價格外，還留有少量 ETH 用作 Gas 費；確認前，錢包會顯示具體金額。',
         ],
       },

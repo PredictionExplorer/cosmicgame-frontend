@@ -11,6 +11,9 @@ const emptyQueryCache = {
 };
 
 module.exports = {
+  queryOptions: <T,>(options: T) => options,
+  useQueries: ({ queries }: { queries: unknown[] }) =>
+    queries.map(() => ({ data: undefined, isLoading: false, isError: false, error: null })),
   useQuery: () => ({ data: undefined, isLoading: false, error: null }),
   useQueryClient: () => ({
     invalidateQueries: jest.fn(),

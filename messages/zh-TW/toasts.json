@@ -84,7 +84,7 @@
     "failed": "未能完成週期收官。請檢查錢包與網路連線後重試。",
     "contractErrors": {
       "mainPrizeEarlyClaim": "尚未到達可取回簽名分配的時間。",
-      "mainPrizeClaimDenied": "只有寫下收官之筆的參與者可以取回簽名分配。",
+      "mainPrizeClaimDenied": "目前仍在專屬收官窗口內，只有最後署名者可以收官。",
       "noGestures": "目前週期內尚無落筆。"
     }
   },

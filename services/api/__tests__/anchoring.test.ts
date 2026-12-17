@@ -284,16 +284,16 @@ describe('anchoring API', () => {
       );
     });
 
-    it('returns empty array on 400', async () => {
+    it('keeps a failed lookup distinct from a cycle with no distributions', async () => {
       mockedAxios.get.mockRejectedValue(make400());
-      expect(await get_staking_cst_rewards_by_round(3)).toEqual([]);
+      await expect(get_staking_cst_rewards_by_round(3)).rejects.toThrow();
+      mockedAxios.get.mockResolvedValue({ data: {} });
+      await expect(get_staking_cst_rewards_by_round(3)).rejects.toThrow();
     });
 
     it('throws on network error', async () => {
       mockedAxios.get.mockRejectedValue(new Error('fail'));
-      await expect(get_staking_cst_rewards_by_round(3)).rejects.toThrow(
-        'Network response was not OK',
-      );
+      await expect(get_staking_cst_rewards_by_round(3)).rejects.toThrow('fail');
     });
   });
 

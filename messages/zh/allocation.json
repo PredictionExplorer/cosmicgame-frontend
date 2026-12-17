@@ -4,7 +4,7 @@
   },
   "recipients": {
     "header": {
-      "title": "分配名录",
+      "title": "周期历史",
       "subtitle": "浏览所有已收官演绎周期的获配记录、周期统计与分配流向。",
       "scope": "仅显示已收官周期记录",
       "scopeTooltip": "本页仅汇总周期 API 中已收官的演绎周期；待收官周期及不属于这些周期的分配取回记录不计入统计。"
@@ -15,16 +15,13 @@
     },
     "ledgerTitle": "已收官周期",
     "loadError": "已收官的周期暂时无法加载，请稍后重试。",
-    "intro": "周期收官后，写下收官之笔的参与者会取回签名分配——{percentage}% 的周期储备、1,000 CST 与 {cscNftCount, number} 枚专属 Cosmic Signature NFT。其他分配则通过时之勇士、星选、锚定派发、公共物品与滚动储备等轨道流转。"
+    "intro": "每个演绎周期都由最后署名者优先收官。签名分配归实际收官者——{percentage}% 的周期储备、1,000 CST 与 {cscNftCount, number} 枚专属 Cosmic Signature NFT。其他分配则通过时之勇士、星选、锚定派发、公共物品与滚动储备等轨道流转。"
   },
   "details": {
     "navigation": {
       "label": "相邻周期",
       "previousAria": "上一周期",
       "nextAria": "下一周期"
-    },
-    "recipientCard": {
-      "recipient": "获配者"
     },
     "share": {
       "summary": "Cosmic Signature · 第 {cycle} 个周期\n签名分配：{amount} ETH\n获配者：{recipient}\n落笔次数：{gestures}",
@@ -37,7 +34,7 @@
       "message": "第 {cycle} 个周期的数据加载失败。请重试，或返回名录。"
     },
     "breadcrumbs": {
-      "recipients": "分配名录"
+      "recipients": "周期历史"
     },
     "loading": "正在加载周期",
     "hero": {
@@ -46,16 +43,16 @@
       "share": "分享",
       "shareAria": "分享周期摘要",
       "nfts": "NFT（多枚）",
-      "nftTooltip": "在画廊中查看该获配者的 Cosmic Signature NFT。V3 周期会向签名配额获配者授予多枚连续编号的 NFT。"
+      "nftTooltip": "在画廊中查看该获配者的 Cosmic Signature NFT。V3 周期会向签名分配获配者授予多枚连续编号的 NFT。"
     },
     "recipientSection": {
       "title": "周期获配者",
       "description": "以下角色获配相应的 Cosmic Signature NFT；签名分配的 NFT 数量由该周期的合约配置决定。",
-      "rolesInfo": "签名分配：写下收官之笔的参与者。时之勇士：连续保持坚守冠军身份时间最长的参与者。坚守冠军：连续保持“最近一笔落笔者”身份时间最长的参与者。CST 收官之笔：以 CST 完成本周期最后一次落笔的参与者。",
+      "rolesInfo": "签名分配归实际收官者。时之勇士是连续担任坚守冠军最久的人。坚守冠军是单次担任最后署名者最久的人。最后 CST 署名者是本周期最近一次使用 CST 落笔的人。",
       "cards": {
         "signature": {
           "title": "签名分配",
-          "tooltip": "收官倒计时归零后，写下收官之笔的参与者可取回 ETH、1,000 CST 与 {cscNftCount, number} 枚 Cosmic Signature NFT。"
+          "tooltip": "签名分配归实际收官者，包括 ETH、1,000 CST 与 {cscNftCount, number} 枚 Cosmic Signature NFT。倒计时归零后，最后署名者可优先收官。"
         },
         "chrono": {
           "title": "时之勇士"
@@ -64,20 +61,20 @@
           "title": "坚守冠军"
         },
         "finalCst": {
-          "title": "CST 收官之笔"
+          "title": "最后 CST 署名者"
         }
       }
     },
     "distribution": {
       "title": "分配流向",
-      "tooltip": "本周期收官时，各条轨道在周期储备中所占的比例，与“分配名录”页面显示的比例相同。未分配的部分滚入下一周期。",
+      "tooltip": "本周期收官时，各条轨道在周期储备中所占的比例。未分配的部分滚入下一周期。",
       "total": "本周期共发放 {amount} ETH"
     },
     "statistics": {
       "cards": {
         "signatureEth": {
           "label": "签名分配（ETH）",
-          "tooltip": "本周期写下收官之笔的参与者取回的签名分配 ETH。"
+          "tooltip": "本周期实际收官者取回的签名分配 ETH。"
         },
         "recipients": {
           "label": "获配者",
@@ -128,9 +125,9 @@
       },
       "contributions": {
         "nfts": "已附加 NFT",
-        "nftsTooltip": "本周期随落笔附加的 NFT 会转给写下收官之笔的参与者。",
+        "nftsTooltip": "实际收官者有权优先取回本周期随落笔附加的 NFT。",
         "erc20": "已附加 ERC-20 代币",
-        "erc20Tooltip": "参与者随落笔附加的 ERC-20 代币会转给签名分配获配者。"
+        "erc20Tooltip": "实际收官者有权优先取回本周期随落笔附加的 ERC-20 代币。"
       }
     }
   },
@@ -179,9 +176,9 @@
     "result": {
       "title": "第 {cycle} 个周期的签名分配",
       "successTitle": "恭喜！你获得了第 {cycle} 个周期的签名分配",
-      "lede": "周期收官时，写下收官之笔的参与者获得的签名分配。",
+      "lede": "周期收官时，实际收官者获得的签名分配。",
       "allocation": "分配",
-      "successLede": "你写下了第 {cycle} 个周期的收官之笔。ETH、CST 和这枚 Cosmic Signature 已在你的钱包中。",
+      "successLede": "你已完成第 {cycle} 个周期的收官。签名分配中的 ETH、CST 和 Cosmic Signature NFT 已转入你的钱包。",
       "componentsTitle": "分配包含的内容",
       "nft": "Cosmic Signature NFT",
       "attached": "已附加 NFT",
@@ -194,5 +191,45 @@
       "title": "接下来",
       "body": "其他星选分配可在<allocations>我的分配</allocations>中查看；锚定派发可在<anchors>我的锚定</anchors>中查看。"
     }
+  },
+  "history": {
+    "guide": "如何阅读档案",
+    "artNote": "从顶部沿圆环顺时针查看。每幅图呈现一个周期的落笔记录。带编号的签名作品是在周期收官时分配的艺术作品。",
+    "shape": "<em>时间</em>的形状",
+    "reading": "每条曲线代表一次落笔，外端表示顺序，内端表示时间。选择周期即可查看记录。",
+    "trace": "追踪钱包",
+    "clear": "清除选择",
+    "activity": "钱包活动",
+    "play": "同步播放各周期",
+    "pause": "暂停",
+    "replay": "回放周期",
+    "end": "结束",
+    "elapsedNote": "从各周期首次落笔开始计时",
+    "results": "结果",
+    "moments": "关键时刻",
+    "gesture": "第 {n} 次落笔",
+    "inspect": "查看{role}的历程",
+    "explore": "查看时间线",
+    "role": "按角色",
+    "wallet": "按钱包",
+    "participants": "活跃钱包",
+    "participant": "参与者历史",
+    "collection": "签名作品",
+    "showAll": "显示全部（{count}）",
+    "less": "收起",
+    "overview": "历史汇总与相关页面",
+    "partial": "暂时无法获取各钱包的锚定派发记录。仅统计直接获配者。",
+    "retry": "重新加载历史",
+    "reign": "第 {n} 次落笔保持坚守冠军称号 {duration}。",
+    "hold": "第 {n} 次落笔保持最后署名者位置 {duration}。",
+    "before": "最后一次落笔时，倒计时还剩 {duration}。",
+    "after": "倒计时归零 {duration} 后出现最后一次落笔。",
+    "allocations": "定案时的分配",
+    "noActivity": "此钱包在本周期没有落笔。",
+    "noAllocations": "定案时没有分配。",
+    "findWallet": "按地址查找获配者",
+    "noMatches": "这些记录中没有匹配的获配者",
+    "unverifiedShares": "无法核实收官时的储备分配比例。下方显示记录中的 ETH 金额。",
+    "allTotal": "所有周期合计"
   }
 }

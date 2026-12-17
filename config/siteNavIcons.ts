@@ -6,6 +6,7 @@
  */
 import {
   Activity,
+  Album,
   Anchor,
   ArrowLeftRight,
   ArrowRightFromLine,
@@ -85,7 +86,7 @@ export const SITE_ROUTE_ICONS: Record<SiteRouteId, LucideIcon> = {
   statisticsAnchoring: ChartPie,
   statisticsActivity: Activity,
   statisticsPerformance: ListOrdered,
-  allocationRecipients: UserCheck,
+  allocationRecipients: Album,
   anchorDistributions: Anchor,
   outreachAllocations: Megaphone,
   publicGoodsProtocol: Sprout,
@@ -109,6 +110,7 @@ export const SITE_ROUTE_ICONS: Record<SiteRouteId, LucideIcon> = {
   terms: Scale,
   privacy: LockKeyhole,
   siteMap: MapIcon,
+  myResults: UserCheck,
   myStatistics: LayoutDashboard,
   myAllocations: Inbox,
   myNfts: GalleryVerticalEnd,

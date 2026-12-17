@@ -63,7 +63,7 @@
     "cards": {
       "signature": {
         "name": "Signature Allocation",
-        "tooltip": "The finalization caller receives the ETH share, 1,000 CST in total, the configured Signature NFT allocation and attached-asset rights. The Final Gesture participant has exclusive priority for 48 hours after the deadline; afterwards any caller can finalize."
+        "tooltip": "The Last Signer has 48 hours after the deadline to finalize exclusively. After that, anyone can finalize. The finalizer receives the ETH share, 1,000 CST in total, the configured NFTs and priority to retrieve attached assets."
       },
       "chronoWarrior": {
         "name": "Chrono-Warrior Allocation",
@@ -93,11 +93,11 @@
       },
       "endurance": {
         "name": "Endurance Champion",
-        "tooltip": "The participant who remained the most recent gesture maker for the longest consecutive interval. Receives a Recognition CST imprint of 1,000 CST and a Cosmic Signature NFT."
+        "tooltip": "The Endurance Champion holds the Last Signer position for the longest time on a single gesture and receives 1,000 Recognition CST and one Cosmic Signature NFT."
       },
       "finalCst": {
-        "name": "Final CST Gesture",
-        "tooltip": "The participant who made the last CST gesture of the cycle receives a Recognition CST imprint of 1,000 CST and a Cosmic Signature NFT."
+        "name": "Last CST Signer",
+        "tooltip": "The Last CST Signer made the most recent CST gesture in this cycle. At finalization they receive 1,000 Recognition CST and one Cosmic Signature NFT."
       }
     }
   },
@@ -119,7 +119,7 @@
     },
     "enduranceChampions": {
       "title": "Endurance Champions",
-      "tooltip": "Participants ranked by how long they remained the most-recent gesture maker. The one with the longest consecutive interval receives a Recognition CST imprint of 1,000 CST and a Cosmic Signature NFT."
+      "tooltip": "Participants ranked by their longest time as Last Signer on a single gesture. The Endurance Champion receives 1,000 Recognition CST and one Cosmic Signature NFT."
     },
     "gestureHistory": {
       "title": "Gesture history",
@@ -137,7 +137,7 @@
   "rules": {
     "howItWorks": "How it works",
     "participation": "When you gesture, you may imprint <em>dynamic Participation CST</em>. The amount uses a square-root formula based on how long it has been since the previous gesture.",
-    "participationV3": "A later gesture credits the previous participant with <em>dynamic Participation CST</em>, linear in elapsed time. The first gesture credits none, and finalization does not settle an additional amount.",
+    "participationV3": "Each gesture after the first credits the previous Last Signer with <em>dynamic Participation CST</em>. The amount grows linearly with elapsed time. Finalization adds no Participation CST.",
     "calibration": "ETH gestures shorten the CST Calibration Window by about {decreasePercent}%; CST gestures lengthen it by about {increasePercent}%.",
     "stellarSelection": "Each gesture records one Stellar Selection entry. {ethEntries} entries receive {rafflePercent}% of the Cycle Reserve. {nftEntries} additional Selection recipients and {anchorHolders} Random Walk NFT anchor-holders receive a Cosmic Signature NFT.",
     "stellarSelectionV3": "Both participant tracks use undiscounted, premium-free ETH base-cost weights; CST gestures use the concurrent ETH base cost. {ethEntries} selections share {rafflePercent}% ETH. {nftEntries} participant NFT selections and up to {anchorHolders} active Random Walk NFT selections receive NFTs and CST. Repeats are possible.",

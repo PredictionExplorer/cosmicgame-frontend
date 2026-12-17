@@ -150,9 +150,9 @@ export interface UseGestureFormOptions {
    */
   firstGesture?: boolean;
   /**
-   * The cycle's latest gesturer (the dashboard's `LastBidderAddr`), for the
+   * The cycle's Last Signer (the dashboard's `LastBidderAddr`), for the
    * Participation CST floor's preselection: when the connected wallet IS the
-   * latest gesturer, the next gesture imprints the accrued CST to that same
+   * Last Signer, the next gesture imprints the accrued CST to that same
    * wallet, so guarding a minimum protects it; for anyone else the imprint
    * goes to a third party and a floor only invites spurious reverts.
    */
@@ -228,7 +228,7 @@ export function useGestureForm({
   const [cstRewardTolerancePercent, setCstRewardTolerancePercent] = useState(1);
   /**
    * The person's Participation CST floor choice: 'auto' preselects by whether
-   * the connected wallet is the cycle's latest gesturer (see
+   * the connected wallet is the cycle's Last Signer (see
    * `cstRewardGuardActive`); 'any' and 'guarded' are explicit picks.
    */
   const [cstRewardGuardChoice, setCstRewardGuardChoice] = useState<'auto' | 'any' | 'guarded'>(
@@ -245,8 +245,8 @@ export function useGestureForm({
    * True on V3 contracts, where the entire per-gesture Participation CST is
    * imprinted to the outbid (previous) participant; the participant placing
    * the gesture receives nothing at gesture time and instead accrues CST
-   * while they remain the latest participant. False on V1/V2 (whole reward
-   * to the gesturer).
+   * while they remain the Last Signer. False on V1/V2 (whole reward
+   * to the participant).
    */
   const cstRewardToPreviousGesturer =
     !uxScenario && !!cosmicGameContract && v3DetectedContract === cosmicGameContract;
@@ -313,7 +313,7 @@ export function useGestureForm({
   // where the entire per-gesture Participation CST is minted to the outbid
   // previous participant. The selector does not exist on V2, in which case
   // the state stays false and the UI keeps V2 semantics (whole reward to the
-  // gesturer).
+  // participant).
   useEffect(() => {
     // `cstRewardToPreviousGesturer` already derives to false here; nothing to probe.
     if (uxScenario || !cosmicGameContract) return undefined;
@@ -389,7 +389,7 @@ export function useGestureForm({
    * easy choices: accept any amount (0, the default) or guard the shown
    * amount minus the tolerance. Under V3 the guarded amount is imprinted to
    * the *previous* participant, so the guard is preselected exactly when the
-   * connected wallet IS the cycle's latest gesturer (the imprint would come
+   * connected wallet IS the cycle's Last Signer (the imprint would come
    * back to it); for anyone else a nonzero floor only invites spurious
    * `BidCstRewardAmountMinLimitNotReached` reverts when another gesture
    * lands first (Comment-202605279). The contract ignores the value on the
@@ -851,7 +851,7 @@ export function useGestureForm({
     }
     if (amount == null) return null;
     // The tolerance absorbs the drift between this quote and the mined block
-    // (the amount keeps growing while you stay the latest gesturer, so the
+    // (the amount keeps growing while you stay the Last Signer, so the
     // real risk is another gesture landing first, which no margin can cover).
     const toleranceBasisPoints = BigInt(
       Math.round(Math.min(100, Math.max(0, cstRewardTolerancePercent)) * 100),
@@ -872,7 +872,7 @@ export function useGestureForm({
     if (!cstRewardToPreviousGesturer) return null; // V1/V2: no late-gesture premium exists.
     try {
       const read = cosmicGameContract!.read;
-      // The premium only applies when the cycle has a last gesturer.
+      // The premium only applies when the cycle has a Last Signer.
       const lastGesturer = (await read.lastBidderAddress?.()) as string | undefined;
       if (!lastGesturer || !lastGesturer.startsWith('0x') || BigInt(lastGesturer) === 0n) {
         return null;
@@ -1532,7 +1532,7 @@ export function useGestureForm({
     cstRewardGuardActive,
     cstRewardGuardChoice,
     setCstRewardGuardChoice,
-    /** The connected wallet is the cycle's latest gesturer (the floor's beneficiary). */
+    /** The connected wallet is the cycle's Last Signer (the floor's beneficiary). */
     connectedIsLatestGesturer,
     /** The V3 late-gesture window per the contract; null on V1/V2 or before the first gesture. */
     lateGestureWindow,

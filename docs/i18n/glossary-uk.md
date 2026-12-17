@@ -35,7 +35,7 @@ When a new English coinage appears, coin the Ukrainian with these rules:
    established Ukrainian term (перформанс, галерея, транзакція, токен).
 4. Test every candidate in three places before adopting: a button label, a full
    sentence, and its compounds and cases (a candidate for _Gesture_ must also work in
-   _Gesture Cost_ — вартість жесту, _ETH gesture_ — ETH-жест, _Final Gesture_ —
+   _Gesture Cost_ — вартість жесту, _ETH gesture_ — ETH-жест, _final gesture_ —
    завершальний жест, _gesture count_ — кількість жестів, and in all seven cases).
 5. Check the term's other meanings and collocations for unwanted flavors (закріпити is
    fine; прикріпити collides with _attach_; ставка collides with _bet_).
@@ -59,8 +59,10 @@ plural forms are regular for ICU (`one {# жест} few {# жести} many {# �
 | ETH gesture / CST gesture          | ETH-жест / CST-жест       |
 | Gesture Cost                       | вартість жесту            |
 | Gesture method (not «оплати»)      | спосіб жесту              |
-| Final Gesture                      | завершальний жест         |
-| Last Gesture (the role)            | Останній жест             |
+| final gesture (event)              | завершальний жест         |
+| last gesture (event)               | останній жест             |
+| Last Signer                        | Останній підписант        |
+| Last CST Signer                    | Останній CST-підписант    |
 | Your cycle standing (personal)     | Ваша позиція в циклі      |
 | gesture count / Number of Gestures | кількість жестів          |
 | Live gestures                      | жести наживо              |
@@ -69,6 +71,20 @@ plural forms are regular for ICU (`one {# жест} few {# жести} many {# �
 
 Rejected: пропозиція (also _proposal_ — needed for Council copy), заявка (application
 form flavor), хід (a game move).
+
+### Last Signer and Last CST Signer
+
+Use **Останній підписант** for the person who made the most recent gesture, and
+**Останній CST-підписант** for the person who made the most recent CST gesture.
+**Підписант** names the participant and connects the act to the artwork. In copy
+about the action, keep **жест**. In the wallet, keep **підписати транзакцію**.
+
+Use these names in the standings, allocation tracks, help, legal copy and quizzes.
+For example, «Кожен ваш жест робить вас Останнім підписантом». Keep **останній жест**
+for an event or timestamp. The historical white paper refers to the two roles as
+«учасник завершального жесту» and «Завершальний CST-жест». For the person who
+receives the Signature Allocation, use **той, хто завершує цикл**. After the first
+48 hours, anyone can finalize.
 
 ### Performance Cycle (was _round_) → перформанс-цикл (short: цикл)
 
@@ -124,18 +140,18 @@ mechanism (напрями розподілу — allocation tracks) and a counta
 розподіл, розподіл Сигнатури). Приз / винагорода-за-виграш / джекпот are banned in all
 forms.
 
-| English                       | Українська                       |
-| ----------------------------- | -------------------------------- |
-| Allocation                    | розподіл                         |
-| Signature Allocation          | розподіл Сигнатури               |
-| Chrono-Warrior Allocation     | розподіл Воїна часу              |
-| Endurance Champion Allocation | розподіл Чемпіона витривалості   |
-| Final CST Gesture Allocation  | розподіл завершального CST-жесту |
-| Public Goods Allocation       | розподіл на суспільні блага      |
-| allocation tracks             | напрями розподілу                |
-| Allocations Distributed       | виконані розподіли               |
-| My Allocations                | Мої розподіли                    |
-| Special Allocations           | особливі розподіли               |
+| English                       | Українська                         |
+| ----------------------------- | ---------------------------------- |
+| Allocation                    | розподіл                           |
+| Signature Allocation          | розподіл Сигнатури                 |
+| Chrono-Warrior Allocation     | розподіл Воїна часу                |
+| Endurance Champion Allocation | розподіл Чемпіона витривалості     |
+| Last CST Signer Allocation    | розподіл Останнього CST-підписанта |
+| Public Goods Allocation       | розподіл на суспільні блага        |
+| allocation tracks             | напрями розподілу                  |
+| Allocations Distributed       | виконані розподіли                 |
+| My Allocations                | Мої розподіли                      |
+| Special Allocations           | особливі розподіли                 |
 
 ### Recipient (was _winner_) → отримувач
 

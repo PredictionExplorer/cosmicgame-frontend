@@ -82,8 +82,8 @@
       "description": "支出と受領、サイクル別の受け取り"
     },
     "allocationRecipients": {
-      "label": "配分の受領者",
-      "description": "各サイクルの準備金の行き先"
+      "label": "サイクル履歴",
+      "description": "各サイクルの配分の受領者、一筆、作品"
     },
     "anchorDistributions": {
       "label": "係留配分",
@@ -181,6 +181,11 @@
       "label": "サイトマップ",
       "description": "セクション別のすべてのページ"
     },
+    "myResults": {
+      "label": "自分の結果",
+      "description": "ウォレットごとに各サイクルの配分を確認",
+      "forCycle": "サイクル{cycle}での自分の結果"
+    },
     "myStatistics": {
       "label": "自分の統計",
       "description": "自分の一筆、配分、係留"
@@ -223,7 +228,7 @@
     },
     "chaosZero": {
       "label": "Chaos Zero",
-      "description": "独立した予測市場"
+      "description": "サイクルの予測市場"
     },
     "geckoTerminal": {
       "label": "GeckoTerminal",
@@ -272,7 +277,7 @@
     "descriptions": {
       "address": "このアドレスの一筆、配分、NFT",
       "token": "作品、特性、履歴",
-      "cycle": "このサイクルの配分の受領者",
+      "cycle": "受領者、作品、一筆の再生",
       "gesture": "この一筆の費用、方法、メッセージ",
       "transaction": "新しいタブでブロックエクスプローラーを開きます"
     },

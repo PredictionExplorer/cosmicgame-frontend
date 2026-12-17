@@ -10,7 +10,7 @@ GET /bid/current_special_winners
 
 The endpoint is accurate for the fields it returns today, and those fields match direct contract reads for the live deployment. However, the current payload is not sufficient to reproduce all contract-equivalent live status and countdown metrics for Chrono-Warrior.
 
-This document defines the API fields needed to display Last Participant, Endurance Champion, Chrono-Warrior, and Final CST Gesture correctly without unsafe frontend inference.
+This document defines the API fields needed to display Last Signer, Endurance Champion, Chrono-Warrior, and Last CST Signer correctly without unsafe frontend inference.
 
 ## Current API Shape
 
@@ -30,12 +30,12 @@ interface CurrentSpecialWinners {
 
 This is enough to display:
 
-- Latest/Last Participant address.
-- Latest/Last Participant current hold: `now - LastBidderLastBidTime`.
+- Last Signer address.
+- Last Signer current hold: `now - LastBidderLastBidTime`.
 - Endurance Champion address and stored duration.
 - Endurance Champion live duration only when the latest hold has strictly exceeded `EnduranceChampionDuration`.
 - Chrono-Warrior address and current source duration exactly as returned by the API.
-- Final CST Gesture address.
+- Last CST Signer address.
 
 This is not enough to safely display:
 
@@ -43,13 +43,13 @@ This is not enough to safely display:
 - When the active Endurance Champion's chrono challenge can overtake the standing record.
 - When a currently growing Chrono-Warrior segment can be closed by a new Endurance Champion.
 - The active Endurance Champion's current chrono challenge duration.
-- The age or gesture link for the Final CST Gesture.
+- The age or gesture link for the Last CST Signer.
 
 ## Contract Semantics
 
 The deployed contract computes current champions in `tryGetCurrentChampions()`.
 
-Endurance Champion is based on the latest single last-bidder window:
+Endurance Champion is based on the duration of a single gesture as Last Signer:
 
 ```text
 lastBidDuration = block.timestamp - biddersInfo[roundNum][lastBidderAddress].lastBidTimeStamp
@@ -179,7 +179,7 @@ Prefer exposing `ChronoWarriorIsLive` directly to avoid repeating subtle contrac
 
 ## Frontend Metrics Enabled By V2
 
-### Latest Participant
+### Last Signer
 
 Already possible today:
 
@@ -248,7 +248,7 @@ ChronoWarriorAddress`:
 - `Can overtake in X` if another address is challenging the standing Chrono-Warrior.
 - `Can extend in X` if the standing Chrono-Warrior is building a new segment below its own record.
 
-### Final CST Gesture
+### Last CST Signer
 
 Requires optional V2 fields for richer display:
 

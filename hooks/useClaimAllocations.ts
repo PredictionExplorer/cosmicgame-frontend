@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import type { Hash } from 'viem';
 
@@ -70,6 +71,7 @@ const NOT_RUN: TxResult = { status: 'aborted' };
  */
 export function useClaimAllocations(onSuccess?: () => void) {
   const t = useTranslations('toasts');
+  const queryClient = useQueryClient();
   const { notify } = useNotify();
   const { fetchData: fetchStatusData } = useApiData();
   const { prizesWallet } = useContractAddresses();
@@ -119,6 +121,7 @@ export function useClaimAllocations(onSuccess?: () => void) {
     refreshTimersRef.current = [];
     const refresh = () => {
       fetchStatusData();
+      void queryClient.invalidateQueries({ queryKey: ['walletResults'] });
       onSuccess?.();
     };
     refresh();
@@ -129,7 +132,7 @@ export function useClaimAllocations(onSuccess?: () => void) {
         }, delayMs),
       );
     }
-  }, [fetchStatusData, onSuccess]);
+  }, [fetchStatusData, onSuccess, queryClient]);
 
   /**
    * Runs one retrieve transaction through the shared flow, which checks the

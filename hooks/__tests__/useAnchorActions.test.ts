@@ -236,6 +236,7 @@ describe('useAnchorActions', () => {
       });
       expect(mockInvalidateQueries).toHaveBeenCalledWith({ queryKey: ['dashboardInfo'] });
       expect(mockInvalidateQueries).toHaveBeenCalledWith({ queryKey: ['stakingCSTActionsByUser'] });
+      expect(mockInvalidateQueries).toHaveBeenCalledWith({ queryKey: ['walletResults'] });
       expect(mockFetchAnchoredTokens).toHaveBeenCalledTimes(1);
     });
 

@@ -21,6 +21,7 @@ import { useAllocationTime, useCurrentTime, useClaimHistory } from '@/hooks/useA
 import { getStableClientTargetTime } from '@/utils/time';
 import type { ServerTimingSample } from '@/utils/time';
 import { useUxScenarioSnapshot } from '@/lib/uxCycleScenarios';
+import { getDashboardActivationTime } from '@/lib/cycleState';
 
 const GAS_EXTRA = BigInt(1_000_000);
 const GAS_FLOOR = BigInt(2_000_000);
@@ -102,7 +103,7 @@ export function useAllocationFinalize({
 
   const [timeoutFinalize, setTimeoutClaimPrize] = useState(0);
   const [isClaiming, setIsClaiming] = useState(false);
-  const [activationTime, setActivationTime] = useState(0);
+  const [chainOpening, setChainOpening] = useState(0);
 
   const mountedRef = useRef(true);
   const inFlightRef = useRef(false);
@@ -206,7 +207,7 @@ export function useAllocationFinalize({
           }
 
           // Imprinted per finalize: Signature Allocation NFT(s) + Endurance Champion
-          // + Chrono-Warrior + participant Stellar NFTs + (final CST gesturer, if any)
+          // + Chrono-Warrior + participant Stellar NFTs + (Last CST Signer, if any)
           // + (RWLK anchor Stellar, if staked).
           let count =
             (data?.NumRaffleNFTWinnersBidding ?? 0) +
@@ -250,22 +251,14 @@ export function useAllocationFinalize({
     try {
       const time = await cosmicGameContract.read.roundActivationTime?.();
       if (!mountedRef.current) return;
-      const targetServerTimeSec = Number(time ?? 0);
-      const projectedTargetMs = getStableClientTargetTime({
-        targetServerTimeSec,
-        currentServerTimeSec: currentTimeRaw,
-        currentServerTimeUpdatedAtMs: currentTimeUpdatedAt,
-      });
-      setActivationTime(
-        projectedTargetMs > 0 ? projectedTargetMs / 1000 : targetServerTimeSec - offset / 1000,
-      );
+      setChainOpening(Number(time ?? 0));
     } catch (err) {
       if (!isEmptyContractReadError(err)) {
         reportError(err, 'fetchActivationTime');
       }
-      if (mountedRef.current) setActivationTime(0);
+      if (mountedRef.current) setChainOpening(0);
     }
-  }, [cosmicGameContract, currentTimeRaw, currentTimeUpdatedAt, offset, uxScenario]);
+  }, [cosmicGameContract, uxScenario]);
 
   useEffect(() => {
     // Scenario values are not synced into state: the return below derives
@@ -300,12 +293,20 @@ export function useAllocationFinalize({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cosmicGameContract, offset]);
 
+  // Only the countdown compensates for device clock skew. The calendar and
+  // UTC dates use the original Unix timestamp from the same cycle snapshot.
+  const clockOffsetMs =
+    currentTimeRaw != null && currentTimeUpdatedAt > 0
+      ? currentTimeRaw * 1000 - currentTimeUpdatedAt
+      : offset;
   return {
     allocationTime,
     timeoutFinalize: uxScenario ? 300 : timeoutFinalize,
     isClaiming,
     claimHistory,
-    activationTime: uxScenario ? 0 : activationTime,
+    activationTime: !uxScenario && chainOpening > 0 ? chainOpening - clockOffsetMs / 1000 : 0,
+    openingTimestamp:
+      getDashboardActivationTime(data) ?? (uxScenario ? null : chainOpening || null),
     onFinalize,
     fetchActivationTime,
   } as const;

@@ -2,7 +2,7 @@ import { cache } from 'react';
 
 import type { CacheWindow } from '@/lib/cacheWindow';
 import type { RoundInfo } from '@/services/api/types';
-import { cycleRoles } from '@/components/winnings/cycleRoles';
+import { cycleTokens } from '@/lib/cycle-history/summary';
 
 import { cycleRecordSeeds, directCycleReaders } from '../../allocation-finalized/finalizedReads';
 import { seedsDisabled, type QuerySeedEntry } from '../../QuerySeed';
@@ -50,7 +50,7 @@ function cycleCacheWindow(cycle: number, seeds: QuerySeedEntry[]): CacheWindow {
  * - the record and its Signature (`cycleRecordSeeds`), or, for a cycle with
  *   no record, the `null` its hook answers;
  * - the cycle list, which places the cycle among its neighbours;
- * - the seeds of the four roles' Signatures, handed to the page as a prop.
+ * - the seeds of all allocated Signatures, handed to the page as a prop.
  *
  * The page is itself a cached render, so every read is made at the moment of
  * the render (`directCycleReaders`): a read cached across requests would cut
@@ -74,6 +74,6 @@ export const readCycleRecord = cache(async (cycle: number): Promise<CycleRecordR
     | null
     | undefined;
   if (!record) return { seeds, roleSeeds: undefined, cacheWindow };
-  const roleSeeds = await readSignatureSeeds(cycleRoles(record).map((role) => role.tokenId));
+  const roleSeeds = await readSignatureSeeds(cycleTokens(record).map(([token]) => token));
   return { seeds, roleSeeds, cacheWindow };
 });

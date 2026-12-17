@@ -23,6 +23,7 @@ const staticRoutes = [
   '/recipient-history',
   '/my-tokens',
   '/my-anchors',
+  '/my-results',
   '/my-allocations',
   '/my-statistics',
   '/imprint',

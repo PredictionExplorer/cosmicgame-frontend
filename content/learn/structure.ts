@@ -52,6 +52,7 @@ interface LearnArticleStructure {
  * repeating its URL, and a locale cannot link anywhere else.
  */
 export const LEARN_LINK_TARGETS = {
+  currentCycle: appLink('/current-cycle'),
   contracts: appLink('/contracts'),
   code: appLink('/code'),
   audits: appLink('/audits'),
@@ -88,7 +89,7 @@ export const LEARN_STRUCTURE = {
     {
       slug: 'how-the-performance-cycle-works',
       schemaType: 'TechArticle',
-      updated: '2026-06-24',
+      updated: '2026-12-16',
       group: 'start',
       plate: 22,
       related: [appLink('/current-cycle'), appLink('/allocation'), appLink('/faq')],

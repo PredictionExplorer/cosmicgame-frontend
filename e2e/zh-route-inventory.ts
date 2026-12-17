@@ -223,7 +223,7 @@ export const ZH_ROUTE_INVENTORY: readonly ZhRouteInventoryEntry[] = [
     fixturePath: '/allocation',
     host: 'app',
     cluster: 'transactions',
-    expectedText: '分配名录',
+    expectedText: '周期历史',
   },
   {
     id: 'allocation-detail',
@@ -260,6 +260,15 @@ export const ZH_ROUTE_INVENTORY: readonly ZhRouteInventoryEntry[] = [
     host: 'app',
     cluster: 'transactions',
     expectedText: '锚定操作',
+  },
+  {
+    id: 'my-results',
+    pageFile: '(app)/my-results/page.tsx',
+    publicPath: '/my-results',
+    fixturePath: '/my-results',
+    host: 'app',
+    cluster: 'transactions',
+    expectedText: '我的结果',
   },
   {
     id: 'my-allocations',

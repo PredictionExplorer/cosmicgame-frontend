@@ -112,13 +112,13 @@
       "openingSoon": {
         "eyebrow": "Next cycle opens in",
         "label": "Opening soon",
-        "status": "Waiting for the next cycle. Gestures open when this countdown reaches zero.",
-        "tooltip": "This clock counts down to cycle opening. Once it reaches zero, the first gesture can start the finalization clock."
+        "status": "When this countdown ends, the ETH Calibration Window opens. The first ETH gesture starts the finalization clock.",
+        "tooltip": "The countdown follows the opening time set on-chain. The contract owner can change this time until the first gesture."
       },
       "waitingFirstGesture": {
         "eyebrow": "Cycle is open",
         "label": "Awaiting first gesture",
-        "status": "The first gesture starts the finalization clock.",
+        "status": "The first ETH gesture starts the finalization clock.",
         "tooltip": "No finalization countdown is running yet. The first gesture starts the cycle timer and begins shaping this Signature.",
         "display": "Awaiting first gesture"
       },
@@ -126,7 +126,7 @@
         "eyebrow": "Cycle finalizes in",
         "label": "Under 12 hours",
         "status": "Each gesture can extend the finalization clock.",
-        "tooltip": "This is the Cycle Finalization Time. When it reaches zero, the participant holding the Last Gesture may finalize the cycle."
+        "tooltip": "When the Cycle Finalization Time reaches zero, the Last Signer can finalize the cycle."
       },
       "finalHour": {
         "eyebrow": "Final hour",
@@ -157,18 +157,19 @@
         "eyebrow": "Cycle ready to finalize",
         "label": "Ready",
         "status": "Finalization is ready. A new gesture can still extend the cycle.",
-        "tooltip": "The Cycle Finalization Time reached zero. The participant holding the Last Gesture may finalize first; after the exclusivity window, anyone may finalize and receives the Signature Allocation. Gestures remain possible until finalization executes.",
+        "tooltip": "The Last Signer can finalize first. After the exclusive window, anyone can finalize. Whoever finalizes receives the Signature Allocation. New gestures remain possible until then.",
         "display": "00:00"
       },
       "live": {
         "eyebrow": "Cycle finalizes in",
         "label": "Cycle is live",
         "status": "Each gesture can extend the finalization clock.",
-        "tooltip": "This is the Cycle Finalization Time. When it reaches zero, the participant holding the Last Gesture may finalize the cycle."
+        "tooltip": "When the Cycle Finalization Time reaches zero, the Last Signer can finalize the cycle."
       }
     },
     "cta": {
-      "viewCycle": "View cycle"
+      "viewCycle": "View cycle",
+      "openingSchedule": "How is the opening time set?"
     }
   },
   "phaseGuide": {
@@ -184,15 +185,15 @@
     "steps": {
       "openingSoon": {
         "label": "Opening",
-        "detail": "Each cycle opens at its scheduled time."
+        "detail": "Under current settings, gestures open 7 days after the previous cycle is finalized."
       },
       "firstGesture": {
         "label": "First gesture",
-        "detail": "The first gesture starts the finalization clock."
+        "detail": "The first ETH gesture starts the finalization clock."
       },
       "open": {
         "label": "Live",
-        "detail": "Each gesture takes the latest position and can extend the clock."
+        "detail": "Each gesture makes you the Last Signer and adds time to the clock."
       },
       "finalWindow": {
         "label": "Final window",
@@ -200,7 +201,7 @@
       },
       "finalization": {
         "label": "Finalization",
-        "detail": "At zero, the latest participant can finalize and receive the Signature Allocation; after a short window, anyone can."
+        "detail": "At zero, only the Last Signer can finalize. After 48 hours, anyone can. Whoever finalizes receives the Signature Allocation."
       },
       "allocation": {
         "label": "Allocation",
@@ -231,12 +232,12 @@
     },
     "standing": {
       "title": "Your cycle standing",
-      "tooltip": "Shows your current Final Gesture standing and Stellar Selection frequency based on your gestures this cycle.",
+      "tooltip": "See whether you’re the Last Signer and how your gestures count toward Stellar Selection.",
       "leader": {
-        "base": "You made the most recent gesture. If no one else makes a gesture before the clock reaches zero, you can finalize the cycle and receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}).",
-        "withNft": "You made the most recent gesture. If no one else makes a gesture before the clock reaches zero, you can finalize the cycle and receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, plus {nftCount, plural, one {the attached NFT} other {all # attached NFTs}} shown below).",
-        "withErc20": "You made the most recent gesture. If no one else makes a gesture before the clock reaches zero, you can finalize the cycle and receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, plus {erc20Count, plural, one {the attached ERC20 token deposit} other {all # attached ERC20 token deposits}} shown below).",
-        "withBoth": "You made the most recent gesture. If no one else makes a gesture before the clock reaches zero, you can finalize the cycle and receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, plus {nftCount, plural, one {the attached NFT} other {all # attached NFTs}} and {erc20Count, plural, one {the attached ERC20 token deposit} other {all # attached ERC20 token deposits}} shown below)."
+        "base": "You’re the Last Signer. If you still hold this position when the clock reaches zero, you can finalize the cycle to receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}).",
+        "withNft": "You’re the Last Signer. If you still hold this position when the clock reaches zero, you can finalize the cycle to receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, plus {nftCount, plural, one {the attached NFT} other {all # attached NFTs}} shown below).",
+        "withErc20": "You’re the Last Signer. If you still hold this position when the clock reaches zero, you can finalize the cycle to receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, plus {erc20Count, plural, one {the attached ERC20 token deposit} other {all # attached ERC20 token deposits}} shown below).",
+        "withBoth": "You’re the Last Signer. If you still hold this position when the clock reaches zero, you can finalize the cycle to receive the Signature Allocation ({amount} ETH, 1,000 CST, {cscNftCount, plural, one {1 Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, plus {nftCount, plural, one {the attached NFT} other {all # attached NFTs}} and {erc20Count, plural, one {the attached ERC20 token deposit} other {all # attached ERC20 token deposits}} shown below)."
       },
       "ethStellar": "ETH Stellar Selection",
       "nftStellar": "NFT Stellar Selection"
@@ -289,9 +290,9 @@
       "netPositive": "The CST reward exceeds the CST cost if this lands.",
       "netNegative": "Most CST gestures spend more CST than they receive.",
       "durationMismatch": "Using on-chain duration ({contractDuration}) because the API reported {apiDuration}.",
-      "economicsDescriptionV3": "The CST cost is consumed from your balance. The dynamic CST this gesture generates is imprinted in full to the participant you outbid; your own CST accrues while you remain the latest participant and is imprinted when the next gesture lands.",
-      "previewDescriptionV3": "Estimated dynamic CST this gesture generates. The entire amount is imprinted to the participant you outbid — and you receive the full CST of the next gesture when someone outbids you.",
-      "goesToOutbid": "Paid in full to the participant you outbid; you receive the next gesture’s CST when outbid."
+      "economicsDescriptionV3": "Your wallet pays the CST Gesture Cost. The Last Signer receives the Participation CST generated by your gesture. If you’re already the Last Signer, that credit goes to you.",
+      "previewDescriptionV3": "Estimated Participation CST for the Last Signer if this gesture goes through. The amount grows with the time since the previous gesture.",
+      "goesToOutbid": "This gesture credits the current Last Signer. The next gesture, if any, credits you."
     },
     "preview": "Preview the live gesture options here. Connect a wallet to write your message, attach assets, and submit the gesture on Arbitrum.",
     "advanced": {
@@ -322,8 +323,8 @@
         "guarded": "Require at least the shown amount, minus the tolerance",
         "toleranceLabel": "Tolerance",
         "toleranceHint": "Allows the amount to drift between this quote and your transaction landing.",
-        "note": "The gesture’s Participation CST is imprinted to the participant you outbid, so a floor matters only when that participant is you. If another gesture lands first, a floor can make yours revert.",
-        "autoNote": "Preselected: you are the cycle’s latest participant, so this gesture’s Participation CST returns to your wallet."
+        "note": "The floor protects your Participation CST when you’re the Last Signer. If another gesture lands first, yours may fail because the elapsed time has reset.",
+        "autoNote": "Preselected because you’re the Last Signer. If your gesture lands next, your wallet receives the Participation CST."
       }
     },
     "submit": {
@@ -341,7 +342,7 @@
       }
     },
     "processing": "Processing…",
-    "finalGestureMade": "You made the final gesture for this cycle. When the timer ends, use Finalize Cycle below.",
+    "finalGestureMade": "You’re the Last Signer. When the clock reaches zero, use Finalize cycle below.",
     "finalize": "Finalize cycle",
     "connect": {
       "title": "Connect to submit your gesture",
@@ -352,7 +353,7 @@
     "message": {
       "add": "Add a message"
     },
-    "finalizeAtClock": "You hold the Last Gesture. Finalize the cycle at the clock.",
+    "finalizeAtClock": "You’re the Last Signer. Finalize the cycle at the clock.",
     "lateWindow": {
       "title": "Rising-cost window",
       "description": "During the final {duration} before the finalization deadline, the ETH Gesture Cost climbs every second — slowly at first, then steeply, up to about five times the base. The CST Gesture Cost rises the same way, and the quotes above re-quote live while the window is active.",
@@ -400,7 +401,7 @@
     "cards": {
       "signature": {
         "name": "Signature Allocation",
-        "tooltip": "After the countdown reaches zero, the participant who made the Final Gesture may finalize the cycle and retrieve this allocation: ETH, 1,000 CST, {cscNftCount, plural, one {a Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, and attached tokens."
+        "tooltip": "The Last Signer can finalize first when the clock reaches zero. Whoever finalizes receives ETH, 1,000 CST, {cscNftCount, plural, one {a Cosmic Signature NFT} other {# Cosmic Signature NFTs}}, and priority to retrieve attached tokens."
       },
       "publicGoods": {
         "name": "Public Goods",
@@ -430,11 +431,11 @@
       },
       "endurance": {
         "name": "Endurance Champion",
-        "tooltip": "The participant who remained the most recent gesture maker for the longest consecutive interval. Receives a Recognition CST imprint of 1,000 CST and a Cosmic Signature NFT."
+        "tooltip": "The Endurance Champion holds the Last Signer position for the longest time on a single gesture and receives 1,000 Recognition CST and one Cosmic Signature NFT."
       },
       "finalCst": {
-        "name": "Final CST Gesture",
-        "tooltip": "The participant who made the last CST gesture of the cycle receives a Recognition CST imprint of 1,000 CST and a Cosmic Signature NFT."
+        "name": "Last CST Signer",
+        "tooltip": "The Last CST Signer made the most recent CST gesture in this cycle. At finalization they receive 1,000 Recognition CST and one Cosmic Signature NFT."
       }
     }
   },
@@ -482,7 +483,7 @@
       "enduranceRecord": "{address} ended a record-setting hold of {duration}. The Endurance record stands until a longer hold replaces it.",
       "chronoLead": "{address} started growing the Chrono-Warrior record with a continuous Endurance reign of {duration}.",
       "chronoReignEnded": "{address} ended an Endurance reign of {duration}. Chrono-Warrior is determined by the longest continuous reign.",
-      "finalCstLeader": "{address} holds the Final CST Gesture position.",
+      "finalCstLeader": "{address} is now the Last CST Signer.",
       "newParticipant": "{address} made their first gesture of this cycle.",
       "gestureMilestone": "Cycle activity reached {count} gestures.",
       "cstCalibrationReady": "The CST Calibration Window reached its floor. The next CST gesture restarts it; transaction gas still applies.",
@@ -548,7 +549,7 @@
     },
     "personal": {
       "title": "Your cycle standing",
-      "leader": "You hold the Last Gesture",
+      "leader": "You’re the Last Signer",
       "heldFor": "held {duration}",
       "extending": "Extending the Endurance record now",
       "gestures": "{count, plural, =0 {No gestures this cycle yet} one {# gesture this cycle} other {# gestures this cycle}}",
@@ -558,16 +559,16 @@
       "entryShare": "{share} of this cycle’s Stellar Selection"
     },
     "introByPhase": {
-      "openingSoon": "The next cycle opens when this countdown ends. Its first gesture starts the finalization clock.",
-      "waitingFirstGesture": "The cycle is open. Its first gesture starts the finalization clock; after it reaches zero, the latest participant can finalize and receive the Signature Allocation.",
-      "zero": "The clock has reached zero. The latest participant can now finalize and receive the Signature Allocation; until someone does, a new gesture can still extend the cycle."
+      "openingSoon": "Gestures are paused between cycles. You can still retrieve allocations from earlier cycles.",
+      "waitingFirstGesture": "The first gesture starts the clock and makes you the Last Signer. When the clock reaches zero, the Last Signer can finalize first.",
+      "zero": "The Last Signer can now finalize and receive the Signature Allocation. Until someone finalizes, a new gesture can still extend the cycle."
     },
     "console": {
       "title": "Make a gesture",
       "methodLabel": "Gesture method",
       "reward": "Participation CST preview",
       "messageHint": "Messages travel on-chain with your gesture",
-      "finalizeOpensIn": "You can finalize the cycle in {duration}. Until then, only the participant who made the Final Gesture can.",
+      "finalizeOpensIn": "You can finalize in {duration}. Until then, only the Last Signer can finalize.",
       "holderWindow": "Only you can finalize for {duration}. After that, any participant can finalize and receive the Signature Allocation.",
       "holderWindowEnded": "Your exclusive window has ended. Any participant can now finalize and receive the Signature Allocation.",
       "randomWalkNote": "Half price with an unused Random Walk NFT"
@@ -605,7 +606,6 @@
     },
     "standings": {
       "title": "Live standings",
-      "latestTooltip": "The most recent participant. After the clock reaches zero, the participant still holding the Last Gesture may finalize the cycle and receive the Signature Allocation.",
       "cstPlusNft": "1,000 CST + NFT"
     },
     "intel": {
@@ -655,8 +655,8 @@
     "standing": {
       "title": "Your cycle standing",
       "position": "Position",
-      "positionLatest": "You hold the Last Gesture",
-      "positionOther": "Another participant holds the Last Gesture",
+      "positionLatest": "You’re the Last Signer",
+      "positionOther": "Another participant is the Last Signer",
       "positionNone": "No gesture from you this cycle",
       "positionTaken": "Your place was taken",
       "takenBy": "Taken by",
@@ -675,7 +675,7 @@
       "waitingNfts": "{count, plural, one {# NFT} other {# NFTs}}",
       "retrieveHint": "Retrieve it on My allocations",
       "spent": "You spent this cycle",
-      "landed": "Your gesture landed. You hold the Last Gesture."
+      "landed": "Your gesture landed. You’re the Last Signer."
     }
   },
   "cycleDetails": {
@@ -726,7 +726,7 @@
     "none": "No Signature imprinted yet"
   },
   "announce": {
-    "newGesture": "New gesture by {address}; it now holds the Last Gesture.",
-    "placeTaken": "Your place was taken: {address} now holds the Last Gesture."
+    "newGesture": "{address} made a gesture and is now the Last Signer.",
+    "placeTaken": "{address} has taken your place as Last Signer."
   }
 }

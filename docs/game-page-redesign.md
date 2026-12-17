@@ -16,7 +16,7 @@ must remain visible alongside the current Calibration Window.
 The redesigned page introduces a clear reading order:
 
 1. Read a compact cycle heading, the clock, and the Signature Allocation.
-2. Compare the Last Gesture, Endurance Champion, and Chrono Warrior without opening
+2. Compare the Last Signer, Endurance Champion, and Chrono-Warrior without opening
    a disclosure. Their record durations, progress, and next-change information stay
    alongside the primary participation form.
 3. Review all three Gesture methods and the current Calibration Window together.
@@ -42,11 +42,11 @@ live decision information.
 
 ## Mechanics preserved for V2
 
-- A Gesture establishes the latest participant and can extend the finalization
+- A Gesture establishes the Last Signer and can extend the finalization
   deadline. Reaching zero makes finalization possible; it does not automatically
   finalize the cycle. Other participants can still make Gestures before finalization
   confirms, changing the result and potentially extending the clock.
-- The latest participant has the contract's exclusive finalization window. The
+- The Last Signer has the contract's exclusive finalization window. The
   contract allows other participants to finalize after that window expires.
 - ETH, CST, and eligible RandomWalk NFT-assisted ETH Gestures remain available
   according to the existing cycle rules. RandomWalk eligibility and its single-use
@@ -55,8 +55,8 @@ live decision information.
   the latest position. Transaction gas is paid in ETH, including when CST cost is zero.
 - CST costs and Participation CST are dynamic. Zero CST cost is valid when confirmed
   by quote data. Participation CST can also be zero. The V2 contract already supports
-  minimum accepted CST reward protection and the Final CST Gesture role.
-- Endurance and Chrono identities, record durations, live challenges, and Last Gesture
+  minimum accepted CST reward protection and the Last CST Signer role.
+- Endurance and Chrono identities, record durations, live challenges, and Last Signer
   details are always displayed in the decision dashboard. Stellar Selection, anchoring
   distributions, public goods, and attached assets remain represented in supplementary
   sections.
@@ -148,7 +148,7 @@ See [`harness.md`](harness.md) for prerequisites and supported phases.
 
 ### Decision dashboard regression coverage
 
-The revised component tests require Last Gesture, Endurance/Chrono, and Calibration
+The revised component tests require Last Signer, Endurance/Chrono, and Calibration
 Window content to be visible without interaction. They preserve receipt details,
 stale-indexer handling, lifecycle states, and finalization guards. Keyboard tests
 cover the supplementary allocation disclosure without hiding any decision surface.

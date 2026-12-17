@@ -1,3 +1,4 @@
+import { v4CycleIssuanceNote } from '@/content/chaos-zero/text.ja';
 import { protocolFacts } from '@/content/protocol-facts';
 
 import { formatCount } from '@/utils/format/numbers';
@@ -45,7 +46,7 @@ export const landingTextJa = {
     steps: {
       gesture: {
         title: '一筆を入れる',
-        body: 'ETHまたはCSTで参加します。すべての一筆はオンチェーンに記録され、そのサイクルの星選の対象になります。',
+        body: 'ETHまたはCSTで一筆を入れると、最後の署名者になります。すべての一筆はオンチェーンに記録され、そのサイクルの星選の対象になります。',
       },
       extend: {
         title: '確定時刻を延ばす',
@@ -53,7 +54,7 @@ export const landingTextJa = {
       },
       finalize: {
         title: '確定と配分',
-        body: '時計がゼロになるとサイクルを確定できます。確定すると新しいシグネチャーが刻印され、サイクル準備金が下の配分トラックへ配られます。',
+        body: '時計がゼロになると、最後の署名者が優先してサイクルを確定できます。確定すると新しいシグネチャーが刻印され、サイクル準備金が下の配分トラックへ配られます。',
       },
     },
     gestureCtaLabel: '一筆を入れる',
@@ -111,7 +112,7 @@ export const landingTextJa = {
   tracks: {
     eyebrow: '配分トラック',
     heading: 'サイクル準備金は、すべてルールどおりに配分されます。',
-    description: `すべてのトラックがある場合、サイクルはCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+    description: `すべての配分トラックが適用される場合、受領者は合わせてCosmic Signature NFT${protocolFacts.typicalNftsPerCycle}点と固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを受け取ります。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。${v4CycleIssuanceNote}`,
     ethLabel: '各サイクル準備金のETH',
     fixedLabel: 'サイクルごとのCSTとNFT',
     fixedEach: `受領者はそれぞれ${cst} CSTとCosmic Signature NFT 1点を受け取ります。`,
@@ -119,7 +120,7 @@ export const landingTextJa = {
     items: {
       'signature-allocation': {
         title: 'シグネチャー配分',
-        body: '確定の受領者に連続IDのCosmic Signature NFT3点と合計1,000 CSTを配分します。確定権には優先期間と公開期間があります。',
+        body: 'サイクルを確定した人がETH、連続したIDのCosmic Signature NFT3点、合計1,000 CSTを受け取ります。優先確定期間中に確定できるのは最後の署名者だけです。',
       },
       'compounding-reserve': {
         percent: '約50%',
@@ -152,11 +153,11 @@ export const landingTextJa = {
       },
       'endurance-champion': {
         title: '持久チャンピオン配分',
-        body: '最新の一筆を入れた参加者として、最も長く途切れずに先頭を保持した参加者です。',
+        body: '一筆で最後の署名者の座を最も長く保った参加者です。',
       },
       'final-cst-gesture': {
-        title: '最後のCST一筆配分',
-        body: 'サイクルで最後のCST一筆を入れた参加者です。',
+        title: '最後のCST署名者配分',
+        body: 'サイクル中にCSTで最後に一筆を入れた参加者です。',
       },
     },
   },
@@ -245,12 +246,16 @@ export const landingTextJa = {
       {
         question: '参加者として、実際には何をするのですか？',
         answer:
-          'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+          '一筆を入れると、作品に自分の印を残し、そのサイクルの「最後の署名者」になります。V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
       },
       {
         question: '作品はどのような技術で作られていますか？',
         answer:
           'NFTのシードはオンチェーンに保存され、画像と動画はオフチェーンで生成されます。再現には同じシード、適切なレンダラーの版と設定、互換性のあるツールが必要です。シードだけで異なる版の出力まで一致するとは限りません。',
+      },
+      {
+        question: '次のサイクルはいつ始まりますか？',
+        answer: `現在の設定では、前のサイクルの確定処理が成功した${protocolFacts.currentNextCycleDelayDays}日後に次のサイクルが始まります。コントラクトの所有者は待機期間を変更できます。待機中も過去の配分は受け取れます。サイクルが始まると誰でもETHで最初の一筆を入れられ、その時点で確定カウントダウンが始まります。`,
       },
       {
         question: 'ETHの配分はどこから来るのですか？',
@@ -280,7 +285,7 @@ export const landingTextJa = {
       {
         question: '参加CSTの量はなぜ変わるのですか？',
         answer:
-          'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+          'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
       },
       {
         question: 'ETH一筆とCST一筆はCST調律期間にどう影響しますか？',

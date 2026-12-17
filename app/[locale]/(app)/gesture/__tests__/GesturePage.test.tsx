@@ -214,7 +214,7 @@ describe('GesturePage', () => {
         .map((link) => [link.textContent, link.getAttribute('href')]),
     ).toEqual([
       ['common.breadcrumbs.home', '/'],
-      ['nav.sections.records', '/site-map#records'],
+      ['nav.sections.explore', '/statistics'],
       ['common.pageHeader.crumbs.allocationRecipients', '/allocation'],
       ['common.pageHeader.crumbs.cycle(cycle=5)', '/allocation/5'],
     ]);
@@ -244,12 +244,12 @@ describe('GesturePage', () => {
     mockUseDashboardInfo.mockReturnValue({ data: undefined });
     renderGesture();
     const trail = screen.getByRole('navigation', { name: 'common.accessibility.breadcrumb' });
-    // Home and the Records section, but no cycle page yet.
+    // Home and Explore, but no cycle page yet.
     expect(
       within(trail)
         .getAllByRole('link')
         .map((link) => link.getAttribute('href')),
-    ).toEqual(['/', '/site-map#records']);
+    ).toEqual(['/', '/statistics']);
     // Regression (V084): a live cycle's number never leads to its allocation record meanwhile.
     expect(
       screen.getAllByRole('link').filter((link) => link.getAttribute('href') === '/allocation/5'),
@@ -330,7 +330,7 @@ describe('GesturePage', () => {
     expect(signature).toHaveTextContent('common.signature.cycle(n=5)');
     expect(within(rail).getByRole('link', { name: /gesture\.nav\.all/ })).toHaveAttribute(
       'href',
-      '/allocation/5',
+      '/allocation/5?gesture=1#timeline',
     );
   });
 
@@ -548,19 +548,19 @@ describe('gestureTrail', () => {
     values ? `${key}(${JSON.stringify(values)})` : key;
 
   it('links the cycle only once the dashboard says whether it is live (V084)', () => {
-    expect(gestureTrail(5, undefined, false, t)).toMatchObject({
+    expect(gestureTrail(5, undefined, false, 109, t)).toMatchObject({
       cycleState: 'unknown',
       cycleHref: null,
     });
-    expect(gestureTrail(5, 5, false, t)).toMatchObject({
+    expect(gestureTrail(5, 5, false, 109, t)).toMatchObject({
       cycleState: 'live',
       cycleHref: '/current-cycle#gesture-history',
     });
-    expect(gestureTrail(5, 9, false, t)).toMatchObject({
+    expect(gestureTrail(5, 9, false, 109, t)).toMatchObject({
       cycleState: 'finalized',
-      cycleHref: '/allocation/5',
+      cycleHref: '/allocation/5?gesture=109#timeline',
     });
-    expect(gestureTrail(5, null, true, t)).toMatchObject({ cycleState: 'finalized' });
+    expect(gestureTrail(5, null, true, 109, t)).toMatchObject({ cycleState: 'finalized' });
   });
 });
 

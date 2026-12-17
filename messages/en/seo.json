@@ -6,8 +6,8 @@
     },
     "routes": {
       "allocation": {
-        "heading": "Allocation recipients",
-        "description": "Browse public Cosmic Signature allocation history across finalized Performance Cycles, including Signature Allocations, Stellar Selection, Anchor Distributions, and public-goods flows.",
+        "heading": "Cycle history",
+        "description": "Explore each finalized cycle. See who received each allocation, which gestures shaped the cycle and the artwork it produced.",
         "links": {
           "statistics": "View protocol statistics",
           "learn": "Learn how cycles finalize",
@@ -19,7 +19,7 @@
           },
           "recipients": {
             "label": "Signature Allocation recipients",
-            "tooltip": "Distinct wallets that received the Signature Allocation by making the Final Gesture."
+            "tooltip": "Distinct wallets that received the Signature Allocation by finalizing a cycle."
           },
           "totalEth": {
             "label": "Total Signature Allocation ETH",
@@ -303,7 +303,7 @@
     "description": "The clock, standings, allocations and every gesture of the cycle in progress, updated live.",
     "cards": {
       "gestures": "Total gestures",
-      "opened": "Opened"
+      "opened": "Opening time"
     },
     "relatedAria": "Current cycle related pages",
     "links": {

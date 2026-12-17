@@ -247,7 +247,7 @@ describe('CycleClock', () => {
     );
   });
 
-  it('lets the Last Gesture holder finalize and says how long the window is theirs', async () => {
+  it('lets the Last Signer finalize and says how long the window is theirs', async () => {
     const user = userEvent.setup();
     render(<CycleClock {...baseProps} {...atZero} claimWait={baseProps.now + 10 * 60_000} />);
 
@@ -309,6 +309,56 @@ describe('CycleClock', () => {
   });
 
   /* ── Between cycles ─────────────────────────────────────────── */
+
+  it('counts down a full week, preserving the on-chain instant for UTC and calendar even with clock skew', () => {
+    const opensAt = Date.UTC(2026, 11, 23, 21, 30, 15) / 1000;
+    const target = opensAt + 120;
+    const props = {
+      ...baseProps,
+      data: makeData({
+        CurRoundNum: 4,
+        CurNumBids: 0,
+        TsRoundStart: 0,
+        LastBidderAddr: '0x0000000000000000000000000000000000000000',
+      }),
+      activationTime: target,
+      openingTimestamp: opensAt,
+      now: (target - 7 * 86400) * 1000,
+    };
+    const { rerender } = render(<CycleClock {...props} />);
+
+    expect(screen.getByTestId('clock-figures')).toHaveAttribute(
+      'data-deadline',
+      String(target * 1000),
+    );
+    expect(screen.getByTestId('clock-opens-at')).toHaveAttribute(
+      'datetime',
+      expect.stringContaining('2026-12-23T21:30:15'),
+    );
+    expect(
+      decodeURIComponent(screen.getByTestId('clock-calendar-link').getAttribute('href')!),
+    ).toContain('DTSTART:20261223T213015Z');
+    expect(screen.getByRole('link', { name: /openingSchedule/ })).toHaveAttribute(
+      'href',
+      '/faq#when-does-the-next-cycle-open',
+    );
+    expect(screen.getByRole('link', { name: /previousAllocations/ })).toHaveAttribute(
+      'href',
+      '/allocation/3',
+    );
+    expect(screen.getByRole('link', { name: /myResults\.forCycle/ })).toHaveAttribute(
+      'href',
+      '/my-results?cycle=3',
+    );
+
+    rerender(<CycleClock {...props} now={target * 1000} />);
+    expect(screen.getByTestId('cycle-clock')).toHaveAttribute(
+      'data-phase',
+      'waiting-first-gesture',
+    );
+    expect(screen.queryByTestId('clock-calendar-link')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('clock-figures')).not.toBeInTheDocument();
+  });
 
   it('offers a calendar invite and the cycle-details path before opening', () => {
     render(<CycleClock {...baseProps} activationTime={Math.floor(Date.now() / 1000) + 3600} />);

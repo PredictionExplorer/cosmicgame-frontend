@@ -6,8 +6,8 @@
     },
     "routes": {
       "allocation": {
-        "heading": "分配名录",
-        "description": "浏览 Cosmic Signature 已收官演绎周期的公开分配历史，包括签名分配、星选、锚定派发与公共物品资金流。",
+        "heading": "周期历史",
+        "description": "浏览已收官的周期，查看每项分配的获配者、关键落笔和生成的作品。",
         "links": {
           "statistics": "查看协议统计",
           "learn": "了解周期如何收官",
@@ -19,7 +19,7 @@
           },
           "recipients": {
             "label": "签名分配获配地址",
-            "tooltip": "因写下收官之笔而获得签名分配的独立钱包地址数量。"
+            "tooltip": "因完成收官而获得签名分配的独立钱包地址数量。"
           },
           "totalEth": {
             "label": "签名分配 ETH 总额",

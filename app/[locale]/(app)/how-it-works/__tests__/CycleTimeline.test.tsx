@@ -71,7 +71,7 @@ describe('CycleTimeline', () => {
     const key = screen.getByTestId('cycle-diagram').querySelector('figcaption')!;
     expect(key).toHaveTextContent(gameCycle.legend.exclusiveWindow);
     expect(key).toHaveTextContent(
-      `${protocolFacts.finalGestureExclusivityHours}-hour window: only the Final Gesture participant can finalize`,
+      `${protocolFacts.finalGestureExclusivityHours}-hour window: only the Last Signer can finalize`,
     );
     const track = (id: string) => key.querySelector(`[data-legend-track="${id}"]`);
     expect(track('signature')).toHaveTextContent(

@@ -9,7 +9,7 @@ import type { Locator, Page } from '@playwright/test';
 const DESTINATIONS: Record<string, { panel?: 'Explore' | 'Learn'; section: string }> = {
   '/gallery': { section: 'Collection' },
   '/statistics': { panel: 'Explore', section: 'Explore' },
-  '/allocation': { panel: 'Explore', section: 'Records' },
+  '/allocation': { panel: 'Explore', section: 'Explore' },
   '/anchoring': { panel: 'Explore', section: 'Records' },
   '/faq': { panel: 'Learn', section: 'Learn' },
   '/how-it-works': { panel: 'Learn', section: 'Learn' },
@@ -110,9 +110,27 @@ test.describe('Navigation', () => {
     await expect(page).toHaveURL(/statistics/);
   });
 
-  test('Explore menu leads to the allocation recipients', async ({ page }) => {
+  test('Explore menu leads to cycle history', async ({ page }) => {
     await navigateTo(page, '/allocation');
     await expect(page).toHaveURL(/allocation/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Cycle history' })).toBeVisible();
+  });
+
+  test('results are reachable without connecting a wallet', async ({ page }) => {
+    const banner = page.getByRole('banner');
+    const drawer = page.getByRole('dialog', { name: 'Navigation' });
+    const mobile = await usesDrawer(page);
+    if (mobile) {
+      await expect(async () => {
+        if (!(await drawer.isVisible()))
+          await banner.getByRole('button', { name: /^Open menu/ }).click();
+        await expect(drawer).toBeVisible({ timeout: 2000 });
+      }).toPass();
+    }
+    const area = mobile ? drawer : banner;
+    await area.getByRole('link', { name: 'My results', exact: true }).click();
+    await expect(page).toHaveURL(/\/my-results$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'My results' })).toBeVisible();
   });
 
   test('Explore menu leads to the anchor distributions', async ({ page }) => {

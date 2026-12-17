@@ -48,11 +48,22 @@ export function useHistoricalAllocationPercentage(
           functionName: 'mainEthPrizeAmountPercentage', // lexicon-allow-abi
           blockNumber: atBlock,
         });
-      const [before, after] = await Promise.all([read(blockNumber - 1n), read(blockNumber)]);
-      if (before !== after || after <= 0n || after > 100n) {
-        throw new Error('Historical allocation configuration is ambiguous');
+      try {
+        const [before, after] = await Promise.all([read(blockNumber - 1n), read(blockNumber)]);
+        // Re-reading the same block can't resolve a parameter change in that block.
+        return before === after && after > 0n && after <= 100n ? Number(after) : null;
+      } catch (error) {
+        // A node without archival state can serve current reads, but the
+        // historical share is unavailable. Keep normal retries for transient errors.
+        if (
+          error instanceof Error &&
+          /missing trie node|historical state[^\n]*(?:unavailable|not available)/i.test(
+            error.message,
+          )
+        )
+          return null;
+        throw error;
       }
-      return Number(after);
     },
   });
   return enabled && !query.isError ? (query.data ?? null) : null;

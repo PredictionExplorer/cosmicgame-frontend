@@ -29,6 +29,7 @@ interface CycleMonumentProps {
   loading: boolean;
   allocationTime: number;
   activationTime: number;
+  openingTimestamp?: number | null;
   now: number;
   finalizationConfirmed?: boolean;
   /** Attached assets that ride along with the Signature Allocation. */
@@ -102,6 +103,7 @@ export function CycleMonument({
   loading,
   allocationTime,
   activationTime,
+  openingTimestamp,
   now,
   finalizationConfirmed,
   attachedNFTCount = 0,
@@ -180,7 +182,7 @@ export function CycleMonument({
       </Badge>
     ) : null;
 
-  const calendarStart = cycleState.activationTime ?? 0;
+  const calendarStart = openingTimestamp ?? cycleState.activationTime ?? 0;
 
   // A group, not a region: the console it holds is the page's section, and
   // regions nested three deep (clock › console › Calibration Window) only

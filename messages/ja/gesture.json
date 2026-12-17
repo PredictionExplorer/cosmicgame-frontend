@@ -20,8 +20,8 @@
   "figures": {
     "cost": "一筆の費用",
     "held": "保持時間",
-    "heldInfo": "この一筆が最新の一筆だった時間です。次の一筆、またはサイクルの確定まで数えます。",
-    "heldLive": "現在も最新の一筆"
+    "heldInfo": "この一筆で最後の署名者になってから、次の一筆が入るか、サイクルが確定するまでの時間です。",
+    "heldLive": "現在も最後の署名者"
   },
   "credit": {
     "titlePrevious": "直前の参加者に付与されたCST",
@@ -34,7 +34,7 @@
     "zero": "CSTの付与なし",
     "amountUnavailable": "CST数量不明",
     "incomplete": "CST付与の詳細を一部確認できません。",
-    "bodyPrevious": "この一筆で、直前の一筆を入れた参加者にCSTが付与されました。"
+    "bodyPrevious": "この一筆で、それまでの最後の署名者にCSTが付与されました。"
   },
   "method": {
     "eth": "ETH",

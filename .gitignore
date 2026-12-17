@@ -56,6 +56,9 @@ tsconfig.tsbuildinfo
 # marketing assets — local only
 /marketing/
 
+# Local design exports, production masters and QA captures
+/output/
+
 # SWC compiler cache
 .swc/
 

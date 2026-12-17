@@ -18,7 +18,7 @@ const ADDRESS = '0xA169574D0d353E3010997A3E64846b7D1B2a63B6';
 beforeEach(() => mockPush.mockClear());
 
 describe('AddressLookup', () => {
-  it('opens the profile of any full address, checksummed', async () => {
+  it('opens cycle results for a public address, checksummed', async () => {
     const user = userEvent.setup();
     render(<AddressLookup />);
     await user.type(
@@ -26,7 +26,7 @@ describe('AddressLookup', () => {
       ` ${ADDRESS.toLowerCase()} `,
     );
     await user.click(screen.getByRole('button', { name: 'myPages.allocations.lookup.submit' }));
-    expect(mockPush).toHaveBeenCalledWith(`/user/${ADDRESS}`);
+    expect(mockPush).toHaveBeenCalledWith(`/my-results?address=${ADDRESS}`);
   });
 
   it('says how to fix anything that is not an address, beside the field', async () => {

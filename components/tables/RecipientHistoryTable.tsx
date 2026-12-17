@@ -30,6 +30,7 @@ import { DateTime } from '@/components/ui/date-time';
 import { UnknownValue } from '@/components/ui/unknown-value';
 import type { LedgerStateProps } from '@/components/tables/ledger-props';
 import { useCycleHref } from '@/components/tables/useCycleHref';
+import { participantHref } from '@/lib/cycle-history/summary';
 import type { WinningHistoryEntry } from '@/services/api/types';
 
 export type { WinningHistoryEntry };
@@ -256,6 +257,8 @@ interface RecipientHistoryTableProps extends LedgerStateProps {
    * expanding to the individual records (a cycle's ledger).
    */
   groupBy?: 'recipient';
+  /** Route a selected wallet back to the cycle trace. */
+  participantCycle?: number;
   /** Totals above the table: ETH, CST and NFTs received, and cycles. */
   showSummary?: boolean;
 }
@@ -272,6 +275,7 @@ export default function RecipientHistoryTable({
   showRoundColumn = true,
   perPage,
   groupBy,
+  participantCycle,
   showSummary = false,
   ...state
 }: RecipientHistoryTableProps) {
@@ -392,7 +396,18 @@ export default function RecipientHistoryTable({
         kind: 'address',
         header: t('columns.recipient'),
         value: (group) => group.address,
-        cell: (group) => <Recipient address={group.address} />,
+        cell: (group) =>
+          participantCycle !== undefined && isWallet(group.address) ? (
+            <AddressChip
+              address={group.address}
+              href={participantHref(group.address, participantCycle)}
+              variant="plain"
+              showCopy={false}
+              wrapLabel
+            />
+          ) : (
+            <Recipient address={group.address} />
+          ),
         phone: 'title',
       },
       {
@@ -447,7 +462,7 @@ export default function RecipientHistoryTable({
         sortable: true,
       },
     ];
-  }, [t]);
+  }, [t, participantCycle]);
 
   const summary = showSummary && records.length > 0 ? <HistorySummary records={records} /> : null;
 

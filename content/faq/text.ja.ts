@@ -1,5 +1,7 @@
+import { chaosZeroParagraphs, v4CycleIssuanceNote } from '@/content/chaos-zero/text.ja';
 import { protocolFacts } from '@/content/protocol-facts';
 
+import { CHAOS_ZERO_PREDICTIONS_URL } from '@/config/predictions';
 import { formatCount } from '@/utils/format/numbers';
 
 import type { FAQText } from './structure';
@@ -20,8 +22,7 @@ export const faqTextJa = {
       },
       'how-does-the-bidding-game-work': {
         question: 'パフォーマンス・サイクルはどのように進みますか？',
-        answer:
-          'サイクル最初の一筆はETHで入れ、確定時計を始めます。以降の一筆は、時刻を過ぎた後も保存済みの確定時刻に現在の加算時間を足します。現在時刻から時計を再開するわけではありません。確定処理が成功するまでは一筆を入れられます。',
+        answer: `一筆を入れると作品に自分の印が残ります。サイクルで直近の一筆を入れた参加者を「最後の署名者」と呼びます。\n\n最初の一筆はETHで入れ、このとき確定までのカウントダウンが始まります。その後、ETHまたはCSTで一筆を入れるたびに、保存された確定時刻に現在の加算時間が加わります。時計がゼロになると、最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定し、シグネチャー配分を受け取れます。実際に確定するまでは、新しい一筆で最後の署名者が変わり、確定時刻が延びることがあります。`,
       },
       'what-type-of-gestures-are-available': {
         question: 'どんな種類の一筆がありますか？',
@@ -43,10 +44,14 @@ export const faqTextJa = {
         answer:
           'サイクル最初の一筆はETHで入れ、確定時計を始めます。以降の一筆は、時刻を過ぎた後も保存済みの確定時刻に現在の加算時間を足します。現在時刻から時計を再開するわけではありません。確定処理が成功するまでは一筆を入れられます。',
       },
+      'when-does-the-next-cycle-open': {
+        question: '次のサイクルで一筆を入れられるのはいつですか？',
+        answer: `現在の設定では、前のサイクルを確定してシグネチャー配分を付与するトランザクションが成功した${protocolFacts.currentNextCycleDelayDays}日後に、次のサイクルが始まります。確定カウントダウンがゼロになると、確定手続きが可能になります。確定が成功するまでは、新しい一筆を入れると前のサイクルの確定時刻が延びます。\n\n待機中はアプリに開始までのカウントダウンが表示されます。一筆は入れられませんが、過去の配分は受け取れます。受け取りの時期は次の開始時刻に影響しません。コントラクトの所有者は待機期間を変更でき、最初の一筆が入るまでは開始時刻も変更できます。\n\n開始時刻にETH調律期間が始まり、誰でもすぐにETHで一筆を入れられます。新しいサイクルの確定カウントダウンは、最初のETH一筆が入った時点で始まります。`,
+      },
       'can-i-place-multiple-gestures': {
         question: '一つのサイクルで複数の一筆を入れられますか？',
         answer:
-          'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+          'はい。一筆ごとにウェイト付きの星選の対象が1件記録されます。V3では、次の一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTが刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆と確定時には参加CSTは刻印されません。',
       },
     },
   },
@@ -56,12 +61,12 @@ export const faqTextJa = {
     items: {
       'what-is-the-main-allocation': {
         question: 'シグネチャー配分とは何ですか？',
-        answer: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
+        answer: `サイクルを確定した人がシグネチャー配分を受け取ります。確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけが確定でき、その後は誰でも確定できます。配分にはサイクル準備金の${protocolFacts.mainEthPercentage}%に当たるETH、合計${cst} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点、一筆に添付されたトークンやNFTを優先して受け取る権利が含まれます。`,
       },
       'what-rewards-per-bid': {
         question: '一筆ごとに何を受け取れますか？',
         answer:
-          'V3では、次の一筆が直前の一筆を入れた参加者に参加CSTの全額を刻印します。数量は二つの一筆の間の時間に比例します。サイクル最初の一筆ではこのCSTは発生せず、確定時にも最後の参加者の未精算区間へ追加の参加CSTは支払われません。両方の一筆が同じアドレスなら、そのアドレス自身が受け取ります。',
+          'V3では、一筆が入ると、それまでの最後の署名者に経過時間に比例した参加CSTの全額が刻印されます。同じアドレスで続けて一筆を入れた場合も、そのアドレスが受け取ります。サイクル最初の一筆では参加CSTは発生せず、確定時にも最後の一筆からの経過時間に対する参加CSTは刻印されません。',
       },
       'how-does-the-stellarSelection-work': {
         question: '星選はどのような仕組みですか？',
@@ -77,7 +82,7 @@ export const faqTextJa = {
         question: '受領者になったら、配分はどう受け取りますか？',
         answer: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。
 
-確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。
+確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は誰でも確定してシグネチャー配分を受け取れます。
 
 二次ETH配分と添付資産は配分ウォレットから別に受け取ります。現在の期限である${protocolFacts.secondaryRetrievalTimeoutWeeks}週間を過ぎると、未受領の資産を誰でも自分のために受け取れます。期限だけで自動送付されるわけではありません。`,
       },
@@ -91,7 +96,7 @@ export const faqTextJa = {
       },
       'how-many-nfts-minted': {
         question: '各サイクルで刻印されるCosmic Signature NFTはいくつですか？',
-        answer: `すべてのトラックがある場合、サイクルは${protocolFacts.typicalNftsPerCycle}枚のCosmic Signature NFTと固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを刻印します。シグネチャー配分はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST一筆には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。`,
+        answer: `すべての配分トラックが適用される場合、受領者は合わせて${protocolFacts.typicalNftsPerCycle}枚のCosmic Signature NFTと固定配分の${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'ja')} CSTを受け取ります。シグネチャー配分の受領者はNFT${protocolFacts.mainPrizeNftsPerCycle}点に対して、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CSTを一度だけ受け取ります。時の戦士、持久チャンピオン、最後のCST署名者には各1点と対応するCSTがあり、二つのNFT星選が残りを加えます。CST一筆や係留中のRandom Walk NFTがなければ該当トラックは省略されます。参加CSTは別です。${v4CycleIssuanceNote}`,
       },
       'what-happens-to-remaining-eth': {
         question: 'サイクル準備金に残ったETHはどうなりますか？',
@@ -100,7 +105,7 @@ export const faqTextJa = {
       },
       'what-happens-to-attached-assets': {
         question: '一筆に添付されたトークンやNFTはどうなりますか？',
-        answer: `一筆に添付されたERC-20トークンやERC-721 NFTは配分ウォレットコントラクトがエスクローで保管し、ETHのサイクル準備金には加わりません。確定後、サイクル受領者（通常は最後の一筆の参加者）がそれらを受け取る優先権を持ちます。添付されたアセットが二次的な受け取りタイムアウト（現在の既定は${protocolFacts.secondaryRetrievalTimeoutWeeks}週間）を過ぎても受け取られなければ、コントラクトは誰でもそれらを自分のものとして受け取ることを許します。`,
+        answer: `一筆に添付されたERC-20トークンやERC-721 NFTは配分ウォレットコントラクトがエスクローで保管し、ETHのサイクル準備金には加わりません。確定後、サイクル受領者（通常は最後の署名者）がそれらを受け取る優先権を持ちます。添付されたアセットが二次的な受け取りタイムアウト（現在の既定は${protocolFacts.secondaryRetrievalTimeoutWeeks}週間）を過ぎても受け取られなければ、コントラクトは誰でもそれらを自分のものとして受け取ることを許します。`,
       },
       'who-receives-10-percent': {
         question: 'サイクル準備金からの公共財配分は誰が受け取りますか？',
@@ -126,12 +131,12 @@ export const faqTextJa = {
         question: '参加CSTはどのように計算されますか？',
         answer: `参加CSTの最小単位での数量は${protocolFacts.dynamicCstRewardFormula}です。経過時間は秒、サイクルの加算時間はマイクロ秒で扱います。CST数量で表示するには結果を10^18で割ります。
 
-次の一筆が直前の参加者へ全額を刻印します。最初の一筆では発生せず、確定時にも最後の区間は追加精算されません。`,
+次の一筆が入ると、それまでの最後の署名者に全額が刻印されます。サイクル最初の一筆では参加CSTは発生しません。その後も次の一筆が入らないままサイクルが確定すると、最後の一筆からの経過時間に対する参加CSTは誰にも刻印されません。時間の経過だけでは、受け取れる残高は増えません。`,
       },
       'why-minimum-cst-reward-protection': {
         question: '最低参加CST保護とは何ですか？',
         answer:
-          '参加CSTの最小値は、次の一筆が直前の参加者へ刻印する数量を制限します。送信者への支払いを保証する値ではありません。両者が同じアドレスなら送信者自身が受け取ります。0はこの制限を無効にし、サイクル最初のETH一筆はこの確認を省略します。最大費用とネットワーク手数料は別の条件です。',
+          '参加CSTの最小値は、一筆が入ったときにそれまでの最後の署名者に刻印される数量の下限です。送信者への支払いを保証する値ではありません。両者が同じアドレスなら送信者自身が受け取ります。0はこの制限を無効にし、サイクル最初のETH一筆はこの確認を省略します。最大費用とネットワーク手数料は別の条件です。',
       },
       'how-cst-calibration-window-changes': {
         question: '各一筆はCST調律期間をどう変えますか？',
@@ -139,22 +144,22 @@ export const faqTextJa = {
           'V3が保存するのはCST費用の下降速度で、期間の長さは速度と上限から求めます。ETH一筆はrate + floor(rate / 100)への増加を試み、CST一筆はrate - floor(rate / 101)へ減少させます。最短期間の条件に反する増加は行いません。CST一筆の後の上限は、加算前のCST基本費用の2倍、設定された最小値、新しい速度と180秒の積のうち最大の値です。次の一筆をすぐに入れることはできます。',
       },
       'what-is-open-finalization-window': {
-        question: '公開確定期間とは何ですか？',
-        answer: `確定処理を成功させたアドレスが、サイクル準備金の${protocolFacts.mainEthPercentage}%、合計${formatCount(protocolFacts.specialAllocationCst, 'ja')} CST、連続したIDのCosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を受け取ります。確定時刻後の最初の${protocolFacts.finalGestureExclusivityHours}時間は最後の一筆の参加者だけが実行でき、その後は誰でも実行して自分で受け取れます。`,
+        question: '最後の署名者はいつ確定できますか？公開確定期間とは何ですか？',
+        answer: `確定時刻から${protocolFacts.finalGestureExclusivityHours}時間は最後の署名者だけがサイクルを確定できます。その後は公開確定期間に入り、誰でも確定できます。確定した人がサイクル準備金の${protocolFacts.mainEthPercentage}%に当たるETH、合計${cst} CST、Cosmic Signature NFT${protocolFacts.mainPrizeNftsPerCycle}点を含むシグネチャー配分のすべてを受け取ります。確定するまでは一筆を入れられます。保存された確定時刻はそのたびに延びますが、延長後の時刻がすでに過ぎている場合もあります。`,
       },
       'what-is-endurance-champion': {
         question: '持久チャンピオンとは何ですか？',
         answer:
-          'サイクルの中で、最新の一筆を入れた参加者として、次の一筆が入るまで最も長く先頭を保持した参加者です。サイクルが確定すると、持久チャンピオンは1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。',
+          '一筆で最後の署名者の座を最も長く保った参加者です。次の一筆が入るか、サイクルが確定するまでの時間を測ります。同じウォレットで続けて一筆を入れた場合も、そこから新たに計測します。サイクルが確定すると、持久チャンピオンは1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。',
       },
       'what-is-final-cst-gesture': {
-        question: '最後のCST一筆とは何ですか？',
+        question: '最後のCST署名者とは誰ですか？',
         answer:
-          '最後のCST一筆とは、サイクル中にCSTトークンで入れられた最後の一筆です。サイクルが確定すると、それを入れた参加者は1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。',
+          'サイクル中にCSTで最後に一筆を入れた参加者です。その後、別の参加者がETHで一筆を入れると、最後の署名者は交代しますが、最後のCST署名者は変わりません。サイクルが確定すると、最後のCST署名者は1,000 CSTの功労CSTとCosmic Signature NFT 1点を受け取ります。',
       },
       'what-is-chrono-warrior': {
         question: '時の戦士とは何ですか？',
-        answer: `持久チャンピオンの称号を最も長く連続して保持した参加者です。持久チャンピオンが一筆を入れた後の先頭保持時間で決まるのに対し、時の戦士はその称号の保持時間で決まります。サイクルが確定すると、時の戦士はサイクル準備金の${protocolFacts.chronoWarriorEthPercentage}%のETH、${cst} CST、Cosmic Signature NFT 1点を受け取ります。`,
+        answer: `持久チャンピオンの称号を最も長く連続して保持した参加者です。持久チャンピオンが一筆で最後の署名者の座を保った時間で決まるのに対し、時の戦士はその称号の保持時間で決まります。サイクルが確定すると、時の戦士はサイクル準備金の${protocolFacts.chronoWarriorEthPercentage}%のETH、${cst} CST、Cosmic Signature NFT 1点を受け取ります。`,
       },
       'does-time-per-bid-stay-same': {
         question: '一筆ごとに加わる時間は常に同じですか？',
@@ -238,8 +243,7 @@ export const faqTextJa = {
       },
       'cosmic-signature-prediction-market': {
         question: 'Cosmic Signatureの予測市場はありますか？',
-        answer:
-          'はい。Chaos Zero（https://chaoszero.com）はCosmic Signatureのために作られた予測市場です。パフォーマンス・サイクルごとに一つの問いを開きます：このサイクルは前のサイクルより多い筆数で確定するか？ ポジションはCST建てで、構造上完全に担保されており、市場は所有者や管理者の鍵なしに、公開のオンチェーンの筆数から決着します。',
+        answer: `${chaosZeroParagraphs.join('')} ${CHAOS_ZERO_PREDICTIONS_URL}`,
       },
       'participate-dao-without-bidding': {
         question: '一筆を入れずに宇宙評議会に参加できますか？',

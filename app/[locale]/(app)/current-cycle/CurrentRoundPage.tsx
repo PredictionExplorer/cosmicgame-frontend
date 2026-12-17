@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { getEnduranceChampions } from '@/utils';
 
 import { StandingsLedger } from '@/components/home/observatory/StandingsLedger';
+import { CycleResultsLink } from '@/components/winnings/CycleResultsLink';
 import { PageShell } from '@/components/ui/page-shell';
 import { ErrorState } from '@/components/ui/error-state';
 import { SectionHeader } from '@/components/ui/section-header';
@@ -24,7 +25,7 @@ import {
 } from '@/hooks/useApiQuery';
 import { useChampions } from '@/hooks/useChampions';
 import { deriveAllocationTrackAmounts } from '@/lib/allocationTracks';
-import { ZERO_ADDRESS } from '@/lib/cycleState';
+import { getDashboardActivationTime, ZERO_ADDRESS } from '@/lib/cycleState';
 import { resolveLatestGesture } from '@/lib/latestGesture';
 import { useAllocationFinalize } from '@/hooks/useAllocationFinalize';
 import { useEndgameChainSync } from '@/hooks/useEndgameChainSync';
@@ -98,8 +99,8 @@ function CurrentCycleSkeleton() {
  * on screen (the live status says it is delayed, and the clock stops calling
  * itself live); the page is replaced by an error only when nothing has ever
  * loaded, and "Try again" refetches instead of reloading the page. A polite
- * status speaks the changes a reader acts on (a new Last Gesture by someone
- * else, the clock's phase changes), never every poll.
+ * status speaks the changes a reader acts on (a change of Last Signer
+ * or a new clock phase), never every poll.
  */
 const CurrentRoundPage = ({
   seoSummary,
@@ -148,10 +149,19 @@ const CurrentRoundPage = ({
     return currentTimeRaw * 1000 - sampledAtMs;
   }, [currentTimeRaw, currentTimeUpdatedAt, currentTimeFallbackMs]);
 
-  const { allocationTime, activationTime, timeoutFinalize } = useAllocationFinalize({
+  const {
+    allocationTime,
+    activationTime: chainActivationTime,
+    openingTimestamp,
+    timeoutFinalize,
+  } = useAllocationFinalize({
     data,
     offset,
   });
+  // Match the Observatory's cycle snapshot even when a direct read is ahead of the index.
+  const indexedActivation = getDashboardActivationTime(data);
+  const activationTime =
+    indexedActivation == null ? chainActivationTime : indexedActivation - offset / 1000;
   const { account } = useActiveWeb3React();
   // Final-minute synchronizer: 1s direct-chain reads around the zero-cross so
   // the page doesn't declare the cycle finished on a stale countdown target.
@@ -178,14 +188,14 @@ const CurrentRoundPage = ({
         fresh: freshness.state === 'live' || freshness.state === 'connecting',
         account,
         // Unknown until the contract's timeout is read: until then only the
-        // latest participant is offered the finalize action.
+        // Last Signer is offered the finalize action.
         openFinalizationMs:
           allocationTime > 0 && timeoutFinalize > 0
             ? allocationTime + timeoutFinalize * 1000
             : null,
       })
     : null;
-  // The same voice as the home clock: a new Last Gesture by someone else and
+  // The same voice as the home clock: a new Last Signer and
   // the phase changes (final hour, final minute, zero), nothing on load.
   const announcement = useHomeAnnouncer({
     phase: phase?.state.phase ?? 'loading',
@@ -221,9 +231,15 @@ const CurrentRoundPage = ({
   return (
     <PageShell variant="data" backdrop="signature">
       <HeroRow
-        header={seoSummary}
+        header={
+          <>
+            {seoSummary}
+            {round > 0 && <CycleResultsLink cycle={round - 1} className="mt-4" />}
+          </>
+        }
         aside={
           <CycleClock
+            openingTimestamp={openingTimestamp}
             data={data}
             phase={phase}
             nowMs={nowMs}

@@ -129,8 +129,8 @@ export interface GestureAdvancedProps {
  * gestures, and the Participation CST floor — two easy choices, accept any
  * amount (0) or guard the shown amount minus a tolerance. The guard is
  * preselected exactly when the connected wallet is the cycle's latest
- * gesturer, because under V3 the imprint goes to the outbid previous
- * participant: only the latest gesturer's own accrual is at stake. Every
+ * participant, because under V3 the imprint goes to the outbid previous
+ * participant: only the Last Signer's own accrual is at stake. Every
  * field has a visible label linked to its control.
  */
 export function GestureAdvanced({

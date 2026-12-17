@@ -18,8 +18,8 @@
     "description": "決定論的な三体物理、オンチェーンのシード、スペクトルレンダリング、パフォーマンス・サイクルのデータから生成されたCosmic Signature NFTのアートワークを探索する。"
   },
   "allocations": {
-    "title": "配分の受領者",
-    "description": "確定したすべてのパフォーマンス・サイクルにわたるCosmic Signatureの配分の受領者、サイクル統計、ETH配分の完全な履歴。"
+    "title": "サイクル履歴",
+    "description": "確定した各サイクルで、配分ごとの受領者、流れを変えた一筆、生まれた作品を確認できます。"
   },
   "anchoring": {
     "title": "係留配分",
@@ -175,6 +175,10 @@
   "ethContributionByCycle": {
     "title": "サイクル{cycle}の拠出",
     "description": "サイクル{cycle}の間にサイクル準備金へ直接拠出されたETHです。"
+  },
+  "myResults": {
+    "title": "自分の結果",
+    "description": "各サイクルでウォレットが受け取ったETH、CST、Cosmic Signature NFTと係留配分を確認できます。"
   },
   "myStatistics": {
     "title": "自分の統計",

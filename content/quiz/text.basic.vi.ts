@@ -33,7 +33,7 @@ export const basicQuestionsTextVi = {
       d: 'Một lời nhắn đăng trong các kênh cộng đồng.',
     },
     explanation:
-      'Nét bút là thao tác thúc đẩy chu kỳ trình diễn. Mỗi nét bút mang ETH hoặc CST, đẩy thời điểm hoàn tất chu kỳ xa hơn, ghi nhận một lượt trong Tinh tuyển của chu kỳ và có thể khắc CST tham gia. Bạn không bao giờ vẽ gì bằng tay — tác phẩm được tính từ một seed khi hoàn tất.',
+      'Khi đặt nét bút, bạn trở thành Người ký gần nhất. Mỗi nét bút mang ETH hoặc CST, đẩy thời điểm hoàn tất chu kỳ xa hơn, ghi nhận một lượt trong Tinh tuyển của chu kỳ và có thể khắc CST tham gia. Bạn không bao giờ vẽ gì bằng tay — tác phẩm được tính từ một seed khi hoàn tất.',
     referenceLabel: 'Sách trắng \u00a74 \u2014 Nét bút',
   },
   'two-currencies': {
@@ -63,25 +63,25 @@ export const basicQuestionsTextVi = {
   'final-gesture-role': {
     prompt: 'Đếm ngược vừa hết hạn. Ai đủ điều kiện hoàn tất chu kỳ trước tiên?',
     options: {
-      a: 'Người tham gia có nét bút đứng cuối \u2014 nét bút cuối cùng.',
+      a: 'Người ký gần nhất – người vừa đặt nét bút mới nhất trong chu kỳ.',
       b: 'Người tham gia đặt nhiều nét bút nhất trong chu kỳ.',
       c: 'Chủ sở hữu giao thức.',
       d: 'Người tham gia đặt nét bút mở chu kỳ.',
     },
     explanation:
-      'Khi đếm ngược hoàn tất về 0, người đặt nét bút cuối cùng đủ điều kiện hoàn tất, và ban đầu là độc quyền. Khối lượng không bao giờ quan trọng ở đây: một nét bút đúng lúc đứng cuối vượt lên trên hàng trăm nét bút trước đó.',
+      'Khi đồng hồ về 0, ban đầu chỉ Người ký gần nhất mới có quyền hoàn tất chu kỳ. Vai trò này thuộc về người đặt nét bút mới nhất, bất kể trước đó đã đặt bao nhiêu nét bút.',
     referenceLabel: 'Sách trắng \u00a73.3 \u2014 Hoàn tất',
   },
   'sleepy-beneficiary': {
     prompt:
-      'Đếm ngược đã hết hạn hai ngày trước và người đặt nét bút cuối cùng im lặng. Bạn gọi hoàn tất từ ví của mình. Điều gì xảy ra?',
+      'Đồng hồ đã về 0 từ hai ngày trước và Người ký gần nhất vẫn chưa hoàn tất chu kỳ. Bạn gửi giao dịch hoàn tất từ ví của mình. Điều gì xảy ra?',
     options: {
       a: 'Chu kỳ hoàn tất và bạn trở thành người nhận của nó \u2014 phần ETH, CST và NFT là của bạn.',
-      b: 'Giao dịch bị hoàn nguyên; chỉ người đặt nét bút cuối cùng mới có thể hoàn tất.',
-      c: 'Chu kỳ hoàn tất, nhưng người đặt nét bút cuối cùng vẫn nhận mọi thứ.',
+      b: 'Giao dịch bị hoàn nguyên. Chỉ Người ký gần nhất mới có quyền hoàn tất, bất kể đã qua bao lâu.',
+      c: 'Chu kỳ hoàn tất, nhưng Người ký gần nhất vẫn nhận mọi thứ.',
       d: 'Không gì xảy ra cho đến khi Hội đồng Vũ trụ biểu quyết can thiệp.',
     },
-    explanation: `Người đặt nét bút cuối cùng giữ quyền độc quyền trong ${protocolFacts.finalGestureExclusivityHours} giờ. Sau đó, cửa sổ hoàn tất mở bắt đầu: bất kỳ ai cũng có thể hoàn tất, và hợp đồng coi người làm việc đó là người nhận của chu kỳ, cùng mọi thứ vai trò này mang theo. Quy tắc này giúp giao thức tiếp tục khi người nhận không thực hiện thao tác. Người nhận cần hoàn tất trong thời hạn ưu tiên để giữ quyền nhận phân bổ.`,
+    explanation: `Trong ${protocolFacts.finalGestureExclusivityHours} giờ đầu kể từ khi đồng hồ về 0, chỉ Người ký gần nhất có quyền hoàn tất chu kỳ. Sau đó, cửa sổ hoàn tất mở bắt đầu. Ai cũng có thể hoàn tất, và người đầu tiên hoàn tất thành công sẽ nhận phân bổ Signature. Nhờ vậy, giao thức vẫn tiếp tục hoạt động dù Người ký gần nhất không thực hiện giao dịch.`,
     funFact:
       'Không gì trong giao thức chờ mãi một người tham gia vắng mặt. Mọi thời hạn cuối cùng đều mở ra cho người gọi đầu tiên.',
     referenceLabel: 'Sách trắng \u00a73.3 \u2014 Hoàn tất',
@@ -251,7 +251,7 @@ export const basicQuestionsTextVi = {
       c: `${protocolFacts.nftStellarSelectionRecipients}`,
       d: '100',
     },
-    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và nét bút CST cuối cùng mỗi luồng có một NFT cùng CST tương ứng; hai luồng NFT Tinh tuyển bổ sung phần còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
+    explanation: `Khi có đủ các luồng, một chu kỳ khắc ${protocolFacts.typicalNftsPerCycle} Cosmic Signature NFT và ${formatCount(protocolFacts.typicalCstImprintsPerCycle, 'vi')} CST trong các phân bổ cố định. Phân bổ Signature gồm ${protocolFacts.mainPrizeNftsPerCycle} NFT nhưng chỉ một khoản tổng cộng ${formatCount(protocolFacts.specialAllocationCst, 'vi')} CST. Chiến binh Thời gian, Quán quân Bền bỉ và Người ký bằng CST gần nhất mỗi người nhận một NFT cùng lượng CST tương ứng. Hai luồng NFT Tinh tuyển phân bổ các NFT còn lại. Nếu không có nét bút CST hoặc Random Walk NFT neo giữ thì luồng tương ứng bị bỏ qua. CST tham gia được tính riêng.`,
     referenceLabel: 'Sách trắng \u00a75.1 \u2014 Phân phối khi hoàn tất',
   },
   'chrono-endurance-exist': {
@@ -263,7 +263,7 @@ export const basicQuestionsTextVi = {
       d: 'Ai đặt nét bút đầu tiên khi chu kỳ mở.',
     },
     explanation:
-      'Cả hai luồng đo sự bền bỉ thay vì vị trí: Quán quân Bền bỉ giữ vị trí nét bút gần nhất trong khoảng liên tục dài nhất, và Chiến binh Thời gian giữ chính danh hiệu Quán quân Bền bỉ lâu nhất. Chi nhiều hơn hay đặt nhiều nét bút hơn không trực tiếp quyết định luồng nào.',
+      'Quán quân Bền bỉ giữ vị trí Người ký gần nhất lâu nhất với một nét bút. Chiến binh Thời gian giữ danh hiệu Quán quân Bền bỉ liên tục lâu nhất. Chi nhiều hơn hay đặt nhiều nét bút hơn không trực tiếp quyết định danh hiệu nào.',
     referenceLabel: 'Sách trắng \u00a75.2 \u2014 Quán quân Bền bỉ và Chiến binh Thời gian',
   },
   'stellar-selection-what': {
@@ -288,7 +288,7 @@ export const basicQuestionsTextVi = {
       d: 'Chỉ đặt nét bút bằng CST, không bằng ETH.',
     },
     explanation:
-      'Hệ sinh thái xung quanh hợp đồng \u2014 ứng dụng, Axiom Zero, thanh khoản Uniswap, Chaos Zero \u2014 là tiện ích, không phải phụ thuộc. Không thứ nào là bắt buộc: nét bút, hoàn tất, neo giữ và nhận về đều hoạt động bằng cách gọi trực tiếp các hợp đồng đã xác minh.',
+      'Khi các trang web ngoại tuyến, bạn vẫn có thể gọi trực tiếp hợp đồng để tạo nét bút, hoàn tất chu kỳ, neo giữ NFT và nhận về phần phân bổ.',
     referenceLabel: 'Sách trắng \u00a72 \u2014 Tổng quan giao thức',
   },
   'what-it-is-not': {

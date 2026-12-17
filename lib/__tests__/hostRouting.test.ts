@@ -261,6 +261,7 @@ describe('hostRouting', () => {
           '/current-cycle',
           '/my-anchors',
           '/my-allocations',
+          '/my-results',
           '/public-goods-contributions-cg',
           '/public-goods-contributions-voluntary',
           '/public-goods-retrievals',

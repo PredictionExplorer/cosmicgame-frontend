@@ -72,7 +72,17 @@ export const UK_TERMINOLOGY_RULES: readonly TerminologyRule[] = [
     variants: ['фіналізац', 'фіналізу'],
   },
   {
-    concept: 'Final Gesture',
+    concept: 'Last Signer',
+    canonical: 'Останній підписант',
+    variants: ['автор останнього жесту', 'автор завершального жесту', 'останній підписувач'],
+  },
+  {
+    concept: 'Last CST Signer',
+    canonical: 'Останній CST-підписант',
+    variants: ['останній підписант CST', 'останній CST-підписувач'],
+  },
+  {
+    concept: 'Final gesture (event)',
     canonical: 'завершальний жест',
     variants: ['фінальний жест', 'заключний жест'],
   },
