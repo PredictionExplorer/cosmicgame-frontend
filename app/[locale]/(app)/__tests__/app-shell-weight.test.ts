@@ -120,6 +120,7 @@ describe('app shell weight', () => {
 
   it.each([
     ['app shell', [...shell.files]],
+    ['app home', [...walk(join(__dirname, '..', 'HomePage.tsx')).files]],
     ['landing shell', [...landingShell.files]],
     ['route templates', [...walk(APP_TEMPLATE).files, ...walk(LANDING_TEMPLATE).files]],
   ])('keeps framer-motion out of the %s', (_part, files) => {

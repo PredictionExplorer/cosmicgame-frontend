@@ -4,7 +4,6 @@ import { memo, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { zeroAddress } from 'viem';
 import { ArrowRight } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
-import { LazyMotion, domAnimation } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
@@ -654,7 +653,7 @@ const HomePage = ({
   }
 
   return (
-    <LazyMotion features={domAnimation}>
+    <>
       <PageShell
         variant="data"
         backdrop="hero"
@@ -907,7 +906,7 @@ const HomePage = ({
           />
         </SheetContent>
       </Sheet>
-    </LazyMotion>
+    </>
   );
 };
 
