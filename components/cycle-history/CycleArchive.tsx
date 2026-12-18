@@ -34,6 +34,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { DateTime } from '@/components/ui/date-time';
 import { Duration } from '@/components/ui/duration';
 import { OrbitMark } from '@/components/ui/orbit-mark';
+import { isPublicationPending, type ArtStatus } from '@/components/ui/art-frame';
 import { UnknownValue } from '@/components/ui/unknown-value';
 import { cycleRoles } from '@/components/winnings/cycleRoles';
 import { participantAddress } from '@/components/winnings/participantAddress';
@@ -49,6 +50,8 @@ const windows = [3600, 86400, 604800];
 type RecordView = { cycle: RoundInfo; model?: CycleTimeline; failed: boolean; retry: () => void };
 
 function CompareRow({ cycle, model, failed }: RecordView) {
+  const [art, setArt] = useState<ArtStatus>('loading');
+  const progress = useTranslations('common.artworkProgress');
   const t = useTranslations('allocation'),
     stats = useTranslations('statistics'),
     fmt = useFormat();
@@ -62,11 +65,14 @@ function CompareRow({ cycle, model, failed }: RecordView) {
         prefetch={false}
       >
         <span className="w-14">
-          <TokenArt id={cycle.TokenId} seed={cycle.TokenSeed} />
+          <TokenArt id={cycle.TokenId} seed={cycle.TokenSeed} onStatusChange={setArt} />
         </span>
         <span className="flex flex-wrap gap-x-2 lg:flex-col">
           <strong className="type-title">{t('formats.cycle', { cycle: cycle.RoundNum })}</strong>
           <DateTime className="type-caption text-subtle" timestamp={cycle.TimeStamp} />
+          {isPublicationPending(art) && (
+            <span className="type-caption text-muted-foreground">{progress(art)}</span>
+          )}
         </span>
       </Link>
       {roleOrder.map((id) => {

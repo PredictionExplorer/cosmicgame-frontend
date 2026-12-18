@@ -128,7 +128,11 @@ function parseManifest(raw: unknown, manifestUrl: string): InkFilms | null {
   return films.length > 0 || image ? { films, poster, ...(image ? { image } : {}) } : null;
 }
 
-async function readManifest(url: string, signal?: AbortSignal): Promise<InkFilms | null> {
+async function readManifest(
+  url: string,
+  signal?: AbortSignal,
+  published?: number,
+): Promise<InkFilms | null> {
   signal?.throwIfAborted();
   const controller = new AbortController();
   const abort = () => controller.abort(signal?.reason);
@@ -139,10 +143,11 @@ async function readManifest(url: string, signal?: AbortSignal): Promise<InkFilms
   );
 
   try {
-    const response = await fetch(url, {
+    const response = await fetch(published ? url + '?published=' + published : url, {
       headers: { Accept: 'application/json' },
       // Manifests grow as new versions render; revalidate the browser cache.
       cache: 'no-cache',
+      referrerPolicy: 'no-referrer',
       signal: controller.signal,
     });
     signal?.throwIfAborted();
@@ -175,17 +180,17 @@ async function readManifest(url: string, signal?: AbortSignal): Promise<InkFilms
  */
 export async function fetchInkFilms(
   seed: string | number,
-  { signal }: { signal?: AbortSignal } = {},
+  { signal, published }: { signal?: AbortSignal; published?: number } = {},
 ): Promise<InkFilms | null> {
   const normalized = normalizeInkSeed(seed);
   if (!normalized) throw new InkFilmsError('Invalid ink film seed');
   const url = getSeedPackageUrl(normalized, MANIFEST_PATH);
   try {
-    return await readManifest(url, signal);
+    return await readManifest(url, signal, published);
   } catch (error) {
     signal?.throwIfAborted();
     const fallback = mediaFailoverUrl(url);
     if (!(error instanceof InkFilmsError) || !error.retryable || !fallback) throw error;
-    return readManifest(fallback, signal);
+    return readManifest(fallback, signal, published);
   }
 }

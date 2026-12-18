@@ -135,6 +135,21 @@ describe('useCollectionTraits', () => {
 });
 
 describe('useNftMetadata', () => {
+  it('rechecks missing and unprocessed metadata only while the token stays in focus', () => {
+    renderHook(() => useNftMetadata(0));
+    const options = mockUseQuery.mock.calls[0]![0] as {
+      refetchInterval: (query: { state: { data: unknown } }) => number | false;
+      refetchIntervalInBackground: boolean;
+    };
+    const interval = (data: unknown) => options.refetchInterval({ state: { data } });
+    expect(options.refetchIntervalInBackground).toBe(false);
+    expect(interval(null)).toBe(120_000);
+    expect(interval({ metadata_version: '2.0.0', attributes: [] })).toBe(120_000);
+    expect(interval(TOKEN_1_METADATA_V2)).toBe(false);
+    expect(interval(TOKEN_43_METADATA_V1)).toBe(false);
+    expect(interval(undefined)).toBe(false);
+  });
+
   it('is disabled for invalid ids and enabled for a valid token id', () => {
     renderHook(() => useNftMetadata(null));
     renderHook(() => useNftMetadata(-1));

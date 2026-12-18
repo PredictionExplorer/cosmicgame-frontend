@@ -56,6 +56,21 @@ describe('useInkFilms', () => {
     expect(client.getQueryData(['inkFilms', 'abc'])).toEqual(films);
   });
 
+  it('immediately rechecks a missing manifest at a fresh URL after publication', async () => {
+    mockFetch.mockResolvedValueOnce(null).mockResolvedValueOnce(films);
+    const { result } = renderHook(() => useInkFilms('aBc'), { wrapper });
+    await waitFor(() => expect(result.current.data).toBeNull());
+    await act(async () => {
+      await client.invalidateQueries({ queryKey: ['inkFilms', 'abc'], exact: true });
+    });
+    await waitFor(() => expect(result.current.data).toEqual(films));
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(mockFetch).toHaveBeenLastCalledWith('abc', {
+      signal: expect.any(AbortSignal),
+      published: expect.any(Number),
+    });
+  });
+
   it('caches a confirmed absence and revalidates it once stale', async () => {
     mockFetch.mockResolvedValueOnce(null).mockResolvedValueOnce(films);
     const now = Date.now();

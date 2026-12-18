@@ -118,5 +118,14 @@
     "untitled": "簽名作品 {id}",
     "cycle": "第 {n} 個週期",
     "anchored": "已錨定"
+  },
+  "artworkProgress": {
+    "queued": "排隊中",
+    "rendering": "產生中",
+    "publishing": "發布中",
+    "pending": "等待作品",
+    "automatic": "作品發布後會自動顯示在這裡。",
+    "collection": "新作品正在製作中。每件簽名作品發布後都會自動顯示。",
+    "unavailable": "作品暫不可用"
   }
 }

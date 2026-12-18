@@ -113,9 +113,19 @@ export function useNftMetadata(
   const validId = tokenId != null && Number.isInteger(tokenId) && tokenId >= 0;
   return useQuery<CosmicSignatureMetadata | null>({
     queryKey: ['nftMetadata', validId ? tokenId : null],
-    queryFn: ({ signal }) => fetchNftMetadata(tokenId as number, { signal }),
+    queryFn: ({ signal }) => fetchNftMetadata(tokenId as number, { signal, cache: 'no-cache' }),
     enabled: validId && (options.enabled ?? true),
     staleTime: 10 * 60_000,
+    // The image may arrive before the indexer has ingested its traits. The
+    // fallback document also carries metadata_version 2. Legacy documents
+    // never had a generation block and should not be polled indefinitely.
+    refetchInterval: (query) => {
+      const doc = query.state.data;
+      if (doc === null || (doc?.metadata_version?.startsWith('2.') && !doc.properties?.generation))
+        return 2 * 60_000;
+      return false;
+    },
+    refetchIntervalInBackground: false,
     gcTime: 30 * 60_000,
     retry: 1,
     ...(options.initialData !== undefined

@@ -118,5 +118,14 @@
     "untitled": "シグネチャー{id}",
     "cycle": "サイクル{n}",
     "anchored": "係留中"
+  },
+  "artworkProgress": {
+    "queued": "順番待ち",
+    "rendering": "生成中",
+    "publishing": "公開中",
+    "pending": "作品待ち",
+    "automatic": "作品が公開されると、ここに自動で表示されます。",
+    "collection": "新しい作品を制作しています。署名作品は公開されるたびに自動で表示されます。",
+    "unavailable": "アートワークを利用できません"
   }
 }

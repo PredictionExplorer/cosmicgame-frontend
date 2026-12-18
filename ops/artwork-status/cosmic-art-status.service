@@ -1,0 +1,12 @@
+[Unit]
+Description=Publish Cosmic Signature artwork availability
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/Dev/CS-Image-Generation/.env
+ExecStart=/usr/bin/python3 -IB %h/.local/lib/cosmic-art-status/publish.py --publish
+TimeoutStartSec=25s
+TimeoutStopSec=3s
+NoNewPrivileges=yes
+UMask=0077
+LimitCORE=0

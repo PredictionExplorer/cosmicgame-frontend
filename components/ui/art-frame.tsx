@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  lazy,
+  Suspense,
   useEffect,
   useId,
   useRef,
@@ -79,7 +81,32 @@ export interface ArtRendition {
 export type ArtSource = string | readonly ArtRendition[];
 
 /** Where an artwork is in its resolution chain. */
-export type ArtStatus = 'loading' | 'loaded' | 'unavailable';
+export type PublicationStage = 'queued' | 'rendering' | 'publishing' | 'pending';
+export type ArtStatus = 'loading' | 'loaded' | 'unavailable' | PublicationStage;
+
+export function isPublicationPending(status: ArtStatus): status is PublicationStage {
+  return (
+    status === 'queued' || status === 'rendering' || status === 'publishing' || status === 'pending'
+  );
+}
+
+// Keep the watcher and its illustration off the normal first-load path.
+const PublicationFrame = lazy(() => import('./publication-frame'));
+
+/** Only a first-party original can enter the render queue. Never poll for
+ * external NFTs, local illustrations, arbitrary URLs or a missing seed. */
+export function publicationSeed(sources: ArtFrameProps['sources']): string | undefined {
+  for (const source of sources) {
+    const url = typeof source === 'string' ? source : source?.[0]?.src;
+    if (!url || !url.startsWith('http')) continue;
+    const match =
+      /^\/images\/new\/cosmicsignature\/(0x[\da-f]{64})(?:\.png|\/thumb_(?:card|micro)\.webp|\/images\/web\/(?:full|preview)\.webp)$/i.exec(
+        mediaPathKey(url),
+      );
+    if (match) return match[1]!.toLowerCase();
+  }
+  return undefined;
+}
 
 function isUsable(source: ArtSource | null | undefined): source is ArtSource {
   if (typeof source === 'string') return source.length > 0;
@@ -123,6 +150,7 @@ function isRemote(src: string): boolean {
 interface ChainState {
   key: string;
   step: number;
+  stage?: PublicationStage;
   /** URLs that failed, so a later fallback equal to one of them is skipped. */
   failed: readonly string[];
   /**
@@ -155,6 +183,7 @@ export interface ArtSourceChain {
  */
 export function useArtSourceChain(
   sources: readonly (ArtSource | null | undefined)[],
+  checkPublication = false,
 ): ArtSourceChain {
   const usable = sources.filter(isUsable);
   const key = usable.map(sourceKey).join('|');
@@ -180,20 +209,44 @@ export function useArtSourceChain(
     if (typeof candidate !== 'string' || !current.failed.includes(candidate)) break;
     index += 1;
   }
-  const source = current.mirror ?? usable[index] ?? null;
+  const source = current.stage ? null : (current.mirror ?? usable[index] ?? null);
 
   const onError = (event: SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
     const failedUrl = image.currentSrc || image.getAttribute('src') || '';
-    setState((previous) => {
-      if (previous.key !== key || previous.step > index) return previous;
-      const failed = failedUrl ? [...previous.failed, failedUrl] : previous.failed;
-      const mirror = previous.mirror === null && failedUrl ? mediaFailoverUrl(failedUrl) : null;
-      if (mirror && !failed.includes(mirror)) {
-        return { key, step: index, failed, mirror, loaded: false };
-      }
-      return { key, step: index + 1, failed, mirror: null, loaded: false };
-    });
+    const advance = (stage?: PublicationStage) =>
+      setState((previous) => {
+        if (previous.key !== key || previous.step > index || previous.stage) return previous;
+        if (stage) return previous.loaded ? previous : { ...previous, stage };
+        const failed = failedUrl ? [...previous.failed, failedUrl] : previous.failed;
+        const mirror = previous.mirror === null && failedUrl ? mediaFailoverUrl(failedUrl) : null;
+        if (mirror && !failed.includes(mirror)) {
+          return { key, step: index, failed, mirror, loaded: false };
+        }
+        return { key, step: index + 1, failed, mirror: null, loaded: false };
+      });
+    const seed =
+      checkPublication && !current.loaded && !current.failed.length && publicationSeed(sources);
+    if (!seed) {
+      advance();
+      return;
+    }
+    // Race only the first miss against the shared report. Never hold the
+    // existing fallback path hostage to a slow status server or JS chunk.
+    let settled = false;
+    const finish = (stage?: PublicationStage) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(deadline);
+      advance(stage);
+    };
+    const deadline = setTimeout(finish, 1200);
+    void import('./artwork-publication')
+      .then(({ reportedStage }) => reportedStage(seed))
+      .then(
+        (value) => finish(value === 'ready' ? undefined : value),
+        () => finish(),
+      );
   };
 
   const onLoad = () => {
@@ -202,7 +255,8 @@ export function useArtSourceChain(
     );
   };
 
-  const status: ArtStatus = source === null ? 'unavailable' : current.loaded ? 'loaded' : 'loading';
+  const status: ArtStatus =
+    current.stage ?? (source === null ? 'unavailable' : current.loaded ? 'loaded' : 'loading');
   return { source, status, onError, onLoad };
 }
 
@@ -424,7 +478,7 @@ export interface ArtFrameProps {
   unavailableDetail?: ReactNode;
   /** `compact` for thumbnails: the unavailable state draws the mark alone. */
   density?: 'full' | 'compact';
-  /** Called when the chain changes state (loading, loaded, unavailable). */
+  /** Reports loading, publication stages, a decoded image or an actual failure. */
   onStatusChange?: (status: ArtStatus) => void;
   className?: string;
   style?: CSSProperties;
@@ -450,17 +504,41 @@ export function ArtFrame({
   className,
   style,
 }: ArtFrameProps) {
-  const chain = useArtSourceChain(sources);
+  const chain = useArtSourceChain(sources, true);
+  const seed = chain.source === null ? publicationSeed(sources) : undefined;
 
   const onStatusChangeRef = useRef(onStatusChange);
   useEffect(() => {
     onStatusChangeRef.current = onStatusChange;
   });
   useEffect(() => {
-    onStatusChangeRef.current?.(chain.status);
-  }, [chain.status]);
+    // The watcher reports a verified state, including genuine failures.
+    // Do not flash an error while it is still looking up the seed.
+    if (!seed) onStatusChangeRef.current?.(chain.status);
+  }, [chain.status, seed]);
 
   if (chain.source === null) {
+    if (seed) {
+      return (
+        <Suspense
+          fallback={<PendingPlate busy density={density} className={className} style={style} />}
+        >
+          <PublicationFrame
+            key={seed}
+            seed={seed}
+            initialStage={isPublicationPending(chain.status) ? chain.status : undefined}
+            alt={alt}
+            sizes={sizes}
+            density={density}
+            unavailableLabel={unavailableLabel}
+            unavailableDetail={unavailableDetail}
+            onStatusChange={onStatusChange}
+            className={className}
+            style={style}
+          />
+        </Suspense>
+      );
+    }
     return (
       <PendingPlate
         label={unavailableLabel}

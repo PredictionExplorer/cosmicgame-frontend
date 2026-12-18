@@ -118,5 +118,14 @@
     "untitled": "Signature {id}",
     "cycle": "Cycle {n}",
     "anchored": "Anchored"
+  },
+  "artworkProgress": {
+    "queued": "In queue",
+    "rendering": "Generating",
+    "publishing": "Publishing",
+    "pending": "Awaiting artwork",
+    "automatic": "The artwork will appear here automatically.",
+    "collection": "New artwork is on its way. Images appear as each Signature is published.",
+    "unavailable": "Artwork unavailable"
   }
 }

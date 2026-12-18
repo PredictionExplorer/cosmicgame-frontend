@@ -5,7 +5,12 @@ import { useTranslations } from 'next-intl';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 
 import { Link } from '@/i18n/navigation';
-import { ArtFrame, PendingPlate } from '@/components/ui/art-frame';
+import {
+  ArtFrame,
+  isPublicationPending,
+  PendingPlate,
+  type ArtStatus,
+} from '@/components/ui/art-frame';
 import { Button } from '@/components/ui/button';
 import { SectionHeader } from '@/components/ui/section-header';
 import { AddressChip } from '@/components/ui/address-chip';
@@ -20,25 +25,27 @@ export function TokenArt({
   loading,
   sizes = '74px',
   showStatus = false,
-  onUnavailable,
+  onStatusChange,
 }: {
   id: number;
   seed?: string | number;
   loading?: boolean;
   sizes?: string;
-  showStatus?: boolean;
-  onUnavailable?: () => void;
+  /** The smallest plates have no room for an internal caption. */
+  showStatus?: boolean | 'below';
+  onStatusChange?: (state: ArtStatus) => void;
 }) {
   const t = useTranslations('detail');
-  const [unavailable, setUnavailable] = useState(false);
+  const progress = useTranslations('common.artworkProgress');
+  const [state, setState] = useState<ArtStatus>('loading');
   return loading ? (
     <PendingPlate busy density="compact" />
   ) : (
     <>
       <ArtFrame
         onStatusChange={(status) => {
-          if (showStatus) setUnavailable(status === 'unavailable');
-          if (status === 'unavailable' && seed != null) onUnavailable?.();
+          if (showStatus) setState(status);
+          if (seed != null) onStatusChange?.(status);
         }}
         sources={signatureSources(signatureMedia(seed))}
         alt=""
@@ -47,8 +54,13 @@ export function TokenArt({
         unavailableLabel={t('image.artworkUnavailable')}
         unavailableDetail={formatId(id)}
       />
-      {showStatus && unavailable && (
+      {showStatus === true && state === 'unavailable' && (
         <span className="type-caption block text-subtle">{t('image.artworkUnavailable')}</span>
+      )}
+      {showStatus === 'below' && isPublicationPending(state) && (
+        <span className="type-caption mt-1 block text-muted-foreground [overflow-wrap:anywhere]">
+          {progress(state)}
+        </span>
       )}
     </>
   );
@@ -76,19 +88,26 @@ export function SignatureCollection({ tokens, cycle, seed, artState }: Collectio
   const t = useTranslations('allocation');
   const [full, setFull] = useState(false);
   const errors = useTranslations('errors');
-  const [missing, setMissing] = useState<Set<number>>(() => new Set());
+  const progress = useTranslations('common.artworkProgress');
+  const [statuses, setStatuses] = useState<Record<number, ArtStatus>>({});
   const [retries, setRetries] = useState<Record<number, number>>({});
   const retryMissing = () => {
     setRetries((prev) => {
       const next = { ...prev };
-      for (const id of missing) next[id] = (next[id] ?? 0) + 1;
+      for (const [id] of missing) next[id] = (next[id] ?? 0) + 1;
       return next;
     });
-    setMissing(new Set());
   };
 
   if (!tokens.length) return null;
-  const shown = full ? tokens : tokens.slice(0, 12);
+  // Within a cycle the generator works from newest to oldest. Keep that
+  // order stable while images arrive, including before hydration.
+  const ordered = cycle == null ? tokens : [...tokens].sort(([a], [b]) => b - a);
+  const shown = full ? ordered : ordered.slice(0, 12);
+  const missing = shown.filter(([id]) => statuses[id] === 'unavailable');
+  const generating = shown.some(([id]) =>
+    ['rendering', 'queued', 'publishing'].includes(statuses[id] ?? ''),
+  );
   return (
     <section className="mb-[var(--block-gap)]" aria-labelledby="cycle-collection">
       <SectionHeader
@@ -107,7 +126,16 @@ export function SignatureCollection({ tokens, cycle, seed, artState }: Collectio
           ) : null
         }
       />
-      {shown.some(([id]) => missing.has(id)) && (
+      {generating && (
+        <p
+          role="status"
+          className="type-body-sm mb-5 flex items-start gap-2.5 text-muted-foreground"
+        >
+          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+          {progress('collection')}
+        </p>
+      )}
+      {missing.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-control bg-surface px-4 py-2">
           <p className="type-body-sm text-muted-foreground">{t('art.failed')}</p>
           <Button size="sm" variant="quiet" onClick={retryMissing}>
@@ -122,8 +150,8 @@ export function SignatureCollection({ tokens, cycle, seed, artState }: Collectio
             <Link href={`/detail/${id}`} prefetch={false} className="link-quiet block">
               <TokenArt
                 key={retries[id] ?? 0}
-                onUnavailable={() =>
-                  setMissing((prev) => (prev.has(id) ? prev : new Set([...prev, id])))
+                onStatusChange={(status) =>
+                  setStatuses((prev) => (prev[id] === status ? prev : { ...prev, [id]: status }))
                 }
                 id={id}
                 seed={seed(id)}

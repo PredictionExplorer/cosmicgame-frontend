@@ -123,10 +123,11 @@ export function RoleSummary({
               {ids.length > 0 ? (
                 <Link
                   href={`/detail/${role.tokenId}`}
-                  aria-label={title + ' ' + formatId(role.tokenId)}
-                  className="grid min-h-11 w-18 shrink-0 items-center sm:w-20"
+                  className="grid min-h-11 w-18 shrink-0 grid-cols-1 items-center sm:w-20"
                 >
+                  <span className="sr-only">{title + ' ' + formatId(role.tokenId)}</span>
                   <TokenArt
+                    showStatus="below"
                     id={role.tokenId}
                     seed={seed(role.tokenId)}
                     loading={artState(role.tokenId) === 'loading'}

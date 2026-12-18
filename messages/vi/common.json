@@ -118,5 +118,14 @@
     "untitled": "Signature {id}",
     "cycle": "Chu kỳ {n}",
     "anchored": "Đang neo giữ"
+  },
+  "artworkProgress": {
+    "queued": "Đang chờ",
+    "rendering": "Đang tạo",
+    "publishing": "Đang đăng",
+    "pending": "Chờ tác phẩm",
+    "automatic": "Tác phẩm sẽ tự động hiển thị tại đây khi được công bố.",
+    "collection": "Các tác phẩm mới đang được tạo. Từng Signature sẽ tự động hiển thị khi được công bố.",
+    "unavailable": "Tác phẩm không khả dụng"
   }
 }

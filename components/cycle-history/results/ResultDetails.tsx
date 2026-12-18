@@ -68,6 +68,9 @@ const sourceMeta = {
 function Signatures({ ids }: { ids: number[] }) {
   const index = useSignatureIndex();
   const labels = useTranslations('tables.recipientHistory');
+  const errors = useTranslations('errors');
+  const retryLookup =
+    index.state === 'failed' || (index.state === 'ready' && ids.some((id) => !index.get(id)?.seed));
   return (
     <div className="flex flex-wrap gap-4">
       {ids.map((id) => {
@@ -80,7 +83,7 @@ function Signatures({ ids }: { ids: number[] }) {
             prefetch={false}
           >
             <TokenArt
-              showStatus
+              showStatus={index.state !== 'failed'}
               seed={seed}
               id={id}
               loading={index.state === 'loading'}
@@ -90,6 +93,12 @@ function Signatures({ ids }: { ids: number[] }) {
           </Link>
         );
       })}
+      {retryLookup && (
+        <Button size="sm" variant="quiet" className="self-center" onClick={index.retry}>
+          <RefreshCw aria-hidden />
+          {errors('state.retry')}
+        </Button>
+      )}
     </div>
   );
 }

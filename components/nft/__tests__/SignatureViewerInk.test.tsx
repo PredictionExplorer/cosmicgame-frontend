@@ -331,6 +331,19 @@ describe('SignatureViewer ink editions', () => {
     expect(screen.getByTestId('ink-film-video')).toHaveAttribute('src', allFilms.films[2]!.url);
   });
 
+  it('does not autoplay a linked film discovered after a confirmed missing manifest', () => {
+    mockLinkedView = 'medium';
+    jest.mocked(useInkFilms).mockReturnValue({ data: null } as ReturnType<typeof useInkFilms>);
+    const { rerender } = render(<SignatureViewer {...viewerProps} inkLinkable />);
+    expect(document.querySelector('video')).toBeNull();
+    available();
+    rerender(<SignatureViewer {...viewerProps} inkLinkable />);
+    const video = screen.getByTestId('ink-film-video');
+    expect(video).not.toHaveAttribute('autoplay');
+    expect(video).toHaveAttribute('preload', 'none');
+    expect(video).toHaveAttribute('controls');
+  });
+
   it('explains a missing linked film and makes even a sole alternative actionable', () => {
     mockLinkedView = 'medium';
     available(['short']);

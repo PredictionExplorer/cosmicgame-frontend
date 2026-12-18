@@ -10,10 +10,11 @@ import { parseCosmicSignatureMetadata, type CosmicSignatureMetadata } from './ty
  */
 export async function fetchNftMetadata(
   tokenId: number,
-  init?: { signal?: AbortSignal; next?: { revalidate?: number } },
+  init?: { signal?: AbortSignal; cache?: RequestCache; next?: { revalidate?: number } },
 ): Promise<CosmicSignatureMetadata | null> {
   const response = await fetch(getMetadataUrl(tokenId), {
     headers: { Accept: 'application/json' },
+    referrerPolicy: 'no-referrer',
     ...init,
   });
   if (response.status === 404) return null;

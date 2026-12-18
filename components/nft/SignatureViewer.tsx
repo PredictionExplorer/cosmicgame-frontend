@@ -1,15 +1,24 @@
 'use client';
 
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Expand, Film, ImageIcon, Pause, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
 import { useInkFilms } from '@/hooks/useInkFilms';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { chooseDefaultInkFilm } from '@/lib/nftMetadata/ink';
+import { getSeedPackageUrl, mediaFailoverUrl } from '@/utils/urls';
+import { chooseDefaultInkFilm, normalizeInkSeed } from '@/lib/nftMetadata/ink';
 import { Button } from '@/components/ui/button';
-import { ART_PLATE_CLASS, ArtFrame, type ArtStatus } from '@/components/ui/art-frame';
+import {
+  ART_PLATE_CLASS,
+  ArtFrame,
+  isPublicationPending,
+  publicationSeed,
+  type ArtFrameProps,
+  type ArtStatus,
+} from '@/components/ui/art-frame';
 import { SegmentedControl, type SegmentedOption } from '@/components/ui/segmented-control';
 
 import { ArtLightbox } from './ArtLightbox';
@@ -108,7 +117,57 @@ function LocalSignatureViewer(props: SignatureViewerProps) {
   );
 }
 
+function freshUrl(url: string, revision: number) {
+  return revision ? url + (url.includes('?') ? '&' : '?') + 'published=' + revision : url;
+}
+
+/** Capture the revision at mount. Updating it in the loaded frame would throw
+ * away the decoded image. Returning from a film must bypass the older 404. */
+function OriginalStill({
+  revision,
+  media,
+  ...frame
+}: Omit<ArtFrameProps, 'sources'> & {
+  revision: number;
+  media: SignatureMedia | null;
+}) {
+  const [version] = useState(revision);
+  const sources = signatureSources(media);
+  const publishedSeed = version && publicationSeed(sources);
+  return (
+    <ArtFrame
+      {...frame}
+      sources={
+        version && media
+          ? [
+              freshUrl(media.webImage, version),
+              publishedSeed
+                ? freshUrl(getSeedPackageUrl(publishedSeed, 'images/web/preview.webp'), version)
+                : null,
+              freshUrl(media.sourceImage, version),
+              ...sources,
+            ]
+          : sources
+      }
+    />
+  );
+}
+
+// Build alternatives only after an actual failure. A package can reach one
+// mirror before another, and older deployments expose only the flat URL.
+function motionFallbacks(primary: string, legacy?: string) {
+  const urls = new Set<string>();
+  for (const source of [primary, legacy]) {
+    if (!source || urls.has(source)) continue;
+    urls.add(source);
+    const mirror = mediaFailoverUrl(source);
+    if (mirror) urls.add(mirror);
+  }
+  return Array.from(urls).slice(1);
+}
+
 function SignatureViewerFrame({
+  seed,
   tokenId,
   media,
   alt,
@@ -128,7 +187,14 @@ function SignatureViewerFrame({
   const [mode, setMode] = useState<ArtMode>('still');
   const [artStatus, setArtStatus] = useState<ArtStatus>('loading');
   const [inkStatus, setInkStatus] = useState<ArtStatus>('loading');
-  const [failedMotions, setFailedMotions] = useState<Partial<Record<ArtMode, boolean>>>({});
+  const [failedMode, setFailedMode] = useState<ArtMode | null>(null);
+  const [alternatives, setAlternatives] = useState<string[] | null>(null);
+  const [revision, setRevision] = useState(0);
+  const [retryAt, setRetryAt] = useState(0);
+  const waiting = useRef(false);
+  const queryClient = useQueryClient();
+  const normalizedSeed = normalizeInkSeed(seed);
+  const packageSeed = publicationSeed(signatureSources(media));
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<WebkitVideoElement>(null);
   const inkVideoRef = useRef<HTMLVideoElement>(null);
@@ -141,9 +207,45 @@ function SignatureViewerFrame({
   const inkFilm = inkMedia?.films.find((film) => film.variant === ink?.view);
   const inkImage = ink?.view === 'image' ? inkMedia?.image : undefined;
   const inkUrl = inkImage?.url ?? inkFilm?.url;
-  const motionUrl = mode === 'sweep' ? spectralSweepUrl : media?.video;
-  const showMotion = !showInk && mode !== 'still' && Boolean(motionUrl) && !failedMotions[mode];
-  const motionFailed = Boolean(failedMotions.motion || failedMotions.sweep);
+  const mainFilm =
+    packageSeed && media?.video
+      ? getSeedPackageUrl(packageSeed, 'videos/web/main.mp4')
+      : media?.video;
+  const primary = mode === 'sweep' ? spectralSweepUrl : mainFilm;
+  const source = alternatives?.[0] ?? primary;
+  // A CDN or browser can cache a pre-publication 404. Normal playback uses
+  // stable URLs; only a confirmed publication or a requested retry gets a
+  // fresh cache key. Never include the key in a shared artwork link.
+  const motionUrl = source && freshUrl(source, retryAt || revision);
+  const showMotion = !showInk && mode !== 'still' && Boolean(motionUrl) && mode !== failedMode;
+  const onArtStatus = useCallback(
+    (status: ArtStatus) => {
+      if (isPublicationPending(status)) waiting.current = true;
+      // Retrying the same pending plate may emit a transient loading state.
+      if (status === 'loading' && (waiting.current || revision)) return;
+      setArtStatus(status);
+      if (status !== 'loaded' || !waiting.current) return;
+      waiting.current = false;
+      setRevision(Date.now());
+      setRetryAt(0);
+      setFailedMode(null);
+      // Recheck only caches for this work. The first successful load of an
+      // already published image must not trigger a second round of requests.
+      if (normalizedSeed)
+        void queryClient.invalidateQueries({ queryKey: ['inkFilms', normalizedSeed], exact: true });
+      if (tokenId != null)
+        void queryClient.invalidateQueries({ queryKey: ['nftMetadata', tokenId], exact: true });
+    },
+    [normalizedSeed, queryClient, revision, tokenId],
+  );
+
+  // A background manifest refresh can fill a previously absent linked film.
+  // Offer the native Play control instead of starting it minutes later.
+  const [missingView, setMissingView] = useState<InkView | null>(null);
+  const selectedInk = ink?.view ?? null;
+  const missingInk = selectedInk && !inkUrl && !ink?.query.isPending;
+  if (missingInk && missingView !== selectedInk) setMissingView(selectedInk);
+  else if (!missingInk && missingView !== null && missingView !== selectedInk) setMissingView(null);
 
   // Release even the original film on edition changes. Ref setup also restores
   // the source after StrictMode's setup/cleanup replay in development.
@@ -225,6 +327,7 @@ function SignatureViewerFrame({
 
   const selectMode = (next: ArtMode) => {
     setMode(next);
+    setAlternatives(null);
     setPlaying(false);
     autoPaused.current = false;
   };
@@ -244,13 +347,16 @@ function SignatureViewerFrame({
     if (video.paused) void video.play()?.catch(() => {});
     else video.pause();
   };
+  // For full on-chain seeds the first image request is also the publication
+  // check. Legacy short seeds have no generation record to wait for.
+  const ready =
+    artStatus === 'loaded' || (artStatus === 'loading' && !renderPending && !packageSeed);
+  const showOriginalModes = media !== null && (ready || showMotion);
+  const shareVideo =
+    showOriginalModes && (mode === 'sweep' || failedMode !== 'motion') ? source : undefined;
   const canFullscreen = showInk
     ? Boolean(inkUrl) && inkStatus !== 'unavailable'
-    : showMotion || (media !== null && artStatus !== 'unavailable');
-  const showOriginalModes =
-    media !== null &&
-    artStatus !== 'unavailable' &&
-    (!renderPending || artStatus === 'loaded' || showMotion);
+    : showOriginalModes;
   const inkOptions: SegmentedOption<InkView>[] = [
     ...(inkMedia?.image
       ? [{ value: 'image' as const, label: t('ink.image'), icon: <ImageIcon aria-hidden /> }]
@@ -267,7 +373,7 @@ function SignatureViewerFrame({
     showInk && inkImage
       ? [inkImage.url, inkImage.sourceUrl]
       : media
-        ? [media.webImage, media.sourceImage]
+        ? [freshUrl(media.webImage, revision), freshUrl(media.sourceImage, revision)]
         : [];
 
   return (
@@ -294,6 +400,7 @@ function SignatureViewerFrame({
             <InkFilmVideo
               key={inkFilm.variant}
               film={inkFilm}
+              waitForPlay={missingView === ink?.view}
               poster={inkMedia?.poster}
               subject={subject}
               videoRef={inkVideoRef}
@@ -325,7 +432,7 @@ function SignatureViewerFrame({
             key={motionUrl}
             ref={attachVideo}
             src={motionUrl}
-            poster={media.webImage}
+            poster={freshUrl(media.webImage, revision)}
             muted
             loop
             playsInline
@@ -345,8 +452,17 @@ function SignatureViewerFrame({
               } else setPlaying(true);
             }}
             onPause={() => setPlaying(false)}
-            onError={() => {
-              setFailedMotions((failed) => ({ ...failed, [mode]: true }));
+            onError={(event) => {
+              if (event.currentTarget !== videoRef.current || !primary) return;
+              const remaining = alternatives
+                ? alternatives.slice(1)
+                : motionFallbacks(primary, mode === 'motion' ? media.video : undefined);
+              if (remaining.length) {
+                setPlaying(false);
+                setAlternatives(remaining);
+                return;
+              }
+              setFailedMode(mode);
               selectMode('still');
             }}
             onClick={() => {
@@ -356,15 +472,16 @@ function SignatureViewerFrame({
             data-testid={mode === 'sweep' ? 'spectral-sweep-video' : 'signature-motion'}
           />
         ) : (
-          <div className="h-full w-full">
-            <ArtFrame
-              sources={signatureSources(media)}
+          <div className="h-full w-full" aria-live="polite" aria-atomic="true">
+            <OriginalStill
+              media={media}
+              revision={revision}
               alt={alt}
               sizes={sizes}
               priority
               unavailableLabel={unavailableLabel}
               unavailableDetail={tokenLabel}
-              onStatusChange={setArtStatus}
+              onStatusChange={onArtStatus}
               className="h-full rounded-none shadow-none after:hidden hover:shadow-none [&_img]:h-full [&_img]:object-contain"
             />
           </div>
@@ -378,7 +495,7 @@ function SignatureViewerFrame({
         )}
       >
         <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule-faint">
-          {hasInk || showInk ? (
+          {showInk || (hasInk && (showOriginalModes || artStatus === 'unavailable')) ? (
             <SegmentedControl
               label={t('viewer.editionLabel')}
               hideLabel
@@ -422,8 +539,8 @@ function SignatureViewerFrame({
               ) : null
             ) : media ? (
               <NFTShareMenu
-                imageUrl={media.sourceImage}
-                videoUrl={mode === 'sweep' ? spectralSweepUrl : media.video}
+                imageUrl={showOriginalModes ? media.sourceImage : undefined}
+                videoUrl={shareVideo}
                 variant="quiet"
               />
             ) : null}
@@ -456,14 +573,14 @@ function SignatureViewerFrame({
                   value: 'motion',
                   label: t('viewer.motion'),
                   icon: <Film aria-hidden />,
-                  disabled: !media?.video || failedMotions.motion,
+                  disabled: !media?.video || failedMode === 'motion',
                 },
                 ...(spectralSweepUrl
                   ? [
                       {
                         value: 'sweep' as const,
                         label: t('viewer.spectral'),
-                        disabled: failedMotions.sweep,
+                        disabled: failedMode === 'sweep',
                       },
                     ]
                   : []),
@@ -486,10 +603,24 @@ function SignatureViewerFrame({
         </div>
         {showInk ? (
           <p className="type-caption text-subtle">{t('ink.description')}</p>
-        ) : motionFailed ? (
-          <p role="status" className="type-caption text-subtle">
-            {t('viewer.motionError')}
-          </p>
+        ) : failedMode && !showMotion && showOriginalModes ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <p role="status" className="type-caption text-subtle">
+              {t('viewer.motionError')}
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setRetryAt(Math.max(Date.now(), revision + 1, retryAt + 1));
+                setFailedMode(null);
+                selectMode(failedMode);
+              }}
+            >
+              {t('ink.retry')}
+            </Button>
+          </div>
         ) : null}
       </div>
     </div>

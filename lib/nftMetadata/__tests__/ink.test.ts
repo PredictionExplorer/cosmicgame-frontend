@@ -76,6 +76,16 @@ afterEach(() => {
 });
 
 describe('fetchInkFilms', () => {
+  it('bypasses a cached miss after publication without changing advertised media paths', async () => {
+    mockFetch.mockResolvedValue(response(manifest([medium])));
+    const data = await fetchInkFilms(seed, { published: 1234 });
+    expect(mockFetch).toHaveBeenCalledWith(
+      manifestUrl + '?published=1234',
+      expect.objectContaining({ cache: 'no-cache', referrerPolicy: 'no-referrer' }),
+    );
+    expect(data?.films[0]?.url).toBe(getSeedPackageUrl(seed, medium.path));
+  });
+
   it('discovers all advertised films in duration order using actual running times', async () => {
     mockFetch.mockResolvedValue(
       response(manifest([sourceImage, slow, medium, preview, short, poster])),

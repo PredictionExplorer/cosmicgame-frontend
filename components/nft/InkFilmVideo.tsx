@@ -14,12 +14,15 @@ export function InkFilmVideo({
   film,
   poster,
   subject,
+  waitForPlay = false,
   videoRef,
   onStatusChange,
 }: {
   film: InkFilm;
   poster: string | undefined;
   subject: string;
+  /** A missing linked view just became available on a background refresh. */
+  waitForPlay?: boolean;
   /** Lets the containing viewer open the selected film in native full screen. */
   videoRef?: RefObject<HTMLVideoElement | null>;
   onStatusChange?: (status: ArtStatus) => void;
@@ -75,6 +78,7 @@ export function InkFilmVideo({
     [src, videoRef],
   );
   const keepStill =
+    waitForPlay ||
     reducedMotion ||
     (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduced');
 
