@@ -69,7 +69,10 @@ async function mockInkGallery(
   await page.route('**/metadata/42*', (route) => route.fulfill({ status: 404, json: {} }));
   await page.route('**/images/new/cosmicsignature/**', async (route) => {
     const url = route.request().url();
-    if (url.endsWith('/metadata/assets.json')) {
+    // A manual retry can bypass a cached error with a fresh query string.
+    // The media servers select the file by path in either case.
+    const { pathname } = new URL(url);
+    if (pathname.endsWith('/metadata/assets.json')) {
       manifests.push(url);
       await state.holdManifest;
       await route.fulfill({
@@ -95,8 +98,8 @@ async function mockInkGallery(
           ],
         },
       });
-    } else if (url.endsWith('.mp4')) {
-      const ink = /\/ember(?:_medium|_slow)?\.mp4$/.test(url);
+    } else if (pathname.endsWith('.mp4')) {
+      const ink = /\/ember(?:_medium|_slow)?\.mp4$/.test(pathname);
       if (ink) inkRequests.push(url);
       await route.fulfill(
         ink && state.failVideos
@@ -104,7 +107,7 @@ async function mockInkGallery(
           : { contentType: 'video/mp4', body: VIDEO },
       );
     } else {
-      if (url.endsWith('/ember_full.webp')) posterRequests.push(url);
+      if (pathname.endsWith('/ember_full.webp')) posterRequests.push(url);
       await route.fulfill({ path: 'public/images/landing/signature-24.webp' });
     }
   });
@@ -558,6 +561,7 @@ test.describe('Inline ink studies', () => {
     fixture.state.manifestStatus = 200;
     await scope.getByRole('button', { name: 'Try again' }).click();
     await expectInlineStage(page, 'image');
+    expect(new URL(fixture.manifests.at(-1)!).searchParams.get('published')).toMatch(/^\d+$/);
     await expect(page).toHaveURL(/\?ink=image$/);
     expect(fixture.inkRequests).toEqual([]);
   });
