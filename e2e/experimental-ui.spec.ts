@@ -1,8 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { qualityRecords } from './zh-quality-mocks';
+
 const EXPERIMENT_PATH = '/experimental-ui?uxScenario=live-mid-cycle';
 
 async function openExperiment(page: Page, path = EXPERIMENT_PATH): Promise<void> {
+  // The scenario rotates through 128 token IDs, starting at random. The
+  // shared fixture only has 31 entries. Keep the selected ID and serve a
+  // known, published still for every position in this layout test.
+  await page.route('**/api/cosmicgame/cst/info/*', (route) => {
+    const id = Number(new URL(route.request().url()).pathname.split('/').at(-1));
+    return route.fulfill({
+      json: { TokenInfo: { ...qualityRecords.tokenInfo, TokenId: id } },
+    });
+  });
   await page.goto(path, { waitUntil: 'domcontentloaded' });
   await expect(page.getByText('UX scenario: live-mid-cycle')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole('heading', { level: 1, name: 'Observatory art view' })).toBeVisible();
@@ -237,7 +248,9 @@ test.describe('experimental UI', () => {
     await expect(header.getByTestId('experimental-ui-new-here')).toBeVisible();
     await expect(header.getByRole('navigation')).toBeHidden();
     await expect(header.getByRole('button', { name: /read more/i })).toHaveCount(0);
-    const plate = await page.getByTestId('deck-art-link').boundingBox();
+    const link = page.getByTestId('deck-art-link');
+    await expect(link.getByTestId('art-frame')).toHaveAttribute('data-status', 'loaded');
+    const plate = await link.boundingBox();
     expect(plate!.y + plate!.height).toBeLessThanOrEqual(844);
     const rows = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
