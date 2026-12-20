@@ -10,7 +10,7 @@ jobs:
   lint-test-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Test the artwork status publisher offline
         run: python3 -B -m unittest discover -s ops/artwork-status
@@ -124,7 +124,7 @@ jobs:
       NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8099/rpc
       NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: cosmic-ci-local
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
