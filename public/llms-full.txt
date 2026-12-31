@@ -283,7 +283,7 @@ Yes. You can acquire CST on a supported exchange and use it to express Coordinat
 
 #### How can other NFT projects contribute their tokens to a cycle?
 
-Projects can attach their tokens (ERC-721 or ERC-20) to a gesture using the “Advanced” pane. Provide the contract address and token ID or amount and submit the gesture. Attached tokens are held in the Allocations Wallet escrow and flow to the Signature Allocation recipient after finalization.
+Projects can attach their tokens (ERC-721 or ERC-20) to a gesture using the “Advanced” pane. For an NFT, choose one from a supported collection, paste its OpenSea link, or enter the contract address and token ID. For ERC-20 tokens, enter the contract address and amount. Review and submit the gesture. Attached tokens are held in the Allocations Wallet escrow and flow to the Signature Allocation recipient after finalization.
 
 ### Arbitrum & technical
 
@@ -574,7 +574,7 @@ Cosmic Signature NFT 可在 Axiom Zero（axiomzero.market）交易；这是专�
 
 #### 其他 NFT 项目如何向某个周期贡献代币？
 
-项目方可在落笔界面的“高级”面板中附加 ERC-721 或 ERC-20 代币。填写合约地址、代币 ID 或数量后提交落笔。附加的代币会由分配钱包托管，并在周期收官后流向签名分配获配者。
+项目方可在落笔界面的“高级”面板中附加 ERC-721 或 ERC-20 代币。要附加 NFT，可从支持的系列中选择一件，粘贴该 NFT 的 OpenSea 链接，或手动输入合约地址和代币 ID。要附加 ERC-20 代币，请输入合约地址和数量。核对后提交落笔。附加的代币会由分配钱包托管，并在周期收官后流向签名分配获配者。
 
 ### Arbitrum 与技术
 
@@ -865,7 +865,7 @@ Cosmic Signature NFT 可在 Axiom Zero（axiomzero.market）交易；這是專�
 
 #### 其他 NFT 專案如何向某個週期貢獻代幣？
 
-專案方可在落筆介面的「進階選項」面板中附加 ERC-721 或 ERC-20 代幣。填寫合約地址、代幣 ID 或數量後提交落筆。附加的代幣會由分配錢包託管，並在週期收官後流向簽名分配獲配者。
+專案方可在落筆介面的「進階選項」面板中附加 ERC-721 或 ERC-20 代幣。若要附加 NFT，可從支援的系列中選取一件、貼上該 NFT 的 OpenSea 連結，或手動輸入合約地址和代幣 ID。若要附加 ERC-20 代幣，請輸入合約地址和數量。確認後送出落筆。附加的代幣會由分配錢包託管，並在週期收官後流向簽名分配獲配者。
 
 ### Arbitrum 與技術
 
@@ -1156,7 +1156,7 @@ Cosmic Signature NFT 可在 Axiom Zero（axiomzero.market）交易；這是專�
 
 #### 其他 NFT 項目如何向某個週期貢獻代幣？
 
-項目方可在落筆介面的「高級選項」面板中附加 ERC-721 或 ERC-20 代幣。填寫合約地址、代幣 ID 或數量後提交落筆。附加的代幣會由分配錢包託管，並在週期收官後流向簽名分配獲配者。
+項目方可在落筆介面的「高級選項」面板中附加 ERC-721 或 ERC-20 代幣。如要附加 NFT，可從支援的系列中選擇一件、貼上該 NFT 的 OpenSea 連結，或手動輸入合約地址和代幣 ID。如要附加 ERC-20 代幣，請輸入合約地址和數量。核對後提交落筆。附加的代幣會由分配錢包託管，並在週期收官後流向簽名分配獲配者。
 
 ### Arbitrum 與技術
 
@@ -1447,7 +1447,7 @@ Cosmic Signature NFT продають і купують на Axiom Zero (axiomze
 
 #### Як інші NFT-проєкти можуть долучити свої токени до циклу?
 
-Проєкти можуть долучити свої токени (ERC-721 або ERC-20) до жесту через панель «Додатково». Вкажіть адресу контракту й ідентифікатор токена або суму, а потім надішліть жест. Долучені токени зберігаються в ескроу гаманця розподілів і після завершення переходять отримувачу розподілу Сигнатури.
+Проєкти можуть долучити свої токени (ERC-721 або ERC-20) до жесту через панель «Додатково». Виберіть один NFT з підтримуваної колекції, вставте посилання на нього з OpenSea або введіть адресу контракту й ID токена вручну. Для токенів ERC-20 вкажіть адресу контракту й кількість. Перевірте дані й надішліть жест. Долучені токени зберігаються в ескроу гаманця розподілів і після завершення переходять отримувачу розподілу Сигнатури.
 
 ### Arbitrum і технічні питання
 
@@ -1738,7 +1738,7 @@ Chaos Zero는 퍼포먼스 사이클마다 예측 시장 8개를 엽니다. 그�
 
 #### 다른 NFT 프로젝트는 어떻게 자기 토큰을 사이클에 기여할 수 있나요?
 
-프로젝트는 ‘고급’ 패널을 사용해 토큰(ERC-721 또는 ERC-20)을 제스처에 첨부할 수 있습니다. 컨트랙트 주소와 토큰 ID 또는 수량을 입력하고 제스처를 제출하면 됩니다. 첨부된 토큰은 배분 지갑 에스크로에 보관되며, 마감 후 시그니처 배분 수령자에게 전달됩니다.
+프로젝트는 ‘고급’ 패널을 사용해 토큰(ERC-721 또는 ERC-20)을 제스처에 첨부할 수 있습니다. NFT는 지원되는 컬렉션에서 1개를 선택하거나, OpenSea 개별 링크를 붙여넣거나, 컨트랙트 주소와 토큰 ID를 직접 입력합니다. ERC-20 토큰의 경우 컨트랙트 주소와 수량을 입력합니다. 내용을 확인한 후 제스처를 제출합니다. 첨부된 토큰은 배분 지갑 에스크로에 보관되며, 마감 후 시그니처 배분 수령자에게 전달됩니다.
 
 ### Arbitrum과 기술
 
@@ -2029,7 +2029,7 @@ Chaos Zeroはパフォーマンス・サイクルごとに八つの予測市場�
 
 #### 他のNFTプロジェクトは、どうすれば自分たちのトークンをサイクルに提供できますか？
 
-プロジェクトは「詳細設定」パネルを使って、自分たちのトークン（ERC-721またはERC-20）を一筆に添付できます。コントラクトアドレスと、トークンIDまたは数量を入力して一筆を送信します。添付されたトークンは配分ウォレットのエスクローに保管され、確定後にシグネチャー配分の受領者へ流れます。
+プロジェクトは「詳細設定」パネルを使って、自分たちのトークン（ERC-721またはERC-20）を一筆に添付できます。NFTは対応するコレクションから1点選ぶか、OpenSeaの個別リンクを貼り付けるか、コントラクトアドレスとトークンIDを手入力します。ERC-20トークンの場合はコントラクトアドレスと数量を入力します。内容を確認して一筆を送信します。添付されたトークンは配分ウォレットのエスクローに保管され、確定後にシグネチャー配分の受領者へ流れます。
 
 ### Arbitrumと技術
 
@@ -2320,7 +2320,7 @@ Có. Bạn có thể có CST trên một nơi trao đổi được hỗ trợ v�
 
 #### Các dự án NFT khác có thể đóng góp token của họ vào một chu kỳ bằng cách nào?
 
-Các dự án có thể đính kèm token của mình (ERC-721 hoặc ERC-20) vào một nét bút bằng khung “Nâng cao”. Cung cấp địa chỉ hợp đồng cùng mã token hoặc số lượng rồi gửi nét bút. Token đính kèm được giữ trong ví phân bổ để người nhận phân bổ Signature nhận về sau khi chu kỳ hoàn tất.
+Các dự án có thể đính kèm token của mình (ERC-721 hoặc ERC-20) vào một nét bút bằng khung “Nâng cao”. Với NFT, bạn có thể chọn một NFT từ bộ sưu tập được hỗ trợ, dán liên kết OpenSea của NFT đó hoặc nhập địa chỉ hợp đồng và mã token. Với token ERC-20, hãy nhập địa chỉ hợp đồng và số lượng. Kiểm tra rồi gửi nét bút. Token đính kèm được giữ trong ví phân bổ để người nhận phân bổ Signature nhận về sau khi chu kỳ hoàn tất.
 
 ### Arbitrum và kỹ thuật
 
