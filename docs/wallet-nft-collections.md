@@ -44,3 +44,35 @@ blocks 518,479,669–538,480,077. The example transfers are independent of the s
 Keep the collection name and ID visible even if the artwork fails. During the check,
 Odyssey returned a retired metadata endpoint, ArbiDudes and ArbiPunks had unavailable
 metadata, and Realm and Arbibots used inline data URIs.
+
+## Arbitrum Odyssey artwork
+
+The collection's original Galxe metadata endpoint now returns HTTP 410. On Arbitrum One
+the [server resolver](../components/attachments/odyssey.server.ts) recognizes the exact
+retired URI for the requested contract and token. It reads `cid(tokenId)` from that contract
+and uses the campaign's artwork. Different campaigns overlap in the token sequence.
+For any new campaign, check the ID on chain and compare the original and archived art
+on at least two items before adding it. Unknown IDs keep the unavailable-image state.
+
+The following examples link to the item pages used to verify the publisher and archive
+image URLs. The server only requests static artwork from the configured public CDNs.
+The picker and the attached asset pages share the same cached image sources.
+
+| Campaign | Edition                     | Example token                                                                                   |
+| -------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
+| 4017     | Enter The Odyssey           | [#1](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1)             |
+| 4173     | The Blueberry Nebula        | [#600000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/600000)   |
+| 207576   | Travel in Packs             | [#439001](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/439001)   |
+| 240904   | Pulsar in the Distance      | [#630545](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/630545)   |
+| 240905   | Signs of Life               | [#646000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/646000)   |
+| 245496   | An Unexpected Friend        | [#914000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/914000)   |
+| 245497   | Galaxy of the Predatoooors  | [#912000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/912000)   |
+| 245564   | Dark Matter                 | [#1082000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1082000) |
+| 245597   | Eternal Tranquility         | [#1080000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1080000) |
+| 245598   | A Peculiar Encounter        | [#1214000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1214000) |
+| 245631   | Traversing the Lavender Sea | [#1216000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1216000) |
+| 261881   | The Treasureverse           | [#1366000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1366000) |
+| 262711   | Mechanical Encounter        | [#1360000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1360000) |
+| 263548   | Intergalactic Discourse     | [#1482000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1482000) |
+| 263549   | Flashing Lights             | [#1498000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1498000) |
+| 265264   | The Odyssey                 | [#1612000](https://opensea.io/item/arbitrum/0xfae39ec09730ca0f14262a636d2d7c5539353752/1612000) |

@@ -26,7 +26,7 @@ const JSON_PREFIX = 'data:application/json;base64,';
 const SVG_PREFIX = 'data:image/svg+xml;base64,';
 
 /** Realm and Arbibots store both the document and the artwork on chain. */
-async function readArtwork(uri: string) {
+async function readArtwork(uri: string, address: string, tokenId: string) {
   if (uri.startsWith(JSON_PREFIX)) {
     if (uri.length > 32_768) return null;
     const json = Buffer.from(uri.slice(JSON_PREFIX.length), 'base64').toString('utf8');
@@ -47,7 +47,7 @@ async function readArtwork(uri: string) {
     return (await source.metadata()).format === 'svg' ? source : null;
   }
   if (!uri || uri.length > 4096) return null;
-  const metadata = await readAttachedNftMetadataDocument(uri);
+  const metadata = await readAttachedNftMetadataDocument(uri, address, tokenId);
   if (!metadata?.image) return null;
   const image = await fetchAttachedNftImage(metadata.image);
   if (!image) return null;
@@ -87,7 +87,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
       functionName: 'tokenURI',
       args: [id],
     });
-    const source = await readArtwork(uri);
+    const source = await readArtwork(uri, collection.address, tokenId);
     if (!source) return miss(404);
     // Serve a small still, never the third-party bytes or embedded metadata.
     const thumbnail = await source

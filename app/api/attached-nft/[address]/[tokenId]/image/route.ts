@@ -42,7 +42,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
   const uri = typeof record?.NFTTokenURI === 'string' ? record.NFTTokenURI.trim() : '';
   if (!uri) return miss(404);
 
-  const metadata = await readAttachedNftMetadataDocument(uri);
+  const metadata = await readAttachedNftMetadataDocument(uri, tokenAddr, tokenId);
   const image = metadata?.image ? await fetchAttachedNftImage(metadata.image) : null;
   if (!image) return miss(502);
 

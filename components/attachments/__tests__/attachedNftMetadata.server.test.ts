@@ -3,6 +3,9 @@
  */
 import { ContractFunctionExecutionError, ContractFunctionRevertedError, erc721Abi } from 'viem';
 
+import { networkConfig } from '@/config/networks';
+import { ARBITRUM_ODYSSEY } from '@/config/walletNftCollections';
+
 import { IPFS_GATEWAYS } from '../attachedNftMetadata';
 import {
   MAX_CACHED_IMAGE_BYTES,
@@ -428,6 +431,83 @@ describe('resolveAttachedNftDisplay', () => {
   });
 });
 
+describe('Arbitrum Odyssey editions', () => {
+  const originalFetch = global.fetch;
+  const chain = networkConfig.chainId;
+  const uri = (id: string) =>
+    `https://graphigo.prd.galaxy.eco/metadata/${ARBITRUM_ODYSSEY}/${id}.json`;
+  const read = (id: string) => readAttachedNftMetadataDocument(uri(id), ARBITRUM_ODYSSEY, id);
+
+  beforeEach(() => {
+    networkConfig.chainId = 42161;
+    global.fetch = jest.fn().mockResolvedValue(jsonResponse({}, 410));
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+    networkConfig.chainId = chain;
+  });
+
+  it('maps #630545 to Pulsar from its on-chain campaign and survives a failed image host', async () => {
+    mockReadContract.mockResolvedValueOnce(240904n);
+    const art = await read('630545');
+    expect(art).toEqual({
+      name: 'Pulsar in the Distance',
+      image: 'https://cdn.galxe.com/galaxy/arbitrum/89b2507d-2994-4748-b1a0-1ba3718a8cd7.jpeg',
+    });
+    expect(mockReadContract).toHaveBeenCalledWith(
+      expect.objectContaining({
+        address: ARBITRUM_ODYSSEY,
+        functionName: 'cid',
+        args: [630545n],
+      }),
+    );
+    expect(await read('630545')).toEqual(art);
+    expect(mockReadContract).toHaveBeenCalledTimes(1);
+    expect(global.fetch).not.toHaveBeenCalled();
+    const mirror = `https://raw2.seadn.io/arbitrum/${ARBITRUM_ODYSSEY}/7e01b5170b1954c5dd9f25b76f701f/637e01b5170b1954c5dd9f25b76f701f.jpeg`;
+    expect(imageUrlCandidates(art!.image!)).toEqual([art!.image, mirror]);
+    global.fetch = jest.fn(async (url) =>
+      String(url) === mirror ? imageResponse('image/jpeg') : jsonResponse({}, 410),
+    );
+    expect(await fetchAttachedNftImage(art!.image!)).toMatchObject({ contentType: 'image/jpeg' });
+  });
+
+  it('uses the campaign for each token and leaves unfamiliar editions blank', async () => {
+    mockReadContract
+      .mockResolvedValueOnce(4017n)
+      .mockResolvedValueOnce(240905n)
+      .mockResolvedValueOnce(999999n);
+    expect((await read('1'))?.name).toBe('Enter The Odyssey');
+    expect((await read('646000'))?.name).toBe('Signs of Life');
+    expect(await read('630546')).toBeNull();
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it('only uses the override for the matching contract, chain, token ID and retired endpoint', async () => {
+    await readAttachedNftMetadataDocument(uri('1'), CONTRACT, '1');
+    await readAttachedNftMetadataDocument(uri('1'), ARBITRUM_ODYSSEY, '2');
+    await readAttachedNftMetadataDocument('https://art.example.com/1.json', ARBITRUM_ODYSSEY, '1');
+    networkConfig.chainId = 421614;
+    await read('1');
+    expect(mockReadContract).not.toHaveBeenCalled();
+  });
+
+  it('retries RPC failures and serves the same art after attachment', async () => {
+    mockReadContract
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(240904n)
+      .mockResolvedValueOnce('Arbitrum Odyssey NFT');
+    expect(await read('630545')).toBeNull();
+    expect(await read('630545')).toMatchObject({ name: 'Pulsar in the Distance' });
+    const record = { TokenAddr: ARBITRUM_ODYSSEY, NFTTokenId: 630545, NFTTokenURI: uri('630545') };
+    expect(await resolveAttachedNftDisplay(record)).toMatchObject({
+      name: 'Pulsar in the Distance',
+      image: `/api/attached-nft/${ARBITRUM_ODYSSEY}/630545/image`,
+    });
+  });
+});
+
 describe('readAttachedNftMetadataDocument', () => {
   const originalFetch = global.fetch;
 
@@ -438,9 +518,9 @@ describe('readAttachedNftMetadataDocument', () => {
   it('keeps the normalized document, not the upstream body', async () => {
     global.fetch = jest.fn().mockResolvedValue(jsonResponse({ name: 'GBC #1', junk: 'x' }));
     await expect(
-      readAttachedNftMetadataDocument('https://art.example.com/1.json'),
+      readAttachedNftMetadataDocument('https://art.example.com/1.json', CONTRACT, '1'),
     ).resolves.toEqual({ name: 'GBC #1' });
-    await readAttachedNftMetadataDocument('https://art.example.com/1.json');
+    await readAttachedNftMetadataDocument('https://art.example.com/1.json', CONTRACT, '1');
     expect(global.fetch).toHaveBeenCalledTimes(1);
     expect([...mockDataCache.values()].join()).not.toContain('junk');
   });
@@ -448,11 +528,11 @@ describe('readAttachedNftMetadataDocument', () => {
   it('never keeps a failed read', async () => {
     global.fetch = jest.fn().mockRejectedValueOnce(new Error('gateway down'));
     await expect(
-      readAttachedNftMetadataDocument('https://art.example.com/2.json'),
+      readAttachedNftMetadataDocument('https://art.example.com/2.json', CONTRACT, '2'),
     ).resolves.toBeNull();
     (global.fetch as jest.Mock).mockResolvedValue(jsonResponse({ name: 'GBC #2' }));
     await expect(
-      readAttachedNftMetadataDocument('https://art.example.com/2.json'),
+      readAttachedNftMetadataDocument('https://art.example.com/2.json', CONTRACT, '2'),
     ).resolves.toMatchObject({ name: 'GBC #2' });
   });
 
@@ -461,7 +541,7 @@ describe('readAttachedNftMetadataDocument', () => {
     global.fetch = fetchMock as unknown as typeof fetch;
 
     await expect(
-      readAttachedNftMetadataDocument('https://art.example.com/endless.json'),
+      readAttachedNftMetadataDocument('https://art.example.com/endless.json', CONTRACT, '1'),
     ).resolves.toBeNull();
     expect(state.signals).toHaveLength(1);
     expect(state.signals[0]!.aborted).toBe(true);

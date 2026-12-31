@@ -19,7 +19,7 @@ jest.mock('viem', () => ({
 jest.mock('@/config/networks', () => ({ networkConfig: { chainId: 42161 } }));
 jest.mock('@/lib/serverRotation', () => ({ rpcUrls: [], pickServer: () => mockRpcUrl() }));
 jest.mock('@/components/attachments/attachedNftMetadata.server', () => ({
-  readAttachedNftMetadataDocument: (uri: string) => mockMetadata(uri),
+  readAttachedNftMetadataDocument: (...args: string[]) => mockMetadata(...args),
   fetchAttachedNftImage: (url: string) => mockImage(url),
 }));
 
@@ -60,7 +60,7 @@ it('reads the exact ID on chain and converts the guarded image to a cacheable sm
   expect(mockReadContract).toHaveBeenCalledWith(
     expect.objectContaining({ address: contract, functionName: 'tokenURI', args: [id] }),
   );
-  expect(mockMetadata).toHaveBeenCalledWith('ipfs://metadata');
+  expect(mockMetadata).toHaveBeenCalledWith('ipfs://metadata', contract, String(id));
   expect(mockImage).toHaveBeenCalledWith('https://example.org/art.png');
   expect(response.status).toBe(200);
   expect(response.headers.get('Content-Type')).toBe('image/webp');

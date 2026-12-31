@@ -26,6 +26,7 @@ import {
   type AttachedNftMetadata,
 } from './attachedNftMetadata';
 import { MAX_LABEL_LENGTH, cleanDisplayText } from './displayText';
+import { hasRetiredOdysseyUri, odysseyImageMirror, readOdysseyEdition } from './odyssey.server';
 
 /*
  * Server-side resolution of attached-NFT display metadata. The browser used to
@@ -255,12 +256,14 @@ export async function findAttachedNftRecord(
  * cached, and a stale entry keeps serving while its revalidation fails.
  */
 const readMetadataDocumentCached = unstable_cache(
-  async (uri: string): Promise<AttachedNftMetadata | null> =>
-    fetchAttachedNftMetadata(uri, {
-      allowUrl: isPublicHttpsUrl,
-      fetcher: fetchPublicHttps,
-      timeoutMs: SERVER_METADATA_TIMEOUT_MS,
-    }),
+  async (uri: string, odysseyId?: string): Promise<AttachedNftMetadata | null> =>
+    odysseyId !== undefined
+      ? readOdysseyEdition(odysseyId)
+      : fetchAttachedNftMetadata(uri, {
+          allowUrl: isPublicHttpsUrl,
+          fetcher: fetchPublicHttps,
+          timeoutMs: SERVER_METADATA_TIMEOUT_MS,
+        }),
   ['attached-nft-metadata'],
   { revalidate: METADATA_REVALIDATE_SECONDS },
 );
@@ -270,8 +273,10 @@ const readMetadataDocumentCached = unstable_cache(
  * in the data cache for a day; `null` when it cannot be read.
  */
 export const readAttachedNftMetadataDocument = cache(
-  async (uri: string): Promise<AttachedNftMetadata | null> => {
+  async (uri: string, address: string, tokenId: string): Promise<AttachedNftMetadata | null> => {
     try {
+      if (hasRetiredOdysseyUri(uri, address, tokenId))
+        return await readMetadataDocumentCached(uri, tokenId);
       return await readMetadataDocumentCached(uri);
     } catch {
       return null;
@@ -370,7 +375,7 @@ export async function resolveAttachedNftDisplay(
   });
   if (!uri || !tokenAddr || !tokenId) return null;
   const [metadata, contractName] = await Promise.all([
-    readAttachedNftMetadataDocument(uri),
+    readAttachedNftMetadataDocument(uri, tokenAddr, tokenId),
     readAttachedNftContractName(tokenAddr),
   ]);
   if (!metadata) return null;
@@ -383,6 +388,8 @@ export async function resolveAttachedNftDisplay(
 
 /** Every URL worth trying for an image: the same file on each gateway, or the URL itself. */
 export function imageUrlCandidates(url: string): string[] {
+  const mirror = odysseyImageMirror(url);
+  if (mirror) return [url, mirror];
   const gateway = IPFS_GATEWAYS.find((prefix) => url.startsWith(prefix));
   if (!gateway) return isPublicHttpsUrl(url) ? [url] : [];
   const path = url.slice(gateway.length);

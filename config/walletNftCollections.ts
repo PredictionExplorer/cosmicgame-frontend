@@ -1,12 +1,14 @@
 import type { Address } from 'viem';
 
+export const ARBITRUM_ODYSSEY = '0xfae39ec09730ca0f14262a636d2d7c5539353752';
+
 /**
  * Arbitrum One only. These ERC-721 collections support tokenOfOwnerByIndex.
  * Other ERC-721s remain available through OpenSea links or manual entry.
  * See docs/wallet-nft-collections.md for selection and verification.
  */
 export const WALLET_NFT_COLLECTIONS = [
-  { name: 'Arbitrum Odyssey NFT', address: '0xfae39ec09730ca0f14262a636d2d7c5539353752' },
+  { name: 'Arbitrum Odyssey NFT', address: ARBITRUM_ODYSSEY },
   { name: 'Government Toucans', address: '0x642ffab2752df3bce97083709f36080fb1482c80' },
   { name: 'ArbiDudes', address: '0x1ac7a2fc7f66fa4edf2713a88cd4bad24220c86c' },
   { name: 'Zeeverse: ZEE', address: '0x094fa8ae08426ab180e71e60fa253b079e13b9fe' },
