@@ -135,18 +135,30 @@
     "@vanilla-extract/css": {
       "css-what": "8.1.0"
     },
+    "viem": {
+      "ws": "8.23.4"
+    },
+    "@walletconnect/core": {
+      "es-toolkit": "1.54.0"
+    },
+    "@walletconnect/universal-provider": {
+      "es-toolkit": "1.54.0"
+    },
+    "@sentry/bundler-plugins": {
+      "glob": "15.0.20"
+    },
     "@jest/reporters": {
-      "glob": "14.0.9"
+      "glob": "15.0.20"
     },
     "jest-config": {
-      "glob": "14.0.9"
+      "glob": "15.0.20"
     },
     "jest-runtime": {
-      "glob": "14.0.9"
+      "glob": "15.0.20"
     },
     "test-exclude": {
-      "glob": "14.0.9",
-      "minimatch": "11.0.15"
+      "glob": "15.0.20",
+      "minimatch": "11.0.33"
     }
   },
   "lint-staged": {
