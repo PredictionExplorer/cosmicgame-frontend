@@ -29,7 +29,7 @@ const cstGestureData: CstGestureData = {
 function makeForm(overrides: Partial<ConsoleFormState> = {}): ConsoleFormState {
   return {
     gestureType: 'ETH',
-    contributionType: 'NFT',
+    contributionType: '',
     setContributionType: jest.fn(),
     message: '',
     setMessage: jest.fn(),

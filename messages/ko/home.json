@@ -309,6 +309,23 @@
       "nftContractLabel": "NFT 컨트랙트 주소",
       "nftIdLabel": "토큰 ID",
       "nftIdPlaceholder": "토큰 ID",
+      "picker": {
+        "wallet": "보유 NFT",
+        "manual": "직접 입력",
+        "collections": "지원되는 Arbitrum 컬렉션",
+        "loading": "보유 NFT를 불러오는 중입니다…",
+        "error": "보유 NFT를 불러올 수 없습니다.",
+        "partial": "일부 NFT를 불러올 수 없습니다.",
+        "empty": "이 컬렉션에 보유한 NFT가 없습니다. OpenSea 링크를 붙여넣거나 정보를 직접 입력해 주세요.",
+        "retry": "다시 시도",
+        "more": "더 보기",
+        "link": "OpenSea 개별 NFT 링크",
+        "invalidLink": "{network} 네트워크에 있는 개별 NFT의 OpenSea 링크를 붙여넣어 주세요.",
+        "choose": "이 NFT 선택",
+        "transfer": "제스처가 확인되면 이 NFT는 현재 지갑에서 배분 지갑으로 전송되어 보관됩니다.",
+        "change": "NFT 변경",
+        "remove": "제거"
+      },
       "collision": {
         "title": "충돌 방지",
         "raiseBy": "인상 폭",

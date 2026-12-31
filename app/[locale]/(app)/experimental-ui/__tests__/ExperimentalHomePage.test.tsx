@@ -86,7 +86,7 @@ jest.mock('@/hooks/useNow', () => ({
 const mockGestureForm = {
   gestureType: 'ETH',
   setBidType: jest.fn(),
-  contributionType: 'NFT',
+  contributionType: '',
   setContributionType: jest.fn(),
   cstGestureData: {
     AuctionDuration: 3600,

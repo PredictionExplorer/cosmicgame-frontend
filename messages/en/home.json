@@ -309,6 +309,23 @@
       "nftContractLabel": "NFT contract address",
       "nftIdLabel": "Token ID",
       "nftIdPlaceholder": "Token ID",
+      "picker": {
+        "wallet": "My NFTs",
+        "manual": "Manual",
+        "collections": "Supported Arbitrum collections",
+        "loading": "Loading your NFTs…",
+        "error": "Couldn’t load your NFTs.",
+        "partial": "Some NFTs couldn’t be loaded.",
+        "empty": "No NFTs found in these collections. Paste an OpenSea link or enter the details manually.",
+        "retry": "Retry",
+        "more": "Show more",
+        "link": "OpenSea item link",
+        "invalidLink": "Paste an OpenSea link to an individual NFT on {network}.",
+        "choose": "Use this NFT",
+        "transfer": "Once your Gesture is confirmed, this NFT leaves your wallet and goes into escrow in the Allocations Wallet.",
+        "change": "Change NFT",
+        "remove": "Remove"
+      },
       "collision": {
         "title": "Collision prevention",
         "raiseBy": "Raise by",

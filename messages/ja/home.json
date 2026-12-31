@@ -309,6 +309,23 @@
       "nftContractLabel": "NFTコントラクトアドレス",
       "nftIdLabel": "トークンID",
       "nftIdPlaceholder": "トークンID",
+      "picker": {
+        "wallet": "保有NFT",
+        "manual": "手入力",
+        "collections": "対応するArbitrumのコレクション",
+        "loading": "保有NFTを読み込んでいます…",
+        "error": "保有NFTを読み込めませんでした。",
+        "partial": "一部のNFTを読み込めませんでした。",
+        "empty": "これらのコレクションに保有NFTはありません。OpenSeaのリンクを貼り付けるか、情報を手入力してください。",
+        "retry": "再試行",
+        "more": "さらに表示",
+        "link": "OpenSeaの個別NFTリンク",
+        "invalidLink": "{network}上の個別NFTへのOpenSeaリンクを貼り付けてください。",
+        "choose": "このNFTを選択",
+        "transfer": "一筆が承認されると、このNFTは現在のウォレットから配分ウォレットに移り、そこで保管されます。",
+        "change": "NFTを変更",
+        "remove": "削除"
+      },
       "collision": {
         "title": "衝突防止",
         "raiseBy": "上乗せ幅",

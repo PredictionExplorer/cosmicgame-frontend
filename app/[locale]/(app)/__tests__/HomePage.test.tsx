@@ -74,7 +74,7 @@ jest.mock('@/hooks/useHomeGestureFeed', () => ({
 const mockGestureForm = {
   gestureType: 'ETH',
   setBidType: jest.fn(),
-  contributionType: 'NFT',
+  contributionType: '',
   setContributionType: jest.fn(),
   cstGestureData: {
     AuctionDuration: 3600,
@@ -382,7 +382,7 @@ beforeEach(() => {
   });
   Object.assign(mockGestureForm, {
     gestureType: 'ETH',
-    contributionType: 'NFT',
+    contributionType: '',
     cstGestureData: {
       AuctionDuration: 3600,
       CSTPrice: 1,

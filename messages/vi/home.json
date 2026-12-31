@@ -309,6 +309,23 @@
       "nftContractLabel": "Địa chỉ hợp đồng NFT",
       "nftIdLabel": "Mã token",
       "nftIdPlaceholder": "Mã token",
+      "picker": {
+        "wallet": "NFT của tôi",
+        "manual": "Nhập tay",
+        "collections": "Các bộ sưu tập được hỗ trợ trên Arbitrum",
+        "loading": "Đang tải NFT của bạn…",
+        "error": "Không thể tải NFT của bạn.",
+        "partial": "Không thể tải một số NFT.",
+        "empty": "Không tìm thấy NFT của bạn trong các bộ sưu tập này. Hãy dán liên kết OpenSea hoặc nhập thông tin thủ công.",
+        "retry": "Thử lại",
+        "more": "Xem thêm",
+        "link": "Liên kết OpenSea đến NFT",
+        "invalidLink": "Hãy dán liên kết OpenSea đến một NFT cụ thể trên {network}.",
+        "choose": "Chọn NFT này",
+        "transfer": "Khi nét bút được xác nhận, NFT này sẽ rời ví của bạn và được giữ trong ví phân bổ.",
+        "change": "Đổi NFT",
+        "remove": "Gỡ bỏ"
+      },
       "collision": {
         "title": "Dự phòng thay đổi chi phí",
         "raiseBy": "Tăng thêm",

@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { protocolFacts } from '@/content/protocol-facts';
 
 import { UniswapTradeButton } from '@/components/common/UniswapTradeButton';
+import { needsNftSelection, NftShortcut } from '@/components/nft/NftAttachmentPicker';
 import PaginationRWLKGrid from '@/components/nft/PaginationRWLKGrid';
 import { Amount } from '@/components/ui/amount';
 import { Button } from '@/components/ui/button';
@@ -324,7 +325,8 @@ export function GesturePanel({
   // Only a method this phase offers can be submitted (only ETH before the first Gesture).
   const methodOffered = methods.some((method) => method.value === gestureType);
   const hasSelectedQuote = gestureType === 'CST' ? hasCstQuote : hasEthQuote;
-  const submitUnavailable = needsRwlkToken || !methodOffered || !hasSelectedQuote;
+  const submitUnavailable =
+    needsNftSelection(form) || needsRwlkToken || !methodOffered || !hasSelectedQuote;
   const busyLabel = isGesturing ? stageLabel(txStage) : null;
 
   const priceWei = ethGestureInfo?.ETHPriceWei;
@@ -648,21 +650,26 @@ export function GesturePanel({
       {/* Optional transaction settings, for a connected wallet. */}
       {!preview && (
         <div data-testid="gesture-panel-advanced" className="min-w-0">
-          <button
-            type="button"
-            id={`${advancedRegionId}-trigger`}
-            aria-expanded={advancedExpanded}
-            aria-controls={advancedRegionId}
-            onClick={() => setAdvancedExpanded(!advancedExpanded)}
-            className="group inline-flex min-h-11 items-center gap-2 rounded-control text-sm font-medium text-muted-foreground hover:text-foreground sm:min-h-9"
-          >
-            <Settings2 className="size-4 shrink-0 text-subtle" aria-hidden />
-            {t('form.advanced.title')}
-            <ChevronDown
-              className="size-4 shrink-0 text-subtle transition-transform duration-[var(--duration-base)] group-aria-expanded:rotate-180 motion-reduce:transition-none"
-              aria-hidden
-            />
-          </button>
+          <div className="flex flex-wrap items-center gap-x-5">
+            {!advancedExpanded && (
+              <NftShortcut form={form} onOpen={() => setAdvancedExpanded(true)} />
+            )}
+            <button
+              type="button"
+              id={`${advancedRegionId}-trigger`}
+              aria-expanded={advancedExpanded}
+              aria-controls={advancedRegionId}
+              onClick={() => setAdvancedExpanded(!advancedExpanded)}
+              className="group inline-flex min-h-11 items-center gap-2 rounded-control text-sm font-medium text-muted-foreground hover:text-foreground sm:min-h-9"
+            >
+              <Settings2 className="size-4 shrink-0 text-subtle" aria-hidden />
+              {t('form.advanced.title')}
+              <ChevronDown
+                className="size-4 shrink-0 text-subtle transition-transform duration-[var(--duration-base)] group-aria-expanded:rotate-180 motion-reduce:transition-none"
+                aria-hidden
+              />
+            </button>
+          </div>
           <div
             id={advancedRegionId}
             role="region"
@@ -672,6 +679,7 @@ export function GesturePanel({
           >
             {advancedExpanded && (
               <GestureAdvanced
+                account={account}
                 form={form}
                 ethPrice={hasEthQuote ? ethPrice : null}
                 ethMethod={ethMethod}

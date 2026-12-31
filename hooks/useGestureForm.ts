@@ -47,6 +47,7 @@ import { REQUIRED_CHAIN_NAME } from '@/lib/chainGuard';
 import { sumImprintedTo } from '@/lib/receiptTransfers';
 import { clampCollisionBufferPercent } from '@/utils/gestureQuote';
 import { sameAddress } from '@/utils/format/addresses';
+import { parseNftTokenId } from '@/utils/nftAttachment';
 import { useUxScenarioSnapshot } from '@/lib/uxCycleScenarios';
 import {
   GESTURE_MESSAGE_MAX_BYTES,
@@ -62,17 +63,6 @@ export type CSTGestureData = CstGestureData;
 type PreparedAttachment =
   | { kind: 'nft'; address: string; tokenId: bigint }
   | { kind: 'token'; address: string; amountWei: bigint; decimals: number };
-
-/**
- * A typed NFT token id as an exact uint256: digits only, kept as a bigint so
- * hash-sized ids (an ENS name's) survive. Null for anything else.
- */
-export function parseNftTokenId(text: string): bigint | null {
-  const trimmed = text.trim();
-  if (!/^\d{1,78}$/.test(trimmed)) return null;
-  const id = BigInt(trimmed);
-  return id < 2n ** 256n ? id : null;
-}
 
 /** Gas headroom on an ETH gesture's estimate: the cost of a gesture moves with the cycle's state. */
 const GESTURE_GAS_HEADROOM = 2n;
@@ -191,6 +181,7 @@ export function useGestureForm({
   const [messageMaxBytes, setMessageMaxBytes] = useState<number>(GESTURE_MESSAGE_MAX_BYTES);
   const [nftDonateAddress, setNftDonateAddress] = useState('');
   const [nftId, setNftId] = useState('');
+  const [nftAccount, setNftAccount] = useState(account);
   const [tokenDonateAddress, setTokenDonateAddress] = useState('');
   const [tokenAmount, setTokenAmount] = useState('');
   const [rwlkId, setRwlkIdState] = useState(-1);
@@ -263,6 +254,14 @@ export function useGestureForm({
   // Keep the chosen method and token valid for the phase and the wallet, in
   // one place for every surface that renders this form. Adjusted during
   // render, so no surface ever paints (or submits) the invalid combination.
+  if (nftAccount !== account) {
+    setNftAccount(account);
+    if (contributionType === 'NFT') setContributionType('');
+  }
+  if ((nftAccount !== account || contributionType !== 'NFT') && (nftDonateAddress || nftId)) {
+    setNftDonateAddress('');
+    setNftId('');
+  }
   if (firstGesture && (gestureType !== 'ETH' || rwlkId !== -1)) {
     setBidType('ETH');
     setRwlkIdState(-1);
@@ -1051,7 +1050,7 @@ export function useGestureForm({
    * gesture must not be sent.
    */
   const prepareAttachment = async (): Promise<PreparedAttachment | null | false> => {
-    if (contributionType === 'NFT' && nftDonateAddress && nftId) {
+    if (contributionType === 'NFT') {
       const tokenId = parseNftTokenId(nftId);
       if (tokenId === null) {
         notify('error', t('gesture.validation.invalidNftId'));
@@ -1158,6 +1157,7 @@ export function useGestureForm({
 
   const clearAttachment = (attachment: PreparedAttachment | null) => {
     if (attachment?.kind === 'nft') {
+      setContributionType('');
       setNftId('');
       setNftDonateAddress('');
     } else if (attachment?.kind === 'token') {

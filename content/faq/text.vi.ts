@@ -255,7 +255,7 @@ Khi có nét bút tiếp theo, Người ký gần nhất nhận toàn bộ số 
       'donate-nfts-to-game': {
         question: 'Các dự án NFT khác có thể đóng góp token của họ vào một chu kỳ bằng cách nào?',
         answer:
-          'Các dự án có thể đính kèm token của mình (ERC-721 hoặc ERC-20) vào một nét bút bằng khung “Nâng cao”. Cung cấp địa chỉ hợp đồng cùng mã token hoặc số lượng rồi gửi nét bút. Token đính kèm được giữ trong ví phân bổ để người nhận phân bổ Signature nhận về sau khi chu kỳ hoàn tất.',
+          'Các dự án có thể đính kèm token của mình (ERC-721 hoặc ERC-20) vào một nét bút bằng khung “Nâng cao”. Với NFT, bạn có thể chọn một NFT từ bộ sưu tập được hỗ trợ, dán liên kết OpenSea của NFT đó hoặc nhập địa chỉ hợp đồng và mã token. Với token ERC-20, hãy nhập địa chỉ hợp đồng và số lượng. Kiểm tra rồi gửi nét bút. Token đính kèm được giữ trong ví phân bổ để người nhận phân bổ Signature nhận về sau khi chu kỳ hoàn tất.',
       },
     },
   },

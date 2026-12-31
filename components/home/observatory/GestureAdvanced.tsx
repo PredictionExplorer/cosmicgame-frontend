@@ -3,6 +3,7 @@
 import { useId, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { NftAttachmentPicker } from '@/components/nft/NftAttachmentPicker';
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { cn } from '@/lib/utils';
@@ -115,6 +116,7 @@ function Group({
 
 export interface GestureAdvancedProps {
   form: GesturePanelFormState;
+  account?: string | null;
   /** Live ETH price, for the collision line; null while unknown. */
   ethPrice: number | null;
   /** The method is ETH-based (the collision buffer does not apply to CST). */
@@ -135,6 +137,7 @@ export interface GestureAdvancedProps {
  */
 export function GestureAdvanced({
   form,
+  account,
   ethPrice,
   ethMethod,
   firstGesture = false,
@@ -145,10 +148,6 @@ export function GestureAdvanced({
     gestureType,
     contributionType,
     setContributionType,
-    nftDonateAddress,
-    setNftDonateAddress,
-    nftId,
-    setNftId,
     tokenDonateAddress,
     setTokenDonateAddress,
     tokenAmount,
@@ -228,36 +227,7 @@ export function GestureAdvanced({
           </div>
         )}
         {contributionType === 'NFT' && (
-          <div className="grid gap-3 @min-[34rem]/gesture:grid-cols-[minmax(0,1fr)_9rem]">
-            <Field label={t('nftContractLabel')}>
-              {({ id, describedBy }) => (
-                <Input
-                  id={id}
-                  aria-describedby={describedBy}
-                  placeholder="0x…"
-                  value={nftDonateAddress}
-                  onChange={(event) => setNftDonateAddress(event.target.value)}
-                  className="font-mono"
-                  spellCheck={false}
-                  autoComplete="off"
-                />
-              )}
-            </Field>
-            <Field label={t('nftIdLabel')}>
-              {({ id, describedBy }) => (
-                <Input
-                  id={id}
-                  aria-describedby={describedBy}
-                  type="number"
-                  inputMode="numeric"
-                  min={0}
-                  value={nftId}
-                  onChange={(event) => setNftId(event.target.value)}
-                  className="tabular-nums"
-                />
-              )}
-            </Field>
-          </div>
+          <NftAttachmentPicker key={account} form={form} account={account} />
         )}
       </Group>
 

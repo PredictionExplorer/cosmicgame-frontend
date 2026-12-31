@@ -309,6 +309,23 @@
       "nftContractLabel": "NFT 合约地址",
       "nftIdLabel": "代币 ID",
       "nftIdPlaceholder": "代币 ID",
+      "picker": {
+        "wallet": "我的 NFT",
+        "manual": "手动输入",
+        "collections": "支持的 Arbitrum 系列",
+        "loading": "正在加载你的 NFT…",
+        "error": "无法加载你的 NFT。",
+        "partial": "部分 NFT 无法加载。",
+        "empty": "在这些系列中未找到你的 NFT。请粘贴 OpenSea 链接或手动输入信息。",
+        "retry": "重试",
+        "more": "显示更多",
+        "link": "OpenSea 单件 NFT 链接",
+        "invalidLink": "请粘贴 {network} 上单件 NFT 的 OpenSea 链接。",
+        "choose": "选择此 NFT",
+        "transfer": "落笔确认后，此 NFT 将从你的钱包转入分配钱包托管。",
+        "change": "更换 NFT",
+        "remove": "移除"
+      },
       "collision": {
         "title": "防碰撞",
         "raiseBy": "上调",

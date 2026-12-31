@@ -247,7 +247,7 @@ export const faqTextEn = {
       'donate-nfts-to-game': {
         question: 'How can other NFT projects contribute their tokens to a cycle?',
         answer:
-          'Projects can attach their tokens (ERC-721 or ERC-20) to a gesture using the “Advanced” pane. Provide the contract address and token ID or amount and submit the gesture. Attached tokens are held in the Allocations Wallet escrow and flow to the Signature Allocation recipient after finalization.',
+          'Projects can attach their tokens (ERC-721 or ERC-20) to a gesture using the “Advanced” pane. For an NFT, choose one from a supported collection, paste its OpenSea link, or enter the contract address and token ID. For ERC-20 tokens, enter the contract address and amount. Review and submit the gesture. Attached tokens are held in the Allocations Wallet escrow and flow to the Signature Allocation recipient after finalization.',
       },
     },
   },

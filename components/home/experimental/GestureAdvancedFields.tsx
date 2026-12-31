@@ -9,6 +9,7 @@ import {
   ethGestureSendAmount,
   formatEthQuote,
 } from '@/utils/gestureQuote';
+import { NftAttachmentPicker } from '@/components/nft/NftAttachmentPicker';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -17,6 +18,7 @@ import type { EthGestureInfo } from '@/hooks/useGestureForm';
 import { cn } from '@/lib/utils';
 
 export interface GestureAdvancedFieldsProps {
+  account?: string | null;
   gestureType: string;
   contributionType: string;
   setContributionType: (value: string) => void;
@@ -61,23 +63,21 @@ function SuffixedNumberInput({
  * itself. (No minimum-CST protection: under V3 the Participation CST goes to
  * the outbid previous participant, so the guarded limit is always zero.)
  */
-export function GestureAdvancedFields({
-  gestureType,
-  contributionType,
-  setContributionType,
-  nftDonateAddress,
-  setNftDonateAddress,
-  nftId,
-  setNftId,
-  tokenDonateAddress,
-  setTokenDonateAddress,
-  tokenAmount,
-  setTokenAmount,
-  gestureCostPlus,
-  setBidPricePlus,
-  ethGestureInfo,
-  className,
-}: GestureAdvancedFieldsProps) {
+export function GestureAdvancedFields(props: GestureAdvancedFieldsProps) {
+  const {
+    account,
+    gestureType,
+    contributionType,
+    setContributionType,
+    tokenDonateAddress,
+    setTokenDonateAddress,
+    tokenAmount,
+    setTokenAmount,
+    gestureCostPlus,
+    setBidPricePlus,
+    ethGestureInfo,
+    className,
+  } = props;
   const t = useTranslations('home');
   const locale = useLocale();
   const baseId = useId();
@@ -112,6 +112,10 @@ export function GestureAdvancedFields({
           className="flex flex-row flex-wrap gap-x-5 gap-y-2"
         >
           <label className="flex min-h-11 cursor-pointer items-center gap-2 type-body-sm sm:min-h-9">
+            <RadioGroupItem value="" />
+            {t('form.advanced.attachNone')}
+          </label>
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 type-body-sm sm:min-h-9">
             <RadioGroupItem value="NFT" />
             {t('form.advanced.attachNft')}
           </label>
@@ -120,51 +124,42 @@ export function GestureAdvancedFields({
             {t('form.advanced.attachToken')}
           </label>
         </RadioGroup>
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem]">
-          <div className="min-w-0">
-            <Label htmlFor={ids.contract} className="mb-1.5 block type-caption text-subtle">
-              {contributionType === 'Token'
-                ? t('form.advanced.tokenContractLabel')
-                : t('form.advanced.nftContractLabel')}
-            </Label>
-            <Input
-              id={ids.contract}
-              placeholder="0x…"
-              value={contributionType === 'Token' ? tokenDonateAddress : nftDonateAddress}
-              onChange={(e) =>
-                contributionType === 'Token'
-                  ? setTokenDonateAddress(e.target.value)
-                  : setNftDonateAddress(e.target.value)
-              }
-              className="font-mono"
-              spellCheck={false}
-              autoComplete="off"
-            />
+        {contributionType === 'NFT' && (
+          <NftAttachmentPicker key={account} form={props} account={account} />
+        )}
+        {contributionType === 'Token' && (
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem]">
+            <div className="min-w-0">
+              <Label htmlFor={ids.contract} className="mb-1.5 block type-caption text-subtle">
+                {t('form.advanced.tokenContractLabel')}
+              </Label>
+              <Input
+                id={ids.contract}
+                placeholder="0x…"
+                value={tokenDonateAddress}
+                onChange={(e) => setTokenDonateAddress(e.target.value)}
+                className="font-mono"
+                spellCheck={false}
+                autoComplete="off"
+              />
+            </div>
+            <div className="min-w-0">
+              <Label htmlFor={ids.amount} className="mb-1.5 block type-caption text-subtle">
+                {t('form.advanced.tokenAmountLabel')}
+              </Label>
+              <Input
+                id={ids.amount}
+                type="number"
+                inputMode="decimal"
+                min={0}
+                placeholder="0.0"
+                value={tokenAmount}
+                onChange={(e) => setTokenAmount(e.target.value)}
+                className="tabular-nums"
+              />
+            </div>
           </div>
-          <div className="min-w-0">
-            <Label htmlFor={ids.amount} className="mb-1.5 block type-caption text-subtle">
-              {contributionType === 'Token'
-                ? t('form.advanced.tokenAmountLabel')
-                : t('form.advanced.nftIdLabel')}
-            </Label>
-            <Input
-              id={ids.amount}
-              type="number"
-              inputMode={contributionType === 'Token' ? 'decimal' : 'numeric'}
-              min={0}
-              placeholder={
-                contributionType === 'Token' ? '0.0' : t('form.advanced.nftIdPlaceholder')
-              }
-              value={contributionType === 'Token' ? tokenAmount : nftId}
-              onChange={(e) =>
-                contributionType === 'Token'
-                  ? setTokenAmount(e.target.value)
-                  : setNftId(e.target.value)
-              }
-              className="tabular-nums"
-            />
-          </div>
-        </div>
+        )}
       </fieldset>
 
       {gestureType !== 'CST' ? (

@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { UniswapTradeButton } from '@/components/common/UniswapTradeButton';
 import { GESTURE_MESSAGE_MAX_BYTES, gestureMessageBytes } from '@/components/home/gestureInput';
+import { needsNftSelection, NftShortcut } from '@/components/nft/NftAttachmentPicker';
 import PaginationRWLKGrid from '@/components/nft/PaginationRWLKGrid';
 import { Button } from '@/components/ui/button';
 import { ExplainedTerm } from '@/components/ui/explain-popover';
@@ -271,7 +272,8 @@ export function GestureConsole({
   // revert on-chain and still cost gas.
   const needsRwlkToken = gestureType === 'RandomWalk' && !rwlknftIds.includes(rwlkId);
   const hasSelectedQuote = gestureType === 'CST' ? hasCstQuote : hasEthQuote;
-  const submitUnavailable = needsRwlkToken || gestureType === '' || !hasSelectedQuote;
+  const submitUnavailable =
+    needsNftSelection(form) || needsRwlkToken || gestureType === '' || !hasSelectedQuote;
   const busyLabel = isGesturing ? stageLabel(gestureTxStage) : null;
 
   const cstAmount = (value: number | null | undefined) =>
@@ -487,6 +489,9 @@ export function GestureConsole({
             </div>
           ) : null}
 
+          {account && !advancedExpanded && (
+            <NftShortcut form={form} onOpen={() => setAdvancedExpanded(true)} />
+          )}
           {account ? (
             <details
               open={advancedExpanded}
@@ -504,23 +509,26 @@ export function GestureConsole({
                   aria-hidden
                 />
               </summary>
-              <GestureAdvancedFields
-                gestureType={gestureType}
-                contributionType={form.contributionType}
-                setContributionType={form.setContributionType}
-                nftDonateAddress={form.nftDonateAddress}
-                setNftDonateAddress={form.setNftDonateAddress}
-                nftId={form.nftId}
-                setNftId={form.setNftId}
-                tokenDonateAddress={form.tokenDonateAddress}
-                setTokenDonateAddress={form.setTokenDonateAddress}
-                tokenAmount={form.tokenAmount}
-                setTokenAmount={form.setTokenAmount}
-                gestureCostPlus={gestureCostPlus}
-                setBidPricePlus={form.setBidPricePlus}
-                ethGestureInfo={ethGestureInfo}
-                className="pb-2 pt-3"
-              />
+              {advancedExpanded && (
+                <GestureAdvancedFields
+                  account={account}
+                  gestureType={gestureType}
+                  contributionType={form.contributionType}
+                  setContributionType={form.setContributionType}
+                  nftDonateAddress={form.nftDonateAddress}
+                  setNftDonateAddress={form.setNftDonateAddress}
+                  nftId={form.nftId}
+                  setNftId={form.setNftId}
+                  tokenDonateAddress={form.tokenDonateAddress}
+                  setTokenDonateAddress={form.setTokenDonateAddress}
+                  tokenAmount={form.tokenAmount}
+                  setTokenAmount={form.setTokenAmount}
+                  gestureCostPlus={gestureCostPlus}
+                  setBidPricePlus={form.setBidPricePlus}
+                  ethGestureInfo={ethGestureInfo}
+                  className="pb-2 pt-3"
+                />
+              )}
             </details>
           ) : null}
 

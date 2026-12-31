@@ -620,18 +620,27 @@ describe('GesturePanel', () => {
     expect(form.setContributionType).toHaveBeenCalledWith('');
   });
 
-  it('labels the NFT attachment fields', () => {
+  it('opens the NFT picker directly from the message area', async () => {
+    const form = makeForm();
+    render(<GesturePanel {...baseProps} form={form} />);
+    await userEvent.click(screen.getByRole('button', { name: 'home.form.advanced.attachNft' }));
+    expect(form.setContributionType).toHaveBeenCalledWith('NFT');
+    expect(form.setAdvancedExpanded).toHaveBeenCalledWith(true);
+  });
+
+  it('labels the NFT attachment fields and requires a selection', () => {
     render(
       <GesturePanel
         {...baseProps}
         form={makeForm({ advancedExpanded: true, contributionType: 'NFT' })}
       />,
     );
+    expect(submitButton()).toBeDisabled();
     expect(
       screen.getByRole('textbox', { name: 'home.form.advanced.nftContractLabel' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('spinbutton', { name: 'home.form.advanced.nftIdLabel' }),
+      screen.getByRole('textbox', { name: 'home.form.advanced.nftIdLabel' }),
     ).toBeInTheDocument();
   });
 

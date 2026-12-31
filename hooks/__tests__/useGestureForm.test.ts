@@ -917,6 +917,40 @@ describe('useGestureForm', () => {
     expect(mockTx.lastSuccessMessage()).toBe('toasts.gesture.confirmedWithCst(cst=100)');
   });
 
+  it('blocks submission until an NFT has been selected or explicitly removed', async () => {
+    const { result } = renderHook(() => useGestureForm());
+    await flushAsyncWork();
+    act(() => result.current.setContributionType('NFT'));
+    expect(await result.current.onGesture()).toBe(false);
+    expect(mockTx.writeContract).not.toHaveBeenCalled();
+  });
+
+  it('does not carry an NFT selection over to a different account or attachment type', async () => {
+    const { useActiveWeb3React } = jest.requireMock('../../hooks/web3');
+    const { result, rerender } = renderHook(() => useGestureForm());
+    await flushAsyncWork();
+    const choose = () => {
+      result.current.setContributionType('NFT');
+      result.current.setNftDonateAddress('0xNftContract');
+      result.current.setNftId('0');
+    };
+    act(choose);
+    act(() => result.current.setContributionType('Token'));
+    expect(result.current.nftId).toBe('');
+    expect(result.current.nftDonateAddress).toBe('');
+    act(choose);
+    expect(result.current.nftId).toBe('0');
+    useActiveWeb3React.mockReturnValue({ account: '0xOther', chainId: 1, active: true });
+    try {
+      rerender();
+      expect(result.current.nftId).toBe('');
+      expect(result.current.nftDonateAddress).toBe('');
+      expect(result.current.contributionType).toBe('');
+    } finally {
+      useActiveWeb3React.mockReturnValue({ account: '0xUser', chainId: 1, active: true });
+    }
+  });
+
   it('onGesture succeeds with NFT contribution', async () => {
     mockReadContract.mockImplementation(async ({ functionName }: { functionName: string }) => {
       if (functionName === 'ownerOf') return '0xUser';
