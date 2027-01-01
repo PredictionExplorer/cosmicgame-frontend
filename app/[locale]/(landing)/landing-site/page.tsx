@@ -36,8 +36,9 @@ export default async function LandingPage({ params }: PageProps) {
   return (
     <main id="main" tabIndex={-1} className={styles.page}>
       <Hero hero={content.hero} />
-      <Expressions />
-      <TheArt art={content.art} />
+      <TheArt art={content.art}>
+        <Expressions />
+      </TheArt>
       <TheCycle cycle={content.cycle} tracks={content.tracks.eth} />
       <AllocationTracks tracks={content.tracks} />
       <PublicGoods publicGoods={content.publicGoods} />

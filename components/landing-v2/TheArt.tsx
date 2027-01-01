@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { LandingContent } from '@/content/landing';
 
 import { cn } from '@/lib/utils';
@@ -10,6 +12,8 @@ import styles from './Landing.module.css';
 
 interface TheArtProps {
   art: LandingContent['art'];
+  /** The comparison opens this chapter so #art and keyboard focus reach it first. */
+  children?: ReactNode;
 }
 
 /**
@@ -17,10 +21,15 @@ interface TheArtProps {
  * simulation on a plate that stays in view while the seven stages of the
  * pipeline scroll beside it, then the collection's figures in one strip.
  */
-export function TheArt({ art }: TheArtProps) {
+export function TheArt({ art, children }: TheArtProps) {
   const seed = art.stages[0];
   return (
-    <LandingSection id="art" labelledBy="landing-art-heading">
+    <LandingSection
+      id="art"
+      labelledBy="landing-art-heading"
+      className="scroll-mt-[calc(var(--header-height)-var(--sticky-offset))]"
+    >
+      {children}
       <SectionHeading
         eyebrow={art.eyebrow}
         heading={art.heading}

@@ -7,7 +7,7 @@ import { classifyHref } from '@/config/siteNav';
 import { ArtFrame } from '@/components/ui/art-frame';
 import { SiteLink } from '@/components/layout/SiteLink';
 
-import { LandingSection, SectionHeading } from './SectionHeading';
+import { SectionHeading } from './SectionHeading';
 import { useSignatureLabel } from './signatureLabel';
 
 // One published recording, so the visitor can compare like with like.
@@ -44,7 +44,11 @@ export function Expressions() {
   const detail = localizeCrossHostHref(APP_ORIGIN + '/detail/' + work.TokenId, locale);
   const gallery = localizeCrossHostHref(APP_ORIGIN + '/gallery', locale) + '?edition=gravity';
   return (
-    <LandingSection id="expressions" labelledBy="expressions-title">
+    <section
+      id="expressions"
+      aria-labelledby="expressions-title"
+      className="mb-[var(--section-gap)] scroll-mt-[calc(var(--section-gap)+var(--header-height)-var(--sticky-offset))] border-b border-rule-faint pb-[calc(var(--section-gap)*0.75)]"
+    >
       <SectionHeading
         headingId="expressions-title"
         eyebrow={label}
@@ -103,6 +107,6 @@ export function Expressions() {
         {t('gallery')}
         <ArrowUpRight className="size-4" aria-hidden />
       </SiteLink>
-    </LandingSection>
+    </section>
   );
 }
