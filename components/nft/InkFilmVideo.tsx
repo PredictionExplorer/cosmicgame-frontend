@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -17,6 +17,7 @@ export function InkFilmVideo({
   subject,
   waitForPlay = false,
   videoRef,
+  pauseAtRef,
   onStatusChange,
 }: {
   film: InkFilm | GravityFilm;
@@ -26,6 +27,8 @@ export function InkFilmVideo({
   waitForPlay?: boolean;
   /** Lets the containing viewer open the selected film in native full screen. */
   videoRef?: RefObject<HTMLVideoElement | null>;
+  /** Requests a precise frame, including when a reduced-motion player has no metadata. */
+  pauseAtRef?: RefObject<((seconds: number) => void) | null>;
   onStatusChange?: (status: ArtStatus) => void;
 }) {
   const t = useTranslations('detail.ink');
@@ -40,6 +43,7 @@ export function InkFilmVideo({
       : film.url,
   );
   const [src, setSrc] = useState(initialUrl);
+  const pendingSeek = useRef<number | null>(null);
   const [status, setStatus] = useState<ArtStatus>('loading');
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -54,6 +58,21 @@ export function InkFilmVideo({
       if (!video) return;
       // StrictMode replays ref setup after cleanup on the same DOM element.
       if (video.getAttribute('src') !== src) video.setAttribute('src', src);
+      if (pauseAtRef) {
+        // An unready WebKit player can discard a seek. Retain it through mirror
+        // changes and consume it once, on the first source that provides a timeline.
+        if (pendingSeek.current !== null) video.preload = 'metadata';
+        pauseAtRef.current = (time) => {
+          video.pause();
+          if (video.readyState === 0) {
+            pendingSeek.current = time;
+            video.preload = 'metadata';
+          } else {
+            pendingSeek.current = null;
+            video.currentTime = time;
+          }
+        };
+      }
       let visible = true;
       const pauseWhenHidden = () => {
         if (!visible || document.visibilityState === 'hidden') video.pause();
@@ -80,9 +99,10 @@ export function InkFilmVideo({
         video.removeAttribute('src');
         video.load();
         if (videoRef?.current === video) videoRef.current = null;
+        if (pauseAtRef) pauseAtRef.current = null;
       };
     },
-    [src, videoRef],
+    [src, videoRef, pauseAtRef],
   );
   const keepStill =
     waitForPlay ||
@@ -136,6 +156,13 @@ export function InkFilmVideo({
           : t('videoLabel', { subject })
       }
       onError={handleError}
+      onLoadedMetadata={({ currentTarget }) => {
+        const time = pendingSeek.current;
+        if (time === null) return;
+        pendingSeek.current = null;
+        currentTarget.pause();
+        currentTarget.currentTime = time;
+      }}
       onLoadedData={() => setStatus('loaded')}
       className="h-full w-full bg-art-ground object-contain"
       data-testid={spatial ? 'gravity-film-video' : 'ink-film-video'}

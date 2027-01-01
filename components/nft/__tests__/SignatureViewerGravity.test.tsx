@@ -96,11 +96,51 @@ it('releases the movie on a change of view and can seek directly to the calibrat
   expect(mockMedia).toHaveBeenLastCalledWith(seed, { tokenId: 47, film: true });
   expect(player.preload).toBe('none');
   fireEvent.click(screen.getByRole('button', { name: 'detail.gravity.freeze' }));
+  expect(player.preload).toBe('metadata');
+  expect(player.currentTime).toBe(0);
+  fireEvent.loadedMetadata(player);
   expect(Math.floor(60 * player.currentTime)).toBe(158);
+  player.currentTime = 5;
+  fireEvent.loadedMetadata(player);
+  expect(player.currentTime).toBe(5);
   fireEvent.click(screen.getByRole('radio', { name: 'detail.gravity.light' }));
   expect(player.getAttribute('src')).toBeNull();
   expect(screen.getByTestId('artwork-stage')).toHaveAttribute('data-edition', 'original');
 });
+it('keeps a requested eclipse through a failed source, without seeking the next work', () => {
+  data(series);
+  const { container } = render(<SignatureViewer {...props} initialView="film" />);
+  const first = screen.getByTestId('gravity-film-video') as HTMLVideoElement;
+  fireEvent.click(screen.getByRole('button', { name: 'detail.gravity.freeze' }));
+  expect(first.currentTime).toBe(0);
+  expect(first.preload).toBe('metadata');
+  fireEvent.error(first);
+  const smaller = screen.getByTestId('gravity-film-video') as HTMLVideoElement;
+  expect(smaller).not.toBe(first);
+  expect(smaller).toHaveAttribute('src', base + 'mobile.mp4');
+  expect(smaller.preload).toBe('metadata');
+  fireEvent.loadedMetadata(smaller);
+  expect(smaller.currentTime).toBeCloseTo(158.5 / 60);
+  fireEvent.click(screen.getByRole('button', { name: 'detail.gravity.orbit' }));
+  expect(container.querySelector('video')).toBeNull();
+  fireEvent.click(
+    within(screen.getByTestId('gravity-rail')).getByRole('button', { name: /detail.gravity.film/ }),
+  );
+  const reopened = screen.getByTestId('gravity-film-video') as HTMLVideoElement;
+  fireEvent.loadedMetadata(reopened);
+  expect(reopened.currentTime).toBe(0);
+});
+
+it('can pause an already loaded film at the eclipse immediately', () => {
+  data(series);
+  render(<SignatureViewer {...props} initialView="film" />);
+  const video = screen.getByTestId('gravity-film-video') as HTMLVideoElement;
+  Object.defineProperty(video, 'readyState', { value: 3 });
+  video.currentTime = 16;
+  fireEvent.click(screen.getByRole('button', { name: 'detail.gravity.freeze' }));
+  expect(video.currentTime).toBeCloseTo(158.5 / 60);
+});
+
 it('does not cross over to another work when a cached identity is wrong', () => {
   data({ ...series, id: 4 });
   const { container } = render(<SignatureViewer {...props} initialView="cover" />);

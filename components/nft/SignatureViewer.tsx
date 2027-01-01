@@ -217,6 +217,7 @@ function SignatureViewerFrame({
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<WebkitVideoElement>(null);
   const inkVideoRef = useRef<HTMLVideoElement>(null);
+  const pauseAt = useRef<((seconds: number) => void) | null>(null);
   const plateRef = useRef<HTMLDivElement>(null);
   const autoPaused = useRef(false);
   const visible = useRef(true);
@@ -439,6 +440,7 @@ function SignatureViewerFrame({
               key="gravity"
               waitForPlay={awaitingFilm}
               film={gravityFilm}
+              pauseAtRef={pauseAt}
               poster={photo.preview}
               subject={subject}
               videoRef={inkVideoRef}
@@ -668,7 +670,7 @@ function SignatureViewerFrame({
                 selected={photo}
                 moving={filmActive}
                 select={edition.select}
-                player={inkVideoRef}
+                pauseAt={(seconds) => pauseAt.current?.(seconds)}
               />
             ) : null
           ) : showInk && edition ? (

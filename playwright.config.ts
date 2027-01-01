@@ -87,9 +87,12 @@ export default defineConfig({
       // same under WebKit, so running them here reports on the engine rather
       // than on the app. The landing suite explicitly uses Safari's Option+Tab
       // convention and also checks its countdown at tablet and desktop widths.
+      // Gravity uses touch on this project and exercises WebKit's native media
+      // loading, seeking and cleanup with a local clip.
       name: 'Mobile Safari',
       testMatch: [
         '**/gesture-credit.spec.ts',
+        '**/gravity-films.spec.ts',
         '**/home-chat-layout.mobile.spec.ts',
         '**/home-chat-pagination.spec.ts',
         '**/mobile-overflow.mobile.spec.ts',
