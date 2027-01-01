@@ -19,8 +19,6 @@
  * "(All CS NFT Stakers)", so wallet counts must skip anything that is not an address.
  */
 
-import { isAddress } from 'viem';
-
 import { toFiniteNumber } from '@/utils/finiteNumber';
 
 /** Rows whose `AmountEth` is an ETH amount (allocations and the type-18 timeout retrieval). */
@@ -93,6 +91,11 @@ export function recipientKey(row: AllocationRecipientRow): string {
   return (row.WinnerAddr ?? '').toLowerCase();
 }
 
+/** Display-only shape check for indexer data, independent of the app's wallet stack. */
+export function isRecipientAddress(value: unknown): value is string {
+  return typeof value === 'string' && /^0x[0-9a-fA-F]{40}$/.test(value);
+}
+
 /**
  * How many wallets the rows allocate to: each address once, whatever its
  * case. The type-15 placeholder ("(All CS NFT Stakers)", the anchor-holders
@@ -104,7 +107,7 @@ export function countRecipients(rows: readonly AllocationRecipientRow[]): number
   const wallets = new Set<string>();
   for (const row of rows) {
     const address = row.WinnerAddr?.trim();
-    if (address && isAddress(address, { strict: false })) wallets.add(address.toLowerCase());
+    if (isRecipientAddress(address)) wallets.add(address.toLowerCase());
   }
   return wallets.size;
 }

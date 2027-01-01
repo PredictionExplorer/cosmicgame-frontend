@@ -81,6 +81,7 @@ function buildLandingContent(text: LandingText, locale: AppLocale): LandingConte
 
   return {
     meta: text.meta,
+    hall: text.hall,
     hero: {
       eyebrow: text.hero.eyebrow,
       headlineLead: text.hero.headlineLead,

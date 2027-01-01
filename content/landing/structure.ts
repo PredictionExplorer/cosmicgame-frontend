@@ -7,6 +7,7 @@ import type {
   LandingArtFactId,
   LandingArtShowcaseContent,
   LandingFaqContent,
+  LandingHallContent,
   LandingHeroArtContent,
   LandingMetaContent,
 } from './types';
@@ -253,6 +254,7 @@ type LandingArtFactText<Fact> = Fact extends { readonly value: string } | { read
  */
 export type LandingText = {
   readonly meta: LandingMetaContent;
+  readonly hall: LandingHallContent;
   readonly hero: {
     readonly eyebrow: string;
     readonly headlineLead: string;

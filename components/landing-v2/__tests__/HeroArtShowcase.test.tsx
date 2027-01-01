@@ -2,7 +2,8 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { landingContentEn } from '@/content/landing';
 
-import { FEATURED_LANDING_ART } from '@/components/landing-v2/featured-art';
+import { archivedReport } from '@/lib/landing/readRecipients';
+import { FEATURED_LANDING_ART, RECIPIENT_SERIES } from '@/components/landing-v2/featured-art';
 import { HeroArtShowcase, ROTATION_INTERVAL_MS } from '@/components/landing-v2/HeroArtShowcase';
 import {
   useLandingShowcaseTokens,
@@ -22,11 +23,12 @@ jest.mock('@/components/landing-v2/useLandingShowcaseTokens', () => ({
 
 const mockShowcase = jest.mocked(useLandingShowcaseTokens);
 const art = landingContentEn.hero.art;
+const props = { art, report: archivedReport, hallTitle: landingContentEn.hall.heading };
 const LIVE: LandingShowcase = {
   status: 'ready',
   tokens: [
     { TokenId: 23, Seed: FEATURED_LANDING_ART[0].Seed, RoundNum: 0 },
-    { TokenId: 42, Seed: 'feedbeef', RoundNum: 3 },
+    { TokenId: 42, Seed: 'feedbeef', RoundNum: 1 },
   ],
 };
 
@@ -93,15 +95,19 @@ class LoadingImage {
 }
 
 describe('<HeroArtShowcase />', () => {
+  const originalNetwork = process.env.NEXT_PUBLIC_NETWORK;
   const originalObserver = global.IntersectionObserver;
   const originalImage = global.Image;
   const originalMatchMedia = window.matchMedia;
 
   beforeEach(() => {
+    process.env.NEXT_PUBLIC_NETWORK = 'mainnet';
     mockShowcase.mockReturnValue({ tokens: [], status: 'loading' });
   });
 
   afterEach(() => {
+    if (originalNetwork) process.env.NEXT_PUBLIC_NETWORK = originalNetwork;
+    else delete process.env.NEXT_PUBLIC_NETWORK;
     jest.useRealTimers();
     global.IntersectionObserver = originalObserver;
     global.Image = originalImage;
@@ -112,30 +118,34 @@ describe('<HeroArtShowcase />', () => {
     });
   });
 
-  it('reserves early image loading for the intro while offering a bundled collection piece', () => {
-    render(<HeroArtShowcase art={art} />);
+  it('prioritizes the opening work without waiting for the API', () => {
+    render(<HeroArtShowcase {...props} />);
 
     expect(screen.getByTestId('hero-art-showcase')).toBeInTheDocument();
-    expectArtwork(23, FEATURED_LANDING_ART[0].imageSrc);
-    expect(currentImage()).toHaveAttribute('loading', 'lazy');
-    expect(currentImage()).not.toHaveAttribute('fetchpriority', 'high');
+    expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
+    expect(currentImage()).toHaveAttribute('loading', 'eager');
+    expect(currentImage()).toHaveAttribute('fetchpriority', 'high');
+    expect(currentImage().srcset).toContain('signature-24-1920.webp 1920w');
+    fireEvent.error(currentImage());
+    expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
+    expect(currentImage().srcset).toBe('/images/landing/signature-24.webp 960w');
   });
 
   it('captions the plate with a wall label: the title, then the cycle and the month', () => {
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
     const caption = screen.getByTestId('hero-art-showcase').querySelector('figcaption')!;
-    // An unnamed token takes the unnamed form, "Signature #000023", with the
+    // An unnamed token takes the unnamed form, "Signature #000024", with the
     // number in the identifier face; the meta line does not repeat it.
-    expect(caption).toHaveTextContent('common.signature.untitled(id=#000023)');
-    expect(caption.textContent?.match(/#000023/g)).toHaveLength(1);
-    expect(within(caption).getByText('#000023')).toHaveClass('type-mono-inline');
-    expect(caption).toHaveTextContent('common.signature.cycle(n=0)');
-    expect(within(caption).getByText('Jun 2026')).toHaveAttribute(
+    expect(caption).toHaveTextContent('common.signature.untitled(id=#000024)');
+    expect(caption.textContent?.match(/#000024/g)).toHaveLength(1);
+    expect(within(caption).getByText('#000024')).toHaveClass('type-mono-inline');
+    expect(caption).toHaveTextContent('common.signature.cycle(n=1)');
+    expect(within(caption).getByText('Aug 2026')).toHaveAttribute(
       'dateTime',
-      '2026-06-15T07:00:02.000Z',
+      '2026-08-11T23:38:26.000Z',
     );
     // The title opens the plate's page for the pointer; the plate is the tab stop.
-    const title = caption.querySelector('a[href$="/detail/23"]')!;
+    const title = caption.querySelector('a[href$="/detail/24"]')!;
     expect(title).toHaveAttribute('tabindex', '-1');
     expect(title).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('link', { name: /Browse the full gallery/ })).toHaveAttribute(
@@ -146,17 +156,21 @@ describe('<HeroArtShowcase />', () => {
 
   it('steps through the featured pieces and the collection without repeating a piece', () => {
     mockShowcase.mockReturnValue(LIVE);
-    render(<HeroArtShowcase art={art} />);
-    expectArtwork(23, FEATURED_LANDING_ART[0].imageSrc);
+    render(<HeroArtShowcase {...props} />);
+    expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
 
     next();
-    expectArtwork(24, FEATURED_LANDING_ART[1].imageSrc);
+    expectArtwork(57, RECIPIENT_SERIES[1].imageSrc);
+    for (const piece of RECIPIENT_SERIES.slice(2)) {
+      next();
+      expectArtwork(piece.TokenId, piece.imageSrc);
+    }
     next();
     expectArtwork(42, '/0xfeedbeef/thumb_card.webp');
     expect(currentImage().getAttribute('srcset')).toContain('/0xfeedbeef/images/web/full.webp');
     // The featured #23 from the API is not a second slide.
     next();
-    expectArtwork(23, FEATURED_LANDING_ART[0].imageSrc);
+    expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
     previous();
     expectArtwork(42, '/0xfeedbeef/thumb_card.webp');
   });
@@ -166,10 +180,10 @@ describe('<HeroArtShowcase />', () => {
     installMatchMedia(true);
     global.IntersectionObserver = VisibleObserver as unknown as typeof IntersectionObserver;
     mockShowcase.mockReturnValue(LIVE);
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
 
     act(() => jest.advanceTimersByTime(ROTATION_INTERVAL_MS * 4));
-    expectArtwork(23, FEATURED_LANDING_ART[0].imageSrc);
+    expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
     expect(screen.queryByRole('button', { name: /rotation/ })).not.toBeInTheDocument();
   });
 
@@ -179,20 +193,20 @@ describe('<HeroArtShowcase />', () => {
     global.IntersectionObserver = VisibleObserver as unknown as typeof IntersectionObserver;
     global.Image = LoadingImage as unknown as typeof Image;
     mockShowcase.mockReturnValue(LIVE);
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
     expect(screen.getByTestId('hero-art-showcase')).toHaveAttribute('data-rotating', 'true');
 
     await act(async () => {
       jest.advanceTimersByTime(ROTATION_INTERVAL_MS);
     });
-    expectArtwork(24, FEATURED_LANDING_ART[1].imageSrc);
+    expectArtwork(57, RECIPIENT_SERIES[1].imageSrc);
 
     fireEvent.click(screen.getByRole('button', { name: 'landing.artwork.pauseRotation' }));
     expect(screen.getByTestId('hero-art-showcase')).toHaveAttribute('data-rotating', 'false');
     await act(async () => {
       jest.advanceTimersByTime(ROTATION_INTERVAL_MS * 3);
     });
-    expectArtwork(24, FEATURED_LANDING_ART[1].imageSrc);
+    expectArtwork(57, RECIPIENT_SERIES[1].imageSrc);
     expect(
       screen.getByRole('button', { name: 'landing.artwork.resumeRotation' }),
     ).toBeInTheDocument();
@@ -202,7 +216,7 @@ describe('<HeroArtShowcase />', () => {
     installMatchMedia(false);
     global.IntersectionObserver = VisibleObserver as unknown as typeof IntersectionObserver;
     mockShowcase.mockReturnValue(LIVE);
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
     const showcase = screen.getByTestId('hero-art-showcase');
 
     fireEvent.mouseEnter(showcase);
@@ -215,9 +229,8 @@ describe('<HeroArtShowcase />', () => {
 
   it('falls back through the published files and ends in the designed unavailable plate', () => {
     mockShowcase.mockReturnValue(LIVE);
-    render(<HeroArtShowcase art={art} />);
-    next();
-    next();
+    render(<HeroArtShowcase {...props} />);
+    previous();
 
     fireEvent.error(currentImage());
     expectArtwork(42, '/0xfeedbeef/images/web/full.webp');
@@ -231,26 +244,51 @@ describe('<HeroArtShowcase />', () => {
       'https://app.cosmicsignature.com/detail/42',
     );
     previous();
-    expectArtwork(24, FEATURED_LANDING_ART[1].imageSrc);
+    expectArtwork(67, RECIPIENT_SERIES[4].imageSrc);
   });
 
   it('announces a piece only when the visitor moves to it', () => {
     mockShowcase.mockReturnValue(LIVE);
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
     const region = screen
       .getByTestId('hero-art-showcase')
       .querySelector('[aria-live="polite"]') as HTMLElement;
     expect(region).toBeEmptyDOMElement();
     next();
-    expect(region).toHaveTextContent('common.signature.untitled(id=#000024)');
+    expect(region).toHaveTextContent('common.signature.untitled(id=#000057)');
+    expect(region).toHaveTextContent('14.5297 ETH');
+  });
+
+  it('steps through art and recipients by keyboard without interfering with browser shortcuts', () => {
+    render(<HeroArtShowcase {...props} />);
+    const link = screen.getByTestId('hero-art-link');
+    fireEvent.keyDown(link, { key: 'ArrowRight' });
+    expectArtwork(57, RECIPIENT_SERIES[1].imageSrc);
+    expect(screen.getByTestId('featured-recipient')).toHaveTextContent('0x1Ec1');
+    fireEvent.keyDown(link, { key: 'ArrowLeft', altKey: true });
+    expectArtwork(57, RECIPIENT_SERIES[1].imageSrc);
+    fireEvent.keyDown(link, { key: 'ArrowLeft' });
+    expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
+  });
+
+  it('lets a visitor jump to a specific work and see the original recipient, even on a preview network', () => {
+    process.env.NEXT_PUBLIC_NETWORK = 'local';
+    mockShowcase.mockReturnValue(LIVE);
+    render(<HeroArtShowcase {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'landing.artwork.showPiece(id=#000023)' }));
+    expectArtwork(23, FEATURED_LANDING_ART[0].imageSrc);
+    expect(screen.getByTestId('featured-recipient')).toHaveTextContent('25,000 CST');
+    expect(screen.getByTestId('featured-recipient')).toHaveTextContent('0x7406');
+    previous();
+    expectArtwork(57, RECIPIENT_SERIES[1].imageSrc);
   });
 
   it('titles a named Signature by its name', () => {
     mockShowcase.mockReturnValue({
       status: 'ready',
-      tokens: [{ TokenId: 42, Seed: 'feedbeef', RoundNum: 3, TokenName: ' Orbit Song ' }],
+      tokens: [{ TokenId: 42, Seed: 'feedbeef', RoundNum: 1, TokenName: ' Orbit Song ' }],
     });
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
     const region = screen
       .getByTestId('hero-art-showcase')
       .querySelector('[aria-live="polite"]') as HTMLElement;
@@ -263,7 +301,7 @@ describe('<HeroArtShowcase />', () => {
   });
 
   it('offers the rotation controls only where JavaScript runs', () => {
-    render(<HeroArtShowcase art={art} />);
+    render(<HeroArtShowcase {...props} />);
     const controls = screen.getByRole('button', { name: 'landing.artwork.next' }).parentElement!;
     // Landing.module.css hides this class under @media (scripting: none).
     expect(controls).toHaveClass('scriptedControl');
@@ -273,7 +311,7 @@ describe('<HeroArtShowcase />', () => {
   });
 
   it('contains no banned lexicon terms in the rendered DOM', () => {
-    const { container } = render(<HeroArtShowcase art={art} />);
+    const { container } = render(<HeroArtShowcase {...props} />);
     const text = container.textContent ?? '';
     expect(text).not.toMatch(/\bbid(?:ding|der|s)?\b/i);
     expect(text).not.toMatch(/\bmint(?:ing|ed|s)?\b/i);

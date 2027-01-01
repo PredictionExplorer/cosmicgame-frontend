@@ -12,6 +12,26 @@
     "gallery": "探索重力",
     "details": "檢視作品"
   },
+  "hall": {
+    "consecutive": "{count, plural, other {連續 # 個週期收官}}",
+    "double": "第 {cycle} 個週期獲得雙頭銜",
+    "collection": "第 {cycle} 個週期獲配 {count, plural, other {# 枚 NFT}}",
+    "first": "第 {cycle} 個週期首次獲配",
+    "recipient": "最初獲配者",
+    "totals": "截至第 {cycle} 個週期的分配總額",
+    "range": "第 0 至第 {cycle} 個週期",
+    "sort": "排序依據",
+    "nfts": "NFT",
+    "nftCount": "{count, plural, other {# <unit>枚 NFT</unit>}}",
+    "rank": "第 {rank} 名",
+    "breakdown": "各週期明細",
+    "viewAll": "所有分配",
+    "signature": "簽名分配",
+    "chrono": "時之勇士",
+    "endurance": "堅守冠軍",
+    "finalCst": "最後 CST 署名者",
+    "stellar": "星選"
+  },
   "timer": {
     "cycle": {
       "current": "目前週期",
@@ -77,8 +97,8 @@
     "motionBody": "種子設定起點，重力形塑軌跡。",
     "signatureTitle": "運動化為藝術。",
     "signatureBody": "三道軌跡勾勒出一幅簽名作品。使用同一顆種子與相同的渲染環境，就能重現這幅作品。",
-    "skip": "略過片頭",
-    "continue": "認識專案",
+    "skip": "略過短片",
+    "continue": "探索藝術",
     "replay": "重播短片",
     "pause": "暫停短片",
     "resume": "繼續播放短片",
@@ -86,6 +106,7 @@
     "filmAlt": "陽光從行星弧形的地平線升起。三個天體劃出發亮的軌跡，交織成一幅簽名作品。"
   },
   "artwork": {
+    "showPiece": "顯示作品 {id}",
     "previous": "上一件作品",
     "next": "下一件作品",
     "pauseRotation": "暫停作品輪換",

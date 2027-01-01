@@ -1,5 +1,4 @@
-/* One unbroken image from the first pixel of the window to the last. The
-   normal site header follows the film in document order and becomes sticky there. */
+/* The film leads from the live cycle into the art. Leave the header in view. */
 .screen {
   --film-edge: max(
     clamp(1.25rem, 4.4vw, 6rem),
@@ -12,8 +11,8 @@
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
   overflow: clip;
   background: #080c18;
   color: #fff;

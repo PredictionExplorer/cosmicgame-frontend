@@ -25,20 +25,27 @@ export interface ShowcaseArtwork {
   Staked?: boolean;
   /** Imprint time in Unix seconds, when known. */
   ImprintedAt?: number;
-  /** The bundled preview, for the two featured Signatures. */
+  /** Bundled previews can paint before the collection responds. */
   imageSrc?: string;
+  imageWidth?: number;
+  /** Optional 1920px rendition for high-density displays. */
+  largeSrc?: string;
 }
 
 /** The featured Signatures first, then the collection, newest first, without repeats. */
 export function showcaseArtworks(
   tokens: readonly LandingShowcaseToken[],
+  series: readonly ShowcaseArtwork[] = FEATURED_LANDING_ART,
 ): readonly ShowcaseArtwork[] {
-  const featuredIds = new Set<number>(FEATURED_LANDING_ART.map((art) => art.TokenId));
+  const featuredIds = new Set<number>(series.map((art) => art.TokenId));
   const live = tokens
     .filter((token) => !featuredIds.has(token.TokenId) && token.Seed !== undefined)
     .map((token) => ({ ...token, Seed: bareSeed(token.Seed!) }));
-  const featured = FEATURED_LANDING_ART.map((art) => {
-    const record = tokens.find((token) => token.TokenId === art.TokenId);
+  const featured = series.map((art) => {
+    const record = tokens.find(
+      (token) =>
+        token.TokenId === art.TokenId && token.Seed != null && bareSeed(token.Seed) === art.Seed,
+    );
     return { ...art, TokenName: record?.TokenName, Staked: record?.Staked };
   });
   return [...featured, ...live];
@@ -52,7 +59,12 @@ export function showcaseArtworks(
  * file preloaded with the same srcset and sizes is the file the plate shows.
  */
 export function showcaseSources(artwork: ShowcaseArtwork): readonly ArtSource[] {
-  if (artwork.imageSrc) return [[{ src: artwork.imageSrc, width: FEATURED_WIDTH }]];
+  if (artwork.imageSrc) {
+    const preview = { src: artwork.imageSrc, width: artwork.imageWidth ?? FEATURED_WIDTH };
+    return artwork.largeSrc
+      ? [[preview, { src: artwork.largeSrc, width: 1920 }], [preview]]
+      : [[preview]];
+  }
   const seed = bareSeed(artwork.Seed);
   const webImage = getWebImageUrl(seed);
   return [

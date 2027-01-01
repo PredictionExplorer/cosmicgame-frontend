@@ -1,0 +1,302 @@
+{
+  "0xE89BFcdE839B8db3dA7a9a637cc78f3a0Ad93c59": [
+    {
+      "cycle": 3,
+      "eth": "13982973931727342145",
+      "cst": "1000000000000000000000",
+      "tokens": [95, 96, 97],
+      "roles": ["signature"],
+      "selections": 0
+    }
+  ],
+  "0x0Ad53f2ff936AAa1a70c4957819a46908C3e134b": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "3000000000000000000000",
+      "tokens": [72, 78, 79],
+      "roles": ["finalCst"],
+      "selections": 2
+    },
+    {
+      "cycle": 2,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [58],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0x1Ec14aDaf61e27AB339bc590BA4Bf2356Dd7E990": [
+    {
+      "cycle": 3,
+      "eth": "12817726104083396965",
+      "cst": "6000000000000000000000",
+      "tokens": [73, 74, 88, 91, 92, 83],
+      "roles": ["endurance", "chrono"],
+      "selections": 6
+    },
+    {
+      "cycle": 2,
+      "eth": "532121352402813598",
+      "cst": "4000000000000000000000",
+      "tokens": [53, 56, 57, 59],
+      "roles": [],
+      "selections": 5
+    },
+    {
+      "cycle": 1,
+      "eth": "1179902277679235210",
+      "cst": "2000000000000000000000",
+      "tokens": [28, 35],
+      "roles": [],
+      "selections": 4
+    }
+  ],
+  "0xaF1B7dD3857dEeD67D0D073f291EC719a57A6279": [
+    {
+      "cycle": 3,
+      "eth": "1165247827643945178",
+      "cst": "0",
+      "tokens": [],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0x95d2bA09182101f577Fb21D080FD9Bc0D916011C": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "6000000000000000000000",
+      "tokens": [75, 86, 89, 90, 93, 94],
+      "roles": [],
+      "selections": 6
+    },
+    {
+      "cycle": 2,
+      "eth": "0",
+      "cst": "5000000000000000000000",
+      "tokens": [62, 64, 67, 69, 70],
+      "roles": [],
+      "selections": 5
+    },
+    {
+      "cycle": 1,
+      "eth": "0",
+      "cst": "3000000000000000000000",
+      "tokens": [38, 44, 45],
+      "roles": [],
+      "selections": 3
+    }
+  ],
+  "0xA169574D0d353E3010997A3E64846b7D1B2a63B6": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [85],
+      "roles": [],
+      "selections": 1
+    },
+    {
+      "cycle": 2,
+      "eth": "13702124824372450154",
+      "cst": "6000000000000000000000",
+      "tokens": [48, 49, 50, 51, 55, 60],
+      "roles": ["signature", "finalCst", "endurance", "chrono"],
+      "selections": 3
+    },
+    {
+      "cycle": 1,
+      "eth": "11061583853242830104",
+      "cst": "2000000000000000000000",
+      "tokens": [24, 25],
+      "roles": ["signature", "finalCst"],
+      "selections": 0
+    },
+    {
+      "cycle": 0,
+      "eth": "6174116743507131252",
+      "cst": "1000000000000000000000",
+      "tokens": [0],
+      "roles": ["signature"],
+      "selections": 0
+    }
+  ],
+  "0xBE65Dd95f3C2159397b62A403743D92A2d360025": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "2000000000000000000000",
+      "tokens": [76, 82],
+      "roles": [],
+      "selections": 2
+    }
+  ],
+  "0xefAEBf3801bBfdd2aC0bFF7c72058eE2E7e5787f": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "2000000000000000000000",
+      "tokens": [77, 80],
+      "roles": [],
+      "selections": 2
+    },
+    {
+      "cycle": 1,
+      "eth": "0",
+      "cst": "2000000000000000000000",
+      "tokens": [36, 37],
+      "roles": [],
+      "selections": 2
+    }
+  ],
+  "0x7406B34d25A9B7841CAC133E3173919e0af6Bc6c": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [87],
+      "roles": [],
+      "selections": 1
+    },
+    {
+      "cycle": 2,
+      "eth": "0",
+      "cst": "5000000000000000000000",
+      "tokens": [52, 63, 66, 68, 71],
+      "roles": [],
+      "selections": 5
+    },
+    {
+      "cycle": 1,
+      "eth": "3539706833037705633",
+      "cst": "9000000000000000000000",
+      "tokens": [26, 29, 30, 27, 31, 32, 43, 34, 47],
+      "roles": ["endurance", "chrono"],
+      "selections": 7
+    },
+    {
+      "cycle": 0,
+      "eth": "0",
+      "cst": "10000000000000000000000",
+      "tokens": [14, 15, 6, 17, 9, 19, 20, 21, 22, 23],
+      "roles": [],
+      "selections": 10
+    }
+  ],
+  "0x30E6E8EEEC88aA8Ea35B54807671458B3F01665e": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [81],
+      "roles": [],
+      "selections": 1
+    },
+    {
+      "cycle": 0,
+      "eth": "2634289810563042666",
+      "cst": "6000000000000000000000",
+      "tokens": [1, 2, 4, 5, 3, 8],
+      "roles": ["finalCst", "endurance", "chrono"],
+      "selections": 5
+    }
+  ],
+  "0x89dFDb56d1cC139f1bBDCC4815cE82Af2f962384": [
+    {
+      "cycle": 3,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [84],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0x232351e4217F8cB46BcA6c94e873C382ae2B99AE": [
+    {
+      "cycle": 2,
+      "eth": "532121352402813598",
+      "cst": "2000000000000000000000",
+      "tokens": [54, 61],
+      "roles": [],
+      "selections": 3
+    }
+  ],
+  "0xe7eD7F31cd76CeD85861ec5bD37879cBA053e887": [
+    {
+      "cycle": 2,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [65],
+      "roles": [],
+      "selections": 1
+    },
+    {
+      "cycle": 1,
+      "eth": "0",
+      "cst": "4000000000000000000000",
+      "tokens": [39, 40, 41, 46],
+      "roles": [],
+      "selections": 4
+    },
+    {
+      "cycle": 0,
+      "eth": "329286226320380333",
+      "cst": "2000000000000000000000",
+      "tokens": [16, 7],
+      "roles": [],
+      "selections": 3
+    }
+  ],
+  "0x9C4e961e40EBc098eb4a0f1D23DA2FEaD276Ee18": [
+    {
+      "cycle": 1,
+      "eth": "589951138839617605",
+      "cst": "0",
+      "tokens": [],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0x485efc3c9Ce74E870d4B3765049856435f3d08C6": [
+    {
+      "cycle": 1,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [42],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0xc94c1538bca78b5Cb504814efa1630609f38EaF4": [
+    {
+      "cycle": 1,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [33],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0x2971e3b9aD4BACc4F7B8CdEFb2A11a19F907ac3e": [
+    {
+      "cycle": 0,
+      "eth": "0",
+      "cst": "1000000000000000000000",
+      "tokens": [18],
+      "roles": [],
+      "selections": 1
+    }
+  ],
+  "0x6A089301Acdf8051Bd6d6c2DcD076C804D164Cdf": [
+    {
+      "cycle": 0,
+      "eth": "0",
+      "cst": "4000000000000000000000",
+      "tokens": [10, 11, 12, 13],
+      "roles": [],
+      "selections": 4
+    }
+  ]
+}

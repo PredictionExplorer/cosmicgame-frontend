@@ -10,7 +10,7 @@ export const landingTextKo = {
   meta: {
     title: 'Cosmic Signature: Arbitrum 위의 절차적 온체인 아트 프로토콜',
     description:
-      'V3는 이미 배포되었습니다. 참여 CST의 공식과 수령자, 참여자 ETH 및 NFT 별빛 선정의 가중치, CST 비용 하락 속도, ETH 비율, 시그니처 배분 NFT 수를 바꾸고 늦은 제스처 할증을 추가합니다.',
+      'Cosmic Signature는 Arbitrum 기반의 절차적 온체인 아트 프로토콜입니다. 제스처가 마감 시각을 어떻게 연장하는지 알아보고 명예의 전당에서 사이클별 ETH, CST, NFT 배분 내역을 확인해 주세요.',
     keywords: [
       'Cosmic Signature',
       '절차적 아트 프로토콜',
@@ -26,10 +26,10 @@ export const landingTextKo = {
 
   hero: {
     eyebrow: '절차적 온체인 아트 프로토콜 · Arbitrum',
-    headlineLead: '모든 제스처가',
-    headlineAccent: '아트를 만듭니다.',
+    headlineLead: '한 번의 제스처로',
+    headlineAccent: '선두에 섭니다.',
     subhead:
-      '사이클의 첫 제스처는 ETH여야 하며 마감 시계를 시작합니다. 이후 제스처는 시간이 지난 뒤에도 저장된 마감 시각에 현재 시간 증가량을 더합니다. 현재 시각에서 시계를 다시 시작하지 않습니다. 마감이 성공적으로 실행될 때까지 제스처가 가능합니다. 해당 몫은 공공재 금고로 전달됩니다. 누구나 별도 트랜잭션으로 잔액을 현재 수령처인 Protocol Guild에 보낼 수 있습니다.',
+      'ETH 또는 CST로 제스처를 남기면 마지막 서명자가 되고 마감 시각이 늘어납니다. 시계가 0이 될 때까지 자리를 지키면 사이클을 먼저 마감하고 ETH, CST와 하나뿐인 아트 NFT를 받을 수 있습니다.',
     secondaryCtaLabel: '사이클 작동 원리',
     art: {
       viewAriaLabel: '앱에서 Cosmic Signature {tokenLabel} 보기',
@@ -38,9 +38,16 @@ export const landingTextKo = {
     },
   },
 
+  hall: {
+    heading: '명예의 전당',
+    description:
+      '제스처 한 번으로 마지막 서명자 자리를 가장 오래 지킨 참여자가 수호 챔피언입니다. 수호 챔피언 자리를 연속으로 가장 오래 지킨 참여자가 시간의 전사입니다.',
+    note: '제스처 비용과 수수료를 빼기 전의 직접 배분 합계입니다. 참여 CST와 앵커링 지급은 제외합니다. 참여해도 배분이 보장되지는 않습니다.',
+  },
+
   cycle: {
     eyebrow: '사이클',
-    heading: '퍼포먼스 사이클, 시작에서 마감까지.',
+    heading: '얼마나 오래 선두를 지킬 수 있을까요?',
     steps: {
       gesture: {
         title: '제스처 남기기',

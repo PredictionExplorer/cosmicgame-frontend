@@ -118,8 +118,8 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuRequested, setMenuRequested] = useState(false);
   const [opening, startOpening] = useTransition();
-  // When "Open the app" joins the bar, long names (Ukrainian, Vietnamese …)
-  // no longer fit beside it: the section anchors give way first.
+  // Keep the Hall of Fame reachable when the sticky app action appears.
+  // Secondary section links give way before the profile gallery.
   const navRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const anchorsCrowded = useCollapseWhenCrowded(navRef, listRef);
@@ -201,7 +201,10 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
           {/* On the home page's phones the name yields its place to "Open the app" once it appears. */}
           <Wordmark
             size="md"
-            nameClassName={cn('max-[359px]:hidden', onHome && pastHero && 'max-sm:hidden')}
+            nameClassName={cn(
+              !onHome && 'max-[359px]:hidden',
+              onHome && pastHero && 'max-sm:hidden',
+            )}
           />
         </Link>
 
@@ -211,10 +214,11 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
               <li
                 key={link.key}
                 className={cn(
-                  index < anchorLinks.length && (anchorsCrowded ? 'hidden' : 'hidden xl:block'),
+                  index < anchorLinks.length &&
+                    (anchorsCrowded && link.key !== 'hall' ? 'hidden' : 'hidden xl:block'),
                   index === anchorLinks.length &&
-                    !anchorsCrowded &&
-                    'xl:ml-3 xl:border-l xl:border-rule-faint xl:pl-3',
+                    anchorLinks.length > 0 &&
+                    'xl:ml-2 xl:border-l xl:border-rule-faint xl:pl-2',
                 )}
               >
                 <Link
@@ -224,7 +228,7 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
                     if ('section' in link && link.section) followSectionLink(event, link.section);
                   }}
                   className={cn(
-                    'relative inline-flex h-9 items-center whitespace-nowrap rounded-control px-3 text-sm no-underline transition-colors duration-150',
+                    'relative inline-flex h-9 items-center whitespace-nowrap rounded-control px-2.5 text-sm no-underline transition-colors duration-150',
                     link.current
                       ? 'text-foreground after:absolute after:inset-x-3 after:-bottom-[0.875rem] after:h-0.5 after:rounded-t-pill after:bg-primary'
                       : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground',

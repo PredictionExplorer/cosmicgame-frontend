@@ -11,7 +11,6 @@
    * slide repeated with a blank screen between).
    */
   --section-gap: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-  /* Entering from the film puts the sticky header flush with the viewport. */
   scroll-margin-top: calc(var(--header-height) - var(--sticky-offset));
   position: relative;
   background: hsl(var(--background));
@@ -33,18 +32,23 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(1.5rem, 1rem + 3vw, 4rem) 0;
+  padding-top: clamp(1.25rem, 3vw, 3.25rem);
+  background: hsl(var(--art-ground));
 }
 
+/* The art's black ground reaches the edge of the screen. The only wash
+   sits behind the copy, so every pixel of the work keeps its true color. */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: var(--gradient-atmosphere);
-  /* The hero always carries a visible atmosphere, even in Midnight's quiet 0.3. */
-  opacity: max(var(--atmosphere-strength), 0.65);
+  background: radial-gradient(
+    ellipse min(68%, 52rem) min(94%, 32rem) at 0 0,
+    hsl(var(--glow-primary) / 0.22),
+    transparent 74%
+  );
 }
 
 .starfield {
@@ -53,33 +57,39 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: var(--atmosphere-strength);
 }
 
-/*
- * The source order is eyebrow, headline, lede, actions, art (the reading and
- * focus order). Phones and tablets draw the art directly under the headline,
- * in the first screen; from 64rem the copy takes five of twelve columns and
- * the plate the other seven.
- */
 .heroGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'eyebrow'
     'headline'
-    'art'
     'subhead'
-    'actions';
+    'actions'
+    'art'
+    'spotlight';
 }
 
 .heroEyebrow {
   grid-area: eyebrow;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.heroEyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: hsl(var(--secondary));
+  flex-shrink: 0;
 }
 
 .headline {
   grid-area: headline;
-  margin-top: 1rem;
+  margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
+  font-size: clamp(2.125rem, 10.65vw, 4rem);
 }
 
 .headlineAccent {
@@ -87,32 +97,15 @@
   color: hsl(var(--secondary));
 }
 
-/*
- * Chinese and Japanese set every glyph a full em wide, so the 72px display
- * size overruns the five-column copy column (都在塑造艺术。 is 7em, the column
- * about 6.9em) and balance strands 艺术。 on a third line. CJK headlines take
- * 86% of the size beside the plate, and a line-final 。 gives up its empty
- * half so it never forces a break.
- */
-@media (width >= 64rem) {
-  html:is(:lang(zh), :lang(ja)) .headline {
-    font-size: calc(clamp(3rem, 0.75rem + 4.2vw, 4.5rem) * 0.86);
-  }
-}
-
 html:is(:lang(zh), :lang(ja)) .headline {
   text-spacing-trim: trim-both;
 }
 
-.heroArt {
-  grid-area: art;
-  min-width: 0;
-  margin-top: clamp(1.25rem, 1rem + 1.5vw, 2rem);
-}
-
 .subhead {
   grid-area: subhead;
-  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+  max-width: 46ch;
+  margin-top: clamp(0.75rem, 2vw, 1.75rem);
+  text-wrap: pretty;
 }
 
 .actions {
@@ -120,59 +113,164 @@ html:is(:lang(zh), :lang(ja)) .headline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: clamp(1.5rem, 1rem + 1vw, 2.25rem);
+  gap: 0.5rem clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(1rem, 2.5vw, 2.25rem);
 }
 
-/* Narrow phones: the two actions stack at full width so no label wraps unevenly. */
-@media (width < 30rem) {
-  .actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
+.exhibit {
+  display: contents;
+}
+
+.heroGrid .showcase {
+  grid-area: art;
+  min-width: 0;
+  margin: 1rem auto 0;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.heroPlate {
+  touch-action: pan-y pinch-zoom;
+}
+
+.heroPlate:not(:hover, :focus-visible),
+.heroPlate:not(:hover, :focus-visible)::after {
+  box-shadow: none;
 }
 
 .clockBand {
-  margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
-  padding-bottom: clamp(1rem, 2vw, 2rem);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
 }
 
-@media (width >= 64rem) {
+@media (width >= 48rem) {
   .heroGrid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr auto;
     grid-template-areas:
       '. art'
       'eyebrow art'
       'headline art'
       'subhead art'
       'actions art'
-      '. art';
-    column-gap: clamp(2.5rem, 5vw, 5rem);
+      '. art'
+      'spotlight spotlight';
+    column-gap: clamp(1rem, 2vw, 2.25rem);
   }
 
-  .heroArt {
+  .heroGrid .showcase {
     margin-top: 0;
+    max-width: none;
     align-self: center;
+  }
+
+  .headline {
+    font-size: clamp(2.25rem, 4.85vw, 4.25rem);
+  }
+
+  html:is(:lang(zh), :lang(ja), :lang(uk), :lang(vi)) .headline {
+    font-size: clamp(2.25rem, 4.3vw, 3.75rem);
   }
 }
 
-/*
- * Wide screens: the exhibit grows. From 100rem the hero and its clock reach
- * into the right gutter (up to 20rem past the container, never into the
- * page's own gutter) and the art column takes all of it, while the copy
- * keeps the header's edge and the width it has at 80rem. PLATE_SIZES
- * (HeroArtShowcase) follows this width.
- */
-@media (width >= 100rem) {
-  .heroGrid,
-  .clockBand {
-    margin-inline-end: calc(-1 * min(50vw - 40rem - var(--gutter), 20rem));
+@media (48rem <= width < 64rem) {
+  .heroGrid .wallControls > a {
+    display: none;
+  }
+  .actions {
+    column-gap: 0.75rem;
+  }
+}
+
+@media (width < 40rem) {
+  .heroGrid .wallLabel {
+    padding-top: 0.375rem;
+  }
+}
+
+/* Compact, direct selection of the curated works. Small screens keep the
+   previous/next pair, with the same full-size art and focus targets. */
+.previews {
+  display: none;
+}
+
+@media (width >= 72rem) and (scripting: enabled) {
+  .previews {
+    display: flex;
+    gap: 0.375rem;
+  }
+  .previews button {
+    position: relative;
+    width: clamp(3rem, 3.8vw, 3.5rem);
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
   }
 
-  .heroGrid {
-    grid-template-columns: minmax(0, 31.25rem) minmax(0, 1fr);
+  .previews img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--art-ratio);
+    object-fit: contain;
+    background: hsl(var(--art-ground));
+    border-radius: var(--radius-edge);
+    box-shadow: var(--art-edge);
   }
+
+  .previews button:is(:hover, :focus-visible) img {
+    box-shadow: var(--art-edge-active);
+  }
+
+  .previews button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: hsl(var(--primary));
+  }
+
+  .showcase .wallControls {
+    margin-top: 0;
+    column-gap: 0.25rem;
+  }
+}
+
+@media (width < 40rem), (48rem <= width < 60rem) {
+  .heroGrid .actions > a:first-child {
+    height: 3rem;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (width < 26rem), (48rem <= width < 60rem) {
+  .heroGrid .actions {
+    column-gap: 0.75rem;
+  }
+  .heroGrid .actions > a {
+    font-size: 0.875rem;
+    gap: 0.25rem;
+  }
+}
+
+@media (width < 22.5rem) {
+  .heroGrid .actions {
+    column-gap: 0.5rem;
+  }
+  .heroGrid .actions > a:first-child {
+    padding-inline: 0.5rem;
+  }
+  .heroGrid .actions > a:last-child svg {
+    display: none;
+  }
+  .heroGrid .subhead {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+
+.heroGrid .wallControls {
+  margin-inline-end: 0;
 }
 
 /* ── Art plates and wall labels ───────────────────────────────────────── */

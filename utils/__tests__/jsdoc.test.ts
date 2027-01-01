@@ -78,7 +78,7 @@ const EXPECTED_COUNTS: Record<string, number> = {
   'format/addresses.ts': 5,
   'format/dates.ts': 8,
   'format/durations.ts': 7,
-  'format/ids.ts': 1,
+  'format/ids.ts': 2,
   'format/numbers.ts': 8,
   'seo.ts': 7,
   'urls.ts': 17,
@@ -105,9 +105,9 @@ describe('Utils JSDoc coverage', () => {
   });
 
   describe('no function is missing from the inventory', () => {
-    it('total exported functions/constants across all util files is 75', () => {
+    it('total exported functions/constants across all util files is 76', () => {
       const total = files.reduce((sum, f) => sum + f.exports.length, 0);
-      expect(total).toBe(75);
+      expect(total).toBe(76);
     });
   });
 

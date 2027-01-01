@@ -12,6 +12,26 @@
     "gallery": "Khám phá Lực hấp dẫn",
     "details": "Xem tác phẩm"
   },
+  "hall": {
+    "consecutive": "{count, plural, other {Hoàn tất # chu kỳ liên tiếp}}",
+    "double": "Cả hai danh hiệu trong chu kỳ {cycle}",
+    "collection": "{count, plural, other {Nhận # NFT}} trong chu kỳ {cycle}",
+    "first": "Phân bổ đầu tiên trong chu kỳ {cycle}",
+    "recipient": "Người nhận ban đầu",
+    "totals": "Tổng phân bổ đến hết chu kỳ {cycle}",
+    "range": "Chu kỳ 0–{cycle}",
+    "sort": "Xếp theo",
+    "nfts": "NFT",
+    "nftCount": "{count, plural, other {# <unit>NFT</unit>}}",
+    "rank": "Hạng {rank}",
+    "breakdown": "Chi tiết từng chu kỳ",
+    "viewAll": "Tất cả phân bổ",
+    "signature": "Phân bổ Signature",
+    "chrono": "Chiến binh Thời gian",
+    "endurance": "Quán quân Bền bỉ",
+    "finalCst": "Người ký bằng CST gần nhất",
+    "stellar": "Tinh tuyển"
+  },
   "timer": {
     "cycle": {
       "current": "chu kỳ hiện tại",
@@ -77,8 +97,8 @@
     "motionBody": "Seed xác định điểm xuất phát, còn lực hấp dẫn định hình quỹ đạo.",
     "signatureTitle": "Chuyển động thành nghệ thuật.",
     "signatureBody": "Các quỹ đạo vẽ nên một Signature. Tác phẩm có thể được tái tạo với cùng seed và cùng môi trường kết xuất.",
-    "skip": "Bỏ qua phần mở đầu",
-    "continue": "Khám phá dự án",
+    "skip": "Bỏ qua phim",
+    "continue": "Khám phá tác phẩm",
     "replay": "Xem lại phim",
     "pause": "Tạm dừng phim",
     "resume": "Xem tiếp phim",
@@ -86,6 +106,7 @@
     "filmAlt": "Ánh nắng ló rạng trên đường chân trời cong của một hành tinh. Ba vật thể vạch những đường sáng đan vào nhau, tạo thành một Signature."
   },
   "artwork": {
+    "showPiece": "Xem tác phẩm {id}",
     "previous": "Tác phẩm trước",
     "next": "Tác phẩm tiếp theo",
     "pauseRotation": "Tạm dừng chuyển tác phẩm",

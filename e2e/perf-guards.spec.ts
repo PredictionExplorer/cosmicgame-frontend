@@ -70,13 +70,22 @@ test.describe('LCP text paints from server HTML without JavaScript', () => {
     expect(await isHiddenByOpacity(heading)).toBe(false);
   });
 
-  test('landing film poster and hero copy are visible in the raw SSR HTML', async ({ page }) => {
+  test('landing prioritizes the featured Signature and prints the recipient in the raw SSR HTML', async ({
+    page,
+  }) => {
     await page.setExtraHTTPHeaders(LANDING_HEADERS);
     await page.goto('/');
     const intro = page.getByTestId('intro-film');
     const poster = intro.locator('picture img');
-    await expect(poster).toHaveAttribute('fetchpriority', 'high');
-    await expect(poster).toBeInViewport();
+    const piece = page.getByTestId('hero-art-link').locator('img').last();
+    await expect(piece).toHaveAttribute('fetchpriority', 'high');
+    await expect(piece).toHaveAttribute('loading', 'eager');
+    await expect(piece).toBeInViewport({ ratio: 0.1 });
+    expect(await isHiddenByOpacity(piece)).toBe(false);
+    await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
+    await expect(poster).toHaveAttribute('loading', 'lazy');
+    await expect(poster).not.toBeInViewport();
+    await poster.scrollIntoViewIfNeeded();
     expect(await isHiddenByOpacity(poster)).toBe(false);
     const portrait = await page.evaluate(() => matchMedia('(orientation: portrait)').matches);
     await expect(poster).toHaveJSProperty(
@@ -87,8 +96,6 @@ test.describe('LCP text paints from server HTML without JavaScript', () => {
       .poll(() => poster.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
     const heading = page.locator('main h1').first();
-    // The lede follows the headline in the source (the grid draws the art
-    // between them on phones).
     const subhead = page.locator('main h1 + p').first();
     await expect(heading).toBeVisible();
     expect(await isHiddenByOpacity(heading)).toBe(false);

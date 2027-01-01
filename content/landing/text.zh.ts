@@ -11,7 +11,8 @@ import type { LandingText } from './structure';
 export const landingTextZh = {
   meta: {
     title: 'Cosmic Signature · Arbitrum 上的程序化链上艺术协议',
-    description: `Cosmic Signature 是运行于 Arbitrum 的程序化链上艺术协议。参与者在每个演绎周期中落笔；周期收官后，新的签名作品随之铭刻，周期储备按规则分配至各条轨道，其中 ${ethDistributionFacts.publicGoodsPercentage}% 分配至公共物品金库。`,
+    description:
+      '探索 Arbitrum 上的程序化链上艺术协议 Cosmic Signature。了解落笔如何延长倒计时，在荣誉榜中查看历次周期的获配者及其获配的 ETH、CST 和艺术 NFT。',
     keywords: [
       'Cosmic Signature',
       '程序化艺术协议',
@@ -27,9 +28,10 @@ export const landingTextZh = {
 
   hero: {
     eyebrow: '程序化链上艺术协议 · Arbitrum',
-    headlineLead: '每一次落笔，',
-    headlineAccent: '都在塑造\u200B艺术。',
-    subhead: `每一次落笔以 ETH 或 CST 完成，都会延长周期的收官倒计时。倒计时归零即可收官：为获配者铭刻新的签名作品，并将周期储备分配到各条轨道，其中 ${ethDistributionFacts.publicGoodsPercentage}% 分配至公共物品金库。`,
+    headlineLead: '落笔领先，',
+    headlineAccent: '留下你的印记。',
+    subhead:
+      '用 ETH 或 CST 落笔，就能成为最后署名者，延长倒计时。倒计时归零时，你仍是最后署名者？你就有优先收官权，完成收官即可获配 ETH、CST 和独一无二的艺术 NFT。',
     secondaryCtaLabel: '了解周期如何运作',
     art: {
       viewAriaLabel: '在应用中查看 Cosmic Signature {tokenLabel}',
@@ -38,9 +40,15 @@ export const landingTextZh = {
     },
   },
 
+  hall: {
+    heading: '荣誉榜',
+    description: '单次落笔后保持领先最久的人是坚守冠军。连续保持坚守冠军身份最久的人是时之勇士。',
+    note: '总额仅计直接分配，未扣除落笔价格和手续费，不含参与 CST 和锚定派发。参与并不保证获配。',
+  },
+
   cycle: {
     eyebrow: '周期',
-    heading: '从开启到收官，读懂完整的\u200B演绎周期。',
+    heading: '这一笔，你能领先多久？',
     steps: {
       gesture: {
         title: '落笔',

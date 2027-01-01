@@ -12,6 +12,26 @@
     "gallery": "「重力」を見る",
     "details": "作品を見る"
   },
+  "hall": {
+    "consecutive": "{count, plural, other {#サイクル連続で確定}}",
+    "double": "サイクル{cycle}で2つの称号を獲得",
+    "collection": "サイクル{cycle}でNFT{count, plural, other {#点を受領}}",
+    "first": "サイクル{cycle}で初の配分",
+    "recipient": "最初の受領者",
+    "totals": "サイクル{cycle}までの配分合計",
+    "range": "サイクル0〜{cycle}",
+    "sort": "並び順",
+    "nfts": "NFT",
+    "nftCount": "{count, plural, other {<unit>NFT</unit>#点}}",
+    "rank": "第{rank}位",
+    "breakdown": "サイクル別の内訳",
+    "viewAll": "すべての配分",
+    "signature": "シグネチャー配分",
+    "chrono": "時の戦士",
+    "endurance": "持久チャンピオン",
+    "finalCst": "最後のCST署名者",
+    "stellar": "星選"
+  },
   "timer": {
     "cycle": {
       "current": "現在のサイクル",
@@ -77,8 +97,8 @@
     "motionBody": "シードが出発点を定め、重力が軌跡を形づくります。",
     "signatureTitle": "動きが作品に。",
     "signatureBody": "軌跡がひとつのシグネチャーを描きます。同じシードと同じレンダリング環境で作品を再現できます。",
-    "skip": "イントロをスキップ",
-    "continue": "プロジェクトを見る",
+    "skip": "映像をスキップ",
+    "continue": "作品を見る",
     "replay": "もう一度見る",
     "pause": "映像を一時停止",
     "resume": "映像を再開",
@@ -86,6 +106,7 @@
     "filmAlt": "惑星の丸い地平線から光が差します。3つの天体が描く光の軌跡が織り重なり、ひとつのシグネチャーになります。"
   },
   "artwork": {
+    "showPiece": "作品{id}を表示",
     "previous": "前の作品",
     "next": "次の作品",
     "pauseRotation": "作品の切り替えを一時停止",

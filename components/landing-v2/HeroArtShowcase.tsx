@@ -1,12 +1,15 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowDown, ChevronLeft, ChevronRight, LayoutGrid, Pause, Play } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import type { LandingHeroArtContent } from '@/content/landing';
 
-import { formatId } from '@/utils/format/ids';
+import { METRICS, type Recipient, type RecipientReport } from '@/lib/landing/recipients';
+import { formatId, shortHex } from '@/utils/format/ids';
+import { formatAmount } from '@/utils/format/numbers';
 import { classifyHref } from '@/config/siteNav';
 import { APP_ORIGIN, localizeCrossHostHref } from '@/lib/hostRouting';
 import { cn } from '@/lib/utils';
@@ -21,29 +24,27 @@ import {
 } from '@/components/ui/art-frame';
 import { Button } from '@/components/ui/button';
 
+import { RECIPIENT_SERIES } from './featured-art';
+import { AllocationValue, RecipientHighlight, RecipientLink } from './Recipient';
+import { SectionLink } from './SectionLink';
 import { showcaseArtworks, showcaseSources, type ShowcaseArtwork } from './showcase-art';
 import { useSignatureLabel } from './signatureLabel';
 import { useArtMotionAllowed, useHydrated, useOnScreen } from './useArtMotion';
 import { useLandingShowcaseTokens } from './useLandingShowcaseTokens';
 import styles from './Landing.module.css';
+import records from './Recipients.module.css';
 
 /** How long each Signature holds the plate while the rotation runs. */
 export const ROTATION_INTERVAL_MS = 8_000;
 
-/**
- * The plate's rendered width: from 100rem the art column reaches into the
- * right gutter (Landing.module.css .heroGrid), seven of twelve columns from
- * 64rem, the full column below.
- */
-const PLATE_SIZES =
-  '(min-width: 130rem) 63.75rem, (min-width: 100rem) calc(46vw + 3.75rem), (min-width: 80rem) 46rem, (min-width: 64rem) 56vw, 100vw';
+const PLATE_SIZES = '(min-width: 80rem) 43rem, (min-width: 48rem) 53vw, 100vw';
 
 /** Loads an artwork's first source the way the plate will, so the swap never flashes. */
 function preloadArtwork(artwork: ShowcaseArtwork): Promise<boolean> {
   const [first] = showcaseSources(artwork);
   if (!first) return Promise.resolve(false);
   return new Promise((resolve) => {
-    const image = new Image();
+    const image = new window.Image();
     image.onload = () => resolve(true);
     image.onerror = () => resolve(false);
     if (typeof first === 'string') {
@@ -66,12 +67,14 @@ function PlateLayer({
   alt,
   unavailableLabel,
   entering,
+  priority,
   onEntered,
 }: {
   artwork: ShowcaseArtwork;
   alt: string;
   unavailableLabel: string;
   entering: boolean;
+  priority?: boolean;
   onEntered?: () => void;
 }) {
   const chain = useArtSourceChain(showcaseSources(artwork));
@@ -92,6 +95,7 @@ function PlateLayer({
       ) : (
         <ArtImage
           source={chain.source}
+          priority={priority}
           alt={alt}
           sizes={PLATE_SIZES}
           onError={chain.onError}
@@ -113,12 +117,37 @@ function PlateLayer({
  * the pieces alone. A piece is preloaded before it takes the plate, and one
  * that cannot load is skipped.
  */
-export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
+export function HeroArtShowcase({
+  art,
+  report,
+  hallTitle,
+}: {
+  art: LandingHeroArtContent;
+  report: RecipientReport;
+  hallTitle: string;
+}) {
   const locale = useLocale();
   const t = useTranslations('landing.artwork');
   const label = useSignatureLabel();
   const showcase = useLandingShowcaseTokens();
-  const artworks = useMemo(() => showcaseArtworks(showcase.tokens), [showcase.tokens]);
+  const hall = useTranslations('landing.hall');
+  const recipients = useMemo(() => {
+    const byId = new Map<number, Recipient>();
+    for (const recipient of report.recipients) {
+      for (const credit of recipient.history) {
+        for (const id of credit.tokens) byId.set(id, recipient);
+      }
+    }
+    return byId;
+  }, [report]);
+  const artworks = useMemo(() => {
+    // A preview server can list different tokens with the same ids. Only
+    // pair published Arbitrum art with the original Arbitrum allocations.
+    const tokens = process.env.NEXT_PUBLIC_NETWORK === 'mainnet' ? showcase.tokens : [];
+    return showcaseArtworks(tokens, RECIPIENT_SERIES).filter((piece) =>
+      recipients.has(piece.TokenId),
+    );
+  }, [showcase.tokens, recipients]);
   const motionAllowed = useArtMotionAllowed();
   const hydrated = useHydrated();
   const figureRef = useRef<HTMLElement>(null);
@@ -127,16 +156,20 @@ export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
   const [index, setIndex] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
-  const [held, setHeld] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const skipped = useRef(new Set<number>());
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
 
   const count = artworks.length;
   const current = artworks[index % count] ?? artworks[0]!;
   const tokenLabel = formatId(current.TokenId);
+  const recipient = recipients.get(current.TokenId)!;
   const unavailableLabel = t('unavailable');
   const canRotate = motionAllowed && count > 1;
-  const rotating = canRotate && !paused && !held && onScreen;
+  const rotating = canRotate && !paused && !hovered && !focused && onScreen;
 
   const show = (nextIndex: number) => {
     const normalized = ((nextIndex % count) + count) % count;
@@ -145,14 +178,23 @@ export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
     setIndex(normalized);
   };
 
-  const step = (direction: 1 | -1) => {
-    const nextIndex = (((index + direction) % count) + count) % count;
+  const select = (nextIndex: number) => {
     show(nextIndex);
     const next = artworks[nextIndex]!;
+    const nextRecipient = recipients.get(next.TokenId)!;
     setAnnouncement(
-      next.TokenName?.trim() ? `${label.text(next)} ${formatId(next.TokenId)}` : label.text(next),
+      [
+        next.TokenName?.trim() ? `${label.text(next)} ${formatId(next.TokenId)}` : label.text(next),
+        hall('recipient'),
+        shortHex(nextRecipient.address),
+        hall('totals', { cycle: report.through }),
+        formatAmount(nextRecipient.eth, { locale, unit: 'ETH', context: 'hero' }),
+        formatAmount(nextRecipient.cst, { locale, unit: 'CST', context: 'hero' }),
+        hall.markup('nftCount', { count: nextRecipient.nfts, unit: (label) => label }),
+      ].join(', '),
     );
   };
+  const step = (direction: 1 | -1) => select((index + direction + count) % count);
 
   useEffect(() => {
     if (!rotating) return undefined;
@@ -181,7 +223,7 @@ export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
   const clearPrevious = useCallback(() => setPrevious(null), []);
 
   const releaseFocus = (event: FocusEvent<HTMLElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false);
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
   };
 
   const detailHref = localizeCrossHostHref(`${APP_ORIGIN}/detail/${current.TokenId}`, locale);
@@ -189,113 +231,210 @@ export function HeroArtShowcase({ art }: { art: LandingHeroArtContent }) {
   const previousArtwork = previous === null ? null : artworks[previous];
 
   return (
-    <figure
-      ref={figureRef}
-      className={styles.showcase}
-      data-testid="hero-art-showcase"
-      data-rotating={rotating ? 'true' : 'false'}
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
+    <div
+      className={styles.exhibit}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
       onBlur={releaseFocus}
     >
-      <SiteLink
-        href={detailHref}
-        kind={classifyHref(detailHref, 'landing')}
-        aria-label={art.viewAriaLabel.replace('{tokenLabel}', tokenLabel)}
-        data-testid="hero-art-link"
-        className={cn(ART_PLATE_CLASS, 'block w-full')}
+      <figure
+        ref={figureRef}
+        className={styles.showcase}
+        data-testid="hero-art-showcase"
+        data-rotating={rotating ? 'true' : 'false'}
       >
-        {previousArtwork ? (
+        <SiteLink
+          href={detailHref}
+          kind={classifyHref(detailHref, 'landing')}
+          aria-label={art.viewAriaLabel.replace('{tokenLabel}', tokenLabel)}
+          aria-keyshortcuts={hydrated ? 'ArrowLeft ArrowRight' : undefined}
+          data-testid="hero-art-link"
+          className={cn(ART_PLATE_CLASS, 'block w-full', styles.heroPlate)}
+          onKeyDown={(event) => {
+            if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            step(event.key === 'ArrowRight' ? 1 : -1);
+          }}
+          onPointerDown={(event) => {
+            swiped.current = false;
+            touch.current =
+              event.pointerType === 'touch' && event.isPrimary
+                ? { x: event.clientX, y: event.clientY }
+                : null;
+          }}
+          onPointerCancel={() => {
+            touch.current = null;
+          }}
+          onPointerUp={(event) => {
+            const start = touch.current;
+            touch.current = null;
+            if (!start || !event.isPrimary) return;
+            const distance = event.clientX - start.x;
+            if (
+              Math.abs(distance) < 44 ||
+              Math.abs(distance) < 2 * Math.abs(event.clientY - start.y)
+            )
+              return;
+            swiped.current = true;
+            setPaused(true);
+            step(distance < 0 ? 1 : -1);
+          }}
+          onClick={(event) => {
+            // Some touch browsers synthesize a click after a drag. Preserve
+            // keyboard activation and taps, but never open the next work by accident.
+            if (swiped.current && event.detail) event.preventDefault();
+            swiped.current = false;
+          }}
+        >
+          {previousArtwork ? (
+            <PlateLayer
+              key={`previous-${previousArtwork.TokenId}`}
+              artwork={previousArtwork}
+              alt=""
+              unavailableLabel={unavailableLabel}
+              entering={false}
+            />
+          ) : null}
           <PlateLayer
-            key={`previous-${previousArtwork.TokenId}`}
-            artwork={previousArtwork}
-            alt=""
+            key={current.TokenId}
+            artwork={current}
+            alt={art.artworkAlt.replace('{tokenLabel}', tokenLabel)}
             unavailableLabel={unavailableLabel}
-            entering={false}
+            entering={previousArtwork !== null}
+            priority={index === 0}
+            onEntered={clearPrevious}
           />
-        ) : null}
-        <PlateLayer
-          key={current.TokenId}
-          artwork={current}
-          alt={art.artworkAlt.replace('{tokenLabel}', tokenLabel)}
-          unavailableLabel={unavailableLabel}
-          entering={previousArtwork !== null}
-          onEntered={clearPrevious}
-        />
-      </SiteLink>
-      <figcaption className={styles.wallLabel}>
-        <div className={styles.wallLabelText}>
-          {/* The title opens the same page as the plate: one target for the
+        </SiteLink>
+        <figcaption className={styles.wallLabel}>
+          <div className={styles.wallLabelText}>
+            {/* The title opens the same page as the plate: one target for the
               pointer, one tab stop (the plate) for the keyboard. */}
-          <SiteLink
-            href={detailHref}
-            kind={classifyHref(detailHref, 'landing')}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="link-quiet type-body-md font-medium text-foreground [overflow-wrap:anywhere]"
-          >
-            {label.title(current)}
-          </SiteLink>
-          <WallLabelMeta items={label.meta(current)} />
-        </div>
-        <div className={styles.wallControls}>
-          <SiteLink
-            href={galleryHref}
-            kind={classifyHref(galleryHref, 'landing')}
-            className="link-quiet type-body-sm hidden min-h-10 items-center gap-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground sm:inline-flex"
-          >
-            {art.galleryCta}
-            <ArrowRight aria-hidden className="size-4 text-subtle" />
-          </SiteLink>
-          {count > 1 ? (
-            <div className={cn('flex items-center', styles.scriptedControl)}>
-              <Button
+            <SiteLink
+              href={detailHref}
+              kind={classifyHref(detailHref, 'landing')}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="link-quiet type-body-md font-medium text-foreground [overflow-wrap:anywhere]"
+            >
+              {label.title(current)}
+            </SiteLink>
+            <WallLabelMeta items={label.meta(current)} className="me-0 pe-0" />
+          </div>
+          <div className={cn(styles.previews, styles.scriptedControl)}>
+            {RECIPIENT_SERIES.map((piece, i) => (
+              <button
                 type="button"
-                variant="ghost"
-                size="icon"
-                onClick={() => step(-1)}
-                aria-label={t('previous')}
+                key={piece.TokenId}
+                aria-label={t('showPiece', { id: formatId(piece.TokenId) })}
+                aria-pressed={current.TokenId === piece.TokenId}
+                disabled={!hydrated}
+                onClick={() => select(i)}
               >
-                <ChevronLeft aria-hidden />
-              </Button>
-              {canRotate ? (
+                <Image src={piece.imageSrc} width={56} height={36} alt="" />
+              </button>
+            ))}
+          </div>
+          <div className={styles.wallControls}>
+            <SiteLink
+              href={galleryHref}
+              kind={classifyHref(galleryHref, 'landing')}
+              aria-label={art.galleryCta}
+              title={art.galleryCta}
+              className="link-quiet hidden size-11 items-center justify-center text-muted-foreground hover:text-foreground sm:inline-flex"
+            >
+              <LayoutGrid aria-hidden className="size-4" />
+            </SiteLink>
+            {count > 1 ? (
+              <div className={cn('flex items-center', styles.scriptedControl)}>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  onClick={() => setPaused((value) => !value)}
-                  aria-label={paused ? t('resumeRotation') : t('pauseRotation')}
+                  onClick={() => step(-1)}
+                  disabled={!hydrated}
+                  aria-label={t('previous')}
                 >
-                  {/* Solid glyphs: an outlined pause reads as "00" beside a token number. */}
-                  {paused ? (
-                    <Play aria-hidden fill="currentColor" strokeWidth={0} />
-                  ) : (
-                    <Pause aria-hidden fill="currentColor" strokeWidth={0} />
-                  )}
+                  <ChevronLeft aria-hidden />
                 </Button>
-              ) : !hydrated ? (
-                // Holds the pause button's place until the page knows whether
-                // the art may move, so Previous and Next never shift sideways.
-                // Reduced motion never gets the button, so it never holds a place.
-                <span aria-hidden className="size-11 shrink-0 motion-reduce:hidden sm:size-10" />
-              ) : null}
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={() => step(1)}
-                aria-label={t('next')}
-              >
-                <ChevronRight aria-hidden />
-              </Button>
-            </div>
-          ) : null}
+                {canRotate ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => {
+                      if (paused) {
+                        setFocused(false);
+                        setHovered(false);
+                      }
+                      setPaused(!paused);
+                    }}
+                    aria-label={paused ? t('resumeRotation') : t('pauseRotation')}
+                  >
+                    {/* Solid glyphs: an outlined pause reads as "00" beside a token number. */}
+                    {paused ? (
+                      <Play aria-hidden fill="currentColor" strokeWidth={0} />
+                    ) : (
+                      <Pause aria-hidden fill="currentColor" strokeWidth={0} />
+                    )}
+                  </Button>
+                ) : !hydrated ? (
+                  // Holds the pause button's place until the page knows whether
+                  // the art may move, so Previous and Next never shift sideways.
+                  // Reduced motion never gets the button, so it never holds a place.
+                  <span aria-hidden className="size-11 shrink-0 motion-reduce:hidden sm:size-10" />
+                ) : null}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => step(1)}
+                  disabled={!hydrated}
+                  aria-label={t('next')}
+                >
+                  <ChevronRight aria-hidden />
+                </Button>
+              </div>
+            ) : null}
+          </div>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            {announcement}
+          </span>
+        </figcaption>
+      </figure>
+      <div className={records.spotlight} data-testid="featured-recipient">
+        <div className={records.recipient}>
+          <p className="type-label text-subtle">{hall('recipient')}</p>
+          <RecipientLink address={recipient.address} />
         </div>
-        <span className="sr-only" aria-live="polite" aria-atomic="true">
-          {announcement}
-        </span>
-      </figcaption>
-    </figure>
+        <div className={records.spotlightTotals}>
+          <p className="type-label text-subtle">{hall('totals', { cycle: report.through })}</p>
+          <div className={records.figures} key={recipient.address}>
+            {METRICS.map((metric) => (
+              <AllocationValue
+                key={metric}
+                metric={metric}
+                totals={recipient}
+                className="type-figure-md xl:type-figure-lg"
+                unitClassName="type-label sm:type-body-md"
+              />
+            ))}
+          </div>
+        </div>
+        <div className={records.more}>
+          <p className="type-label text-muted-foreground">
+            <RecipientHighlight recipient={recipient} />
+          </p>
+          <SectionLink
+            section="hall"
+            className="link-quiet type-body-sm inline-flex min-h-11 items-center gap-2 text-primary"
+          >
+            {hallTitle}
+            <ArrowDown aria-hidden className="size-4" />
+          </SectionLink>
+        </div>
+      </div>
+    </div>
   );
 }

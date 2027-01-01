@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { SiteLink } from '@/components/layout/SiteLink';
 import { buttonVariants } from '@/components/ui/button';
 
+import { EventHorizonCountdown } from './CycleMedia';
 import { CycleDiagram } from './CycleDiagram';
 import { LandingSection, SectionHeading } from './SectionHeading';
 import styles from './Landing.module.css';
@@ -80,6 +81,9 @@ export function TheCycle({
             <ArrowRight aria-hidden className="size-4 text-subtle" />
           </SiteLink>
         </div>
+      </div>
+      <div className={styles.clockBand}>
+        <EventHorizonCountdown />
       </div>
     </LandingSection>
   );

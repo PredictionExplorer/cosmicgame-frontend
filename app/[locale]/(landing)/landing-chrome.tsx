@@ -22,9 +22,14 @@ export async function LandingChrome({
   locale: AppLocale;
   children: ReactNode;
 }) {
-  const { cycle, art, tracks } = getLandingContent(locale);
+  const { hall, cycle, art, tracks } = getLandingContent(locale);
   // The home page's section names, linked from the header on every landing page.
-  const sections = { cycle: cycle.eyebrow, art: art.eyebrow, tracks: tracks.eyebrow };
+  const sections = {
+    hall: hall.heading,
+    cycle: cycle.eyebrow,
+    art: art.eyebrow,
+    tracks: tracks.eyebrow,
+  };
   // The landing's page copy lives in content/** modules, so client
   // components here only reach the small chrome set — scoping keeps the
   // full ~300 KB catalog out of the marketing HTML.

@@ -4,16 +4,21 @@ import { landingContentEn } from '@/content/landing';
 
 import { TheCycle } from '@/components/landing-v2/TheCycle';
 
+jest.mock('../CycleMedia', () => ({
+  EventHorizonCountdown: () => (
+    <section aria-label="Live Performance Cycle countdown" data-testid="event-horizon-countdown" />
+  ),
+}));
+
 const cycle = landingContentEn.cycle;
 const tracks = landingContentEn.tracks.eth;
 
 describe('<TheCycle />', () => {
   it('renders the section heading with lexicon-safe copy', () => {
     render(<TheCycle cycle={cycle} tracks={tracks} />);
-    expect(
-      screen.getByRole('heading', { level: 2, name: /performance cycle/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: cycle.heading })).toBeInTheDocument();
     expect(screen.getByText(cycle.eyebrow)).toBeInTheDocument();
+    expect(screen.getByTestId('event-horizon-countdown')).toBeInTheDocument();
   });
 
   it('explains a cycle in three numbered steps, as an ordered list', () => {

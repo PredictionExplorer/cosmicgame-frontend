@@ -30,6 +30,12 @@ export interface LandingHeroContent {
   readonly art: LandingHeroArtContent;
 }
 
+export interface LandingHallContent {
+  readonly heading: string;
+  readonly description: string;
+  readonly note: string;
+}
+
 export interface LandingStage {
   readonly number: string;
   readonly title: string;
@@ -193,6 +199,7 @@ export interface LandingClosingContent {
 export interface LandingContent {
   readonly meta: LandingMetaContent;
   readonly hero: LandingHeroContent;
+  readonly hall: LandingHallContent;
   readonly cycle: LandingCycleContent;
   readonly art: LandingArtContent;
   readonly tracks: LandingTracksContent;
