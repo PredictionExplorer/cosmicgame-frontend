@@ -233,7 +233,7 @@ export function ProfileHeader({
             title: (
               <>
                 <span className="sr-only">{t('statistics.page.participant')} </span>
-                <span className="font-mono font-medium tracking-normal [word-spacing:normal]">
+                <span className="whitespace-nowrap font-mono font-medium tracking-normal [word-spacing:normal]">
                   {formatAddress(address)}
                 </span>
               </>
