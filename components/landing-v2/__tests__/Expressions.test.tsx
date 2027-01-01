@@ -13,6 +13,11 @@ it('offers three stills of one Signature with independent deep links and no movi
     'https://app.cosmicsignature.com/gallery?edition=gravity',
   ]);
   expect(within(section).getAllByRole('img')).toHaveLength(3);
+  for (const card of links.slice(0, 3)) {
+    const title = within(card).getByRole('heading').textContent;
+    const caption = card.querySelector('p')?.textContent;
+    expect(card).toHaveAccessibleName(expect.stringContaining(`${title} ${caption}`));
+  }
   expect(section.querySelector('video')).toBeNull();
   expect(links[2]!.querySelector('img')?.getAttribute('srcset')).toContain(
     'gravity_full.webp 3456w',

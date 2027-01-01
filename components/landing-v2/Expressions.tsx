@@ -62,7 +62,6 @@ export function Expressions() {
                 href={href}
                 kind={classifyHref(href, 'landing')}
                 className="group block rounded-edge"
-                aria-label={[t('details'), label, title].join(' · ')}
               >
                 <ArtFrame
                   sources={[
@@ -73,7 +72,7 @@ export function Expressions() {
                     file(p.full),
                     file(p.preview),
                   ]}
-                  alt={label + ' · ' + title}
+                  alt={label}
                   unavailableLabel={title}
                   sizes={
                     p.label === 'title'
@@ -90,6 +89,7 @@ export function Expressions() {
                   />
                 </div>
                 <p className="mt-1.5 type-body-sm text-subtle">{t(p.line)}</p>
+                <span className="sr-only">{t('details')}</span>
               </SiteLink>
             </li>
           );
