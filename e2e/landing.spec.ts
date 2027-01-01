@@ -207,7 +207,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     );
   });
 
-  test('every landing section is present with recipients and participation first', async ({
+  test('the project, recipients and participation guide follow the opening film', async ({
     page,
   }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -279,6 +279,8 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     // The link already works in the server HTML. Its key and swipe
     // handlers are ready when the shortcut is advertised.
     await expect(art).toHaveAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight');
+    await art.scrollIntoViewIfNeeded();
+    await expect(art).toBeInViewport({ ratio: 0.5 });
     const spot = page.getByTestId('featured-recipient');
     const before = await spot.innerText();
     if (!hasTouch || browserName !== 'chromium') {
@@ -485,14 +487,10 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     const film = intro.locator('video');
     try {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
-      await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.01 });
-      await expect(intro).not.toBeInViewport();
-      // Wait for hydration and font layout above this lazy scene before scrolling.
+      // Playback must start at the top without scrolling or waiting for the gallery.
+      await expect(page.getByTestId('hero-art-link')).not.toBeInViewport();
+      await expect(intro).toBeInViewport({ ratio: 0.95 });
       await expect(intro.getByRole('button', { name: introFilm.play })).toBeVisible();
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-      });
-      await intro.scrollIntoViewIfNeeded();
       await expect(poster).toBeInViewport();
       await expect.poll(() => posterRequested).toBe(true);
       await expect(poster).toHaveJSProperty('complete', false);
@@ -511,7 +509,12 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       'currentSrc',
       new URL(`/images/landing/genesis-${portrait ? 'portrait' : 'wide'}.mp4`, page.url()).href,
     );
-    await expect(intro.getByRole('link', { name: introFilm.skip })).toHaveAttribute('href', '#art');
+    const skip = intro.getByRole('link', { name: introFilm.skip });
+    await expect(skip).toHaveAttribute('href', '#main');
+    await skip.click();
+    await expect(page.locator('#landing-headline')).toBeFocused();
+    await expect(page.locator('#landing-headline')).toBeInViewport();
+    await expect(film).toHaveJSProperty('paused', true);
     await page.locator('#hall').scrollIntoViewIfNeeded();
     await expect(intro).not.toBeInViewport();
     await expect(film).toHaveJSProperty('paused', true);
@@ -533,6 +536,35 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect.poll(time, { timeout: 2500 }).toBeGreaterThanOrEqual(beforeTurn - 0.15);
     expect(await time()).toBeLessThan(beforeTurn + 3);
     await expect(film).toHaveJSProperty('paused', false);
+  });
+
+  test('a direct Hall of Fame link skips the film download and leaves playback available', async ({
+    page,
+  }) => {
+    await setArtConnection(page, '4g');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const requested: string[] = [];
+    page.on('request', (request) => {
+      if (/\/genesis-(wide|portrait)\.mp4$/.test(request.url())) requested.push(request.url());
+    });
+    await page.goto('/#hall');
+    const intro = page.getByTestId('intro-film');
+    await expect(page.locator('#landing-hall-heading')).toBeInViewport();
+    await expect(
+      page.getByRole('banner').getByRole('link', { name: 'Open the app' }),
+    ).toBeInViewport();
+    await expect(intro).not.toBeInViewport();
+    await expect(intro.locator('video')).toHaveCount(0);
+    expect(requested).toEqual([]);
+
+    await intro.scrollIntoViewIfNeeded();
+    const play = intro.getByRole('button', { name: introFilm.play });
+    await expect(play).toBeInViewport();
+    await play.click();
+    await expect
+      .poll(() => intro.locator('video').evaluate((video: HTMLVideoElement) => video.currentTime))
+      .toBeGreaterThan(0);
+    expect(requested.length).toBeGreaterThan(0);
   });
 
   test('holds the art still under reduced motion and allows explicit scene playback', async ({
@@ -597,7 +629,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(film).toBeVisible();
     await expect(intro.getByRole('link', { name: introFilm.continue })).toHaveAttribute(
       'href',
-      '#art',
+      '#main',
     );
     await replay.click();
     await expect
@@ -623,7 +655,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     const play = intro.getByRole('button', { name: introFilm.play });
     await expect(play).toBeVisible();
     await expect(page.getByTestId('hero-art-showcase')).toHaveAttribute('data-rotating', 'false');
-    await intro.scrollIntoViewIfNeeded();
+    await expect(intro).toBeInViewport({ ratio: 0.95 });
     const poster = intro.locator('picture img');
     await expect(poster).toBeInViewport();
     await expect(poster).toHaveJSProperty('complete', true);
@@ -654,7 +686,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(intro.locator('picture img')).toBeVisible();
     await expect(intro.getByRole('link', { name: introFilm.continue })).toHaveAttribute(
       'href',
-      '#art',
+      '#main',
     );
   });
 
@@ -798,27 +830,32 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     }
   });
 
-  test('opens on the project and lets the film lead into the art', async ({ page }) => {
+  test('opens on the full-screen seed film and moves focus to the project', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('banner')).toBeInViewport();
-    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-    await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
     const intro = page.getByTestId('intro-film');
     await expect(intro).toHaveAccessibleName(introFilm.title);
-    await expect(intro).not.toBeInViewport();
-    await intro.scrollIntoViewIfNeeded();
+    await expect(intro.getByText(introFilm.seedTitle, { exact: true })).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 1 })).not.toBeInViewport();
+    await expect(page.getByTestId('hero-art-link')).not.toBeInViewport();
     const poster = intro.locator('picture img');
     await expect(poster).toBeInViewport();
     const rect = await intro.boundingBox();
     expect(rect!.x).toBeCloseTo(0, 0);
+    expect(rect!.y).toBeCloseTo(0, 0);
     expect(rect!.width).toBeCloseTo(page.viewportSize()!.width, 0);
+    expect(rect!.height).toBeCloseTo(page.viewportSize()!.height, 0);
     expect(await poster.boundingBox()).toEqual(rect);
+    expect((await page.getByRole('banner').boundingBox())!.y).toBeCloseTo(rect!.height, 0);
     const enter = intro.getByRole('link', { name: introFilm.continue });
     await enter.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#expressions-title')).toBeFocused();
-    await expect(page.locator('#expressions-title')).toBeInViewport();
+    await expect(page).toHaveURL(/#main$/);
+    await expect(page.locator('#landing-headline')).toBeFocused();
+    await expect(page.locator('#landing-headline')).toBeInViewport();
+    await expect(page.getByRole('banner')).toBeInViewport();
+    await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
+    await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
     await page.goto('/about', { waitUntil: 'domcontentloaded' });
     await expect(intro).toHaveCount(0);
   });
@@ -853,7 +890,8 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     try {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       const intro = page.getByTestId('intro-film');
-      await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
+      await expect(intro).toBeInViewport({ ratio: 0.95 });
+      await expect(page.getByTestId('hero-art-link')).not.toBeInViewport();
       await expect(page.getByTestId('hero-art-link')).not.toHaveAttribute('aria-keyshortcuts');
       await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
       await expect(page.locator('#hall h3')).toHaveCount(3);
@@ -861,8 +899,16 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       await expect(intro.locator('picture img')).toBeVisible();
       await expect(intro.locator('video')).toHaveCount(0);
       await expect(intro.getByRole('button')).toHaveCount(0);
-      const entry = intro.locator('a[href="#art"]');
+      const entry = intro.locator('a[href="#main"]');
       await expect(entry).toHaveAccessibleName(introFilm.skip);
+      await entry.click();
+      await expect(page).toHaveURL(/#main$/);
+      // Native fragment navigation can still be moving when the heading first appears.
+      await expect
+        .poll(() => intro.evaluate((node) => node.getBoundingClientRect().bottom))
+        .toBeLessThanOrEqual(1);
+      await expect(page.locator('#landing-headline')).toBeInViewport();
+      await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
       for (const selector of ['#art ol', '#tracks ul', '#faq details', '#cycle ol']) {
         const element = page.locator(selector).first();
         await element.scrollIntoViewIfNeeded();
@@ -878,9 +924,6 @@ test.describe('Landing page @ cosmicsignature.com', () => {
         await expect(page.getByRole('button', { name })).toBeHidden();
       }
       await expect(page.getByTestId('hero-art-link')).toBeVisible();
-      await entry.click();
-      await expect(page).toHaveURL(/#art$/);
-      await expect(page.locator('#expressions-title')).toBeInViewport();
     } finally {
       await context.close();
     }

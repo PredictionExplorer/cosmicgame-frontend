@@ -41,7 +41,7 @@ export function Hero({
           <p className={cn('type-body-md text-muted-foreground sm:type-lede', styles.subhead)}>
             {hero.subhead}
           </p>
-          <div className={styles.actions}>
+          <div id="landing-actions" className={styles.actions}>
             <OpenAppLink variant="commit" size="xl" />
             {/* A link that reads as one: it takes the view and focus to the cycle below. */}
             <SectionLink

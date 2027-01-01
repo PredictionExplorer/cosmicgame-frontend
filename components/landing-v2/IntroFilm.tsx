@@ -21,7 +21,15 @@ const CHAPTERS = [
 ] as const;
 const DURATION = 12.5;
 
-type Intent = 'auto' | 'play' | 'pause' | 'ended' | 'blocked' | 'failed';
+type Intent = 'auto' | 'play' | 'pause' | 'ended' | 'manual' | 'failed';
+
+function initialIntent(): Intent {
+  // A browser can paint the film briefly before scrolling to a linked section.
+  // Keep the poster for those visits until the visitor chooses to play.
+  if (typeof window === 'undefined') return 'auto';
+  const { hash } = window.location;
+  return hash && hash !== '#film' ? 'manual' : 'auto';
+}
 
 function timestamp(seconds: number) {
   return `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
@@ -35,7 +43,7 @@ export function IntroFilm() {
   const inView = useOnScreen(screen, '-8% 0px');
   const motionAllowed = useArtMotionAllowed();
   const hydrated = useHydrated();
-  const [intent, setIntent] = useState<Intent>('auto');
+  const [intent, setIntent] = useState<Intent>(initialIntent);
   const [posterReady, setPosterReady] = useState(false);
   const [hasFrame, setHasFrame] = useState(false);
   const [chapter, setChapter] = useState(0);
@@ -47,7 +55,8 @@ export function IntroFilm() {
   const running = inView && (automatic || intent === 'play');
   const ended = intent === 'ended';
   const failed = intent === 'failed';
-  const showContinue = ended || failed || (hydrated && !motionAllowed && !mounted);
+  const showContinue =
+    ended || failed || (hydrated && !mounted && (intent === 'manual' || !motionAllowed));
   const visibleChapter = mounted && hasFrame ? chapter : 0;
   const current = CHAPTERS[visibleChapter]!;
 
@@ -75,25 +84,16 @@ export function IntroFilm() {
       video.play()?.catch((error: DOMException) => {
         if (!active || error.name === 'AbortError') return;
         setHasFrame(false);
-        setIntent(error.name === 'NotAllowedError' ? 'blocked' : 'failed');
+        setIntent(error.name === 'NotAllowedError' ? 'manual' : 'failed');
       });
     };
-    // The profiles above the film reflow from a stack to columns on
-    // rotation. Keep a film the visitor is controlling in view. A passing
-    // glimpse during automatic playback must never pull the reader back.
-    const reframe = () => {
-      if (intent === 'play' || intent === 'pause') {
-        screen.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-      sync();
-    };
     sync();
-    framing.addEventListener('change', reframe);
+    framing.addEventListener('change', sync);
     return () => {
       active = false;
-      framing.removeEventListener('change', reframe);
+      framing.removeEventListener('change', sync);
     };
-  }, [inView, mounted, running, intent]);
+  }, [inView, mounted, running]);
 
   const updateClock = (seconds: number) => {
     const index = seconds >= CHAPTERS[2].start ? 2 : seconds >= CHAPTERS[1].start ? 1 : 0;
@@ -135,13 +135,13 @@ export function IntroFilm() {
     >
       <picture className={styles.image}>
         <source media={PORTRAIT} srcSet={`${MEDIA}-portrait.webp`} width={900} height={1600} />
-        {}
         <img
           src={`${MEDIA}-wide.webp`}
           width={1600}
           height={900}
           alt={t('filmAlt')}
-          loading="lazy"
+          fetchPriority="high"
+          loading="eager"
           onLoad={() => setPosterReady(true)}
           ref={(image) => {
             if (image?.complete && image.naturalWidth) setPosterReady(true);
@@ -176,7 +176,7 @@ export function IntroFilm() {
 
       <div className={styles.masthead}>
         <Wordmark size="lg" className={styles.wordmark} />
-        <SectionLink section="art" className={styles.skip}>
+        <SectionLink section="main" className={styles.skip}>
           {showContinue ? t('continue') : t('skip')}
           <ArrowDown size={15} aria-hidden />
         </SectionLink>

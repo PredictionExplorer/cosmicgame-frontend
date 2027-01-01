@@ -67,14 +67,12 @@ function PlateLayer({
   alt,
   unavailableLabel,
   entering,
-  priority,
   onEntered,
 }: {
   artwork: ShowcaseArtwork;
   alt: string;
   unavailableLabel: string;
   entering: boolean;
-  priority?: boolean;
   onEntered?: () => void;
 }) {
   const chain = useArtSourceChain(showcaseSources(artwork));
@@ -95,7 +93,6 @@ function PlateLayer({
       ) : (
         <ArtImage
           source={chain.source}
-          priority={priority}
           alt={alt}
           sizes={PLATE_SIZES}
           onError={chain.onError}
@@ -303,7 +300,6 @@ export function HeroArtShowcase({
             alt={art.artworkAlt.replace('{tokenLabel}', tokenLabel)}
             unavailableLabel={unavailableLabel}
             entering={previousArtwork !== null}
-            priority={index === 0}
             onEntered={clearPrevious}
           />
         </SiteLink>

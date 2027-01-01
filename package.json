@@ -176,5 +176,12 @@
       "prettier --write"
     ]
   },
-  "packageManager": "npm@10.9.8"
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "@reown/appkit": false,
+    "@swc/core": false,
+    "esbuild": false,
+    "fsevents": false
+  },
+  "packageManager": "npm@11.21.3"
 }

@@ -34,7 +34,10 @@
 
 import { useEffect, type ReactNode } from 'react';
 
+import { usePathname } from '@/i18n/navigation';
+import { publicPathname } from '@/lib/hostRouting';
 import ErrorBoundary from '@/components/layout/ErrorBoundary';
+import { IntroFilm } from '@/components/landing-v2/CycleMedia';
 import { LandingHeader, type LandingSectionLabels } from '@/components/landing-v2/LandingHeader';
 import { SkipLink } from '@/components/ui/skip-link';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -54,6 +57,8 @@ export function LandingShell({
   /** The home page's section names, linked from the header on every page. */
   sections?: LandingSectionLabels;
 }) {
+  const home = publicPathname(usePathname()) === '/';
+
   useEffect(() => {
     installGlobalErrorHandlers();
   }, []);
@@ -63,6 +68,7 @@ export function LandingShell({
       <TooltipProvider delayDuration={200} skipDelayDuration={300}>
         <SkipLink />
         <div className="site-shell flex min-h-screen flex-col">
+          {home ? <IntroFilm /> : null}
           <LandingHeader sections={sections} />
           <div className="min-w-0 flex-1">
             <ErrorBoundary>{children}</ErrorBoundary>

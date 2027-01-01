@@ -266,6 +266,7 @@ test.describe('Landing responsive regressions', () => {
 
     const results = await new AxeBuilder({ page })
       .include('main')
+      .include('#film')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     const seriousViolations = results.violations.filter(

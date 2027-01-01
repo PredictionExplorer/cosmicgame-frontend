@@ -60,8 +60,8 @@ describe('<Hero />', () => {
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     }
-    expect(container.querySelector('img')).toHaveAttribute('loading', 'eager');
-    expect(container.querySelector('img')).toHaveAttribute('fetchpriority', 'high');
+    expect(container.querySelector('img')).toHaveAttribute('loading', 'lazy');
+    expect(container.querySelector('img')).not.toHaveAttribute('fetchpriority', 'high');
   });
 
   it('sets its type from the tokens alone', () => {
