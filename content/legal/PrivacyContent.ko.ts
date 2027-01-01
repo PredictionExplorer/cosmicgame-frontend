@@ -197,6 +197,10 @@ export const privacyCopyKo = {
         purpose: 'ETH와 CST의 미국 달러 가격 제공',
         data: '달러 가격을 표시하는 페이지의 IP 주소',
       },
+      openSea: {
+        purpose: '제스처에 첨부할 NFT를 선택할 때 일부 컬렉션의 미리 보기 제공',
+        data: 'IP 주소, 브라우저 정보, NFT 컨트랙트 주소와 토큰 ID. 이미지 요청에는 지갑 주소와 요청을 보낸 페이지의 URL이 포함되지 않습니다.',
+      },
     },
   },
   storage: {

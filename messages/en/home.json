@@ -276,7 +276,7 @@
       "connect": "Connect a wallet to list the Random Walk NFTs it holds.",
       "error": "Could not read this wallet’s Random Walk NFTs. Try again in a moment.",
       "linkedUnavailable": "Random Walk NFT #{tokenId} is not in this wallet or was already used, so it was not selected.",
-      "tooltip": "Attach a Random Walk NFT to an ETH gesture to receive a 50% Gesture Cost reduction. Each NFT can only be used once."
+      "tooltip": "Choose an unused Random Walk NFT under ETH + Random Walk to reduce the ETH Gesture Cost by 50%. Each NFT can reduce the cost once."
     },
     "cstTrade": "Need CST for this gesture method? Trade ETH for CST on Arbitrum through Uniswap.",
     "reward": {
@@ -323,6 +323,8 @@
         "invalidLink": "Paste an OpenSea link to an individual NFT on {network}.",
         "choose": "Use this NFT",
         "transfer": "Once your gesture is confirmed, this NFT leaves your wallet and goes into escrow in the Allocations Wallet.",
+        "previewLink": "OpenSea preview",
+        "randomWalkTransfer": "Once your gesture is confirmed, this Random Walk NFT moves to the Allocations Wallet. For a discount without transferring the NFT, choose ETH + Random Walk with an eligible NFT and leave it unattached.",
         "change": "Change NFT",
         "remove": "Remove"
       },
@@ -727,7 +729,7 @@
     "methods": {
       "eth": "Pay the current Gesture Cost in ETH.",
       "cst": "Use CST already in your wallet. The live cost changes over time.",
-      "randomWalk": "Use an eligible Random Walk NFT for a reduced ETH Gesture Cost. The NFT stays in your wallet."
+      "randomWalk": "Use an eligible Random Walk NFT to reduce the ETH Gesture Cost. It stays in your wallet unless you also attach it."
     },
     "connectHelp": "Connect a wallet on Arbitrum to review and confirm your gesture."
   },

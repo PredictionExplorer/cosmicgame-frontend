@@ -1157,6 +1157,11 @@ export function useGestureForm({
 
   const clearAttachment = (attachment: PreparedAttachment | null) => {
     if (attachment?.kind === 'nft') {
+      // Transferring a Random Walk takes it out of the discount selector
+      // even when the participant chose a plain ETH or CST gesture.
+      if (sameAddress(attachment.address, contractAddrs.randomWalkNft)) {
+        setRwlknftIds((ids) => ids.filter((id) => BigInt(id) !== attachment.tokenId));
+      }
       setContributionType('');
       setNftId('');
       setNftDonateAddress('');

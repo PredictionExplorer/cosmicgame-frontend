@@ -50,7 +50,7 @@ export const TRUST_DOCUMENT_DATES: Record<TrustCenterPage, TrustDocumentDate> = 
   audits: { date: '2026-09-24', kind: 'updated' },
   risk: { date: '2026-09-24', kind: 'updated' },
   terms: { date: '2026-09-24', kind: 'updated' },
-  privacy: { date: '2026-09-24', kind: 'updated' },
+  privacy: { date: '2026-12-31', kind: 'updated' },
 };
 
 /** The copy module each document is written in, one file per locale. */

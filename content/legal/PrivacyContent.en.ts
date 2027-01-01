@@ -175,6 +175,11 @@ export const privacyCopyEn = {
         purpose: 'Supplies ETH and CST prices in US dollars',
         data: 'Your IP address, when a page shows a dollar price',
       },
+      openSea: {
+        purpose:
+          'Provides previews for some collections when you choose an NFT to attach to a gesture',
+        data: 'Your IP address, browser details, the NFT contract address and token ID. The image request omits your wallet address and the referring page.',
+      },
     },
   },
   storage: {

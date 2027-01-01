@@ -276,7 +276,7 @@
       "connect": "ウォレットを接続すると、保有しているRandom Walk NFTが一覧表示されます。",
       "error": "このウォレットのRandom Walk NFTを読み込めませんでした。しばらくしてからもう一度お試しください。",
       "linkedUnavailable": "Random Walk NFT #{tokenId}は、このウォレットにないか、すでに一筆に使われているため、選択されていません。",
-      "tooltip": "Random Walk NFTをETH一筆に添付すると、一筆の費用が50%引き下げられます。各NFTは一度しか使えません。"
+      "tooltip": "「ETH + Random Walk」で未使用のRandom Walk NFTを選ぶと、ETH一筆の費用が50%下がります。各NFTで費用を減らせるのは一度だけです。"
     },
     "cstTrade": "この方法で一筆を入れるにはCSTが必要ですか？Uniswapを通じてArbitrum上でETHをCSTに交換できます。",
     "reward": {
@@ -323,6 +323,8 @@
         "invalidLink": "{network}上の個別NFTへのOpenSeaリンクを貼り付けてください。",
         "choose": "このNFTを選択",
         "transfer": "一筆が承認されると、このNFTは現在のウォレットから配分ウォレットに移り、そこで保管されます。",
+        "previewLink": "OpenSeaでプレビュー",
+        "randomWalkTransfer": "一筆が承認されると、このRandom Walk NFTは配分ウォレットに移ります。NFTを保有したまま費用を抑えるには、「ETH + Random Walk」で対象のNFTを選び、アセットとして添付しないでください。",
         "change": "NFTを変更",
         "remove": "削除"
       },
@@ -727,7 +729,7 @@
     "methods": {
       "eth": "現在の一筆の費用をETHで支払います。",
       "cst": "ウォレット内のCSTを使います。現在のコストは時間とともに変わります。",
-      "randomWalk": "対象のRandom Walk NFTでETH一筆の費用を減らせます。NFTはウォレットに残ります。"
+      "randomWalk": "対象のRandom Walk NFTでETH一筆の費用を減らせます。アセットとして添付しない限り、NFTはウォレットに残ります。"
     },
     "connectHelp": "Arbitrumのウォレットを接続して、一筆の内容を確認できます。"
   },

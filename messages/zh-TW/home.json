@@ -276,7 +276,7 @@
       "connect": "連接錢包後，即可列出其中的 Random Walk NFT。",
       "error": "無法讀取此錢包的 Random Walk NFT，請稍後再試。",
       "linkedUnavailable": "Random Walk NFT #{tokenId} 不在此錢包中，或已用於落筆，因此未被選取。",
-      "tooltip": "ETH 落筆附加一枚 Random Walk NFT，落筆價格即減半。每枚 NFT 僅可使用一次。"
+      "tooltip": "在「ETH + Random Walk」中選取一枚未使用的 Random Walk NFT，ETH 落筆價格即減半。每枚 NFT 只能降低一次價格。"
     },
     "cstTrade": "缺少 CST？可透過 Uniswap 在 Arbitrum 上用 ETH 兌換 CST。",
     "reward": {
@@ -323,6 +323,8 @@
         "invalidLink": "請貼上 {network} 上單件 NFT 的 OpenSea 連結。",
         "choose": "選取此 NFT",
         "transfer": "落筆確認後，這件 NFT 將從你的錢包轉入分配錢包託管。",
+        "previewLink": "OpenSea 預覽",
+        "randomWalkTransfer": "落筆確認後，這件 Random Walk NFT 將轉入分配錢包。若要降低落筆價格並保留 NFT，請在「ETH + Random Walk」中選取符合條件的 NFT，不要將它當作資產附加。",
         "change": "更換 NFT",
         "remove": "移除"
       },
@@ -727,7 +729,7 @@
     "methods": {
       "eth": "用 ETH 支付目前落筆價格。",
       "cst": "使用錢包中已有的 CST。即時價格會隨時間變化。",
-      "randomWalk": "使用符合條件的 Random Walk NFT，降低 ETH 落筆價格。NFT 仍保留在錢包中。"
+      "randomWalk": "使用符合條件的 Random Walk NFT 可降低 ETH 落筆價格。只要不同時將它當作資產附加，NFT 就會留在你的錢包中。"
     },
     "connectHelp": "連接 Arbitrum 錢包，檢視並確認你的落筆。"
   },

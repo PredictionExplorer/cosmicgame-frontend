@@ -5,16 +5,27 @@ import Image from 'next/image';
 import { ImageOff, Paperclip, RefreshCw, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { SiteLink } from '@/components/layout/SiteLink';
+import { ArtFrame } from '@/components/ui/art-frame';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useSignatureIndex } from '@/components/winnings/useSignatureIndex';
 import { networkConfig } from '@/config/networks';
-import { WALLET_NFT_COLLECTIONS } from '@/config/walletNftCollections';
-import { useWalletNfts } from '@/hooks/useWalletNfts';
+import { openSeaItemLink } from '@/config/walletNftCollections';
+import { useCSTInfo } from '@/hooks/useApiQuery';
+import {
+  useWalletNftCollections,
+  useWalletNfts,
+  type WalletNftCollection,
+} from '@/hooks/useWalletNfts';
 import { formatAddress } from '@/utils/format';
 import { parseNftTokenId, parseOpenSeaNft, validNftAddress } from '@/utils/nftAttachment';
+import { randomWalkImageUrl } from '@/utils/urls';
+
+import { signatureMedia, signatureSources } from './signatureMedia';
 
 interface Asset {
   address: string;
@@ -40,10 +51,52 @@ export function needsNftSelection(form: AttachmentForm) {
   return form.contributionType === 'NFT' && (!form.nftDonateAddress || !form.nftId);
 }
 
-function Artwork({ address, tokenId }: Asset) {
-  const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading');
+function CosmicArtwork({ tokenId }: { tokenId: number }) {
+  const t = useTranslations('detail');
+  // Use the gallery's cached index. Only a missing record needs a per-token read.
+  const index = useSignatureIndex();
+  const seed = index.seedFor(tokenId);
+  const lookup = useCSTInfo(seed === undefined && index.state !== 'loading' ? tokenId : null);
+  if (index.state === 'loading' || lookup.isLoading)
+    return <Skeleton as="span" className="aspect-art w-full" />;
   return (
-    <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-edge bg-art-ground">
+    <ArtFrame
+      sources={signatureSources(signatureMedia(seed ?? lookup.data?.Seed))}
+      alt=""
+      density="compact"
+      sizes="(max-width: 640px) 45vw, 180px"
+      unavailableLabel={t('image.artworkUnavailable')}
+    />
+  );
+}
+
+function Artwork({ address, tokenId, kind }: Asset & Pick<WalletNftCollection, 'kind'>) {
+  const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading');
+  const detail = useTranslations('detail');
+  if (kind === 'cosmic' || kind === 'randomWalk') {
+    return (
+      <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-edge bg-art-ground">
+        {kind === 'randomWalk' ? (
+          <ArtFrame
+            sources={[randomWalkImageUrl(tokenId), randomWalkImageUrl(tokenId, 'black.png')]}
+            alt=""
+            density="compact"
+            sizes="(max-width: 640px) 45vw, 180px"
+            unavailableLabel={detail('image.artworkUnavailable')}
+          />
+        ) : Number.isSafeInteger(Number(tokenId)) ? (
+          <CosmicArtwork tokenId={Number(tokenId)} />
+        ) : (
+          <ImageOff className="size-5 text-subtle" aria-hidden />
+        )}
+      </div>
+    );
+  }
+  return (
+    <span
+      className="relative grid w-full place-items-center overflow-hidden rounded-edge bg-art-ground"
+      style={{ aspectRatio: kind === 'openSea' ? '1200 / 630' : '1' }}
+    >
       {state === 'loading' && <Skeleton as="span" className="absolute inset-0" />}
       {state === 'missing' ? (
         <ImageOff className="size-5 text-subtle" aria-hidden />
@@ -51,6 +104,7 @@ function Artwork({ address, tokenId }: Asset) {
         <Image
           src={`/api/wallet-nft/${address}/${tokenId}/image`}
           unoptimized
+          referrerPolicy="no-referrer"
           fill
           className="object-contain"
           alt=""
@@ -62,9 +116,33 @@ function Artwork({ address, tokenId }: Asset) {
   );
 }
 
+function PreviewLink({
+  address,
+  tokenId,
+}: Pick<WalletNftCollection, 'address'> & { tokenId: string }) {
+  const t = useTranslations('home.form.advanced.picker');
+  return (
+    <SiteLink
+      kind="external"
+      href={openSeaItemLink(address, tokenId)}
+      className="link inline-flex min-h-11 items-center gap-1 type-caption sm:min-h-8"
+    >
+      {t('previewLink')}
+    </SiteLink>
+  );
+}
+
 type SelectAsset = (asset: Asset) => void;
 
-function CollectionItems({ owner, onSelect }: { owner: string; onSelect: SelectAsset }) {
+function CollectionItems({
+  owner,
+  onSelect,
+  collections,
+}: {
+  owner: string;
+  onSelect: SelectAsset;
+  collections: readonly WalletNftCollection[];
+}) {
   const t = useTranslations('home.form.advanced.picker');
   const { items, isLoading, partial, isError, retry, hasMore, loadMore, isLoadingMore } =
     useWalletNfts(owner);
@@ -74,7 +152,7 @@ function CollectionItems({ owner, onSelect }: { owner: string; onSelect: SelectA
         <summary className="min-h-11 cursor-pointer py-3 sm:min-h-0 sm:py-2">
           {t('collections')}
         </summary>
-        <p className="pt-1">{WALLET_NFT_COLLECTIONS.map(({ name }) => name).join(' · ')}</p>
+        <p className="pt-1">{collections.map(({ name }) => name).join(' · ')}</p>
       </details>
       <div role="status" className="type-body-sm text-muted-foreground">
         {isLoading ? (
@@ -94,19 +172,24 @@ function CollectionItems({ owner, onSelect }: { owner: string; onSelect: SelectA
       {items.length > 0 && (
         <div className="@container/nfts">
           <div className="grid grid-cols-2 gap-3 @min-[24rem]/nfts:grid-cols-3 @min-[36rem]/nfts:grid-cols-4">
-            {items.map(({ address, tokenId, name }) => (
-              <button
-                type="button"
+            {items.map(({ address, tokenId, name, kind }) => (
+              <div
                 key={address + tokenId}
-                onClick={() => onSelect({ address, tokenId })}
-                className="min-w-0 rounded-edge text-start text-foreground hover:text-primary hover:underline"
+                className={kind === 'openSea' ? 'col-span-2 min-w-0' : 'min-w-0'}
               >
-                <Artwork address={address} tokenId={tokenId} />
-                <span className="type-label mt-2 block [overflow-wrap:anywhere]">
-                  {name} #{tokenId}
-                </span>
-                <span className="type-hash block text-subtle">{formatAddress(address)}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onSelect({ address, tokenId })}
+                  className="w-full min-w-0 rounded-edge text-start text-foreground hover:text-primary hover:underline"
+                >
+                  <Artwork address={address} tokenId={tokenId} kind={kind} />
+                  <span className="type-label mt-2 block [overflow-wrap:anywhere]">
+                    {name} #{tokenId}
+                  </span>
+                  <span className="type-hash block text-subtle">{formatAddress(address)}</span>
+                </button>
+                {kind === 'openSea' && <PreviewLink address={address} tokenId={tokenId} />}
+              </div>
             ))}
           </div>
         </div>
@@ -203,7 +286,9 @@ function NftEntry({ link, onSelect }: { link?: boolean; onSelect: SelectAsset })
 export function NftAttachmentPicker({ form, account, onEdit }: PickerProps) {
   const t = useTranslations('home.form.advanced');
   const { chainId } = networkConfig;
-  const showCollections = chainId === 42161 && !!account;
+  const collections = useWalletNftCollections();
+  const showCollections = collections.length > 0 && !!account;
+  const showLink = chainId === 42161 || chainId === 421614;
   const select = ({ address, tokenId }: Asset) => {
     form.setNftDonateAddress(address);
     form.setNftId(tokenId);
@@ -211,27 +296,34 @@ export function NftAttachmentPicker({ form, account, onEdit }: PickerProps) {
   if (!needsNftSelection(form)) {
     const address = form.nftDonateAddress;
     const tokenId = form.nftId;
-    const collection =
-      chainId === 42161 &&
-      WALLET_NFT_COLLECTIONS.find((entry) => entry.address.toLowerCase() === address.toLowerCase());
+    const collection = collections.find(
+      (entry) => entry.address.toLowerCase() === address.toLowerCase(),
+    );
     return (
       <div className="min-w-0 space-y-2">
-        <div role="status" className="flex min-w-0 items-center gap-3">
+        <div role="status" className="flex min-w-0 flex-wrap items-center gap-3">
           {collection && (
-            <div className="w-16 shrink-0">
-              <Artwork address={collection.address} tokenId={tokenId} />
+            <div className={collection.kind === 'openSea' ? 'w-48 max-w-full' : 'w-16 shrink-0'}>
+              <Artwork address={collection.address} tokenId={tokenId} kind={collection.kind} />
             </div>
           )}
-          <div className="min-w-0 [overflow-wrap:anywhere]">
+          <div className="min-w-0 flex-1 basis-40 [overflow-wrap:anywhere]">
             <p className="type-label">
               {collection ? collection.name : 'NFT'} #{tokenId}
             </p>
             <p className="type-hash text-muted-foreground">
               {formatAddress(address, { variant: 'full' })}
             </p>
+            {collection?.kind === 'openSea' && (
+              <PreviewLink address={collection.address} tokenId={tokenId} />
+            )}
           </div>
         </div>
-        <p className="type-body-sm text-attention">{t('picker.transfer')}</p>
+        <p className="type-body-sm text-attention">
+          {collection?.kind === 'randomWalk'
+            ? t('picker.randomWalkTransfer')
+            : t('picker.transfer')}
+        </p>
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
@@ -257,17 +349,17 @@ export function NftAttachmentPicker({ form, account, onEdit }: PickerProps) {
       </div>
     );
   }
-  if (chainId !== 42161 && chainId !== 421614) return <NftEntry onSelect={select} />;
+  if (!showLink && !showCollections) return <NftEntry onSelect={select} />;
   return (
     <Tabs defaultValue={showCollections ? 'wallet' : 'manual'}>
       <TabsList aria-label={t('attachNft')} className="flex-wrap">
         {showCollections && <TabsTrigger value="wallet">{t('picker.wallet')}</TabsTrigger>}
-        <TabsTrigger value="link">OpenSea</TabsTrigger>
+        {showLink && <TabsTrigger value="link">OpenSea</TabsTrigger>}
         <TabsTrigger value="manual">{t('picker.manual')}</TabsTrigger>
       </TabsList>
       {showCollections && (
         <TabsContent value="wallet">
-          <CollectionItems owner={account} onSelect={select} />
+          <CollectionItems owner={account} onSelect={select} collections={collections} />
         </TabsContent>
       )}
       <TabsContent value="link">

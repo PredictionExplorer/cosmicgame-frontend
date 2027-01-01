@@ -4,12 +4,14 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { usePublicClient } from 'wagmi';
 
 import { networkConfig } from '@/config/networks';
+import { useContractAddresses } from '@/contexts/ContractAddressesContext';
 
 import { useWalletNfts } from '../useWalletNfts';
 
 jest.unmock('@tanstack/react-query');
 jest.mock('wagmi', () => ({ usePublicClient: jest.fn() }));
 jest.mock('@/config/networks', () => ({ networkConfig: { chainId: 42161 } }));
+jest.mock('@/contexts/ContractAddressesContext', () => ({ useContractAddresses: jest.fn() }));
 jest.mock('@/config/walletNftCollections', () => ({
   WALLET_NFT_COLLECTIONS: [
     { name: 'A', address: '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
@@ -19,11 +21,14 @@ jest.mock('@/config/walletNftCollections', () => ({
 
 const owner = '0x1111111111111111111111111111111111111111';
 const other = '0x2222222222222222222222222222222222222222';
+const cosmicSignature = '0xcccccccccccccccccccccccccccccccccccccccc';
+const randomWalkNft = '0xdddddddddddddddddddddddddddddddddddddddd';
+const deployment = useContractAddresses as jest.Mock;
 const ok = (result: bigint) => ({ status: 'success', result });
 const failure = { status: 'failure', error: new Error('reverted') };
 const getBlockNumber = jest.fn();
 const multicall = jest.fn();
-const rpc = { getBlockNumber, multicall, chain: { id: 42161 } };
+const rpc = { getBlockNumber, multicall, chain: { id: 42161, contracts: { multicall3: {} } } };
 
 function setup() {
   const client = new QueryClient();
@@ -38,17 +43,19 @@ beforeEach(() => {
   getBlockNumber.mockReset().mockResolvedValue(100n);
   multicall.mockReset();
   networkConfig.chainId = 42161;
+  deployment.mockReset().mockReturnValue({ cosmicSignature: '', randomWalkNft: '' });
   (usePublicClient as jest.Mock).mockReset().mockReturnValue(rpc);
 });
 
-it('never queries missing or invalid owners, other networks, or a mismatched client', () => {
+it('never queries missing or invalid owners, an empty registry, or a mismatched client', () => {
   const { result, rerender } = setup()('');
   rerender(undefined);
   rerender('0x123');
+  rerender('0x' + '0'.repeat(40));
   networkConfig.chainId = 421614;
+  (usePublicClient as jest.Mock).mockReturnValue({ ...rpc, chain: { id: 421614 } });
   rerender(owner);
   networkConfig.chainId = 42161;
-  (usePublicClient as jest.Mock).mockReturnValue({ ...rpc, chain: { id: 421614 } });
   rerender(owner);
   result.current.loadMore();
   result.current.retry();
@@ -60,6 +67,68 @@ it('never queries missing or invalid owners, other networks, or a mismatched cli
   });
   expect(getBlockNumber).not.toHaveBeenCalled();
   expect(multicall).not.toHaveBeenCalled();
+});
+
+it('includes both protocol collections and lists every wallet-held Random Walk without a discount check', async () => {
+  deployment.mockReturnValue({ cosmicSignature, randomWalkNft });
+  multicall
+    .mockResolvedValueOnce([ok(1n), ok(2n), ok(1n), ok(0n)])
+    .mockResolvedValueOnce([ok(0n), ok(19n), ok(19n), ok(20n)]);
+  const { result } = setup()();
+  await waitFor(() =>
+    expect(result.current.items).toEqual([
+      { address: cosmicSignature, name: 'Cosmic Signature', kind: 'cosmic', tokenId: '0' },
+      { address: randomWalkNft, name: 'Random Walk', kind: 'randomWalk', tokenId: '19' },
+      { address: '0x' + 'a'.repeat(40), name: 'A', tokenId: '19' },
+      { address: randomWalkNft, name: 'Random Walk', kind: 'randomWalk', tokenId: '20' },
+    ]),
+  );
+  expect(multicall).toHaveBeenCalledTimes(2);
+  expect(multicall.mock.calls[1]?.[0].contracts).toEqual(
+    [0n, 0n, 0n, 1n].map((index) =>
+      expect.objectContaining({ functionName: 'tokenOfOwnerByIndex', args: [owner, index] }),
+    ),
+  );
+});
+
+it.each([
+  [421614, false],
+  [31337, true],
+] as const)('reads only the two deployment addresses on chain %i', async (chainId, deployless) => {
+  networkConfig.chainId = chainId;
+  (usePublicClient as jest.Mock).mockReturnValue({
+    ...rpc,
+    chain: { id: chainId, contracts: deployless ? {} : rpc.chain.contracts },
+  });
+  deployment.mockReturnValue({ cosmicSignature, randomWalkNft });
+  multicall.mockResolvedValueOnce([ok(0n), ok(1n)]).mockResolvedValueOnce([ok(0n)]);
+  const { result } = setup()();
+  await waitFor(() => expect(result.current.items).toHaveLength(1));
+  expect(usePublicClient).toHaveBeenCalledWith({ chainId });
+  expect(multicall.mock.calls[0]?.[0]).toMatchObject({
+    deployless,
+    contracts: [{ address: cosmicSignature }, { address: randomWalkNft }],
+  });
+  expect(multicall.mock.calls[1]?.[0]).toMatchObject({
+    deployless,
+    contracts: [{ address: randomWalkNft }],
+  });
+});
+
+it('ignores invalid deployment data and refreshes the same wallet after addresses arrive without duplicates', async () => {
+  deployment.mockReturnValue({ cosmicSignature: '0x' + '0'.repeat(40), randomWalkNft: 'bad' });
+  multicall
+    .mockResolvedValueOnce([ok(0n), ok(0n)])
+    .mockResolvedValueOnce([ok(1n), ok(0n), ok(0n)])
+    .mockResolvedValueOnce([ok(17n)]);
+  const { result, rerender } = setup()();
+  await waitFor(() => expect(result.current.isLoading).toBe(false));
+  expect(multicall.mock.calls[0]?.[0].contracts).toHaveLength(2);
+  deployment.mockReturnValue({ cosmicSignature, randomWalkNft: cosmicSignature });
+  rerender(owner);
+  await waitFor(() => expect(result.current.items).toHaveLength(1));
+  expect(multicall.mock.calls[1]?.[0].contracts).toHaveLength(3);
+  expect(result.current.items[0]).toMatchObject({ kind: 'cosmic', address: cosmicSignature });
 });
 
 it('reads bounded pages from one block, interleaves collections and preserves exact IDs', async () => {
@@ -78,6 +147,7 @@ it('reads bounded pages from one block, interleaves collections and preserves ex
   expect(multicall).toHaveBeenCalledTimes(2);
   expect(multicall).toHaveBeenNthCalledWith(1, {
     blockNumber: 100n,
+    deployless: false,
     contracts: ['a', 'b'].map((letter) =>
       expect.objectContaining({
         address: '0x' + letter.repeat(40),
@@ -96,6 +166,7 @@ it('reads bounded pages from one block, interleaves collections and preserves ex
   expect(getBlockNumber).toHaveBeenCalledTimes(1);
   expect(multicall).toHaveBeenNthCalledWith(3, {
     blockNumber: 100n,
+    deployless: false,
     contracts: [
       expect.objectContaining({ functionName: 'tokenOfOwnerByIndex', args: [owner, 11n] }),
     ],

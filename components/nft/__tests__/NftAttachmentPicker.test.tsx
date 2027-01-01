@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 
-import { useWalletNfts } from '@/hooks/useWalletNfts';
+import { useWalletNftCollections, useWalletNfts } from '@/hooks/useWalletNfts';
 import { WALLET_NFT_COLLECTIONS } from '@/config/walletNftCollections';
 
 import { checkA11y, fireEvent, render, screen } from '@/test-utils';
@@ -10,9 +10,30 @@ import { NftAttachmentPicker, NftShortcut } from '../NftAttachmentPicker';
 
 jest.mock('@/config/networks', () => ({
   ...jest.requireActual('@/config/networks'),
-  networkConfig: { chainId: 42161, chainName: 'Arbitrum One' },
+  networkConfig: {
+    ...jest.requireActual('@/config/networks').networkConfig,
+    chainId: 42161,
+    chainName: 'Arbitrum One',
+  },
 }));
-jest.mock('@/hooks/useWalletNfts', () => ({ useWalletNfts: jest.fn() }));
+jest.mock('@/hooks/useWalletNfts', () => ({
+  useWalletNfts: jest.fn(),
+  useWalletNftCollections: jest.fn(),
+}));
+jest.mock('@/hooks/useApiQuery', () => ({
+  useCSTList: () => ({ data: [{ TokenId: 0, Seed: 'abcd' }] }),
+  useCSTInfo: () => ({ data: undefined, isLoading: false }),
+}));
+const cosmic = {
+  address: '0xcccccccccccccccccccccccccccccccccccccccc',
+  name: 'Cosmic Signature',
+  kind: 'cosmic',
+} as const;
+const walk = {
+  address: '0xdddddddddddddddddddddddddddddddddddddddd',
+  name: 'Random Walk',
+  kind: 'randomWalk',
+} as const;
 
 const { address, name } = WALLET_NFT_COLLECTIONS[0];
 const account = '0x1111111111111111111111111111111111111111';
@@ -50,6 +71,7 @@ function Picker() {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  jest.mocked(useWalletNftCollections).mockReturnValue([cosmic, walk, ...WALLET_NFT_COLLECTIONS]);
   useItems.mockReturnValue(page);
 });
 
@@ -110,4 +132,69 @@ it('accepts manual input from outside the list and keeps all digits', async () =
   await user.click(choose);
   expect(screen.getByRole('status')).toHaveTextContent(huge);
   expect(screen.getByRole('status')).toHaveTextContent(account);
+});
+
+it('keeps identical token numbers separate by contract and shows the correct transfer warning', async () => {
+  const user = userEvent.setup();
+  useItems.mockReturnValue({
+    ...page,
+    items: [
+      { ...cosmic, tokenId: '0' },
+      { ...walk, tokenId: '0' },
+    ],
+  });
+  render(<Picker />);
+  const card = (label: string) => screen.getByText(label).closest('button')!;
+  expect(card('Cosmic Signature #0').querySelector('img')?.getAttribute('src')).toContain(
+    '0xabcd/thumb_card.webp',
+  );
+  expect(card('Random Walk #0').querySelector('img')?.getAttribute('src')).toContain(
+    '000000_black_thumb.jpg',
+  );
+  await user.click(card('Cosmic Signature #0'));
+  expect(screen.getByText(t + 'transfer')).toBeVisible();
+  expect(screen.getByRole('status').querySelector('img')?.getAttribute('src')).toContain(
+    '0xabcd/thumb_card.webp',
+  );
+  await user.click(screen.getByText(t + 'change'));
+  await user.click(card('Random Walk #0'));
+  expect(screen.getByText(t + 'randomWalkTransfer')).toBeVisible();
+  expect(screen.getByRole('status').querySelector('img')?.getAttribute('src')).toContain(
+    '000000_black_thumb.jpg',
+  );
+  await user.click(screen.getByText(t + 'remove'));
+  expect(screen.queryByText(t + 'randomWalkTransfer')).not.toBeInTheDocument();
+});
+
+it('resolves a pasted link against deployed addresses even when the wallet list failed', async () => {
+  const user = userEvent.setup();
+  useItems.mockReturnValue({ ...page, items: [], isError: true });
+  render(<Picker />);
+  await user.click(screen.getByRole('tab', { name: 'OpenSea' }));
+  fireEvent.change(screen.getByLabelText(t + 'link'), {
+    target: { value: 'https://opensea.io/item/arbitrum/' + walk.address + '/4079' },
+  });
+  await user.click(screen.getByText(t + 'choose'));
+  expect(screen.getByRole('status')).toHaveTextContent('Random Walk #4079');
+  expect(screen.getByRole('status').querySelector('img')?.getAttribute('src')).toContain(
+    '004079_black_thumb.jpg',
+  );
+  expect(screen.getByText(t + 'randomWalkTransfer')).toBeVisible();
+});
+
+it('labels link previews separately and keeps the NFT selectable if its preview is missing', async () => {
+  const user = userEvent.setup();
+  const preview = WALLET_NFT_COLLECTIONS.find((c) => c.name === 'Government Toucans')!;
+  useItems.mockReturnValue({ ...page, items: [{ ...preview, tokenId: '47019' }] });
+  render(<Picker />);
+  const card = screen.getByText('Government Toucans #47019').closest('button')!;
+  const link = screen.getByRole('link', { name: /previewLink/ });
+  expect(card).not.toContainElement(link);
+  expect(link).toHaveAttribute('href', `https://opensea.io/item/arbitrum/${preview.address}/47019`);
+  const img = card.querySelector('img')!;
+  expect(img).toHaveAttribute('referrerpolicy', 'no-referrer');
+  fireEvent.error(img);
+  await user.click(card);
+  expect(screen.getByRole('status')).toHaveTextContent('Government Toucans #47019');
+  expect(screen.getByText(t + 'transfer')).toBeVisible();
 });

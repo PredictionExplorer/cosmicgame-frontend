@@ -196,6 +196,10 @@ export const privacyCopyZh = {
         purpose: '提供以美元计价的 ETH 与 CST 价格',
         data: '页面显示美元价格时的 IP 地址',
       },
+      openSea: {
+        purpose: '在你选择要附加到落笔的 NFT 时，为部分系列提供预览图',
+        data: '你的 IP 地址、浏览器信息、NFT 合约地址和代币 ID。图片请求不包含你的钱包地址或来源页面的网址。',
+      },
     },
   },
   storage: {

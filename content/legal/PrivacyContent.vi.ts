@@ -198,6 +198,11 @@ export const privacyCopyVi = {
         purpose: 'Cung cấp giá ETH và CST theo đô la Mỹ',
         data: 'Địa chỉ IP của bạn, khi một trang hiển thị giá đô la',
       },
+      openSea: {
+        purpose:
+          'Cung cấp ảnh xem trước cho một số bộ sưu tập khi bạn chọn NFT để đính kèm vào nét bút',
+        data: 'Địa chỉ IP và thông tin trình duyệt của bạn, địa chỉ hợp đồng NFT và mã token. Yêu cầu tải ảnh không chứa địa chỉ ví của bạn hay địa chỉ trang gửi yêu cầu.',
+      },
     },
   },
   storage: {

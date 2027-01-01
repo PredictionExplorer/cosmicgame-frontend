@@ -221,6 +221,32 @@ describe('localized legal content', () => {
     }
   });
 
+  it.each(['mainnet', 'sepolia', 'local'])(
+    'lists OpenSea only where the picker requests its previews (%s)',
+    async (network) => {
+      const env = jest.replaceProperty(process, 'env', {
+        ...process.env,
+        NEXT_PUBLIC_NETWORK: network,
+      });
+      try {
+        await jest.isolateModulesAsync(async () => {
+          const { activePrivacyServices } = await import('@/content/legal/privacyInventory');
+          const service = activePrivacyServices().find(({ id }) => id === 'openSea');
+          if (network === 'mainnet') {
+            expect(service).toMatchObject({
+              name: 'OpenSea',
+              policy: 'https://opensea.io/privacy',
+            });
+          } else {
+            expect(service).toBeUndefined();
+          }
+        });
+      } finally {
+        env.restore();
+      }
+    },
+  );
+
   it('pins the storage keys the privacy policy names to their sources', () => {
     expect(ATTENTION_STORAGE_KEY).toBe(HOOK_ATTENTION_KEY);
     // The experimental home's paused-art preference was once missing from the policy.

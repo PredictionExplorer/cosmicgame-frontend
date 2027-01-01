@@ -198,6 +198,10 @@ export const privacyCopyJa = {
         purpose: '米ドル建てのETHとCSTの価格の提供',
         data: '米ドル価格を表示するページでのIPアドレス',
       },
+      openSea: {
+        purpose: '一筆に添付するNFTの選択時に、一部のコレクションのプレビューを提供',
+        data: 'IPアドレス、ブラウザーの情報、NFTのコントラクトアドレスとトークンID。画像のリクエストにはウォレットアドレスも参照元ページのURLも含まれません。',
+      },
     },
   },
   storage: {

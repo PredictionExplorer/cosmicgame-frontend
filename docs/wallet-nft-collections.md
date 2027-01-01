@@ -1,8 +1,14 @@
 # Arbitrum One NFT discovery
 
-[The registry](../config/walletNftCollections.ts) keeps the initial wallet lookup small.
-It lists collectible ERC-721 contracts on chain 42161. Other ERC-721s can still be entered
-by OpenSea link or by address and token ID. The picker does not query a marketplace.
+The picker reads Cosmic Signature and Random Walk from the active deployment's
+dashboard addresses. On Arbitrum One it adds [ten other collections](../config/walletNftCollections.ts).
+It reads holdings directly from the contracts. Other ERC-721s can be entered by OpenSea
+link or by address and token ID.
+
+Cosmic Signature uses the gallery's seed index and published render files. Random Walk
+uses the numbered thumbnails. Attaching either token transfers it to the Allocations
+Wallet when the gesture succeeds. The separate ETH cost reduction only marks a Random
+Walk as used for that purpose. Wallet-held NFTs remain attachable after that use.
 
 ## Selection
 
@@ -32,7 +38,8 @@ blocks 518,479,669–538,480,077. The example transfers are independent of the s
 ## Rechecking a contract
 
 1. Confirm its Arbitrum One address from the project or collection listing. Exclude
-   financial positions, restricted transfers, obsolete contracts and protocol NFTs.
+   financial positions, restricted transfers and obsolete contracts. The two project
+   contracts come from the dashboard and must stay out of the static registry.
 2. Read `supportsInterface` for [ERC-721](https://eips.ethereum.org/EIPS/eip-721)
    (`0x80ac58cd`) and its optional enumeration extension (`0x780e9d63`).
 3. For a public sample owner, check `balanceOf`, read `tokenOfOwnerByIndex(owner, 0)`
@@ -41,9 +48,18 @@ blocks 518,479,669–538,480,077. The example transfers are independent of the s
    `eth_call`. These checks used the [public Arbitrum RPC](https://docs.arbitrum.io/chain-info)
    and broadcast no transactions. Individual NFTs can still have transfer restrictions.
 
-Keep the collection name and ID visible even if the artwork fails. During the check,
-Odyssey returned a retired metadata endpoint, ArbiDudes and ArbiPunks had unavailable
-metadata, and Realm and Arbibots used inline data URIs.
+## Preview availability
+
+Keep the collection name, address and ID independent of the preview. Realm and
+Arbibots use inline artwork. GMX Blueberry Club, The Knowers and Arbitrum Genesis use
+IPFS, with redundant gateways for both metadata and images. Zeeverse uses HTTPS.
+
+Government Toucans' IPFS metadata was unavailable, ArbiDudes' issuer returned 503 and
+ArbiPunks' API hostname no longer resolved. For those three, the picker labels and links
+a public OpenSea item preview. The image route redirects the browser to that exact
+contract and token ID, without the referring page or wallet address. A preview can
+contain just the item's title when the original is missing. If the issuer restores its
+metadata, recheck several items and remove the collection's `openSea` setting.
 
 ## Arbitrum Odyssey artwork
 

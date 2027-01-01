@@ -115,3 +115,27 @@ it('returns short-lived misses for RPC, metadata or image failures and refuses m
   expect(miss.headers.get('Cache-Control')).toContain('s-maxage=300');
   expect(miss.body).toBeNull();
 });
+
+it('uses the exact public link preview only for configured collections, without forwarding the referrer', async () => {
+  const previews = WALLET_NFT_COLLECTIONS.filter(
+    (item) => 'kind' in item && item.kind === 'openSea',
+  );
+  expect(previews.map(({ name }) => name)).toEqual([
+    'Government Toucans',
+    'ArbiDudes',
+    'ArbiPunks',
+  ]);
+  for (const { address } of previews) {
+    const response = await request('0', address);
+    expect(response.status).toBe(307);
+    expect(response.headers.get('location')).toBe(
+      `https://opensea.io/item/arbitrum/${address}/0/opengraph-image`,
+    );
+    expect(response.headers.get('referrer-policy')).toBe('no-referrer');
+    expect((await request('8?redirect=other', address)).status).toBe(400);
+  }
+  networkConfig.chainId = 421614;
+  expect((await request('0', previews[0]!.address)).status).toBe(404);
+  expect(mockReadContract).not.toHaveBeenCalled();
+  expect(mockMetadata).not.toHaveBeenCalled();
+});

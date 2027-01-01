@@ -7,7 +7,7 @@ import {
   readAttachedNftMetadataDocument,
 } from '@/components/attachments/attachedNftMetadata.server';
 import { networkConfig } from '@/config/networks';
-import { WALLET_NFT_COLLECTIONS } from '@/config/walletNftCollections';
+import { openSeaItemLink, WALLET_NFT_COLLECTIONS } from '@/config/walletNftCollections';
 import { pickServer, rpcUrls } from '@/lib/serverRotation';
 import { parseNftTokenId } from '@/utils/nftAttachment';
 
@@ -71,6 +71,19 @@ export async function GET(_request: Request, { params }: RouteParams) {
   if (!collection || networkConfig.chainId !== arbitrum.id) return miss(404);
   const id = parseNftTokenId(tokenId);
   if (id === null || id.toString() !== tokenId) return miss(400);
+  // For discontinued or unavailable sources the picker labels a public item
+  // link preview. Let the browser display it directly, without sending the
+  // referring page, scraping a marketplace or rehosting a preview as art.
+  if ('kind' in collection && collection.kind === 'openSea') {
+    return new Response(null, {
+      status: 307,
+      headers: {
+        Location: `${openSeaItemLink(collection.address, tokenId)}/opengraph-image`,
+        'Referrer-Policy': 'no-referrer',
+        'Cache-Control': 'public, max-age=300, s-maxage=3600',
+      },
+    });
+  }
   const rpcUrl = pickServer(rpcUrls);
   if (!rpcUrl) return miss(502);
 

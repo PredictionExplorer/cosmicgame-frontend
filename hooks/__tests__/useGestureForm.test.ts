@@ -978,6 +978,24 @@ describe('useGestureForm', () => {
     expect(result.current.nftId).toBe('');
   });
 
+  it('removes a transferred Random Walk from the discount selector after confirmation', async () => {
+    mockReadContract.mockImplementation(async ({ functionName }: { functionName: string }) =>
+      functionName === 'ownerOf' ? '0xUser' : true,
+    );
+    const { result } = renderHook(() => useGestureForm());
+    await waitFor(() => expect(result.current.rwlknftIds).toEqual([3, 1]));
+    act(() => {
+      result.current.setContributionType('NFT');
+      result.current.setNftDonateAddress('0x0');
+      result.current.setNftId('1');
+    });
+    await act(async () => {
+      expect(await result.current.onGesture()).toBe(true);
+    });
+    expect(result.current.rwlknftIds).toEqual([3]);
+    expect(result.current.nftId).toBe('');
+  });
+
   it('approves only the attached NFT, as step 1 of 2, never the whole collection', async () => {
     mockReadContract.mockImplementation(async ({ functionName }: { functionName: string }) => {
       if (functionName === 'ownerOf') return '0xUser';

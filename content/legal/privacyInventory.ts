@@ -1,3 +1,4 @@
+import { networkConfig } from '@/config/networks';
 import { LOCALE_COOKIE_NAME } from '@/i18n/localeCookie';
 import { THEME_COOKIE_NAME, THEME_STORAGE_KEY } from '@/lib/theme/config';
 import { GA_TRACKING_ID } from '@/utils/analytics';
@@ -10,7 +11,8 @@ import { GA_TRACKING_ID } from '@/utils/analytics';
  *
  * Checked against app/root-document.tsx (Vercel Web Analytics, Speed
  * Insights, the optional GA4 tag), sentry.client.config.ts, config/wagmi.ts
- * (RainbowKit, WalletConnect), hooks/useTokenPrice.ts (CoinGecko) and the
+ * (RainbowKit, WalletConnect), hooks/useTokenPrice.ts (CoinGecko),
+ * components/nft/NftAttachmentPicker.tsx (OpenSea previews) and the
  * storage keys below. The keys owned by client modules are written out here
  * (a server module cannot import a value from a 'use client' file); the
  * privacy test pins them to their sources.
@@ -34,6 +36,7 @@ export const PRIVACY_SERVICE_IDS = [
   'rpc',
   'walletConnect',
   'coingecko',
+  'openSea',
 ] as const;
 
 export type PrivacyServiceId = (typeof PRIVACY_SERVICE_IDS)[number];
@@ -84,6 +87,12 @@ const SERVICES: Record<PrivacyServiceId, PrivacyService & { readonly active: boo
     name: 'CoinGecko',
     policy: 'https://www.coingecko.com/en/privacy',
     active: true,
+  },
+  openSea: {
+    id: 'openSea',
+    name: 'OpenSea',
+    policy: 'https://opensea.io/privacy',
+    active: networkConfig.chainId === 42161,
   },
 };
 

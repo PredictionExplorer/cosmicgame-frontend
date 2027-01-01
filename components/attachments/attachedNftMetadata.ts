@@ -38,16 +38,13 @@ export interface AttachedNftTokenRef {
 }
 
 /**
- * Public IPFS gateways, raced in parallel until one serves the content, the
- * most reliable first. ipfs.io and dweb.link now answer most path requests
- * with 429 (they are moving to a service-worker gateway) but still serve some
- * CIDs. nftstorage.link is gone: it redirects to ipfs.io without CORS
- * headers, which the browser reports as a blocked request.
+ * Race path-style gateways for the same content. ipfs.io and dweb.link
+ * require service workers for many paths and return 429 to server reads.
  */
 export const IPFS_GATEWAYS = [
+  'https://ipfs.filebase.io/ipfs/',
   'https://gateway.pinata.cloud/ipfs/',
-  'https://ipfs.io/ipfs/',
-  'https://dweb.link/ipfs/',
+  'https://ipfs2.seadn.io/ipfs/',
 ] as const;
 
 /** Per-request timeout of one metadata read. */

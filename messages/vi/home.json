@@ -276,7 +276,7 @@
       "connect": "Kết nối ví để xem danh sách Random Walk NFT trong ví.",
       "error": "Không đọc được Random Walk NFT của ví này. Hãy thử lại sau ít phút.",
       "linkedUnavailable": "Random Walk NFT #{tokenId} không có trong ví này hoặc đã được dùng cho một nét bút, nên chưa được chọn.",
-      "tooltip": "Đính kèm một Random Walk NFT vào nét bút ETH để được giảm 50% chi phí nét bút. Mỗi NFT chỉ dùng được một lần."
+      "tooltip": "Chọn một Random Walk NFT chưa sử dụng trong mục “ETH + Random Walk” để giảm 50% chi phí nét bút bằng ETH. Mỗi NFT chỉ có thể giảm chi phí một lần."
     },
     "cstTrade": "Cần CST cho phương thức nét bút này? Hoán đổi ETH sang CST trên Arbitrum qua Uniswap.",
     "reward": {
@@ -323,6 +323,8 @@
         "invalidLink": "Hãy dán liên kết OpenSea đến một NFT cụ thể trên {network}.",
         "choose": "Chọn NFT này",
         "transfer": "Khi nét bút được xác nhận, NFT này sẽ rời ví của bạn và được giữ trong ví phân bổ.",
+        "previewLink": "Xem trước trên OpenSea",
+        "randomWalkTransfer": "Khi nét bút được xác nhận, Random Walk NFT này sẽ chuyển sang ví phân bổ. Để giảm chi phí mà vẫn giữ NFT, hãy chọn NFT đủ điều kiện trong mục “ETH + Random Walk” và không đính kèm NFT đó.",
         "change": "Đổi NFT",
         "remove": "Gỡ bỏ"
       },
@@ -727,7 +729,7 @@
     "methods": {
       "eth": "Thanh toán chi phí nét bút hiện tại bằng ETH.",
       "cst": "Dùng CST sẵn có trong ví. Chi phí trực tiếp thay đổi theo thời gian.",
-      "randomWalk": "Dùng Random Walk NFT đủ điều kiện để giảm chi phí nét bút ETH. NFT vẫn ở trong ví."
+      "randomWalk": "Dùng Random Walk NFT đủ điều kiện để giảm chi phí nét bút bằng ETH. NFT vẫn ở trong ví nếu bạn không đính kèm NFT đó."
     },
     "connectHelp": "Kết nối ví trên Arbitrum để xem lại và xác nhận nét bút."
   },
