@@ -469,6 +469,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
                   label={tv('editionLabel')}
                   hideLabel
                   variant="underline"
+                  className="max-sm:[&_[role=radiogroup]]:gap-x-3"
                   value={edition}
                   onValueChange={(value) =>
                     update({ edition: value === 'light' ? '' : value, angle: '', page: '' })
@@ -486,10 +487,16 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
                   >
                     <SelectTrigger
                       aria-label={cameraLabel('allViews')}
-                      className="w-auto max-w-full min-h-11 gap-2 border-transparent bg-transparent shadow-none"
+                      title={view === 'cover' ? t('editions.selected') : cameraLabel(view)}
+                      className={cn(
+                        'w-auto max-w-full min-h-11 gap-2 border-transparent bg-transparent shadow-none',
+                        view === 'cover' && 'max-sm:w-12 max-sm:gap-1 max-sm:px-1',
+                      )}
                     >
                       <Camera aria-hidden className="size-4 text-subtle" />
-                      <SelectValue />
+                      <span className={view === 'cover' ? 'max-sm:sr-only' : undefined}>
+                        <SelectValue />
+                      </span>
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="cover">{t('editions.selected')}</SelectItem>
@@ -508,7 +515,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
             // On a phone the count captions the plates: it sits close to the
             // toolbar and to them, so the first row starts in the top half of
             // the first screen.
-            className="mt-2 sm:mt-3"
+            className="max-sm:gap-x-2 sm:mt-3"
             chips={
               <GalleryActiveFilters
                 status={query.status}
@@ -542,7 +549,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
             ref={resultsRef}
             id={GALLERY_RESULTS_ID}
             aria-label={t('results.regionLabel')}
-            className="mt-3 scroll-mt-[calc(var(--sticky-offset)+4.5rem)] max-lg:scroll-mt-[var(--sticky-offset)] sm:mt-5"
+            className="mt-2 scroll-mt-[calc(var(--sticky-offset)+4.5rem)] max-lg:scroll-mt-[var(--sticky-offset)] sm:mt-5"
           >
             {!editionReady && published.isError ? (
               <ErrorState

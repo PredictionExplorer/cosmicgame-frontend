@@ -330,10 +330,12 @@ function MessageRow({
       )}
     >
       {/* One line of metadata, then the message: who, how the Gesture was
-          made and its place in the cycle, with when at the end. */}
+          made and its place in the cycle, with when at the end. A 20px minimum
+          keeps new single-line entries on whole pixels as the page anchors
+          an older message. Longer translations remain free to wrap. */}
       <div
         data-testid="gesture-message-meta"
-        className="flex min-w-0 items-baseline justify-between gap-3"
+        className="flex min-h-5 min-w-0 items-baseline justify-between gap-3"
       >
         <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
           {/* Authorship recedes so the message leads, as the ledger sets
