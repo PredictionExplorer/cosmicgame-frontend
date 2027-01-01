@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Maximize2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { formatId } from '@/utils/format/ids';
@@ -10,13 +9,13 @@ import type { CollectionTraits } from '@/hooks/useNftTraits';
 import type { NftTraitEntry } from '@/lib/nftMetadata';
 import { AnchoringIcon } from '@/lib/conceptIcons';
 import { ArtFrame } from '@/components/ui/art-frame';
-import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import { HueStrip, useTraitLabels } from '@/components/nft/traits';
 import { editionDetailHref, signatureCardSources } from '@/components/nft/SignatureCard';
 import { useSignatureAlt } from '@/components/nft/signatureArt';
 import { useSignatureArtLabel } from '@/components/nft/useSignatureArtLabel';
 
+import { GalleryMediaActions } from './GalleryMediaActions';
 import type { GalleryNFTData } from './galleryTypes';
 
 interface GalleryListProps {
@@ -25,6 +24,7 @@ interface GalleryListProps {
   /** `undefined` while the index loads, `null` when it is unavailable. */
   collectionTraits: CollectionTraits | null | undefined;
   onQuickView?: (tokenId: number) => void;
+  onPlayFilm?: (tokenId: number) => void;
 }
 
 interface ListRow {
@@ -59,7 +59,13 @@ function ListArtwork({ row, edition }: { row: ListRow; edition?: WallEdition }) 
  * as columns, for readers who compare pieces. The page already sorts and
  * pages the collection, so the table shows the rows it is given as they are.
  */
-export function GalleryList({ edition, items, collectionTraits, onQuickView }: GalleryListProps) {
+export function GalleryList({
+  edition,
+  items,
+  collectionTraits,
+  onQuickView,
+  onPlayFilm,
+}: GalleryListProps) {
   const t = useTranslations('gallery');
   const tTraits = useTranslations('traits');
   const { valueLabel } = useTraitLabels();
@@ -174,18 +180,8 @@ export function GalleryList({ edition, items, collectionTraits, onQuickView }: G
       header: <span className="sr-only">{tTraits('card.quickView')}</span>,
       label: '',
       align: 'end',
-      // A touch opens the detail page from the row; the quick view is for a mouse.
-      priority: 'secondary',
       cell: (row) => (
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => onQuickView(row.nft.TokenId)}
-          aria-label={tTraits('card.quickViewAria', { id: formatId(row.nft.TokenId) })}
-          data-testid="quick-view-button"
-        >
-          <Maximize2 aria-hidden />
-        </Button>
+        <GalleryMediaActions compact work={row.nft} onOpen={onQuickView} onPlay={onPlayFilm} />
       ),
     });
   }

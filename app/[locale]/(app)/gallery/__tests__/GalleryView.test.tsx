@@ -387,7 +387,9 @@ describe('GalleryView', () => {
 
   it('opens the quick view from a card', () => {
     render(<GalleryView search="" />);
-    fireEvent.click(screen.getByLabelText('Quick view of Cosmic Signature #000001'));
+    fireEvent.click(
+      screen.getByRole('button', { name: /Quick view of Cosmic Signature #000001$/ }),
+    );
     expect(screen.getByTestId('nft-quick-view')).toBeInTheDocument();
   });
 
@@ -396,7 +398,9 @@ describe('GalleryView', () => {
     expect(mockUseInkFilms).not.toHaveBeenCalled();
     expect(document.querySelector('video')).toBeNull();
 
-    fireEvent.click(screen.getByLabelText('Quick view of Cosmic Signature #000001'));
+    fireEvent.click(
+      screen.getByRole('button', { name: /Quick view of Cosmic Signature #000001$/ }),
+    );
     expect(mockUseInkFilms.mock.calls.every(([seed]) => seed === 'a1')).toBe(true);
     expect(mockUseInkFilms).toHaveBeenCalledWith('a1', undefined);
     expect(screen.queryByRole('radio', { name: 'detail.ink.trigger' })).toBeNull();
@@ -425,7 +429,9 @@ describe('GalleryView', () => {
     expect(mockUseInkFilms).not.toHaveBeenCalled();
     expect(screen.queryByTestId('ink-image-view')).toBeNull();
 
-    fireEvent.click(screen.getByLabelText('Quick view of Cosmic Signature #000001'));
+    fireEvent.click(
+      screen.getByRole('button', { name: /Quick view of Cosmic Signature #000001$/ }),
+    );
     expect(screen.queryByTestId('ink-image-view')).toBeNull();
     fireEvent.click(screen.getByRole('radio', { name: 'detail.ink.trigger' }));
     expect(

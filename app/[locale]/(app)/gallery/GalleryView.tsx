@@ -9,9 +9,10 @@ import {
   useTransition,
   type ReactNode,
 } from 'react';
-import { Camera, ChevronDown, Dna } from 'lucide-react';
+import { Camera, ChevronDown, Dna, Film } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { galleryFilm } from '@/lib/nftMetadata/galleryFilms';
 import { gravityViews, isGravityName } from '@/lib/nftMetadata/gravity';
 import {
   Select,
@@ -183,8 +184,10 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
   const angle = new URLSearchParams(search).get('angle');
   const view = edition === 'gravity' && isGravityName(angle) ? angle : 'cover';
   const cameraLabel = useTranslations('detail.gravity');
-  const published = usePublishedEditions(edition);
-  const editionReady = edition === 'light' || published.data !== undefined;
+  const published = usePublishedEditions();
+  const cinema = new URLSearchParams(search).getAll('media');
+  const filmsOnly = cinema.length === 1 && cinema[0] === 'films';
+  const editionReady = (edition === 'light' && !filmsOnly) || published.data !== undefined;
   const waitingForEdition = !editionReady && !published.isError;
   const tv = useTranslations('detail.viewer');
   const {
@@ -199,7 +202,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
   const [railOpen, setRailOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [dnaOpen, setDnaOpen] = useState(false);
-  const [quickViewId, setQuickViewId] = useState<number | null>(null);
+  const [focus, setFocus] = useState<{ id: number; play: boolean } | null>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
   // From `lg` the toolbar sticks under the header: focus scrolled into view
@@ -264,21 +267,26 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
     [nfts, query.sort, collectionTraits],
   );
   const works = published.data;
-  const wall = useMemo(
+  const available = useMemo(
     () =>
-      edition === 'light'
-        ? sorted
-        : sorted
-            .filter((item) => includesEdition(edition, works, item.TokenId, item.Seed))
-            .map((item) => ({
-              ...item,
-              camera:
-                view === 'cover' || view === works?.gravity.get(item.TokenId)?.cover
-                  ? undefined
-                  : view,
-            })),
+      sorted
+        .filter((item) => includesEdition(edition, works, item.TokenId, item.Seed))
+        .map((item) => {
+          const gravity = works?.gravity.get(item.TokenId);
+          const film =
+            edition === 'gravity' && !gravity?.film
+              ? undefined
+              : galleryFilm(works?.films, item.Seed, edition);
+          return {
+            ...item,
+            film,
+            camera: view === 'cover' || view === gravity?.cover ? undefined : view,
+          };
+        }),
     [edition, works, sorted, view],
   );
+  const films = useMemo(() => available.filter((item) => item.film), [available]);
+  const wall = filmsOnly ? films : available;
   const traitFilterCount = countActiveTraitFilters(query.traits, query.chaos);
   const results = useMemo(
     () =>
@@ -300,6 +308,16 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
   const pageCount = Math.max(1, Math.ceil(results.length / query.perPage));
   const page = Math.min(query.page, pageCount);
   const visibleItems = results.slice((page - 1) * query.perPage, page * query.perPage);
+  const sequence = focus?.play ? results.filter((item) => item.film) : results;
+  const selectedCut = focus?.play
+    ? sequence.find((item) => item.TokenId === focus.id)?.film?.cut
+    : undefined;
+  const initialView =
+    selectedCut === 'gravity'
+      ? 'film'
+      : selectedCut === 'light'
+        ? undefined
+        : (selectedCut ?? (edition === 'gravity' ? view : edition === 'ink' ? 'image' : undefined));
   const filtered = hasActiveFilters(query);
   const activeFilterCount = traitFilterCount + (query.status === 'all' ? 0 : 1);
   const collectionSize = nfts?.length ?? 0;
@@ -472,7 +490,12 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
                   className="max-sm:[&_[role=radiogroup]]:gap-x-3"
                   value={edition}
                   onValueChange={(value) =>
-                    update({ edition: value === 'light' ? '' : value, angle: '', page: '' })
+                    update({
+                      edition: value === 'light' ? '' : value,
+                      angle: '',
+                      media: '',
+                      page: '',
+                    })
                   }
                   options={[
                     { value: 'light', label: t('editions.light') },
@@ -507,6 +530,25 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
                       ))}
                     </SelectContent>
                   </Select>
+                ) : null}
+                {(films.length > 0 && films.length < available.length) || filmsOnly ? (
+                  <button
+                    aria-pressed={filmsOnly}
+                    type="button"
+                    className={cn(
+                      'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-control px-2 type-label text-subtle hover:text-foreground',
+                      filmsOnly && 'bg-surface-raised text-foreground',
+                    )}
+                    onClick={() => update({ media: filmsOnly ? '' : 'films', page: '' })}
+                    title={t('editions.films')}
+                    data-testid="gallery-films-only"
+                  >
+                    <Film className="size-4" aria-hidden />
+                    <span className="max-[27rem]:sr-only">{t('editions.films')}</span>
+                    {!filmsOnly && (
+                      <span className="type-caption tabular-nums">{films.length}</span>
+                    )}
+                  </button>
                 ) : null}
               </>
             }
@@ -570,7 +612,8 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
                 collectionTraits={traitsForUi}
                 filtered={filtered}
                 onClearFilters={onClearAll}
-                onQuickView={setQuickViewId}
+                onQuickView={(id) => setFocus({ id, play: false })}
+                onPlayFilm={(id) => setFocus({ id, play: true })}
               />
             )}
             {!isLoading && editionReady ? (
@@ -626,13 +669,14 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
       </GalleryFilterSheet>
 
       <NftQuickView
-        initialView={edition === 'gravity' ? view : edition === 'ink' ? 'image' : undefined}
-        tokenId={quickViewId}
-        items={visibleItems}
+        initialView={initialView}
+        openLightFilm={selectedCut === 'light'}
+        tokenId={focus?.id ?? null}
+        items={sequence}
         onOpenChange={(open) => {
-          if (!open) setQuickViewId(null);
+          if (!open) setFocus(null);
         }}
-        onNavigate={setQuickViewId}
+        onNavigate={(id) => setFocus((previous) => (previous ? { ...previous, id } : null))}
         collectionTraits={traitsForUi}
         onSelectTrait={onSelectTrait}
       />

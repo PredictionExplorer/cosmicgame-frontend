@@ -42,7 +42,8 @@ export function Expressions() {
   const label = useSignatureLabel().text(work);
   const locale = useLocale();
   const detail = localizeCrossHostHref(APP_ORIGIN + '/detail/' + work.TokenId, locale);
-  const gallery = localizeCrossHostHref(APP_ORIGIN + '/gallery', locale) + '?edition=gravity';
+  const collection = localizeCrossHostHref(APP_ORIGIN + '/gallery', locale);
+  const gallery = collection + '?edition=gravity';
   return (
     <section
       id="expressions"
@@ -99,14 +100,24 @@ export function Expressions() {
           );
         })}
       </ul>
-      <SiteLink
-        href={gallery}
-        kind={classifyHref(gallery, 'landing')}
-        className="link-quiet mt-7 inline-flex min-h-11 items-center gap-2 type-label"
-      >
-        {t('gallery')}
-        <ArrowUpRight className="size-4" aria-hidden />
-      </SiteLink>
+      <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-1">
+        <SiteLink
+          href={collection}
+          kind={classifyHref(collection, 'landing')}
+          className="link-quiet inline-flex min-h-11 items-center gap-2 type-label"
+        >
+          {t('openGallery')}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </SiteLink>
+        <SiteLink
+          href={gallery}
+          kind={classifyHref(gallery, 'landing')}
+          className="link-quiet inline-flex min-h-11 items-center gap-2 type-label text-subtle hover:text-foreground"
+        >
+          {t('gallery')}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </SiteLink>
+      </div>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { runningTimes } from '@/lib/nftMetadata/galleryFilms';
 import { gravityIndex } from '@/lib/nftMetadata/gravity';
 import { bareSeed, getAssetsUrl, mediaFailoverUrl } from '@/utils/urls';
 
@@ -43,7 +44,11 @@ export async function readPublishedEditions(signal: AbortSignal) {
         !raw.ink.every((s: unknown) => typeof s === 'string' && /^0x[0-9a-f]{64}$/.test(s))
       )
         continue;
-      return { ink: new Set<string>(raw.ink), gravity: new Map(works.map((w) => [w.id, w])) };
+      return {
+        ink: new Set<string>(raw.ink),
+        gravity: new Map(works.map((w) => [w.id, w])),
+        films: runningTimes('films' in raw ? raw.films : undefined),
+      };
     } catch {
       signal.throwIfAborted();
     } finally {
@@ -66,12 +71,11 @@ export function includesEdition(
   return edition === 'ink' ? index.ink.has(key) : index.gravity.get(tokenId)?.seed === key;
 }
 
-/** Only the chosen edition needs an index. No per-card manifest reads or movie requests. */
-export function usePublishedEditions(edition: WallEdition) {
+/** One index supplies all the cards, including Light's running times. */
+export function usePublishedEditions() {
   return useQuery({
     queryKey: ['artwork-editions'],
     queryFn: ({ signal }) => readPublishedEditions(signal),
-    enabled: edition !== 'light',
     staleTime: 60_000,
     refetchInterval: 300_000,
     refetchIntervalInBackground: false,

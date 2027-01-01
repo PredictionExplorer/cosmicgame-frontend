@@ -121,21 +121,31 @@ the image inside with `object-fit: contain`. Nothing overlays, crops, dims or ti
 artwork.
 
 **One artwork frame.** `SignatureViewer` serves the detail page and gallery quick
-view. Original and Ink study are quiet underline edition choices beneath one
-fixed-ratio frame; each edition exposes only its own image and film controls.
+view. Light, Ink and Gravity appear beneath one fixed-ratio frame.
+Each expression offers its own image and film controls.
 Switching replaces the visible media in place, leaving the wall label and
 provenance visible. Full screen is an explicit utility, never the default ink view.
 Share belongs beside the frame and follows the selected edition.
 
-The focused artwork discovers ink availability from its asset manifest; gallery
-cards do not request manifests. Medium is the default ink film, then short, then
-slow; an image-only package opens its image. Only the selected media and its poster
-load. Switching releases the old video source, and hidden/offscreen films pause.
+The gallery reads one collection index for the whole page. It places Image
+and the published film's play control and running time below each work. These
+controls stay visible on touch screens. The plate links to the full record. The
+viewer keeps navigation above the work, separate from its pixels, and returns
+focus to the initiating control on close. Previous and next follow the filtered
+collection. Starting from a film limits navigation to playable works.
+
+Only the focused work requests its full manifest. Ink opens at medium length,
+then short, then slow. An image-only package opens its image. The Gravity rail
+links each photograph to its full WebP, print and wall original. A film arrives
+independently once its delivery is verified. Switching releases the old video
+source, and hidden or offscreen films pause.
 Use native ink-film controls, respect reduced motion, and keep touch controls at
 44px even in landscape. Approximate labels describe the film editions; the native
 timeline shows actual running time.
 
-On the detail page, `?ink=image|short|medium|slow` opens an exact view. Opening
+On the detail page, `?ink=image|short|medium|slow` and
+`?gravity=cover|syzygy|eclipse|slingshot|horizon|orbit|inscription|film`
+open exact views. Opening
 adds one history entry, switching replaces it, and Back/Forward restores the
 selection. Returning to Original from a fresh shared link stays on the artwork. A missing linked
 view shows an unavailable state with any published alternatives, never a different

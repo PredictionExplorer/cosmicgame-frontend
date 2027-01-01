@@ -106,6 +106,41 @@ describe('NftQuickView', () => {
     expect(mockUseInkFilms).not.toHaveBeenCalled();
   });
 
+  it('opens the requested Light film with one native timeline and releases it on close', () => {
+    const props = {
+      tokenId: 7,
+      openLightFilm: true,
+      items,
+      collectionTraits,
+      onOpenChange: jest.fn(),
+      onNavigate: jest.fn(),
+    };
+    const { rerender } = render(<NftQuickView {...props} />);
+    const video = screen.getByTestId('signature-motion');
+    expect(video).toHaveAttribute('controls');
+    expect(screen.queryByTestId('signature-playback')).toBeNull();
+    rerender(<NftQuickView {...props} tokenId={null} />);
+    expect(video).not.toHaveAttribute('src');
+  });
+
+  it('keeps the full page link on the selected Ink cut and resets when moving to the next work', () => {
+    mockUseInkFilms.mockReturnValue({ data: inkFilms });
+    const props = {
+      tokenId: 7,
+      initialView: 'medium' as const,
+      items,
+      collectionTraits,
+      onOpenChange: jest.fn(),
+      onNavigate: jest.fn(),
+    };
+    const { rerender } = render(<NftQuickView {...props} />);
+    expect(screen.getByTestId('ink-film-video')).toHaveAttribute('src', inkFilms.films[1]!.url);
+    fireEvent.click(screen.getByRole('radio', { name: 'detail.ink.minutes(minutes=5)' }));
+    expect(document.querySelector('a[href="/detail/7?ink=slow"]')).not.toBeNull();
+    rerender(<NftQuickView {...props} tokenId={43} />);
+    expect(document.querySelector('a[href="/detail/43?ink=medium"]')).not.toBeNull();
+  });
+
   it('replaces the sweep with ink inside the same quick view and releases its media', async () => {
     const user = userEvent.setup();
     const onOpenChange = jest.fn();

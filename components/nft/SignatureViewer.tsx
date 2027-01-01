@@ -50,6 +50,10 @@ export interface SignatureViewerProps {
   seed?: string | number;
   tokenId?: number;
   initialView?: EditionView;
+  /** Share the local selection with the gallery's full-page link. */
+  onViewChange?: (next: EditionView | null) => void;
+  /** A deliberate request from the film button in the gallery. */
+  openLightFilm?: boolean;
   /** Mirror the selected edition and view in the full detail page's URL. */
   inkLinkable?: boolean;
   media: SignatureMedia | null;
@@ -119,10 +123,14 @@ function LinkedSignatureViewer(props: SignatureViewerProps) {
 function LocalSignatureViewer(props: SignatureViewerProps) {
   const [view, setView] = useState<EditionView | null>(props.initialView ?? null);
   const query = useViewerMedia(props, view);
+  function change(next: EditionView | null) {
+    setView(next);
+    props.onViewChange?.(next);
+  }
   return (
     <SignatureViewerFrame
       {...props}
-      edition={{ query, view, select: setView, exit: () => setView(null) }}
+      edition={{ query, view, select: change, exit: () => change(null) }}
     />
   );
 }
@@ -190,11 +198,12 @@ function SignatureViewerFrame({
   className,
   plateClassName,
   controlsClassName,
+  openLightFilm = false,
   edition,
 }: SignatureViewerProps & { edition?: EditionState }) {
   const t = useTranslations('detail');
   const reducedMotion = usePrefersReducedMotion();
-  const [mode, setMode] = useState<ArtMode>('still');
+  const [mode, setMode] = useState<ArtMode>(openLightFilm ? 'motion' : 'still');
   const [artStatus, setArtStatus] = useState<ArtStatus>('loading');
   const [inkStatus, setInkStatus] = useState<ArtStatus>('loading');
   const [failedMode, setFailedMode] = useState<ArtMode | null>(null);
@@ -343,14 +352,14 @@ function SignatureViewerFrame({
     const video = videoRef.current;
     if (!showMotion || !video) return;
     const syncControls = () => {
-      video.controls = fullscreenElement() === video || mode === 'sweep';
+      video.controls = openLightFilm || fullscreenElement() === video || mode === 'sweep';
     };
     for (const event of FULLSCREEN_CHANGE_EVENTS) document.addEventListener(event, syncControls);
     return () => {
       for (const event of FULLSCREEN_CHANGE_EVENTS)
         document.removeEventListener(event, syncControls);
     };
-  }, [showMotion, motionUrl, mode]);
+  }, [showMotion, motionUrl, mode, openLightFilm]);
 
   const selectMode = (next: ArtMode) => {
     setMode(next);
@@ -527,7 +536,7 @@ function SignatureViewerFrame({
             loop
             playsInline
             preload="auto"
-            controls={mode === 'sweep'}
+            controls={openLightFilm || mode === 'sweep'}
             autoPlay={!prefersStillArt(reducedMotion)}
             aria-label={
               mode === 'sweep'
@@ -702,7 +711,7 @@ function SignatureViewerFrame({
               ]}
             />
           ) : null}
-          {showMotion && mode === 'motion' ? (
+          {showMotion && mode === 'motion' && !openLightFilm ? (
             <Button
               type="button"
               variant="ghost"

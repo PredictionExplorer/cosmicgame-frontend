@@ -10,6 +10,7 @@ it('offers three stills of one Signature with independent deep links and no movi
     'https://app.cosmicsignature.com/detail/47',
     'https://app.cosmicsignature.com/detail/47?ink=image',
     'https://app.cosmicsignature.com/detail/47?gravity=syzygy',
+    'https://app.cosmicsignature.com/gallery',
     'https://app.cosmicsignature.com/gallery?edition=gravity',
   ]);
   expect(within(section).getAllByRole('img')).toHaveLength(3);

@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
 import { Loader2, Menu } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import {
   LANDING_HEADER_LINKS,
   LANDING_SECTION_ANCHORS,
   getSiteRoute,
   locateSitePath,
+  resolveRouteHref,
   type LandingSectionAnchor,
 } from '@/config/siteNav';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -138,12 +139,13 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
   const pendingSection = useRef<string | null>(null);
   const locatedId = location.route?.id;
   const headerId = locatedId ? (HEADER_PARENT[locatedId] ?? locatedId) : undefined;
+  const locale = useLocale();
   const pageLinks = LANDING_HEADER_LINKS.map(({ id, short }) => {
     const route = getSiteRoute(id);
     const current = headerId === id;
     return {
       key: id,
-      href: route.path,
+      href: resolveRouteHref(route, 'landing', locale).href,
       label: short ? copy.routeShortLabel(id) : copy.routeLabel(id),
       current:
         current && locatedId === id && location.exact
