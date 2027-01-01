@@ -224,3 +224,17 @@ describe('useInkViewLink', () => {
     expect(window.location.search).toBe('?ink=medium');
   });
 });
+
+it('keeps one unambiguous URL when switching between published expressions', () => {
+  nativeReplace(routerState, '', '/detail/47?gravity=orbit&ref=wall');
+  const { result } = renderHook(() => useInkViewLink(true));
+  expect(result.current.view).toBe('orbit');
+  act(() => result.current.select('medium'));
+  expect(window.location.search).toBe('?ref=wall&ink=medium');
+  act(() => result.current.select('horizon'));
+  expect(window.location.search).toBe('?ref=wall&gravity=horizon');
+  nativeReplace(routerState, '', '/detail/47?ink=medium&gravity=film');
+  act(() => window.dispatchEvent(new PopStateEvent('popstate')));
+  expect(result.current.view).toBeNull();
+  nativeReplace(null, '', '/');
+});

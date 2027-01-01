@@ -6,6 +6,7 @@ import { Expand, Film, ImageIcon, Pause, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
+import { gravityPhoto, isGravityView } from '@/lib/nftMetadata/gravity';
 import { useInkFilms } from '@/hooks/useInkFilms';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { getSeedPackageUrl, mediaFailoverUrl } from '@/utils/urls';
@@ -22,11 +23,12 @@ import {
 import { SegmentedControl, type SegmentedOption } from '@/components/ui/segmented-control';
 
 import { ArtLightbox } from './ArtLightbox';
+import { GravityRail } from './GravityRail';
 import { InkFilmVideo } from './InkFilmVideo';
 import { InkImageView } from './InkImageView';
 import { InkShareMenu } from './InkShareMenu';
 import { NFTShareMenu } from './NFTShareMenu';
-import type { InkView } from './inkLinks';
+import type { InkView, EditionView } from './inkLinks';
 import { useInkViewLink } from './useInkViewLink';
 import { signatureSources, type SignatureMedia } from './signatureArt';
 
@@ -47,7 +49,8 @@ const FULLSCREEN_CHANGE_EVENTS = ['fullscreenchange', 'webkitfullscreenchange'] 
 export interface SignatureViewerProps {
   seed?: string | number;
   tokenId?: number;
-  /** Mirror the selected ink view in the full detail page's URL. */
+  initialView?: EditionView;
+  /** Mirror the selected edition and view in the full detail page's URL. */
   inkLinkable?: boolean;
   media: SignatureMedia | null;
   alt: string;
@@ -62,10 +65,10 @@ export interface SignatureViewerProps {
   plateClassName?: string;
   controlsClassName?: string;
 }
-interface InkState {
+interface EditionState {
   query: ReturnType<typeof useInkFilms>;
-  view: InkView | null;
-  select: (view: InkView) => void;
+  view: EditionView | null;
+  select: (view: EditionView) => void;
   exit: () => void;
 }
 
@@ -97,7 +100,7 @@ function LinkedSignatureViewer(props: SignatureViewerProps) {
   return (
     <SignatureViewerFrame
       {...props}
-      ink={{
+      edition={{
         query,
         view: link.view,
         select: link.view ? link.select : link.open,
@@ -108,11 +111,11 @@ function LinkedSignatureViewer(props: SignatureViewerProps) {
 }
 function LocalSignatureViewer(props: SignatureViewerProps) {
   const query = useInkFilms(props.seed);
-  const [view, setView] = useState<InkView | null>(null);
+  const [view, setView] = useState<EditionView | null>(props.initialView ?? null);
   return (
     <SignatureViewerFrame
       {...props}
-      ink={{ query, view, select: setView, exit: () => setView(null) }}
+      edition={{ query, view, select: setView, exit: () => setView(null) }}
     />
   );
 }
@@ -180,8 +183,8 @@ function SignatureViewerFrame({
   className,
   plateClassName,
   controlsClassName,
-  ink,
-}: SignatureViewerProps & { ink?: InkState }) {
+  edition,
+}: SignatureViewerProps & { edition?: EditionState }) {
   const t = useTranslations('detail');
   const reducedMotion = usePrefersReducedMotion();
   const [mode, setMode] = useState<ArtMode>('still');
@@ -201,11 +204,28 @@ function SignatureViewerFrame({
   const plateRef = useRef<HTMLDivElement>(null);
   const autoPaused = useRef(false);
   const visible = useRef(true);
-  const showInk = ink?.view != null;
-  const inkMedia = ink?.query.data;
+  const active = edition?.view;
+  const gravitySelection = isGravityView(active) ? active : null;
+  const showGravity = gravitySelection !== null;
+  const showInk = active != null && !showGravity;
+  const original = !showInk && !showGravity;
+  const selection = showGravity ? 'gravity' : showInk ? 'ink' : 'original';
+  const inkMedia = edition?.query.data;
+  const series = inkMedia?.gravity?.id === tokenId ? inkMedia?.gravity : undefined;
+  const photo = series && gravitySelection ? gravityPhoto(series, gravitySelection) : undefined;
+  const gravityFilm = gravitySelection === 'film' ? series?.film : undefined;
+  const filmActive = !!gravityFilm;
+  const [awaitingFilm, setAwaitingFilm] = useState(false);
+  if (gravitySelection === 'film' && !gravityFilm && !edition?.query.isPending && !awaitingFilm)
+    setAwaitingFilm(true);
+  if (gravitySelection !== 'film' && awaitingFilm) setAwaitingFilm(false);
+  const gravityUrl = filmActive ? gravityFilm.url : photo?.full;
+  const gravityAlt = photo
+    ? [subject, t('gravity.title'), t(`gravity.${photo.name}`)].join(' · ')
+    : subject;
   const hasInk = Boolean(inkMedia?.films.length || inkMedia?.image);
-  const inkFilm = inkMedia?.films.find((film) => film.variant === ink?.view);
-  const inkImage = ink?.view === 'image' ? inkMedia?.image : undefined;
+  const inkFilm = inkMedia?.films.find((film) => film.variant === edition?.view);
+  const inkImage = edition?.view === 'image' ? inkMedia?.image : undefined;
   const inkUrl = inkImage?.url ?? inkFilm?.url;
   const mainFilm =
     packageSeed && media?.video
@@ -217,7 +237,7 @@ function SignatureViewerFrame({
   // stable URLs; only a confirmed publication or a requested retry gets a
   // fresh cache key. Never include the key in a shared artwork link.
   const motionUrl = source && freshUrl(source, retryAt || revision);
-  const showMotion = !showInk && mode !== 'still' && Boolean(motionUrl) && mode !== failedMode;
+  const showMotion = original && mode !== 'still' && Boolean(motionUrl) && mode !== failedMode;
   const onArtStatus = useCallback(
     (status: ArtStatus) => {
       if (isPublicationPending(status)) waiting.current = true;
@@ -242,8 +262,8 @@ function SignatureViewerFrame({
   // A background manifest refresh can fill a previously absent linked film.
   // Offer the native Play control instead of starting it minutes later.
   const [missingView, setMissingView] = useState<InkView | null>(null);
-  const selectedInk = ink?.view ?? null;
-  const missingInk = selectedInk && !inkUrl && !ink?.query.isPending;
+  const selectedInk = active && !isGravityView(active) ? active : null;
+  const missingInk = selectedInk && !inkUrl && !edition?.query.isPending;
   if (missingInk && missingView !== selectedInk) setMissingView(selectedInk);
   else if (!missingInk && missingView !== null && missingView !== selectedInk) setMissingView(null);
 
@@ -331,13 +351,14 @@ function SignatureViewerFrame({
     setPlaying(false);
     autoPaused.current = false;
   };
-  const selectEdition = (edition: 'original' | 'ink') => {
+  const selectEdition = (nextEdition: 'original' | 'ink' | 'gravity') => {
     selectMode('still');
-    if (edition === 'original') ink?.exit();
+    if (nextEdition === 'original') edition?.exit();
+    else if (nextEdition === 'gravity') edition?.select(series?.cover ?? 'cover');
     else {
       const next =
         chooseDefaultInkFilm(inkMedia?.films ?? [])?.variant ?? (inkMedia?.image ? 'image' : null);
-      if (next) ink?.select(next);
+      if (next) edition?.select(next);
     }
   };
   const togglePlayback = () => {
@@ -354,9 +375,11 @@ function SignatureViewerFrame({
   const showOriginalModes = media !== null && (ready || showMotion);
   const shareVideo =
     showOriginalModes && (mode === 'sweep' || failedMode !== 'motion') ? source : undefined;
-  const canFullscreen = showInk
-    ? Boolean(inkUrl) && inkStatus !== 'unavailable'
-    : showOriginalModes;
+  const canFullscreen = showGravity
+    ? !!gravityUrl
+    : showInk
+      ? Boolean(inkUrl) && inkStatus !== 'unavailable'
+      : showOriginalModes;
   const inkOptions: SegmentedOption<InkView>[] = [
     ...(inkMedia?.image
       ? [{ value: 'image' as const, label: t('ink.image'), icon: <ImageIcon aria-hidden /> }]
@@ -369,8 +392,9 @@ function SignatureViewerFrame({
           : t('ink.minutes', { minutes: film.variant === 'medium' ? 2 : 5 }),
     })),
   ];
-  const lightboxSources =
-    showInk && inkImage
+  const lightboxSources = photo
+    ? [photo.full, photo.preview]
+    : showInk && inkImage
       ? [inkImage.url, inkImage.sourceUrl]
       : media
         ? [freshUrl(media.webImage, revision), freshUrl(media.sourceImage, revision)]
@@ -391,16 +415,75 @@ function SignatureViewerFrame({
           plateClassName,
         )}
         data-testid="artwork-stage"
-        data-edition={showInk ? 'ink' : 'original'}
+        data-edition={selection}
       >
-        {showInk ? (
+        {showGravity ? (
+          gravityFilm && photo ? (
+            <InkFilmVideo
+              key="gravity"
+              waitForPlay={awaitingFilm}
+              film={gravityFilm}
+              poster={photo.preview}
+              subject={subject}
+              videoRef={inkVideoRef}
+            />
+          ) : photo ? (
+            <div key={photo.name} className="relative h-full w-full">
+              {/* The rail already asks for this smaller photograph. Keep it in place until
+                 the matching large rendition has fully decoded, even on a slow link. */}
+              <div className="absolute inset-0" aria-hidden="true">
+                <ArtFrame
+                  sources={[photo.card]}
+                  sizes={sizes}
+                  alt=""
+                  priority
+                  density="compact"
+                  unavailableLabel={unavailableLabel}
+                  className="h-full rounded-none shadow-none after:hidden data-[status=loading]:[&_img]:opacity-0"
+                />
+              </div>
+              <ArtFrame
+                sources={[
+                  [
+                    { src: photo.preview, width: 1728 },
+                    { src: photo.full, width: 3456 },
+                  ],
+                  photo.full,
+                  photo.preview,
+                ]}
+                alt={gravityAlt}
+                sizes={sizes}
+                priority
+                unavailableLabel={unavailableLabel}
+                className="relative h-full rounded-none shadow-none after:hidden hover:shadow-none data-[status=loading]:opacity-0 motion-safe:data-[status=loaded]:transition-opacity motion-safe:data-[status=loaded]:duration-[var(--duration-base)] [&_img]:h-full [&_img]:object-contain"
+              />
+            </div>
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-art-ground p-4 text-center">
+              <p role="status" className="type-body-sm text-subtle">
+                {edition?.query.isPending ? t('gravity.loading') : t('gravity.missing')}
+              </p>
+              {edition?.query.isError ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  loading={edition.query.isFetching}
+                  onClick={() => void edition.query.refetch()}
+                >
+                  {t('ink.retry')}
+                </Button>
+              ) : null}
+            </div>
+          )
+        ) : showInk ? (
           inkImage ? (
             <InkImageView image={inkImage} subject={subject} onStatusChange={setInkStatus} />
           ) : inkFilm ? (
             <InkFilmVideo
               key={inkFilm.variant}
               film={inkFilm}
-              waitForPlay={missingView === ink?.view}
+              waitForPlay={missingView === edition?.view}
               poster={inkMedia?.poster}
               subject={subject}
               videoRef={inkVideoRef}
@@ -409,18 +492,18 @@ function SignatureViewerFrame({
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-art-ground px-6 text-center">
               <p role="status" className="type-body-sm text-subtle">
-                {ink?.query.isPending
+                {edition?.query.isPending
                   ? t('ink.loading')
-                  : ink?.query.isError
+                  : edition?.query.isError
                     ? t('ink.availabilityError')
                     : t('ink.unavailable')}
               </p>
-              {ink?.query.isError ? (
+              {edition?.query.isError ? (
                 <Button
                   variant="outline"
                   size="sm"
-                  loading={ink.query.isFetching}
-                  onClick={() => void ink.query.refetch()}
+                  loading={edition.query.isFetching}
+                  onClick={() => void edition.query.refetch()}
                 >
                   {t('ink.retry')}
                 </Button>
@@ -495,27 +578,34 @@ function SignatureViewerFrame({
         )}
       >
         <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule-faint">
-          {showInk || (hasInk && (showOriginalModes || artStatus === 'unavailable')) ? (
+          {!original ||
+          ((hasInk || series) && (showOriginalModes || artStatus === 'unavailable')) ? (
             <SegmentedControl
               label={t('viewer.editionLabel')}
               hideLabel
               variant="underline"
-              value={showInk ? 'ink' : 'original'}
+              className="max-sm:[&_label]:px-1 max-sm:[&_[role=radiogroup]]:gap-x-2"
+              value={selection}
               onValueChange={selectEdition}
               options={[
-                { value: 'original', label: t('viewer.original') },
-                { value: 'ink', label: t('ink.trigger') },
+                { value: 'original', label: series ? t('gravity.light') : t('viewer.original') },
+                ...(hasInk || showInk
+                  ? [{ value: 'ink' as const, label: series ? t('gravity.ink') : t('ink.trigger') }]
+                  : []),
+                ...(series || showGravity
+                  ? [{ value: 'gravity' as const, label: t('gravity.title') }]
+                  : []),
               ]}
             />
           ) : (
             <span className="type-label text-subtle">{t('viewer.original')}</span>
           )}
-          <div className="flex items-center gap-1">
-            {canFullscreen && ((!showInk && !showMotion) || inkImage) ? (
+          <div className="ms-auto flex items-center gap-1">
+            {canFullscreen && ((original && !showMotion) || inkImage || (photo && !filmActive)) ? (
               <ImageFullscreenControl
-                key={showInk ? 'ink' : 'original'}
+                key={photo?.name ?? selection}
                 sources={lightboxSources.filter((source): source is string => Boolean(source))}
-                alt={showInk ? t('ink.imageLabel', { subject }) : alt}
+                alt={showGravity ? gravityAlt : showInk ? t('ink.imageLabel', { subject }) : alt}
                 title={subject}
                 unavailableLabel={showInk ? t('ink.imageError') : unavailableLabel}
               />
@@ -525,7 +615,7 @@ function SignatureViewerFrame({
                 variant="quiet"
                 size="sm"
                 onClick={() =>
-                  enterVideoFullscreen(showInk ? inkVideoRef.current : videoRef.current)
+                  enterVideoFullscreen(original ? videoRef.current : inkVideoRef.current)
                 }
                 className="font-normal text-subtle"
               >
@@ -533,9 +623,17 @@ function SignatureViewerFrame({
                 <span className="max-sm:sr-only">{t('viewer.fullscreen')}</span>
               </Button>
             ) : null}
-            {showInk ? (
-              tokenId != null && inkUrl && ink?.view ? (
-                <InkShareMenu tokenId={tokenId} view={ink.view} mediaUrl={inkUrl} />
+            {showGravity ? (
+              tokenId != null && photo && gravityUrl ? (
+                <InkShareMenu
+                  tokenId={tokenId}
+                  view={filmActive ? 'film' : photo.name}
+                  mediaUrl={gravityUrl}
+                />
+              ) : null
+            ) : showInk ? (
+              tokenId != null && inkUrl && edition?.view ? (
+                <InkShareMenu tokenId={tokenId} view={edition.view} mediaUrl={inkUrl} />
               ) : null
             ) : media ? (
               <NFTShareMenu
@@ -547,7 +645,17 @@ function SignatureViewerFrame({
           </div>
         </div>
         <div className="flex min-h-11 flex-wrap items-center gap-2">
-          {showInk && ink ? (
+          {showGravity ? (
+            photo && series && edition ? (
+              <GravityRail
+                set={series}
+                selected={photo}
+                moving={filmActive}
+                select={edition.select}
+                player={inkVideoRef}
+              />
+            ) : null
+          ) : showInk && edition ? (
             inkOptions.length === 1 && inkUrl ? (
               <p className="type-caption text-subtle">
                 {t('ink.mediaLabel')} · {inkOptions[0]!.label}
@@ -556,8 +664,8 @@ function SignatureViewerFrame({
               <SegmentedControl
                 label={t('ink.mediaLabel')}
                 hideLabel
-                value={ink.view!}
-                onValueChange={ink.select}
+                value={selectedInk!}
+                onValueChange={edition.select}
                 options={inkOptions}
               />
             ) : null
@@ -603,7 +711,7 @@ function SignatureViewerFrame({
         </div>
         {showInk ? (
           <p className="type-caption text-subtle">{t('ink.description')}</p>
-        ) : failedMode && !showMotion && showOriginalModes ? (
+        ) : original && failedMode && !showMotion && showOriginalModes ? (
           <div className="flex flex-wrap items-center gap-2">
             <p role="status" className="type-caption text-subtle">
               {t('viewer.motionError')}

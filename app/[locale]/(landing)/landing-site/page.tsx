@@ -6,6 +6,7 @@ import { AllocationTracks } from '@/components/landing-v2/AllocationTracks';
 import { Anchoring } from '@/components/landing-v2/Anchoring';
 import { ClosingBand } from '@/components/landing-v2/ClosingBand';
 import { CosmicCouncil } from '@/components/landing-v2/CosmicCouncil';
+import { Expressions } from '@/components/landing-v2/Expressions';
 import { Hero } from '@/components/landing-v2/Hero';
 import { LandingFAQ } from '@/components/landing-v2/LandingFAQ';
 import { PublicGoods } from '@/components/landing-v2/PublicGoods';
@@ -35,6 +36,7 @@ export default async function LandingPage({ params }: PageProps) {
   return (
     <main id="main" tabIndex={-1} className={styles.page}>
       <Hero hero={content.hero} />
+      <Expressions />
       <TheArt art={content.art} />
       <TheCycle cycle={content.cycle} tracks={content.tracks.eth} />
       <AllocationTracks tracks={content.tracks} />

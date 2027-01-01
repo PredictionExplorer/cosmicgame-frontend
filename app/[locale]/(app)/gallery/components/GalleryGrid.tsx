@@ -3,6 +3,7 @@
 import { SearchX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import type { WallEdition } from '@/hooks/usePublishedEditions';
 import type { CollectionTraits } from '@/hooks/useNftTraits';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ function gridSizes(railOpen: boolean): string {
 const EAGER_CARDS = 3;
 
 interface GalleryGridProps {
+  edition?: WallEdition;
   items: readonly GalleryNFTData[];
   loading: boolean;
   viewMode: ViewMode;
@@ -48,6 +50,7 @@ interface GalleryGridProps {
 
 /** The page of Signatures as a wall of plates or a ledger, with its loading and empty states. */
 export function GalleryGrid({
+  edition,
   items,
   loading,
   viewMode,
@@ -95,7 +98,12 @@ export function GalleryGrid({
 
   if (viewMode === 'list') {
     return (
-      <GalleryList items={items} collectionTraits={collectionTraits} onQuickView={onQuickView} />
+      <GalleryList
+        edition={edition}
+        items={items}
+        collectionTraits={collectionTraits}
+        onQuickView={onQuickView}
+      />
     );
   }
 
@@ -104,6 +112,8 @@ export function GalleryGrid({
       {items.map((nft, index) => (
         <li key={nft.TokenId} className="min-w-0">
           <SignatureCard
+            edition={edition}
+            camera={nft.camera}
             tokenId={nft.TokenId}
             seed={nft.Seed}
             name={nft.TokenName}

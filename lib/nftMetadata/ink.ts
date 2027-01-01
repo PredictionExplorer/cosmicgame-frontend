@@ -2,6 +2,8 @@ import * as z from 'zod';
 
 import { bareSeed, getSeedPackageUrl, mediaFailoverUrl } from '@/utils/urls';
 
+import { gravityFromManifest, type GravitySet } from './gravity';
+
 export type InkFilmVariant = 'short' | 'medium' | 'slow';
 
 export interface InkFilm {
@@ -19,6 +21,8 @@ export interface InkImage {
 }
 
 export interface InkFilms {
+  /** Both additional expressions share one request for the seed manifest. */
+  gravity?: GravitySet;
   films: InkFilm[];
   poster: string | undefined;
   image?: InkImage;
@@ -125,7 +129,10 @@ function parseManifest(raw: unknown, manifestUrl: string): InkFilms | null {
   const imageUrl = fullImageUrl ?? sourceUrl;
   const image = imageUrl ? { url: imageUrl, ...(sourceUrl ? { sourceUrl } : {}) } : undefined;
   // A preview alone is not a full ink image. Older packages may have neither.
-  return films.length > 0 || image ? { films, poster, ...(image ? { image } : {}) } : null;
+  const gravity = gravityFromManifest(raw, packageUrl);
+  return films.length > 0 || image || gravity
+    ? { films, poster, ...(image ? { image } : {}), ...(gravity ? { gravity } : {}) }
+    : null;
 }
 
 async function readManifest(
@@ -174,8 +181,8 @@ async function readManifest(
 }
 
 /**
- * Discovers advertised ink films and images without requesting any media bytes. A missing
- * manifest or one without full ink media resolves to null; malformed data and failed
+ * Discovers published Ink and Gravity without requesting any media bytes. A missing
+ * manifest or one without either medium resolves to null. Malformed data and failed
  * reads reject. Temporary failures try the next configured media server once.
  */
 export async function fetchInkFilms(

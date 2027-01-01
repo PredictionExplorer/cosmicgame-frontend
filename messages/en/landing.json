@@ -1,4 +1,16 @@
 {
+  "expressions": {
+    "title": "Gravity",
+    "light": "Light",
+    "ink": "Ink",
+    "artTitle": "One orbit, three expressions",
+    "intro": "Follow the same three bodies in light, on paper and across a moving sheet of gold.",
+    "lightLine": "The paths build up as ribbons of light.",
+    "inkLine": "The bodies stir ink through a fluid.",
+    "gravityLine": "A moving camera catches the bodies in alignment.",
+    "gallery": "Explore Gravity",
+    "details": "View the work"
+  },
   "timer": {
     "cycle": {
       "current": "the current cycle",

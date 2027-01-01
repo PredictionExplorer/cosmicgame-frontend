@@ -5,6 +5,9 @@ import { Maximize2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { formatId } from '@/utils/format/ids';
+import type { GravityName } from '@/lib/nftMetadata/gravity';
+import type { WallEdition } from '@/hooks/usePublishedEditions';
+import { getSeedPackageUrl } from '@/utils/urls';
 import type { NftTraitEntry } from '@/lib/nftMetadata';
 import { AnchoringIcon } from '@/lib/conceptIcons';
 import { cn } from '@/lib/utils';
@@ -36,6 +39,8 @@ export interface SignatureCardSelect {
 }
 
 export interface SignatureCardProps {
+  edition?: WallEdition;
+  camera?: GravityName;
   tokenId: number;
   /** The token's seed; without one the plate shows the designed unavailable state. */
   seed?: string | number | null;
@@ -84,9 +89,38 @@ const LABEL_TOP = 'top-[calc(100cqw*2234/3456+0.5rem)]';
  * as fallbacks. A wall of cards never asks for the 3456px render (about 12
  * times the bytes); the detail page shows it.
  */
+export function editionDetailHref(
+  tokenId: number,
+  edition: WallEdition = 'light',
+  camera?: GravityName,
+) {
+  const view =
+    edition === 'ink'
+      ? '?ink=image'
+      : edition === 'gravity'
+        ? '?gravity=' + (camera ?? 'cover')
+        : '';
+  return `/detail/${tokenId}${view}`;
+}
+
 export function signatureCardSources(
   seed: string | number | null | undefined,
+  edition: WallEdition = 'light',
+  camera?: GravityName,
 ): readonly ArtSource[] {
+  if (seed != null && edition !== 'light') {
+    const file = (path: string) => getSeedPackageUrl(seed, 'images/web/' + path + '.webp');
+    const key = camera ? 'gravity_' + camera : 'gravity';
+    return edition === 'ink'
+      ? [file('ember_preview'), file('ember_full')]
+      : [
+          [
+            { src: file(key + '_card'), width: 864 },
+            { src: file(key + '_preview'), width: 1728 },
+          ],
+          file(key + '_preview'),
+        ];
+  }
   const media = signatureMedia(seed);
   if (!media) return [];
   const thumbnail = media.renditions[0]?.src;
@@ -112,6 +146,8 @@ export function signatureCardSources(
 export function SignatureCard({
   tokenId,
   seed,
+  edition = 'light',
+  camera,
   name,
   entry,
   anchored = false,
@@ -155,13 +191,14 @@ export function SignatureCard({
   const content = (
     <>
       <ArtFrame
-        sources={signatureCardSources(seed)}
+        sources={signatureCardSources(seed, edition, camera)}
         alt={alt}
         sizes={sizes}
         priority={priority}
         unavailableLabel={unavailableLabel}
         unavailableDetail={id}
         className={cn(
+          edition === 'gravity' && 'data-[status=loading]:[&_img]:opacity-0',
           'group-hover:after:shadow-[var(--art-edge-active)]',
           // A chosen card draws its print edge in the accent, at rest and on
           // hover: the plate's own edge variables, so no shadow class competes.
@@ -263,7 +300,7 @@ export function SignatureCard({
           {content}
         </label>
       ) : (
-        <Link href={`/detail/${tokenId}`} className="block rounded-edge">
+        <Link href={editionDetailHref(tokenId, edition, camera)} className="block rounded-edge">
           {content}
         </Link>
       )}

@@ -1,4 +1,16 @@
 {
+  "expressions": {
+    "title": "重力",
+    "light": "光",
+    "ink": "墨",
+    "artTitle": "同一條軌道，三種表現",
+    "intro": "沿着同一組天體的軌跡，看光帶、紙上的墨跡和流動的金色網格。",
+    "lightLine": "軌跡逐漸匯成光帶。",
+    "inkLine": "天體帶動流體，讓墨色化開。",
+    "gravityLine": "鏡頭移動，捕捉天體重疊的一刻。",
+    "gallery": "探索重力",
+    "details": "查看作品"
+  },
   "timer": {
     "cycle": {
       "current": "目前週期",
@@ -61,7 +73,7 @@
     "seedTitle": "由一顆種子開始。",
     "seedBody": "演繹週期收官時，每幅新簽名作品的種子都會記錄在 Arbitrum 上。",
     "motionTitle": "三個天體，各循其軌。",
-    "motionBody": "種子決定起點，引力塑造軌跡。",
+    "motionBody": "種子決定起點，重力塑造軌跡。",
     "signatureTitle": "運動化為藝術。",
     "signatureBody": "三道軌跡勾勒出一幅簽名作品。用同一顆種子和相同的渲染環境，就能重現這幅作品。",
     "skip": "略過片頭",

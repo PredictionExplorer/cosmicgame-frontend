@@ -20,6 +20,9 @@ import { TraitSheet } from '@/components/nft/traits';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { GravityName } from '@/lib/nftMetadata/gravity';
+
+import { viewParameter } from './inkLinks';
 
 /** The list fields the quick view needs for one token. */
 export interface NftQuickViewItem {
@@ -53,6 +56,7 @@ const ARROW_OWNING_SELECTOR = [
 
 /** Props for {@link NftQuickView}. */
 export interface NftQuickViewProps {
+  initialView?: 'cover' | 'image' | GravityName;
   /** Token to show; `null` keeps the dialog closed. */
   tokenId: number | null;
   /** Tokens reachable with the previous / next controls (usually the visible page). */
@@ -77,6 +81,7 @@ export interface NftQuickViewProps {
  */
 export function NftQuickView({
   tokenId,
+  initialView,
   items,
   onOpenChange,
   onNavigate,
@@ -145,6 +150,7 @@ export function NftQuickView({
             <div className="flex min-w-0 flex-col justify-center gap-4 bg-surface p-3 sm:p-4 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
               <SignatureViewer
                 key={item.TokenId}
+                initialView={initialView}
                 tokenId={item.TokenId}
                 seed={seed}
                 media={media}
@@ -210,7 +216,7 @@ export function NftQuickView({
                   ]}
                 />
                 <Link
-                  href={`/detail/${item.TokenId}`}
+                  href={`/detail/${item.TokenId}${initialView ? `?${viewParameter(initialView)}=${initialView}` : ''}`}
                   className={buttonVariants({ variant: 'outline', size: 'sm', className: 'mt-4' })}
                 >
                   {t('quickView.openDetail')}

@@ -9,10 +9,25 @@ import {
   useTransition,
   type ReactNode,
 } from 'react';
-import { ChevronDown, Dna } from 'lucide-react';
+import { Camera, ChevronDown, Dna } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { gravityViews, isGravityName } from '@/lib/nftMetadata/gravity';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useCollectionTraits, type CollectionTraits } from '@/hooks/useNftTraits';
+import {
+  editionFromSearch,
+  includesEdition,
+  usePublishedEditions,
+  type WallEdition,
+} from '@/hooks/usePublishedEditions';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { useCSTList } from '@/hooks/useApiQuery';
 import { useStickyClearance } from '@/hooks/useStickyClearance';
 import type { CategoricalTraitKey } from '@/lib/nftMetadata';
@@ -164,6 +179,14 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
   );
 
   const { data: nfts, isLoading, isError, refetch } = useCSTList();
+  const edition = editionFromSearch(search);
+  const angle = new URLSearchParams(search).get('angle');
+  const view = edition === 'gravity' && isGravityName(angle) ? angle : 'cover';
+  const cameraLabel = useTranslations('detail.gravity');
+  const published = usePublishedEditions(edition);
+  const editionReady = edition === 'light' || published.data !== undefined;
+  const waitingForEdition = !editionReady && !published.isError;
+  const tv = useTranslations('detail.viewer');
   const {
     traits: collectionTraits,
     isLoading: traitsLoading,
@@ -240,10 +263,26 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
     () => sortNfts((nfts ?? []) as GalleryNFTData[], query.sort, collectionTraits),
     [nfts, query.sort, collectionTraits],
   );
+  const works = published.data;
+  const wall = useMemo(
+    () =>
+      edition === 'light'
+        ? sorted
+        : sorted
+            .filter((item) => includesEdition(edition, works, item.TokenId, item.Seed))
+            .map((item) => ({
+              ...item,
+              camera:
+                view === 'cover' || view === works?.gravity.get(item.TokenId)?.cover
+                  ? undefined
+                  : view,
+            })),
+    [edition, works, sorted, view],
+  );
   const traitFilterCount = countActiveTraitFilters(query.traits, query.chaos);
   const results = useMemo(
     () =>
-      sorted.filter(
+      wall.filter(
         (nft) =>
           (query.status !== 'anchored' || Boolean(nft.Staked)) &&
           (query.status !== 'named' || Boolean(nft.TokenName?.trim())) &&
@@ -255,7 +294,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
             )) &&
           matchesSearch(nft, query.search, locale),
       ),
-    [sorted, query, traitFilterCount, collectionTraits, locale],
+    [wall, query, traitFilterCount, collectionTraits, locale],
   );
 
   const pageCount = Math.max(1, Math.ceil(results.length / query.perPage));
@@ -264,7 +303,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
   const filtered = hasActiveFilters(query);
   const activeFilterCount = traitFilterCount + (query.status === 'all' ? 0 : 1);
   const collectionSize = nfts?.length ?? 0;
-  const resultCount = isLoading ? null : results.length;
+  const resultCount = isLoading || !editionReady ? null : results.length;
 
   const onStatusChange = useCallback(
     (status: StatusFilter) => update({ [GALLERY_PARAMS.status]: statusParam(status), page: '' }),
@@ -423,7 +462,47 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
 
           <GalleryResultsBar
             count={resultCount}
-            total={collectionSize}
+            total={wall.length}
+            editionChoice={
+              <>
+                <SegmentedControl<WallEdition>
+                  label={tv('editionLabel')}
+                  hideLabel
+                  variant="underline"
+                  value={edition}
+                  onValueChange={(value) =>
+                    update({ edition: value === 'light' ? '' : value, angle: '', page: '' })
+                  }
+                  options={[
+                    { value: 'light', label: t('editions.light') },
+                    { value: 'ink', label: t('editions.ink') },
+                    { value: 'gravity', label: t('editions.title') },
+                  ]}
+                />
+                {edition === 'gravity' ? (
+                  <Select
+                    value={view}
+                    onValueChange={(angle) => update({ angle: isGravityName(angle) ? angle : '' })}
+                  >
+                    <SelectTrigger
+                      aria-label={cameraLabel('allViews')}
+                      className="w-auto max-w-full min-h-11 gap-2 border-transparent bg-transparent shadow-none"
+                    >
+                      <Camera aria-hidden className="size-4 text-subtle" />
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="cover">{t('editions.selected')}</SelectItem>
+                      {gravityViews.map((v) => (
+                        <SelectItem key={v} value={v}>
+                          {cameraLabel(v)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : null}
+              </>
+            }
             filtered={filtered}
             onClearAll={onClearAll}
             // On a phone the count captions the plates: it sits close to the
@@ -465,18 +544,29 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
             aria-label={t('results.regionLabel')}
             className="mt-3 scroll-mt-[calc(var(--sticky-offset)+4.5rem)] max-lg:scroll-mt-[var(--sticky-offset)] sm:mt-5"
           >
-            <GalleryGrid
-              items={visibleItems}
-              loading={isLoading}
-              viewMode={query.view}
-              skeletonCount={query.perPage}
-              railOpen={railOpen}
-              collectionTraits={traitsForUi}
-              filtered={filtered}
-              onClearFilters={onClearAll}
-              onQuickView={setQuickViewId}
-            />
-            {!isLoading ? (
+            {!editionReady && published.isError ? (
+              <ErrorState
+                title={t('error.title')}
+                message={t('error.message')}
+                headingLevel={2}
+                onRetry={() => void published.refetch()}
+                surface
+              />
+            ) : (
+              <GalleryGrid
+                edition={edition}
+                items={visibleItems}
+                loading={isLoading || waitingForEdition}
+                viewMode={query.view}
+                skeletonCount={query.perPage}
+                railOpen={railOpen}
+                collectionTraits={traitsForUi}
+                filtered={filtered}
+                onClearFilters={onClearAll}
+                onQuickView={setQuickViewId}
+              />
+            )}
+            {!isLoading && editionReady ? (
               <GalleryPagination
                 page={page}
                 perPage={query.perPage}
@@ -529,6 +619,7 @@ export function GalleryView({ search, snapshotCount = null }: GalleryViewProps) 
       </GalleryFilterSheet>
 
       <NftQuickView
+        initialView={edition === 'gravity' ? view : edition === 'ink' ? 'image' : undefined}
         tokenId={quickViewId}
         items={visibleItems}
         onOpenChange={(open) => {
