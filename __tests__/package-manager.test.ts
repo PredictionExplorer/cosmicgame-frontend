@@ -7,6 +7,7 @@ const CI_WORKFLOW_PATH = resolve(ROOT, '.github/workflows/ci.yml');
 
 function readPkg(): {
   packageManager?: string;
+  allowScripts?: Record<string, boolean>;
   resolutions?: Record<string, unknown>;
   overrides?: Record<string, unknown>;
 } {
@@ -44,6 +45,26 @@ describe('package manager', () => {
     const workflow = readFileSync(CI_WORKFLOW_PATH, 'utf-8');
     expect(workflow).toContain('npm ci');
     expect(workflow).not.toMatch(/^\s*run:\s*yarn\b/m);
+  });
+
+  it('reviews install scripts for every platform and limits approvals to locked versions', () => {
+    // npm checks the current platform. Include the other platforms in the lockfile too.
+    const { packages } = JSON.parse(readFileSync(resolve(ROOT, 'package-lock.json'), 'utf8'));
+    const decisions = readPkg().allowScripts ?? {};
+    const reviewed = new Set<string>();
+    for (const path of Object.keys(packages)) {
+      const entry = packages[path];
+      if (!path || !entry.hasInstallScript) continue;
+      const name = entry.name ?? path.split('node_modules/').at(-1);
+      const exact = `${name}@${entry.version}`;
+      if (decisions[name] === false) reviewed.add(name);
+      else {
+        expect(decisions).toHaveProperty([exact], true);
+        reviewed.add(exact);
+      }
+    }
+    expect(Object.keys(decisions).sort()).toEqual([...reviewed].sort());
+    expect(readFileSync(resolve(ROOT, '.npmrc'), 'utf8')).toMatch(/^strict-allow-scripts=true$/m);
   });
 
   it('runs the browser matrix on the pinned image matching the locked Playwright release', () => {
