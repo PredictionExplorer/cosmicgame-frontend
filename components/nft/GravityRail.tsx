@@ -145,7 +145,7 @@ export function GravityRail({ set, selected, moving, select, player }: RailProps
           </div>
         ) : (
           <>
-            <details className="group min-w-0 flex-1 open:basis-full">
+            <details className="group max-w-full flex-none open:basis-full">
               <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 type-caption text-subtle hover:text-foreground">
                 <Camera className="size-4" aria-hidden />
                 {t('camera')}
