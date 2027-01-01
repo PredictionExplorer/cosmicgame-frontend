@@ -75,6 +75,30 @@ describe('GalleryGrid', () => {
     expect(within(list).getByRole('link', { name: /Gamma/ })).toHaveAttribute('href', '/detail/3');
   });
 
+  it.each(['grid', 'list'] as const)(
+    'exposes touch controls for images and only ready films in %s mode',
+    async (viewMode) => {
+      const onPlayFilm = jest.fn();
+      const { container, props } = renderGrid({
+        viewMode,
+        onPlayFilm,
+        items: [{ ...items[0]!, film: { cut: 'light', duration: 30.033 } }, items[1]!],
+      });
+      const buttons = screen.getAllByTestId('quick-view-button');
+      expect(buttons).toHaveLength(2);
+      expect(buttons[0]).not.toHaveClass('pointer-coarse:hidden');
+      fireEvent.click(buttons[0]!);
+      expect(props.onQuickView).toHaveBeenCalledWith(3);
+      const play = screen.getByTestId('gallery-play-film');
+      expect(play).toHaveTextContent('0:30');
+      expect(play.closest('a')).toBeNull();
+      fireEvent.click(play);
+      expect(onPlayFilm).toHaveBeenCalledWith(3);
+      expect(container.querySelector('video')).toBeNull();
+      await checkA11y(container);
+    },
+  );
+
   it('has no accessibility violations', async () => {
     const { container } = renderGrid();
     await checkA11y(container);

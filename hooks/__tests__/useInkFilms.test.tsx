@@ -56,6 +56,16 @@ describe('useInkFilms', () => {
     expect(client.getQueryData(['inkFilms', 'abc'])).toEqual(films);
   });
 
+  it('rechecks a newly linked Gravity view without discarding a recent Ink result', async () => {
+    client.setQueryData(['inkFilms', 'abc'], films);
+    const gravity = { tokenId: 0, film: false };
+    const { result } = renderHook(() => useInkFilms('abc', gravity), { wrapper });
+    expect(result.current.data).toEqual(films);
+    await waitFor(() =>
+      expect(mockFetch).toHaveBeenCalledWith('abc', { signal: expect.any(AbortSignal), gravity }),
+    );
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
   it('immediately rechecks a missing manifest at a fresh URL after publication', async () => {
     mockFetch.mockResolvedValueOnce(null).mockResolvedValueOnce(films);
     const { result } = renderHook(() => useInkFilms('aBc'), { wrapper });

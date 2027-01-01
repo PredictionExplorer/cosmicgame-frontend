@@ -3,6 +3,7 @@
 import { SearchX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import type { WallEdition } from '@/hooks/usePublishedEditions';
 import type { CollectionTraits } from '@/hooks/useNftTraits';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import { SIGNATURE_GRID_CLASS, SignatureGridSkeleton } from '@/components/nft/Si
 import type { ViewMode } from '../galleryQuery';
 
 import { GalleryList } from './GalleryList';
+import { GalleryMediaActions } from './GalleryMediaActions';
 import type { GalleryNFTData } from './galleryTypes';
 
 /** Columns of the grid: three across once the plates can be ~300px wide. */
@@ -32,6 +34,7 @@ function gridSizes(railOpen: boolean): string {
 const EAGER_CARDS = 3;
 
 interface GalleryGridProps {
+  edition?: WallEdition;
   items: readonly GalleryNFTData[];
   loading: boolean;
   viewMode: ViewMode;
@@ -44,10 +47,12 @@ interface GalleryGridProps {
   filtered: boolean;
   onClearFilters: () => void;
   onQuickView?: (tokenId: number) => void;
+  onPlayFilm?: (tokenId: number) => void;
 }
 
 /** The page of Signatures as a wall of plates or a ledger, with its loading and empty states. */
 export function GalleryGrid({
+  edition,
   items,
   loading,
   viewMode,
@@ -57,6 +62,7 @@ export function GalleryGrid({
   filtered,
   onClearFilters,
   onQuickView,
+  onPlayFilm,
 }: GalleryGridProps) {
   const t = useTranslations('gallery');
   const tTraits = useTranslations('traits');
@@ -95,15 +101,30 @@ export function GalleryGrid({
 
   if (viewMode === 'list') {
     return (
-      <GalleryList items={items} collectionTraits={collectionTraits} onQuickView={onQuickView} />
+      <GalleryList
+        edition={edition}
+        items={items}
+        collectionTraits={collectionTraits}
+        onQuickView={onQuickView}
+        onPlayFilm={onPlayFilm}
+      />
     );
   }
 
   return (
-    <ul className={cn(SIGNATURE_GRID_CLASS, gridColumnsClass(railOpen))} data-testid="gallery-grid">
+    <ul
+      className={cn(
+        SIGNATURE_GRID_CLASS,
+        gridColumnsClass(railOpen),
+        'gap-y-4 sm:gap-y-6 lg:gap-y-8',
+      )}
+      data-testid="gallery-grid"
+    >
       {items.map((nft, index) => (
         <li key={nft.TokenId} className="min-w-0">
           <SignatureCard
+            edition={edition}
+            camera={nft.camera}
             tokenId={nft.TokenId}
             seed={nft.Seed}
             name={nft.TokenName}
@@ -116,7 +137,11 @@ export function GalleryGrid({
             imprintedAt={nft.MintTimeStamp ?? nft.TimeStamp}
             sizes={gridSizes(railOpen)}
             priority={index < EAGER_CARDS}
-            onQuickView={onQuickView}
+            after={
+              onQuickView && (
+                <GalleryMediaActions work={nft} onOpen={onQuickView} onPlay={onPlayFilm} />
+              )
+            }
           />
         </li>
       ))}

@@ -135,7 +135,7 @@ export const ControlDesk = forwardRef<HTMLDivElement, ControlDeskProps>(
                   DESK_REGION,
                   // Under the clock in the Cycle column from 1024px: one
                   // column, two readings, parted by a fainter hairline.
-                  'lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:border-rule-faint lg:pt-3.5',
+                  'lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start lg:border-rule-faint lg:pt-3.5',
                 )}
               >
                 {calibration}

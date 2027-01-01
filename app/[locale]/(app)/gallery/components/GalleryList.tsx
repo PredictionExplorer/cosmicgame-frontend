@@ -1,28 +1,30 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Maximize2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { formatId } from '@/utils/format/ids';
+import type { WallEdition } from '@/hooks/usePublishedEditions';
 import type { CollectionTraits } from '@/hooks/useNftTraits';
 import type { NftTraitEntry } from '@/lib/nftMetadata';
 import { AnchoringIcon } from '@/lib/conceptIcons';
 import { ArtFrame } from '@/components/ui/art-frame';
-import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import { HueStrip, useTraitLabels } from '@/components/nft/traits';
-import { signatureCardSources } from '@/components/nft/SignatureCard';
+import { editionDetailHref, signatureCardSources } from '@/components/nft/SignatureCard';
 import { useSignatureAlt } from '@/components/nft/signatureArt';
 import { useSignatureArtLabel } from '@/components/nft/useSignatureArtLabel';
 
+import { GalleryMediaActions } from './GalleryMediaActions';
 import type { GalleryNFTData } from './galleryTypes';
 
 interface GalleryListProps {
+  edition?: WallEdition;
   items: readonly GalleryNFTData[];
   /** `undefined` while the index loads, `null` when it is unavailable. */
   collectionTraits: CollectionTraits | null | undefined;
   onQuickView?: (tokenId: number) => void;
+  onPlayFilm?: (tokenId: number) => void;
 }
 
 interface ListRow {
@@ -36,13 +38,13 @@ function imprintTime(nft: GalleryNFTData): number | undefined {
 }
 
 /** A row's 96px plate; a missing render reads "Rendering" in its first hour. */
-function ListArtwork({ row }: { row: ListRow }) {
+function ListArtwork({ row, edition }: { row: ListRow; edition?: WallEdition }) {
   const signatureAlt = useSignatureAlt();
   const { label } = useSignatureArtLabel(imprintTime(row.nft));
   const id = formatId(row.nft.TokenId);
   return (
     <ArtFrame
-      sources={signatureCardSources(row.nft.Seed)}
+      sources={signatureCardSources(row.nft.Seed, edition, row.nft.camera)}
       alt={signatureAlt({ id, name: row.nft.TokenName, entry: row.entry })}
       sizes="(max-width: 639px) 15rem, 96px"
       density="compact"
@@ -57,7 +59,13 @@ function ListArtwork({ row }: { row: ListRow }) {
  * as columns, for readers who compare pieces. The page already sorts and
  * pages the collection, so the table shows the rows it is given as they are.
  */
-export function GalleryList({ items, collectionTraits, onQuickView }: GalleryListProps) {
+export function GalleryList({
+  edition,
+  items,
+  collectionTraits,
+  onQuickView,
+  onPlayFilm,
+}: GalleryListProps) {
   const t = useTranslations('gallery');
   const tTraits = useTranslations('traits');
   const { valueLabel } = useTraitLabels();
@@ -89,7 +97,7 @@ export function GalleryList({ items, collectionTraits, onQuickView }: GalleryLis
       stack: true,
       value: (row) => row.nft.TokenId,
       width: '7.5rem',
-      cell: (row) => <ListArtwork row={row} />,
+      cell: (row) => <ListArtwork row={row} edition={edition} />,
     },
     {
       id: 'token',
@@ -172,18 +180,8 @@ export function GalleryList({ items, collectionTraits, onQuickView }: GalleryLis
       header: <span className="sr-only">{tTraits('card.quickView')}</span>,
       label: '',
       align: 'end',
-      // A touch opens the detail page from the row; the quick view is for a mouse.
-      priority: 'secondary',
       cell: (row) => (
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => onQuickView(row.nft.TokenId)}
-          aria-label={tTraits('card.quickViewAria', { id: formatId(row.nft.TokenId) })}
-          data-testid="quick-view-button"
-        >
-          <Maximize2 aria-hidden />
-        </Button>
+        <GalleryMediaActions compact work={row.nft} onOpen={onQuickView} onPlay={onPlayFilm} />
       ),
     });
   }
@@ -195,7 +193,7 @@ export function GalleryList({ items, collectionTraits, onQuickView }: GalleryLis
         columns={columns}
         ariaLabel={t('view.list')}
         getRowKey={(row) => row.nft.TokenId}
-        getRowHref={(row) => `/detail/${row.nft.TokenId}`}
+        getRowHref={(row) => editionDetailHref(row.nft.TokenId, edition, row.nft.camera)}
         rowLinkColumn="token"
         pageSize={Infinity}
         layout="cards"

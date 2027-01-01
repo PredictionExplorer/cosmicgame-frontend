@@ -1,4 +1,11 @@
 {
+  "editions": {
+    "films": "Films",
+    "selected": "Selected views",
+    "title": "Gravity",
+    "light": "Light",
+    "ink": "Ink"
+  },
   "error": {
     "title": "Unable to load the imprint archive",
     "message": "The Cosmic Signature collection could not be read. Try again to load the archive."

@@ -209,7 +209,7 @@ describe('NFTTrait', () => {
     });
     render(<NFTTrait tokenId={5} />);
 
-    expect(mockUseInkFilms).toHaveBeenCalledWith('abc123');
+    expect(mockUseInkFilms).toHaveBeenCalledWith('abc123', undefined);
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByRole('radio', { name: 'detail.ink.trigger' })).toBeChecked();
     expect(screen.getByAltText('detail.ink.imageLabel(subject=MyToken)')).toHaveAttribute(

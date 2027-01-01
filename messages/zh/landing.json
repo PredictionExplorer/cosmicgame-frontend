@@ -1,4 +1,17 @@
 {
+  "expressions": {
+    "openGallery": "浏览全部图像与影片",
+    "title": "引力",
+    "light": "光",
+    "ink": "墨",
+    "artTitle": "同一条轨道，三种表现",
+    "intro": "循着同一组三个天体的轨迹，看光带、纸上的墨迹和流动的金色网格。",
+    "lightLine": "轨迹逐渐汇成光带。",
+    "inkLine": "天体带动流体，让墨色散开。",
+    "gravityLine": "镜头移动，捕捉天体交叠的瞬间。",
+    "gallery": "探索引力",
+    "details": "查看作品"
+  },
   "timer": {
     "cycle": {
       "current": "当前周期",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -20,6 +20,8 @@ import { TraitSheet } from '@/components/nft/traits';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+
+import { viewParameter, type EditionView } from './inkLinks';
 
 /** The list fields the quick view needs for one token. */
 export interface NftQuickViewItem {
@@ -53,6 +55,8 @@ const ARROW_OWNING_SELECTOR = [
 
 /** Props for {@link NftQuickView}. */
 export interface NftQuickViewProps {
+  initialView?: EditionView;
+  openLightFilm?: boolean;
   /** Token to show; `null` keeps the dialog closed. */
   tokenId: number | null;
   /** Tokens reachable with the previous / next controls (usually the visible page). */
@@ -66,17 +70,14 @@ export interface NftQuickViewProps {
 }
 
 /**
- * NftQuickView — a Signature in focus without leaving the gallery. From `lg`
- * the art hangs centred on the black ground of its own column (the plate
- * never scrolls away), with the shared edition and media controls and previous /
- * next beneath it; the label column scrolls on its own: the name, a caption
- * (number, rarity, anchored), the way to the full page, and the same trait
- * sheet the detail page shows. Below `lg` (where the trait tiles would be
- * cramped beside the art) the two stack and the dialog scrolls. Arrow keys move through the current page; the sweep video is
- * opt-in.
+ * Browse the filtered collection without losing the visitor's place on the wall.
+ * Navigation stays with the title and above the picture. The plate and notes
+ * scroll independently on a desktop and stack on smaller screens.
  */
 export function NftQuickView({
   tokenId,
+  initialView,
+  openLightFilm,
   items,
   onOpenChange,
   onNavigate,
@@ -99,6 +100,13 @@ export function NftQuickView({
   const open = tokenId !== null && item !== undefined;
   const id = item ? formatId(item.TokenId) : '';
   const name = item?.TokenName?.trim() || null;
+  const title = name ?? t('quickView.title', { id });
+  // Keep the number in a single text node. On a phone the title is still
+  // spoken in full while the numeral leaves room for the navigation.
+  const [before, after] = id ? title.split(id) : [];
+  const [choice, setChoice] = useState<{ token: number; view: EditionView | null } | null>(null);
+  if (choice && choice.token !== tokenId) setChoice(null);
+  const activeView = choice && choice.token === tokenId ? choice.view : initialView;
   const seed = item?.Seed ?? '';
   const entry = collectionTraits?.byId.get(item?.TokenId ?? -1) ?? null;
   const rarity = collectionTraits?.rarity.byId.get(item?.TokenId ?? -1) ?? null;
@@ -137,29 +145,32 @@ export function NftQuickView({
           returnFocusRef.current.focus();
         }}
         onKeyDown={handleKeyDown}
-        className="flex max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-5xl flex-col gap-0 overflow-y-auto overscroll-contain border-rule bg-surface-raised p-0 shadow-float sm:rounded-surface lg:grid lg:h-[min(92dvh,46rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:overflow-hidden"
+        className="flex max-h-[96dvh] w-[calc(100vw-1rem)] max-w-[90rem] flex-col gap-0 overflow-y-auto overscroll-contain border-rule bg-surface-raised p-0 shadow-float sm:w-[calc(100vw-3rem)] sm:rounded-surface lg:grid lg:h-[min(94dvh,62rem)] lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden [&>button:first-child]:right-2.5 [&>button:first-child]:top-2.5 [&>button:first-child]:m-0 [&>button:first-child]:size-11"
         data-testid="nft-quick-view"
       >
         {item ? (
           <>
-            <div className="flex min-w-0 flex-col justify-center gap-4 bg-surface p-3 sm:p-4 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
-              <SignatureViewer
-                key={item.TokenId}
-                tokenId={item.TokenId}
-                seed={seed}
-                media={media}
-                subject={name ?? t('quickView.title', { id })}
-                alt={alt}
-                tokenLabel={id}
-                unavailableLabel={unavailableLabel}
-                renderPending={renderPending}
-                sizes="(max-width: 1023px) 100vw, 36rem"
-                spectralSweepUrl={seed ? getSpectralSweepUrl(seed) : undefined}
-              />
-              <div className="flex items-center justify-end gap-1 border-t border-rule-faint pt-2">
+            <div className="flex min-h-16 shrink-0 items-center justify-between gap-2 border-b border-rule-faint py-2 ps-4 pe-16 sm:ps-6 sm:pe-16 lg:col-span-full">
+              <DialogPrimitive.Title
+                aria-label={title}
+                className="min-w-0 type-heading-2 [overflow-wrap:anywhere]"
+              >
+                {name ?? (
+                  <>
+                    <span className="max-sm:sr-only">{before}</span>
+                    {id}
+                    {after && <span className="max-sm:sr-only">{after}</span>}
+                  </>
+                )}
+              </DialogPrimitive.Title>
+              <DialogDescription className="sr-only">
+                {t('quickView.description')}
+              </DialogDescription>
+              <div className="flex shrink-0 items-center gap-1">
                 <Button
                   variant="ghost"
                   size="icon"
+                  className="size-11"
                   disabled={!previous}
                   onClick={() => previous && onNavigate(previous.TokenId)}
                   aria-label={t('quickView.previous')}
@@ -169,6 +180,7 @@ export function NftQuickView({
                 <Button
                   variant="ghost"
                   size="icon"
+                  className="size-11"
                   disabled={!next}
                   onClick={() => next && onNavigate(next.TokenId)}
                   aria-label={t('quickView.next')}
@@ -177,19 +189,30 @@ export function NftQuickView({
                 </Button>
               </div>
             </div>
+            <div className="flex min-w-0 shrink-0 flex-col justify-center-safe bg-surface p-3 sm:p-5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:p-6">
+              <SignatureViewer
+                key={item.TokenId}
+                initialView={initialView}
+                onViewChange={(view) => setChoice({ token: item.TokenId, view })}
+                openLightFilm={openLightFilm}
+                tokenId={item.TokenId}
+                seed={seed}
+                media={media}
+                subject={title}
+                alt={alt}
+                tokenLabel={id}
+                unavailableLabel={unavailableLabel}
+                renderPending={renderPending}
+                className="mx-auto w-full lg:has-[[data-edition=gravity]]:max-w-[clamp(30rem,calc((94dvh-25rem)*3456/2234),100%)]"
+                sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 66vw, 60rem"
+                spectralSweepUrl={seed ? getSpectralSweepUrl(seed) : undefined}
+              />
+            </div>
 
             <div className="flex flex-col gap-6 p-5 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
-              <div className="pe-10">
-                {/* The Radix title itself: the shadcn wrapper's text-lg / font-semibold
-                    defaults would outrank the display type (Clash at 24px, never bold). */}
-                <DialogPrimitive.Title className="type-heading-2 text-foreground [overflow-wrap:anywhere]">
-                  {name ?? t('quickView.title', { id })}
-                </DialogPrimitive.Title>
-                <DialogDescription className="sr-only">
-                  {t('quickView.description')}
-                </DialogDescription>
+              <div>
                 <WallLabelMeta
-                  className="mt-2"
+                  className="mt-0"
                   items={[
                     // An unnamed Signature already carries its number in the title.
                     name ? <span className="tabular-nums">{id}</span> : null,
@@ -210,7 +233,7 @@ export function NftQuickView({
                   ]}
                 />
                 <Link
-                  href={`/detail/${item.TokenId}`}
+                  href={`/detail/${item.TokenId}${activeView ? `?${viewParameter(activeView)}=${activeView}` : ''}`}
                   className={buttonVariants({ variant: 'outline', size: 'sm', className: 'mt-4' })}
                 >
                   {t('quickView.openDetail')}

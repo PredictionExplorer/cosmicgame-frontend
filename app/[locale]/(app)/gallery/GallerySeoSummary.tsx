@@ -91,7 +91,7 @@ export async function GallerySeoSummary({ actions }: { actions?: ReactNode } = {
       // On a phone the marketplace action's slot goes (it waits in "About the
       // collection"), and the header tightens, so the first plates start in
       // the top half of the first screen.
-      className="mb-4 pb-4 sm:mb-5 sm:pb-6 max-sm:[&_[data-slot=page-header-actions]]:hidden"
+      className="mb-3 pb-3 sm:mb-5 sm:pb-6 max-sm:[&_[data-slot=page-header-actions]]:hidden"
     >
       {/* Closer to the lede than the header's meta line: one short label. */}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 type-caption text-subtle sm:mt-4">

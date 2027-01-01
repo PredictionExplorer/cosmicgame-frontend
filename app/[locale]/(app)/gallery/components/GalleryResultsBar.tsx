@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 interface GalleryResultsBarProps {
+  editionChoice?: ReactNode;
   /** Signatures the current filters show; `null` while the archive loads. */
   count: number | null;
   /** The whole collection. */
@@ -32,6 +33,7 @@ export const GALLERY_RESULT_COUNT_ID = 'gallery-result-count';
  * apply, the chips and "Clear all" set the row's height.
  */
 export function GalleryResultsBar({
+  editionChoice,
   count,
   total,
   filtered,
@@ -56,13 +58,17 @@ export function GalleryResultsBar({
       className={cn('flex flex-wrap items-center gap-x-3 gap-y-2', className)}
       data-testid="gallery-results-bar"
     >
+      {editionChoice}
       <p
         ref={countRef}
         id={GALLERY_RESULT_COUNT_ID}
         role="status"
         aria-live="polite"
         tabIndex={-1}
-        className="inline-flex min-h-6 items-center rounded-edge type-label tabular-nums text-muted-foreground sm:min-h-8"
+        className={cn(
+          'inline-flex min-h-6 items-center rounded-edge type-label tabular-nums text-muted-foreground sm:min-h-8',
+          editionChoice && 'sm:ms-3',
+        )}
         data-testid="gallery-result-count"
       >
         {count === null

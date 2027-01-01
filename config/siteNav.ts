@@ -535,6 +535,7 @@ export interface LandingHeaderLink {
 
 /** The landing header's page links, after the home page's section anchors. */
 export const LANDING_HEADER_LINKS: readonly LandingHeaderLink[] = [
+  { id: 'gallery' },
   { id: 'learnHub' },
   { id: 'whitePaper' },
   { id: 'about', short: true },

@@ -1,4 +1,17 @@
 {
+  "expressions": {
+    "openGallery": "Xem tất cả hình ảnh và phim",
+    "title": "Lực hấp dẫn",
+    "light": "Ánh sáng",
+    "ink": "Mực",
+    "artTitle": "Một quỹ đạo, ba hình thức biểu đạt",
+    "intro": "Theo dấu ba vật thể qua ánh sáng, mực trên giấy và lưới vàng chuyển động.",
+    "lightLine": "Các quỹ đạo dần tạo thành dải sáng.",
+    "inkLine": "Chuyển động của các vật thể làm mực lan trong chất lỏng.",
+    "gravityLine": "Máy quay chuyển động ghi lại khoảnh khắc các vật thể thẳng hàng.",
+    "gallery": "Khám phá Lực hấp dẫn",
+    "details": "Xem tác phẩm"
+  },
   "timer": {
     "cycle": {
       "current": "chu kỳ hiện tại",

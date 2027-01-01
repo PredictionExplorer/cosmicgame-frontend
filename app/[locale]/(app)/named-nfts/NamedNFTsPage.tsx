@@ -56,7 +56,13 @@ function NamingRecord({ row }: { row: NamedSignature }) {
     <div className="mt-1.5 space-y-1 type-caption text-subtle">
       <p className="flex min-w-0 flex-wrap items-center gap-x-1.5">
         <span className="shrink-0">{t('namedNfts.card.namedOn')}</span>
-        {row.namedTx ? <TxProofLink hash={row.namedTx}>{date}</TxProofLink> : date}
+        {row.namedTx ? (
+          <TxProofLink hash={row.namedTx} className="touch-link-target">
+            {date}
+          </TxProofLink>
+        ) : (
+          date
+        )}
       </p>
       {row.namedBy ? (
         // The address never breaks: in a narrow column it takes its own line.

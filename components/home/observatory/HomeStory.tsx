@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 import { CstTokenIcon, GestureIcon, PublicGoodsIcon } from '@/lib/conceptIcons';
-import { TOUCH_TARGET_TEXT_LINK_CLASS } from '@/lib/touch-target';
+import { TOUCH_TARGET_ICON_CLASS, TOUCH_TARGET_TEXT_LINK_CLASS } from '@/lib/touch-target';
 import { cn } from '@/lib/utils';
 
 import { DeskDisclosure } from './ControlDesk';
@@ -71,7 +71,12 @@ export function HomeStory({ className, onOpenSwap }: HomeStoryProps) {
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
           {/* CST pays for Gestures; where to get it is part of the story. */}
-          <button type="button" aria-haspopup="dialog" onClick={onOpenSwap} className={LINK_CLASS}>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={onOpenSwap}
+            className={cn(LINK_CLASS, TOUCH_TARGET_ICON_CLASS)}
+          >
             {t('swap.title')}
             <ArrowRight className="size-3.5" aria-hidden />
           </button>

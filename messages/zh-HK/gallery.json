@@ -1,4 +1,11 @@
 {
+  "editions": {
+    "films": "影片",
+    "selected": "精選角度",
+    "title": "重力",
+    "light": "光",
+    "ink": "墨"
+  },
   "error": {
     "title": "無法載入銘刻檔案",
     "message": "未能讀取 Cosmic Signature 藏品列表。請重試以載入檔案。"

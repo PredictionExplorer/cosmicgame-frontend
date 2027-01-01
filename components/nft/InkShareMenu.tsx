@@ -12,8 +12,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { isGravityView } from '@/lib/nftMetadata/gravity';
 
-import { inkViewHref, type InkView } from './inkLinks';
+import { editionViewHref, type EditionView } from './inkLinks';
 
 /** Share the exact view with its artwork context, or the published file alone. */
 export function InkShareMenu({
@@ -22,7 +23,7 @@ export function InkShareMenu({
   mediaUrl,
 }: {
   tokenId: number;
-  view: InkView;
+  view: EditionView;
   mediaUrl: string;
 }) {
   const locale = useLocale();
@@ -45,24 +46,26 @@ export function InkShareMenu({
       <DropdownMenuTrigger asChild>
         <Button variant="quiet" size="sm" className="group font-normal text-subtle">
           <Share2 aria-hidden />
-          {t('share.trigger')}
+          <span className="max-sm:sr-only">{t('share.trigger')}</span>
           <ChevronDown
             aria-hidden
-            className="transition-transform duration-[var(--duration-fast)] group-data-[state=open]:rotate-180"
+            className="max-sm:hidden transition-transform duration-[var(--duration-fast)] group-data-[state=open]:rotate-180"
           />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onSelect={() =>
-            void copyLink(new URL(inkViewHref(tokenId, locale, view), window.location.origin).href)
+            void copyLink(
+              new URL(editionViewHref(tokenId, locale, view), window.location.origin).href,
+            )
           }
         >
           <Link2 aria-hidden className="me-2 size-4 text-subtle" />
           {t('ink.shareView')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => void copyLink(mediaUrl)}>
-          {view === 'image' ? (
+          {view === 'image' || (isGravityView(view) && view !== 'film') ? (
             <FileImage aria-hidden className="me-2 size-4 text-subtle" />
           ) : (
             <Film aria-hidden className="me-2 size-4 text-subtle" />

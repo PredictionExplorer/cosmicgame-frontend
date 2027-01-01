@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { landingContentEn } from '@/content/landing';
 
+import { jumpToSection } from '@/lib/jumpToSection';
+import { Expressions } from '@/components/landing-v2/Expressions';
 import { TheArt } from '@/components/landing-v2/TheArt';
 import { FEATURED_LANDING_ART } from '@/components/landing-v2/featured-art';
 import {
@@ -269,6 +271,29 @@ describe('<TheArt />', () => {
     expect(
       screen.getByRole('button', { name: 'landing.artwork.playAnimation' }).parentElement,
     ).toHaveClass('scriptedControl');
+  });
+
+  it('takes the art link to the three expressions before the process', () => {
+    const { container } = render(
+      <TheArt art={art}>
+        <Expressions />
+      </TheArt>,
+    );
+    const chapter = container.querySelector<HTMLElement>('#art')!;
+    const firstHeading = within(chapter).getByRole('heading', {
+      name: 'landing.expressions.artTitle',
+    });
+    chapter.scrollIntoView = jest.fn();
+    const originalUrl = location.href;
+    try {
+      expect(jumpToSection('art')).toBe(true);
+      expect(firstHeading).toHaveFocus();
+      expect(location.hash).toBe('#art');
+      expect(chapter.querySelector('#expressions')).toContainElement(firstHeading);
+      expect(within(chapter).getByRole('figure')).toBeInTheDocument();
+    } finally {
+      history.replaceState(history.state, '', originalUrl);
+    }
   });
 
   it('has an id="art" anchor and names the section by its heading', () => {

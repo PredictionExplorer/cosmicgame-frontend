@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import type { GravityFilm } from '@/lib/nftMetadata/gravity';
 import type { InkFilm } from '@/lib/nftMetadata/ink';
 import { mediaFailoverUrl } from '@/utils/urls';
 import { Button } from '@/components/ui/button';
@@ -18,7 +19,7 @@ export function InkFilmVideo({
   videoRef,
   onStatusChange,
 }: {
-  film: InkFilm;
+  film: InkFilm | GravityFilm;
   poster: string | undefined;
   subject: string;
   /** A missing linked view just became available on a background refresh. */
@@ -28,10 +29,16 @@ export function InkFilmVideo({
   onStatusChange?: (status: ArtStatus) => void;
 }) {
   const t = useTranslations('detail.ink');
+  const gravity = useTranslations('detail.gravity');
+  const spatial = 'mobile' in film;
   const reducedMotion = usePrefersReducedMotion();
   // A background availability refresh may answer from a different mirror.
   // Keep this viewing session intact until the reader changes the length.
-  const [initialUrl] = useState(film.url);
+  const [initialUrl] = useState(() =>
+    spatial && typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)').matches
+      ? film.mobile
+      : film.url,
+  );
   const [src, setSrc] = useState(initialUrl);
   const [status, setStatus] = useState<ArtStatus>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -87,13 +94,16 @@ export function InkFilmVideo({
     if (fallback) {
       setSrc(fallback);
       setStatus('loading');
+    } else if (spatial && initialUrl !== film.mobile && src !== film.mobile) {
+      setSrc(film.mobile);
+      setStatus('loading');
     } else setStatus('unavailable');
   }
 
   return status === 'unavailable' ? (
     <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-art-ground px-6 text-center">
       <p role="status" className="type-body-sm text-subtle">
-        {t('loadError')}
+        {spatial ? gravity('missing') : t('loadError')}
       </p>
       <Button
         variant="outline"
@@ -120,11 +130,15 @@ export function InkFilmVideo({
       preload={keepStill ? 'none' : 'metadata'}
       width={3456}
       height={2234}
-      aria-label={t('videoLabel', { subject })}
+      aria-label={
+        spatial
+          ? [subject, gravity('title'), gravity('film')].join(' · ')
+          : t('videoLabel', { subject })
+      }
       onError={handleError}
       onLoadedData={() => setStatus('loaded')}
       className="h-full w-full bg-art-ground object-contain"
-      data-testid="ink-film-video"
+      data-testid={spatial ? 'gravity-film-video' : 'ink-film-video'}
     />
   );
 }

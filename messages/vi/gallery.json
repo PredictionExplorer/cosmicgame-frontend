@@ -1,4 +1,11 @@
 {
+  "editions": {
+    "films": "Phim",
+    "selected": "Góc máy đã chọn",
+    "title": "Lực hấp dẫn",
+    "light": "Ánh sáng",
+    "ink": "Mực"
+  },
   "error": {
     "title": "Không tải được bộ sưu tập",
     "message": "Không đọc được bộ sưu tập Cosmic Signature. Hãy thử lại để tải kho lưu trữ."

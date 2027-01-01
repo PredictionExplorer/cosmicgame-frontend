@@ -2,6 +2,8 @@ import * as z from 'zod';
 
 import { bareSeed, getSeedPackageUrl, mediaFailoverUrl } from '@/utils/urls';
 
+import { gravityFromManifest, type GravitySet } from './gravity';
+
 export type InkFilmVariant = 'short' | 'medium' | 'slow';
 
 export interface InkFilm {
@@ -19,9 +21,20 @@ export interface InkImage {
 }
 
 export interface InkFilms {
+  /** Both additional expressions share one request for the seed manifest. */
+  gravity?: GravitySet;
   films: InkFilm[];
   poster: string | undefined;
   image?: InkImage;
+}
+
+export interface GravityRequest {
+  tokenId: number;
+  film: boolean;
+}
+
+export function hasRequestedGravity(data: InkFilms | null | undefined, want: GravityRequest) {
+  return data?.gravity?.id === want.tokenId && (!want.film || !!data.gravity.film);
 }
 
 const MANIFEST_PATH = 'metadata/assets.json';
@@ -125,7 +138,10 @@ function parseManifest(raw: unknown, manifestUrl: string): InkFilms | null {
   const imageUrl = fullImageUrl ?? sourceUrl;
   const image = imageUrl ? { url: imageUrl, ...(sourceUrl ? { sourceUrl } : {}) } : undefined;
   // A preview alone is not a full ink image. Older packages may have neither.
-  return films.length > 0 || image ? { films, poster, ...(image ? { image } : {}) } : null;
+  const gravity = gravityFromManifest(raw, packageUrl);
+  return films.length > 0 || image || gravity
+    ? { films, poster, ...(image ? { image } : {}), ...(gravity ? { gravity } : {}) }
+    : null;
 }
 
 async function readManifest(
@@ -174,23 +190,46 @@ async function readManifest(
 }
 
 /**
- * Discovers advertised ink films and images without requesting any media bytes. A missing
- * manifest or one without full ink media resolves to null; malformed data and failed
+ * Discovers published Ink and Gravity without requesting any media bytes. A missing
+ * manifest or one without either medium resolves to null. Malformed data and failed
  * reads reject. Temporary failures try the next configured media server once.
  */
 export async function fetchInkFilms(
   seed: string | number,
-  { signal, published }: { signal?: AbortSignal; published?: number } = {},
+  {
+    signal,
+    published,
+    gravity,
+  }: { signal?: AbortSignal; published?: number; gravity?: GravityRequest } = {},
 ): Promise<InkFilms | null> {
   const normalized = normalizeInkSeed(seed);
   if (!normalized) throw new InkFilmsError('Invalid ink film seed');
   const url = getSeedPackageUrl(normalized, MANIFEST_PATH);
+  let result: InkFilms | null;
   try {
-    return await readManifest(url, signal, published);
+    result = await readManifest(url, signal, published);
   } catch (error) {
     signal?.throwIfAborted();
     const fallback = mediaFailoverUrl(url);
     if (!(error instanceof InkFilmsError) || !error.retryable || !fallback) throw error;
     return readManifest(fallback, signal, published);
   }
+
+  // During replication an index can arrive before its seed directory. A valid
+  // older manifest is still useful for Ink. Check the second origin only when
+  // the focused Gravity link asks for something this copy does not have.
+  if (!gravity || hasRequestedGravity(result, gravity)) return result;
+  const other = mediaFailoverUrl(url);
+  if (!other) return result;
+  try {
+    const newer = await readManifest(other, signal, published);
+    if (
+      newer?.gravity?.id === gravity.tokenId &&
+      (result?.gravity?.id !== gravity.tokenId || newer.gravity.film)
+    )
+      return result ? { ...result, gravity: newer.gravity } : newer;
+  } catch {
+    signal?.throwIfAborted();
+  }
+  return result;
 }
