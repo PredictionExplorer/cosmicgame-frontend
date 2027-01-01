@@ -43,25 +43,29 @@ test.describe('Gallery page', () => {
     await expect(page).toHaveURL(/[?&]q=1(&|$)/);
   });
 
-  test('keeps the status filter in the URL, so Back returns to it', async ({ page }) => {
-    const named = page.getByRole('radio', { name: 'Named' }).first();
-    if (!(await named.isVisible())) test.skip(true, 'The status filter lives in the sheet here');
+  test('keeps the status filter in the URL, so Back returns to it', async ({ page, isMobile }) => {
+    const sheet = page.getByTestId('gallery-filter-sheet');
+    const named = (isMobile ? sheet : page).getByRole('radio', { name: 'Named', exact: true });
+    const showFilters = async () => {
+      if (!isMobile) return;
+      await page.getByTestId('facets-toggle').click();
+      await expect(sheet).toBeVisible();
+    };
+    await showFilters();
     await named.click();
     await expect(page).toHaveURL(/[?&]show=named(&|$)/);
     // Leave through the header, not a card: the live backend decides whether
     // any Signature is named, and the Back check must run either way.
-    await page
-      .getByRole('banner')
-      .getByRole('navigation', { name: 'Primary' })
-      .getByRole('link', { name: 'Observatory' })
-      .click();
+    if (isMobile) {
+      await sheet.getByRole('button', { name: /^Show \d+ NFTs?$/ }).click();
+      await expect(sheet).toBeHidden();
+    }
+    await page.getByRole('banner').getByRole('link', { name: 'Cosmic Signature home' }).click();
     await expect(page).not.toHaveURL(/\/gallery/);
     await page.goBack();
     await expect(page).toHaveURL(/[?&]show=named(&|$)/);
-    await expect(page.getByRole('radio', { name: 'Named' }).first()).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    await showFilters();
+    await expect(named).toHaveAttribute('aria-checked', 'true');
   });
 
   test('pagination moves to the next page', async ({ page }) => {

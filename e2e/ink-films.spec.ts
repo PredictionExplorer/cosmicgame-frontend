@@ -673,9 +673,7 @@ test.describe('Inline ink studies', () => {
 
   test('keeps ink, sharing, and keyboard selection inside the one gallery quick view', async ({
     page,
-    isMobile,
   }) => {
-    test.skip(isMobile, 'Quick view is a pointer-fine shortcut; touch cards open the detail page.');
     const lastCopied = await captureClipboard(page);
     const fixture = await mockInkGallery(page);
     await page.goto('/gallery?sort=oldest');
@@ -706,9 +704,7 @@ test.describe('Inline ink studies', () => {
 
   test('keeps explicit fullscreen arrow keys within the selected gallery artwork', async ({
     page,
-    isMobile,
   }) => {
-    test.skip(isMobile, 'Quick view is a pointer-fine shortcut; touch cards open the detail page.');
     await mockInkGallery(page);
     await page.goto('/gallery?sort=oldest');
     const card = page.getByTestId('signature-card').filter({ hasText: 'Ink fixture A' });
@@ -734,9 +730,7 @@ test.describe('Inline ink studies', () => {
 
   test('releases the selected ink film and restores Original when the gallery advances to another artwork', async ({
     page,
-    isMobile,
   }) => {
-    test.skip(isMobile, 'Quick view is a pointer-fine shortcut; touch cards open the detail page.');
     await mockInkGallery(page);
     await page.goto('/gallery?sort=oldest');
     const card = page.getByTestId('signature-card').filter({ hasText: 'Ink fixture A' });
