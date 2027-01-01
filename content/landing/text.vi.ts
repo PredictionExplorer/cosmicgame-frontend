@@ -12,7 +12,7 @@ export const landingTextVi = {
   meta: {
     title: 'Cosmic Signature: Giao thức nghệ thuật tạo sinh trên chuỗi Arbitrum',
     description:
-      'V3 đã được triển khai. Bản này thay đổi công thức và người nhận CST tham gia, trọng số của cả ETH Tinh tuyển và NFT Tinh tuyển dành cho người tham gia, tốc độ giảm chi phí CST, tỷ lệ ETH, số NFT của Phân bổ Signature và bổ sung phụ phí cuối chu kỳ.',
+      'Cosmic Signature là giao thức nghệ thuật tạo sinh trên chuỗi Arbitrum. Tìm hiểu cách mỗi nét bút kéo dài thời gian và xem phân bổ ETH, CST và NFT qua các chu kỳ trong Bảng vinh danh.',
     keywords: [
       'Cosmic Signature',
       'giao thức nghệ thuật tạo sinh',
@@ -28,11 +28,11 @@ export const landingTextVi = {
 
   hero: {
     eyebrow: 'Giao thức nghệ thuật tạo sinh trên chuỗi · Arbitrum',
-    headlineLead: 'Nghệ thuật từ',
-    headlineAccent: 'từng nét bút.',
+    headlineLead: 'Vươn lên dẫn đầu.',
+    headlineAccent: 'Để lại dấu ấn.',
     subhead:
-      'Nét bút đầu tiên của chu kỳ phải dùng ETH và bắt đầu đồng hồ hoàn tất. Các nét bút sau cộng mức tăng hiện tại vào thời điểm hoàn tất đã lưu, kể cả sau khi hết giờ. Đồng hồ không bắt đầu lại từ thời điểm hiện tại. Bạn vẫn có thể đặt nét bút cho tới khi giao dịch hoàn tất thành công. Phần này vào Kho Hàng hóa công. Bất kỳ ai cũng có thể dùng một giao dịch riêng để chuyển số dư kho tới đơn vị thụ hưởng hiện tại là Protocol Guild.',
-    secondaryCtaLabel: 'Cách một chu kỳ vận hành',
+      'Mỗi nét bút bằng ETH hoặc CST kéo dài thời gian và đưa bạn lên vị trí Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ để nhận ETH, CST và NFT nghệ thuật.',
+    secondaryCtaLabel: 'Xem cách tham gia',
     art: {
       viewAriaLabel: 'Xem Cosmic Signature {tokenLabel} trong ứng dụng',
       artworkAlt: 'Cosmic Signature {tokenLabel} — tác phẩm tạo sinh ba vật thể tất định',
@@ -40,9 +40,16 @@ export const landingTextVi = {
     },
   },
 
+  hall: {
+    heading: 'Bảng vinh danh',
+    description:
+      'Bạn có thể trở thành Quán quân Bền bỉ nếu giữ vị trí dẫn đầu lâu nhất chỉ với một nét bút. Người giữ danh hiệu đó liên tục lâu nhất trở thành Chiến binh Thời gian.',
+    note: 'Tổng phân bổ trực tiếp chưa trừ chi phí nét bút và phí giao dịch, không bao gồm CST tham gia và phân phối neo giữ. Việc tham gia không đảm bảo bạn sẽ nhận được phân bổ.',
+  },
+
   cycle: {
     eyebrow: 'Chu kỳ',
-    heading: 'Một chu kỳ trình diễn, từ lúc mở đến khi hoàn tất.',
+    heading: 'Bạn có thể dẫn đầu bao lâu?',
     steps: {
       gesture: {
         title: 'Đặt nét bút',

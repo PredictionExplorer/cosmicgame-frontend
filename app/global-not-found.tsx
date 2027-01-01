@@ -80,12 +80,17 @@ export default async function GlobalNotFound() {
   const messages = await getMessages({ locale });
 
   if (host === 'landing') {
-    const { cycle, art, tracks } = getLandingContent(locale);
+    const { hall, cycle, art, tracks } = getLandingContent(locale);
     return (
       <RootDocument locale={locale}>
         <NextIntlClientProvider messages={pickMessages(messages, LANDING_CHROME_NAMESPACES)}>
           <LandingNotFound
-            sections={{ cycle: cycle.eyebrow, art: art.eyebrow, tracks: tracks.eyebrow }}
+            sections={{
+              hall: hall.heading,
+              cycle: cycle.eyebrow,
+              art: art.eyebrow,
+              tracks: tracks.eyebrow,
+            }}
           />
         </NextIntlClientProvider>
       </RootDocument>

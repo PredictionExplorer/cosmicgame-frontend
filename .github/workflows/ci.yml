@@ -6,30 +6,38 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+# Only a newer revision of the same PR can replace an in-flight check.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint-test-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Test the artwork status publisher offline
         run: python3 -B -m unittest discover -s ops/artwork-status
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: 'npm'
 
-      - name: Cache node_modules and .next/cache
-        uses: actions/cache@v4
+      # setup-node caches npm downloads. npm ci replaces node_modules.
+      - name: Cache the Next.js compiler
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: |
-            node_modules
-            .next/cache
-          key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-npm-
+          path: .next/cache
+          key: ${{ runner.os }}-next-${{ hashFiles('package-lock.json', '.nvmrc') }}
 
       - name: Install dependencies
         run: npm ci
@@ -61,15 +69,39 @@ jobs:
         run: npm run test:coverage
 
       - name: Save Jest coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: jest-coverage
           path: coverage/lcov.info
           if-no-files-found: error
           retention-days: 1
 
-      - name: Build
-        run: npm run build
+      # Keep the build and the browser shards on the same public test
+      # settings. All chain and API reads stay on the runner.
+      - name: Build against the local fixture service
+        env: &fixture-settings
+          HARNESS_E2E: '0'
+          PLAYWRIGHT_FIXTURE_SERVER: '1'
+          NEXT_PUBLIC_NETWORK: mainnet
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8099/api/cosmicgame
+          NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8099/rpc
+          NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: cosmic-ci-local
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --import tsx e2e/fixture-server.ts &
+          fixture=$!
+          trap 'kill "$fixture" 2>/dev/null || true' EXIT
+          curl -fs --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 \
+            "$NEXT_PUBLIC_API_URL/statistics/dashboard" -o /dev/null || {
+              echo "::error::The fixture service did not start."
+              exit 1
+            }
+          npm run build 2>&1 | tee "$RUNNER_TEMP/home-build.log"
+          if grep -Fq '[apiCallRequired]' "$RUNNER_TEMP/home-build.log"; then
+            echo "::error::A required build-time API read failed. Check the fixture service."
+            exit 1
+          fi
 
       # The resolved <head> of every prerendered page: og:image, og:url,
       # twitter:site and the other fields a shallow metadata merge can drop.
@@ -78,21 +110,25 @@ jobs:
       - name: Enforce share metadata
         run: npm run seo:share-check
 
-      - name: Enforce app-home bundle budget
+      - name: Verify both prerendered homepages in every locale
+        run: npm run home:check
+
+      - name: Enforce app, landing and reading page bundle budgets
         run: npm run bundle:budget
 
   coverage:
     needs: lint-test-build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: jest-coverage
           path: coverage
@@ -107,68 +143,45 @@ jobs:
 
   e2e:
     runs-on: ubuntu-24.04
+    # Use the official browsers and native libraries on every shard. A
+    # separate package mirror install on each runner can stall the suite.
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+      options: --init --shm-size=1g
+    timeout-minutes: 40
     needs: lint-test-build
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-    env:
-      # The harness tier has its own job below (it needs Docker, Go, and the
-      # sibling repos); this job runs the mocked-API projects only.
-      HARNESS_E2E: '0'
-      PLAYWRIGHT_FIXTURE_SERVER: '1'
-      # The injected test wallet uses Arbitrum One; Playwright routes mock the
-      # local API and RPC traffic. These are public test settings for this job.
-      NEXT_PUBLIC_NETWORK: mainnet
-      NEXT_PUBLIC_API_URL: http://127.0.0.1:8099/api/cosmicgame
-      NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8099/rpc
-      NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: cosmic-ci-local
+    env: *fixture-settings
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: 'npm'
 
-      - name: Cache node_modules and .next/cache
-        uses: actions/cache@v4
+      # setup-node caches npm downloads. npm ci replaces node_modules.
+      - name: Cache the Next.js compiler
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: |
-            node_modules
-            .next/cache
-          key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-npm-
+          path: .next/cache
+          key: ${{ runner.os }}-next-${{ hashFiles('package-lock.json', '.nvmrc') }}
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        id: playwright-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
-
-      # WebKit backs the Mobile Safari project, which runs the mobile layout
-      # audits. iOS Safari is where most mobile-only layout bugs actually
-      # appear, and Chromium does not reproduce them.
-      - name: Install Playwright
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium webkit
-
-      - name: Install Playwright deps only
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium webkit
 
       - name: Run e2e tests
         run: npm run test:e2e -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Upload browser diagnostics on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: browser-diagnostics-${{ matrix.shard }}
           path: |
@@ -185,12 +198,15 @@ jobs:
   # SIBLING_REPOS_TOKEN secret; for public repos the default token suffices.
   harness-e2e:
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
     needs: lint-test-build
     env:
       COSMIC_CONTRACTS_DIR: ${{ github.workspace }}/.siblings/Cosmic-Signature
       RWCG_BACKEND_DIR: ${{ github.workspace }}/.siblings/augur-explorer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Read harness lock
         id: lock
@@ -201,29 +217,31 @@ jobs:
           echo "backend_ref=$(node -p "require('./harness.lock.json').backend.ref")" >> "$GITHUB_OUTPUT"
 
       - name: Check out contracts repo (pinned)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           repository: ${{ steps.lock.outputs.contracts_repo }}
           ref: ${{ steps.lock.outputs.contracts_ref }}
           path: .siblings/Cosmic-Signature
           token: ${{ secrets.SIBLING_REPOS_TOKEN || github.token }}
 
       - name: Check out backend repo (pinned)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           repository: ${{ steps.lock.outputs.backend_repo }}
           ref: ${{ steps.lock.outputs.backend_ref }}
           path: .siblings/augur-explorer
           token: ${{ secrets.SIBLING_REPOS_TOKEN || github.token }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Setup Go (backend toolchain)
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: .siblings/augur-explorer/go.mod
           cache-dependency-path: .siblings/augur-explorer/go.sum
@@ -236,7 +254,7 @@ jobs:
         working-directory: .siblings/Cosmic-Signature
 
       - name: Cache solc and contract artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.solc-select
@@ -255,7 +273,7 @@ jobs:
         working-directory: .siblings/augur-explorer
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: harness-playwright-cache
         with:
           path: ~/.cache/ms-playwright
@@ -274,7 +292,7 @@ jobs:
 
       - name: Upload harness logs on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: harness-logs
           path: |

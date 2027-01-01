@@ -2,11 +2,16 @@ import { setRequestLocale } from 'next-intl/server';
 
 import { getLandingContent } from '@/content/landing';
 
+import { readRecipients } from '@/lib/landing/readRecipients';
+import { HALL_SIZE, METRICS, rankRecipients } from '@/lib/landing/recipients';
 import { AllocationTracks } from '@/components/landing-v2/AllocationTracks';
 import { Anchoring } from '@/components/landing-v2/Anchoring';
 import { ClosingBand } from '@/components/landing-v2/ClosingBand';
 import { CosmicCouncil } from '@/components/landing-v2/CosmicCouncil';
+import { RECIPIENT_SERIES } from '@/components/landing-v2/featured-art';
 import { Expressions } from '@/components/landing-v2/Expressions';
+import { HallOfFame } from '@/components/landing-v2/HallOfFame';
+import { IntroFilm } from '@/components/landing-v2/CycleMedia';
 import { Hero } from '@/components/landing-v2/Hero';
 import { LandingFAQ } from '@/components/landing-v2/LandingFAQ';
 import { PublicGoods } from '@/components/landing-v2/PublicGoods';
@@ -20,27 +25,37 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
-/**
- * The landing home. The story shows the art before the mechanics: the hero
- * and its clock, The Art, how a cycle works, where the reserve goes, Public
- * Goods, Anchoring, the Council beside Verifiability, the FAQ, and a closing
- * band back into the app. The shared landing header and footer (landing
- * shell) sit outside this <main>, so both are top-level landmarks and the
- * skip link lands on the hero.
- */
+// Align the page with the live record window. A failed refresh still renders
+// the full, explicitly scoped historical exhibition without browser JavaScript.
+export const revalidate = 300;
+
 export default async function LandingPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const content = getLandingContent(locale);
+  const { through, recipients } = await readRecipients();
+  // Send only the records visible in the exhibit or one of the three rankings.
+  const featured = new Set<number>(RECIPIENT_SERIES.map((piece) => piece.TokenId));
+  const leaders = new Set(
+    METRICS.flatMap((metric) => rankRecipients(recipients, metric).slice(0, HALL_SIZE)),
+  );
+  const report = {
+    through,
+    recipients: recipients.filter(
+      (r) => leaders.has(r) || r.history.some((c) => c.tokens.some((id) => featured.has(id))),
+    ),
+  };
 
   return (
     <main id="main" tabIndex={-1} className={styles.page}>
-      <Hero hero={content.hero} />
+      <Hero hero={content.hero} report={report} hallTitle={content.hall.heading} />
+      <HallOfFame hall={content.hall} report={report} />
+      <TheCycle cycle={content.cycle} tracks={content.tracks.eth} />
+      <AllocationTracks tracks={content.tracks} />
+      <IntroFilm />
       <TheArt art={content.art}>
         <Expressions />
       </TheArt>
-      <TheCycle cycle={content.cycle} tracks={content.tracks.eth} />
-      <AllocationTracks tracks={content.tracks} />
       <PublicGoods publicGoods={content.publicGoods} />
       <Anchoring anchoring={content.anchoring} showcase={content.art.showcase} />
       <LandingPair>

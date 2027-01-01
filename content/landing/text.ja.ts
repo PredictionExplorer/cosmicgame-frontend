@@ -12,7 +12,7 @@ export const landingTextJa = {
   meta: {
     title: 'Cosmic Signature：Arbitrum上のプロシージャル・オンチェーンアート・プロトコル',
     description:
-      'V3はデプロイ済みです。参加CSTの式と受領者、参加者向けETH星選とNFT星選のウェイト、CST費用の下降速度、ETHの割合、シグネチャー配分のNFT数を変更し、終盤の費用加算も導入しています。',
+      'Cosmic SignatureはArbitrum上のプロシージャル・オンチェーンアート・プロトコルです。一筆で確定時刻が延びる仕組みを知り、栄誉の殿堂でサイクルごとのETH、CST、NFTの配分を確認できます。',
     keywords: [
       'Cosmic Signature',
       'プロシージャルアート・プロトコル',
@@ -28,10 +28,10 @@ export const landingTextJa = {
 
   hero: {
     eyebrow: 'プロシージャル・オンチェーンアート・プロトコル · Arbitrum',
-    headlineLead: '一筆ごとに、',
-    headlineAccent: 'アートが生まれます。',
+    headlineLead: '一筆で、',
+    headlineAccent: '先頭に立てます。',
     subhead:
-      'サイクル最初の一筆はETHで入れ、確定時計を始めます。以降の一筆は、時刻を過ぎた後も保存済みの確定時刻に現在の加算時間を足します。現在時刻から時計を再開するわけではありません。確定処理が成功するまでは一筆を入れられます。 該当額は公共財金庫に入ります。誰でも別のトランザクションで、現在の受け手であるProtocol Guildへ金庫の残高を送れます。',
+      'ETHまたはCSTで一筆を入れると、最後の署名者になり、確定時刻が延びます。時計がゼロになるまでその座を守ると、優先してサイクルを確定し、ETH、CST、唯一無二のアートNFTを受け取れます。',
     secondaryCtaLabel: 'サイクルの仕組み',
     art: {
       viewAriaLabel: 'Cosmic Signature {tokenLabel}をアプリで見る',
@@ -40,9 +40,16 @@ export const landingTextJa = {
     },
   },
 
+  hall: {
+    heading: '栄誉の殿堂',
+    description:
+      '一筆で最後の署名者の座を最も長く守った人が持久チャンピオンです。その称号を連続して最も長く保った人が時の戦士です。',
+    note: '一筆の費用や手数料を差し引く前の直接配分の合計です。参加CSTと係留配分は含みません。参加しても配分は保証されません。',
+  },
+
   cycle: {
     eyebrow: 'サイクル',
-    heading: 'パフォーマンス・サイクル、開始から確定まで。',
+    heading: 'どれだけ長く先頭を守れますか？',
     steps: {
       gesture: {
         title: '一筆を入れる',

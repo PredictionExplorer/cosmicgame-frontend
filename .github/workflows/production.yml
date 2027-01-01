@@ -1,0 +1,57 @@
+name: Verify production
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  public-homepages:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production' &&
+       github.event.deployment.creator.login == 'vercel[bot]' &&
+       github.event.deployment_status.creator.login == 'vercel[bot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: verify-production-homepages
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # The Vercel GitHub App posts its dashboard URL on the commit. Only
+      # extract the ID for this project. No request goes to a payload URL.
+      - name: Identify this commit's Vercel deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for delay in 0 3 6 12 24; do
+            sleep "$delay"
+            url=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses" \
+              --jq 'first(.[] | select(.creator.login == "vercel[bot]" and .context == "Vercel" and .state == "success") | .target_url)')
+            if [[ "$url" =~ ^https://vercel\.com/randomwalknft/cosmic-front-blue/([[:alnum:]]+)$ ]]; then
+              echo "EXPECTED_DEPLOYMENT_ID=dpl_${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "::error::No matching Vercel production deployment for $GITHUB_SHA"
+          exit 1
+
+      - name: Verify the public site and Observatory in every language
+        run: npm run home:check -- --live

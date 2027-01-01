@@ -12,6 +12,26 @@
     "gallery": "探索引力",
     "details": "查看作品"
   },
+  "hall": {
+    "consecutive": "{count, plural, other {连续 # 个周期收官}}",
+    "double": "第 {cycle} 个周期双称号",
+    "collection": "第 {cycle} 个周期获配 {count, plural, other {# 枚 NFT}}",
+    "first": "第 {cycle} 个周期首次获配",
+    "recipient": "最初获配者",
+    "totals": "截至第 {cycle} 个周期的分配总额",
+    "range": "第 0 至第 {cycle} 个周期",
+    "sort": "排序依据",
+    "nfts": "NFT",
+    "nftCount": "{count, plural, other {# <unit>枚 NFT</unit>}}",
+    "rank": "第 {rank} 名",
+    "breakdown": "各周期明细",
+    "viewAll": "全部分配",
+    "signature": "签名分配",
+    "chrono": "时之勇士",
+    "endurance": "坚守冠军",
+    "finalCst": "最后 CST 署名者",
+    "stellar": "星选"
+  },
   "timer": {
     "cycle": {
       "current": "当前周期",
@@ -77,8 +97,8 @@
     "motionBody": "种子设定起点，引力塑造轨迹。",
     "signatureTitle": "运动化为艺术。",
     "signatureBody": "三道轨迹勾勒出一幅签名作品。用同一颗种子和相同的渲染环境，就能重现它。",
-    "skip": "跳过片头",
-    "continue": "了解项目",
+    "skip": "跳过短片",
+    "continue": "探索艺术",
     "replay": "重播短片",
     "pause": "暂停短片",
     "resume": "继续播放短片",
@@ -86,6 +106,7 @@
     "filmAlt": "阳光从行星弧形的地平线升起。三个天体划出发光的轨迹，交织成一幅签名作品。"
   },
   "artwork": {
+    "showPiece": "展示作品 {id}",
     "previous": "上一件作品",
     "next": "下一件作品",
     "pauseRotation": "暂停作品轮换",

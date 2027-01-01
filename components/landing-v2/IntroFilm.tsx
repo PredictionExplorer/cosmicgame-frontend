@@ -78,13 +78,22 @@ export function IntroFilm() {
         setIntent(error.name === 'NotAllowedError' ? 'blocked' : 'failed');
       });
     };
+    // The profiles above the film reflow from a stack to columns on
+    // rotation. Keep a film the visitor is controlling in view. A passing
+    // glimpse during automatic playback must never pull the reader back.
+    const reframe = () => {
+      if (intent === 'play' || intent === 'pause') {
+        screen.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      sync();
+    };
     sync();
-    framing.addEventListener('change', sync);
+    framing.addEventListener('change', reframe);
     return () => {
       active = false;
-      framing.removeEventListener('change', sync);
+      framing.removeEventListener('change', reframe);
     };
-  }, [inView, mounted, running]);
+  }, [inView, mounted, running, intent]);
 
   const updateClock = (seconds: number) => {
     const index = seconds >= CHAPTERS[2].start ? 2 : seconds >= CHAPTERS[1].start ? 1 : 0;
@@ -119,6 +128,7 @@ export function IntroFilm() {
     <section
       ref={screen}
       className={styles.screen}
+      id="film"
       data-testid="intro-film"
       data-finished={showContinue || undefined}
       aria-label={t('title')}
@@ -131,8 +141,7 @@ export function IntroFilm() {
           width={1600}
           height={900}
           alt={t('filmAlt')}
-          fetchPriority="high"
-          loading="eager"
+          loading="lazy"
           onLoad={() => setPosterReady(true)}
           ref={(image) => {
             if (image?.complete && image.naturalWidth) setPosterReady(true);
@@ -167,7 +176,7 @@ export function IntroFilm() {
 
       <div className={styles.masthead}>
         <Wordmark size="lg" className={styles.wordmark} />
-        <SectionLink section="main" className={styles.skip}>
+        <SectionLink section="art" className={styles.skip}>
           {showContinue ? t('continue') : t('skip')}
           <ArrowDown size={15} aria-hidden />
         </SectionLink>

@@ -17,7 +17,7 @@ interface TheArtProps {
 }
 
 /**
- * The Art, right after the hero: a Signature and the animation of its
+ * The Art, following the film: a Signature and the animation of its
  * simulation on a plate that stays in view while the seven stages of the
  * pipeline scroll beside it, then the collection's figures in one strip.
  */

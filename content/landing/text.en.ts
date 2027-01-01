@@ -7,7 +7,8 @@ import type { LandingText } from './structure';
 export const landingTextEn = {
   meta: {
     title: 'Cosmic Signature: Procedural On-Chain Art Protocol on Arbitrum',
-    description: `Cosmic Signature is a procedural on-chain art protocol on Arbitrum. Gestures extend Performance Cycles; finalization creates Signatures and the reserve is allocated across its tracks, including ${ethDistributionFacts.publicGoodsPercentage}% to a Public Goods Vault.`,
+    description:
+      'Cosmic Signature creates generative art on Arbitrum. See how ETH, CST and NFTs are allocated across its tracks and meet the recipients in the Hall of Fame.',
     keywords: [
       'Cosmic Signature',
       'procedural art protocol',
@@ -22,10 +23,11 @@ export const landingTextEn = {
   },
 
   hero: {
-    eyebrow: 'Procedural on-chain art protocol · Arbitrum',
-    headlineLead: 'Art, shaped by',
-    headlineAccent: 'every gesture.',
-    subhead: `Each gesture, made with ETH or CST, extends the cycle’s clock. After the deadline, a transaction can finalize the cycle: new Signatures are imprinted, and the reserve is allocated across its tracks, including ${ethDistributionFacts.publicGoodsPercentage}% to the Public Goods Vault.`,
+    eyebrow: 'Generative art · Arbitrum',
+    headlineLead: 'Take the lead.',
+    headlineAccent: 'Make your mark.',
+    subhead:
+      'Each ETH or CST gesture adds time to a shared clock and makes you the Last Signer. At zero, the Last Signer can finalize the cycle first and receive ETH, CST and unique art NFTs.',
     secondaryCtaLabel: 'How a cycle works',
     art: {
       viewAriaLabel: 'View Cosmic Signature {tokenLabel} in the app',
@@ -34,9 +36,16 @@ export const landingTextEn = {
     },
   },
 
+  hall: {
+    heading: 'Hall of Fame',
+    description:
+      'You can become Endurance Champion with a single gesture if it keeps you in the lead the longest. Hold that title for the longest uninterrupted stretch to become Chrono-Warrior.',
+    note: 'Totals show direct allocations before gesture costs and fees. They exclude Participation CST and Anchor Distributions. Participation does not guarantee an allocation.',
+  },
+
   cycle: {
     eyebrow: 'The Cycle',
-    heading: 'A Performance Cycle, from opening to finalization.',
+    heading: 'How long could you hold the lead?',
     steps: {
       gesture: {
         title: 'Make a gesture',

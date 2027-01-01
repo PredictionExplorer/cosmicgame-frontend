@@ -46,6 +46,16 @@ describe('package manager', () => {
     expect(workflow).not.toMatch(/^\s*run:\s*yarn\b/m);
   });
 
+  it('runs the browser matrix on the pinned image matching the locked Playwright release', () => {
+    const lock = JSON.parse(readFileSync(resolve(ROOT, 'package-lock.json'), 'utf8'));
+    const version = lock.packages['node_modules/@playwright/test'].version;
+    const workflow = readFileSync(CI_WORKFLOW_PATH, 'utf8');
+    const image = workflow.match(
+      /image:\s*mcr\.microsoft\.com\/playwright:v([\d.]+)-noble@sha256:[a-f0-9]{64}\s*$/m,
+    );
+    expect(image?.[1]).toBe(version);
+  });
+
   it('has no yarn-only resolutions field', () => {
     // npm ignores `resolutions` entirely. Keeping it alongside `overrides`
     // meant maintaining two lists of the same pins that could silently

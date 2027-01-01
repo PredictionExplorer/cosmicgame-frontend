@@ -53,6 +53,9 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}{ext}',
   fullyParallel: true,
   workers: process.env.CI ? 1 : 2,
+  forbidOnly: !!process.env.CI,
+  // Keep the retry for its trace and video. A first-attempt failure still needs investigation.
+  failOnFlakyTests: !!process.env.CI,
   retries: 1,
   timeout: 60_000,
   expect: {

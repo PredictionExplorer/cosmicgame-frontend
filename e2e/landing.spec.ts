@@ -29,6 +29,16 @@ const CURRENT_TIME_ROUTE = '**/api/cosmicgame/time/current';
 const CYCLE_FINALIZATION_TIME_ROUTE = '**/api/cosmicgame/rounds/current/time';
 const DASHBOARD_ROUTE = '**/api/cosmicgame/statistics/dashboard';
 
+/** Chromium can revise its own estimate during a run. Choose the actual motion policy under test. */
+async function setArtConnection(page: Page, effectiveType: '3g' | '4g', saveData = false) {
+  await page.addInitScript(
+    (connection) => {
+      Object.defineProperty(navigator, 'connection', { value: connection });
+    },
+    { effectiveType, saveData },
+  );
+}
+
 /** Sample the decoded frame, so changing captions alone cannot pass a chapter transition. */
 async function sampleFilmFrame(film: Locator, seconds: number) {
   return film.evaluate(async (video: HTMLVideoElement, time) => {
@@ -127,7 +137,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(cta).not.toHaveAttribute('target');
   });
 
-  test('renders the live Event Horizon cycle timer in the hero', async ({ page }) => {
+  test('renders the live Event Horizon timer with the cycle explanation', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const timer = page.getByLabel('Live Performance Cycle countdown');
@@ -157,7 +167,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(timer.getByText(/unavailable/i)).toHaveCount(0);
   });
 
-  test('renders opening-soon state in the hero timer', async ({ page }) => {
+  test('renders opening-soon state in the cycle timer', async ({ page }) => {
     await mockLandingCycleApi(page, {
       dashboard: {
         TsRoundStart: 0,
@@ -176,7 +186,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(timer.getByTestId('countdown-value')).toHaveCount(4);
   });
 
-  test('renders waiting-for-first-Gesture state in the hero timer', async ({ page }) => {
+  test('renders waiting-for-first-Gesture state in the cycle timer', async ({ page }) => {
     await mockLandingCycleApi(page, {
       dashboard: {
         TsRoundStart: 0,
@@ -197,13 +207,16 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     );
   });
 
-  test('every landing section is present, art first', async ({ page }) => {
+  test('every landing section is present with recipients and participation first', async ({
+    page,
+  }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const sectionTitles = [
-      getLandingContent('en').art.heading,
-      'A Performance Cycle',
+      getLandingContent('en').hall.heading,
+      getLandingContent('en').cycle.heading,
       getLandingContent('en').tracks.heading,
+      getLandingContent('en').art.heading,
       'Anchor Cosmic Signature',
       'Every cycle funds Ethereum',
       'Protocol Coordination',
@@ -216,6 +229,83 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       const heading = page.getByRole('heading', { name: new RegExp(title, 'i') }).first();
       await expect(heading).toBeVisible({ timeout: 10_000 });
     }
+  });
+
+  test('matches each work to its recipient and shows sortable, traceable allocations', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const spot = page.getByTestId('featured-recipient');
+    const art = page.getByTestId('hero-art-showcase');
+    const first = await spot.locator('a[href*="/user/"]').getAttribute('href');
+    await expect(spot.locator('data')).toHaveCount(3);
+    await art.getByRole('button', { name: 'Next artwork' }).click();
+    await expect(spot.locator('a[href*="/user/"]')).not.toHaveAttribute('href', first!);
+    await expect(art.getByTestId('hero-art-link')).toHaveAttribute('href', /\/detail\/57$/);
+    await art.getByRole('button', { name: 'Previous artwork' }).click();
+    await expect(spot.locator('a[href*="/user/"]')).toHaveAttribute('href', first!);
+
+    const hall = page.locator('#hall');
+    const profiles = hall.locator('ol > li');
+    await expect(profiles).toHaveCount(3);
+    for (const metric of ['ETH', 'CST', 'NFTs']) {
+      await hall.locator('label').filter({ hasText: metric }).click();
+      await expect(hall.getByRole('radio', { name: metric })).toBeChecked();
+      const amounts = await profiles.evaluateAll((items) =>
+        items.map((item) => Number(item.querySelector('data')!.value)),
+      );
+      expect(amounts.every((n) => n > 0)).toBeTruthy();
+      expect(amounts).toEqual([...amounts].sort((a, b) => b - a));
+      const profile = profiles.first();
+      const address = (await profile.locator('h3 a').getAttribute('href'))!.split('/').at(-1)!;
+      await profile.locator('summary').click();
+      await expect(profile.locator('details a[href*="/allocation/"]').first()).toHaveAttribute(
+        'href',
+        new RegExp('wallet=' + address + '$'),
+      );
+      await expect(profile.locator('details a[href*="/detail/"]').first()).toBeVisible();
+    }
+  });
+
+  test('keyboard and touch change the featured record without opening a different page', async ({
+    page,
+    hasTouch,
+    browserName,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const art = page.getByTestId('hero-art-link');
+    // The link already works in the server HTML. Its key and swipe
+    // handlers are ready when the shortcut is advertised.
+    await expect(art).toHaveAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight');
+    const spot = page.getByTestId('featured-recipient');
+    const before = await spot.innerText();
+    if (!hasTouch || browserName !== 'chromium') {
+      await art.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(art).toBeFocused();
+    } else {
+      const bounds = (await art.boundingBox())!;
+      const session = await page.context().newCDPSession(page);
+      const y = bounds.y + bounds.height / 2;
+      const point = (position: number) => [{ x: bounds.x + position * bounds.width, y }];
+      await session.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: point(0.8),
+      });
+      for (const position of [0.65, 0.5, 0.35, 0.2]) {
+        await session.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: point(position),
+        });
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await session.detach();
+    }
+    await expect(art).toHaveAttribute('href', /\/detail\/57$/);
+    await expect(spot).not.toHaveText(before);
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('renders the FAQPage JSON-LD script', async ({ page }) => {
@@ -378,25 +468,41 @@ test.describe('Landing page @ cosmicsignature.com', () => {
   test('loads the scene poster before the film and pauses the film off screen', async ({
     page,
   }) => {
+    await setArtConnection(page, '4g');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    let posterRequested = false;
     let releasePoster!: () => void;
     const posterGate = new Promise<void>((resolve) => {
       releasePoster = resolve;
     });
     await page.route('**/genesis-*.webp', async (route) => {
+      posterRequested = true;
       await posterGate;
       await route.continue();
     });
     const intro = page.getByTestId('intro-film');
+    const poster = intro.locator('picture img');
     const film = intro.locator('video');
     try {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
-      // The scene has hydrated, but its poster is still in flight.
+      await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.01 });
+      await expect(intro).not.toBeInViewport();
+      // Wait for hydration and font layout above this lazy scene before scrolling.
       await expect(intro.getByRole('button', { name: introFilm.play })).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      await intro.scrollIntoViewIfNeeded();
+      await expect(poster).toBeInViewport();
+      await expect.poll(() => posterRequested).toBe(true);
+      await expect(poster).toHaveJSProperty('complete', false);
       await expect(film).toHaveCount(0);
     } finally {
       releasePoster();
     }
+    await expect(poster).toHaveJSProperty('complete', true);
+    await poster.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(film).toHaveCount(1);
     await expect
       .poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime))
       .toBeGreaterThan(0);
@@ -405,11 +511,8 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       'currentSrc',
       new URL(`/images/landing/genesis-${portrait ? 'portrait' : 'wide'}.mp4`, page.url()).href,
     );
-    await expect(intro.getByRole('link', { name: introFilm.skip })).toHaveAttribute(
-      'href',
-      '#main',
-    );
-    await page.locator('#cycle').scrollIntoViewIfNeeded();
+    await expect(intro.getByRole('link', { name: introFilm.skip })).toHaveAttribute('href', '#art');
+    await page.locator('#hall').scrollIntoViewIfNeeded();
     await expect(intro).not.toBeInViewport();
     await expect(film).toHaveJSProperty('paused', true);
     await intro.scrollIntoViewIfNeeded();
@@ -494,7 +597,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(film).toBeVisible();
     await expect(intro.getByRole('link', { name: introFilm.continue })).toHaveAttribute(
       'href',
-      '#main',
+      '#art',
     );
     await replay.click();
     await expect
@@ -508,12 +611,38 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(intro.getByText(introFilm.signatureTitle, { exact: true })).toBeInViewport();
   });
 
+  test('a slow connection keeps the poster until the visitor plays the film', async ({ page }) => {
+    await setArtConnection(page, '3g');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const requests: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().endsWith('.mp4')) requests.push(request.url());
+    });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const intro = page.getByTestId('intro-film');
+    const play = intro.getByRole('button', { name: introFilm.play });
+    await expect(play).toBeVisible();
+    await expect(page.getByTestId('hero-art-showcase')).toHaveAttribute('data-rotating', 'false');
+    await intro.scrollIntoViewIfNeeded();
+    const poster = intro.locator('picture img');
+    await expect(poster).toBeInViewport();
+    await expect(poster).toHaveJSProperty('complete', true);
+    await poster.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(intro.getByRole('link', { name: introFilm.continue })).toBeVisible();
+    const film = intro.locator('video');
+    await expect(film).toHaveCount(0);
+    expect(requests).toEqual([]);
+    await Promise.all([page.waitForRequest('**/genesis-*.mp4'), play.click()]);
+    await expect(film).toHaveJSProperty('paused', false);
+    await expect
+      .poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime))
+      .toBeGreaterThan(0);
+  });
+
   test('serves a static scene when data saving is enabled or the film is unavailable', async ({
     page,
   }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
-    });
+    await setArtConnection(page, '4g', true);
     await page.route('**/genesis-*.mp4', (route) => route.abort());
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const intro = page.getByTestId('intro-film');
@@ -525,7 +654,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(intro.locator('picture img')).toBeVisible();
     await expect(intro.getByRole('link', { name: introFilm.continue })).toHaveAttribute(
       'href',
-      '#main',
+      '#art',
     );
   });
 
@@ -669,30 +798,27 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     }
   });
 
-  test('fills the first viewport before the navigation and skips directly to the project', async ({
-    page,
-  }) => {
+  test('opens on the project and lets the film lead into the art', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('banner')).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
     const intro = page.getByTestId('intro-film');
     await expect(intro).toHaveAccessibleName(introFilm.title);
-    const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
-    for (const layer of [intro, intro.locator('picture img')]) {
-      const rect = await layer.boundingBox();
-      expect(rect!.x).toBeCloseTo(0, 0);
-      expect(rect!.y).toBeCloseTo(0, 0);
-      expect(rect!.width).toBeCloseTo(viewport.width, 0);
-      expect(rect!.height).toBeCloseTo(viewport.height, 0);
-    }
-    const header = page.getByRole('banner');
-    expect((await header.boundingBox())!.y).toBeGreaterThanOrEqual(viewport.height - 1);
+    await expect(intro).not.toBeInViewport();
+    await intro.scrollIntoViewIfNeeded();
+    const poster = intro.locator('picture img');
+    await expect(poster).toBeInViewport();
+    const rect = await intro.boundingBox();
+    expect(rect!.x).toBeCloseTo(0, 0);
+    expect(rect!.width).toBeCloseTo(page.viewportSize()!.width, 0);
+    expect(await poster.boundingBox()).toEqual(rect);
     const enter = intro.getByRole('link', { name: introFilm.continue });
     await enter.focus();
     await page.keyboard.press('Enter');
-    const heading = page.locator('main#main').getByRole('heading', { level: 1 });
-    await expect(heading).toBeFocused();
-    await expect(heading).toBeInViewport();
-    await expect(intro).not.toBeInViewport();
+    await expect(page.locator('#expressions-title')).toBeFocused();
+    await expect(page.locator('#expressions-title')).toBeInViewport();
     await page.goto('/about', { waitUntil: 'domcontentloaded' });
     await expect(intro).toHaveCount(0);
   });
@@ -727,11 +853,16 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     try {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       const intro = page.getByTestId('intro-film');
-      await expect(intro.locator('picture img')).toBeInViewport();
+      await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
+      await expect(page.getByTestId('hero-art-link')).not.toHaveAttribute('aria-keyshortcuts');
+      await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
+      await expect(page.locator('#hall h3')).toHaveCount(3);
+      await expect(page.locator('#hall [role="radiogroup"]')).toBeHidden();
+      await expect(intro.locator('picture img')).toBeVisible();
       await expect(intro.locator('video')).toHaveCount(0);
       await expect(intro.getByRole('button')).toHaveCount(0);
-      const entry = intro.locator('a[href="#main"]');
-      await expect(entry).toHaveAccessibleName(/Skip intro|Explore the project/);
+      const entry = intro.locator('a[href="#art"]');
+      await expect(entry).toHaveAccessibleName(introFilm.skip);
       for (const selector of ['#art ol', '#tracks ul', '#faq details', '#cycle ol']) {
         const element = page.locator(selector).first();
         await element.scrollIntoViewIfNeeded();
@@ -748,7 +879,8 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       }
       await expect(page.getByTestId('hero-art-link')).toBeVisible();
       await entry.click();
-      await expect(page.locator('main#main')).toBeFocused();
+      await expect(page).toHaveURL(/#art$/);
+      await expect(page.locator('#expressions-title')).toBeInViewport();
     } finally {
       await context.close();
     }

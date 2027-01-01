@@ -11,7 +11,12 @@ import { LandingShell } from '../landing-shell';
 const mockPathname = jest.spyOn(jest.requireMock('next/navigation'), 'usePathname');
 const mockLocale = jest.spyOn(jest.requireMock('next-intl'), 'useLocale');
 
-const SECTIONS = { cycle: 'The Cycle', art: 'The Art', tracks: 'Allocation Tracks' };
+const SECTIONS = {
+  hall: 'Hall of Fame',
+  cycle: 'The Cycle',
+  art: 'The Art',
+  tracks: 'Allocation Tracks',
+};
 
 function renderShell(locale = 'en') {
   mockLocale.mockReturnValue(locale);

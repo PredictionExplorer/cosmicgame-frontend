@@ -11,7 +11,8 @@ import type { LandingText } from './structure';
 export const landingTextZhTw = {
   meta: {
     title: 'Cosmic Signature · Arbitrum 上的程序化鏈上藝術協議',
-    description: `Cosmic Signature 是運作於 Arbitrum 的程序化鏈上藝術協議。參與者在每個演繹週期中落筆；週期收官後，新的簽名作品隨之銘刻，週期儲備依規則分配至各條軌道，其中 ${ethDistributionFacts.publicGoodsPercentage}% 分配至公共財金庫。`,
+    description:
+      '探索 Arbitrum 上的程序化鏈上藝術協議 Cosmic Signature。了解每次落筆如何延長倒數時間，並在榮譽榜查看歷次週期的獲配者，以及他們獲配的 ETH、CST 和藝術 NFT。',
     keywords: [
       'Cosmic Signature',
       '程序化藝術協議',
@@ -27,9 +28,10 @@ export const landingTextZhTw = {
 
   hero: {
     eyebrow: '程序化鏈上藝術協議 · Arbitrum',
-    headlineLead: '每一次落筆，',
-    headlineAccent: '都在形塑\u200B藝術。',
-    subhead: `每一次落筆以 ETH 或 CST 完成，都會延長週期的收官倒數。倒數歸零即可收官：為獲配者銘刻新的簽名作品，並將週期儲備分配到各條軌道，其中 ${ethDistributionFacts.publicGoodsPercentage}% 分配至公共財金庫。`,
+    headlineLead: '落筆領先，',
+    headlineAccent: '留下你的印記。',
+    subhead:
+      '用 ETH 或 CST 落筆，就能成為最後署名者，延長倒數時間。倒數歸零時，你還是最後署名者嗎？你可以優先收官，完成後就能獲配 ETH、CST 和獨一無二的藝術 NFT。',
     secondaryCtaLabel: '了解週期如何運作',
     art: {
       viewAriaLabel: '在應用程式中檢視 Cosmic Signature {tokenLabel}',
@@ -38,9 +40,15 @@ export const landingTextZhTw = {
     },
   },
 
+  hall: {
+    heading: '榮譽榜',
+    description: '單次落筆後維持領先最久的人是堅守冠軍。連續保有堅守冠軍頭銜最久的人是時之勇士。',
+    note: '總額只計入直接分配，未扣除落筆價格和手續費，不含參與 CST 和錨定配發。參與並不保證獲配。',
+  },
+
   cycle: {
     eyebrow: '週期',
-    heading: '從開啟到收官，讀懂完整的\u200B演繹週期。',
+    heading: '這一筆，你能領先多久？',
     steps: {
       gesture: {
         title: '落筆',

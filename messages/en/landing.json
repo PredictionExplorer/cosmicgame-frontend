@@ -12,6 +12,26 @@
     "gallery": "Explore Gravity",
     "details": "View the work"
   },
+  "hall": {
+    "consecutive": "{count, plural, one {Finalized # cycle} other {Finalized # cycles in a row}}",
+    "double": "Two titles in Cycle {cycle}",
+    "collection": "{count, plural, one {Received # NFT} other {Received # NFTs}} in Cycle {cycle}",
+    "first": "First allocation in Cycle {cycle}",
+    "recipient": "Original recipient",
+    "totals": "Allocations through Cycle {cycle}",
+    "range": "Cycles 0–{cycle}",
+    "sort": "Rank by",
+    "nfts": "NFTs",
+    "nftCount": "{count, plural, one {# <unit>NFT</unit>} other {# <unit>NFTs</unit>}}",
+    "rank": "Rank {rank}",
+    "breakdown": "Cycle breakdown",
+    "viewAll": "All allocations",
+    "signature": "Signature Allocation",
+    "chrono": "Chrono-Warrior",
+    "endurance": "Endurance Champion",
+    "finalCst": "Last CST Signer",
+    "stellar": "Stellar Selection"
+  },
   "timer": {
     "cycle": {
       "current": "the current cycle",
@@ -77,8 +97,8 @@
     "motionBody": "Gravity shapes their paths. The seed sets their starting point.",
     "signatureTitle": "Motion becomes art.",
     "signatureBody": "Their paths form a Cosmic Signature. Recreate it with the same seed and renderer setup.",
-    "skip": "Skip intro",
-    "continue": "Explore the project",
+    "skip": "Skip film",
+    "continue": "Explore the art",
     "replay": "Replay film",
     "pause": "Pause film",
     "resume": "Resume film",
@@ -86,6 +106,7 @@
     "filmAlt": "Sunlight crests a planet’s curved horizon. Three bodies trace luminous, interwoven paths that form a Cosmic Signature."
   },
   "artwork": {
+    "showPiece": "Show {id}",
     "previous": "Previous artwork",
     "next": "Next artwork",
     "pauseRotation": "Pause the artwork rotation",

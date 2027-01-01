@@ -142,7 +142,7 @@ export interface PageHeaderProps {
    * internal). Defaults to `app`; the landing's reading pages pass `landing`.
    */
   host?: SiteHost;
-  /** Right-aligned action cluster (buttons, links). Stacks below the title on phones. */
+  /** Actions move below the title when the translated controls need their own row. */
   actions?: ReactNode;
   /** Extra header content, rendered after the related pages (an address chip, a network badge). */
   children?: ReactNode;
@@ -307,10 +307,12 @@ export function PageHeader({
 
       <div
         className={cn(
-          actions && 'flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8',
+          actions && 'flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-8',
         )}
       >
-        <div className="min-w-0">
+        {/* Reserve a readable column before fitting the actions alongside it.
+            A long row of translated controls used to split the short address. */}
+        <div className={cn('min-w-0', actions && 'sm:flex-[1_1_22rem]')}>
           <h1
             id={titleId}
             className={cn('text-foreground print:!text-foreground', TITLE_CLASS[variant])}

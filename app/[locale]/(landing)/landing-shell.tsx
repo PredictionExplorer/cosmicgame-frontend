@@ -19,7 +19,7 @@
  *   - wagmi / viem / @wagmi/core
  *   - @rainbow-me/rainbowkit (+ its CSS)
  *   - @walletconnect/* / @coinbase/wallet-sdk / @metamask/sdk
- *   - @tanstack/react-query (no API data fetching on landing)
+ *   - @tanstack/react-query (the landing's small live reads use fetch)
  *   - AnchoredTokenProvider / SystemModeProvider / ApiDataProvider /
  *     NotificationProvider — all protocol-state contexts
  *
@@ -33,21 +33,12 @@
  */
 
 import { useEffect, type ReactNode } from 'react';
-import dynamic from 'next/dynamic';
 
-import { usePathname } from '@/i18n/navigation';
-import { publicPathname } from '@/lib/hostRouting';
 import ErrorBoundary from '@/components/layout/ErrorBoundary';
 import { LandingHeader, type LandingSectionLabels } from '@/components/landing-v2/LandingHeader';
 import { SkipLink } from '@/components/ui/skip-link';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { installGlobalErrorHandlers } from '@/utils/globalErrorHandlers';
-
-// Only the landing home requests the film player. Its responsive opening
-// frame is still present in the initial server HTML.
-const IntroFilm = dynamic(() =>
-  import('@/components/landing-v2/IntroFilm').then((module) => module.IntroFilm),
-);
 
 export function LandingShell({
   children,
@@ -63,8 +54,6 @@ export function LandingShell({
   /** The home page's section names, linked from the header on every page. */
   sections?: LandingSectionLabels;
 }) {
-  const home = publicPathname(usePathname()) === '/';
-
   useEffect(() => {
     installGlobalErrorHandlers();
   }, []);
@@ -74,7 +63,6 @@ export function LandingShell({
       <TooltipProvider delayDuration={200} skipDelayDuration={300}>
         <SkipLink />
         <div className="site-shell flex min-h-screen flex-col">
-          {home ? <IntroFilm /> : null}
           <LandingHeader sections={sections} />
           <div className="min-w-0 flex-1">
             <ErrorBoundary>{children}</ErrorBoundary>

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { LOCALE_PREFIXES } from './locale-fixtures';
+import { ROUTE_FIXTURES } from './locale-route-inventory';
 import { mockMobileAuditApi } from './mobile-audit-fixtures';
 import { waitForStableLayout } from './mobile-audit-helpers';
 
@@ -18,6 +20,35 @@ const ROUTES = ['/gallery', '/allocation', '/anchoring', '/current-cycle', '/con
 test.beforeEach(async ({ page }) => {
   await mockMobileAuditApi(page);
 });
+
+for (const prefix of LOCALE_PREFIXES) {
+  test(`profile actions leave room for the address and introduction on ${prefix || '/'}`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/user/${ROUTE_FIXTURES.address}`);
+    const heading = page.locator('main h1');
+    await expect(heading).toContainText(ROUTE_FIXTURES.address.slice(0, 6));
+    for (const width of [320, 640, 768, 820, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensions = await heading.evaluate(async (title) => {
+        await document.fonts.ready;
+        const rect = title.getBoundingClientRect();
+        const actions = title
+          .closest('header')!
+          .querySelector('[data-slot="page-header-actions"]')!
+          .getBoundingClientRect();
+        return {
+          lines: rect.height / parseFloat(getComputedStyle(title).lineHeight),
+          fits: title.scrollWidth <= title.clientWidth + 1,
+          room: actions.top >= rect.bottom || (actions.left >= rect.right && rect.width >= 320),
+        };
+      });
+      expect(dimensions.lines, `address at ${width}px`).toBeCloseTo(1, 1);
+      expect(dimensions.fits, `address at ${width}px`).toBe(true);
+      expect(dimensions.room, `title column at ${width}px`).toBe(true);
+    }
+  });
+}
 
 for (const width of WIDTHS) {
   test(`page content starts on the header's edge at ${width}px`, async ({ page }) => {
