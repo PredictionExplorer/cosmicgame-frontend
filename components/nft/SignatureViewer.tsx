@@ -94,9 +94,16 @@ export function SignatureViewer(props: SignatureViewerProps) {
     <LocalSignatureViewer key={String(props.seed)} {...props} />
   );
 }
+function useViewerMedia({ seed, tokenId }: SignatureViewerProps, view: EditionView | null) {
+  return useInkFilms(
+    seed,
+    tokenId != null && isGravityView(view) ? { tokenId, film: view === 'film' } : undefined,
+  );
+}
+
 function LinkedSignatureViewer(props: SignatureViewerProps) {
-  const query = useInkFilms(props.seed);
   const link = useInkViewLink(true);
+  const query = useViewerMedia(props, link.view);
   return (
     <SignatureViewerFrame
       {...props}
@@ -110,8 +117,8 @@ function LinkedSignatureViewer(props: SignatureViewerProps) {
   );
 }
 function LocalSignatureViewer(props: SignatureViewerProps) {
-  const query = useInkFilms(props.seed);
   const [view, setView] = useState<EditionView | null>(props.initialView ?? null);
+  const query = useViewerMedia(props, view);
   return (
     <SignatureViewerFrame
       {...props}

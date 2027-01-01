@@ -185,7 +185,7 @@ describe('SignatureViewer ink editions', () => {
     rerender(<SignatureViewer {...viewerProps} seed="def" subject="Another study" />);
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.querySelector('video')).toBeNull();
-    expect(useInkFilms).toHaveBeenLastCalledWith('def');
+    expect(useInkFilms).toHaveBeenLastCalledWith('def', undefined);
   });
 
   it('keeps the selected video source through StrictMode ref replay', () => {

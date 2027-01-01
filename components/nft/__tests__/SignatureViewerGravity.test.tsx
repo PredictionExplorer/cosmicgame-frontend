@@ -7,7 +7,9 @@ import { SignatureViewer } from '../SignatureViewer';
 import { signatureMedia } from '../signatureArt';
 
 const mockMedia = jest.fn();
-jest.mock('@/hooks/useInkFilms', () => ({ useInkFilms: () => mockMedia() }));
+jest.mock('@/hooks/useInkFilms', () => ({
+  useInkFilms: (...args: unknown[]) => mockMedia(...args),
+}));
 jest.mock('@/hooks/usePrefersReducedMotion', () => ({ usePrefersReducedMotion: () => true }));
 const base = 'https://media.example/';
 const seed = 'a'.repeat(64);
@@ -62,6 +64,7 @@ afterAll(() => jest.restoreAllMocks());
 it('opens the measured cover, keeps the film opt-in and switches to the chosen lens', async () => {
   data({ ...series, film: undefined });
   const { container } = render(<SignatureViewer {...props} initialView="cover" />);
+  expect(mockMedia).toHaveBeenLastCalledWith(seed, { tokenId: 47, film: false });
   expect(screen.getByTestId('artwork-stage')).toHaveAttribute('data-edition', 'gravity');
   expect(screen.getByRole('radio', { name: 'detail.gravity.title' })).toBeChecked();
   const rail = screen.getByTestId('gravity-rail');
@@ -90,6 +93,7 @@ it('releases the movie on a change of view and can seek directly to the calibrat
     within(screen.getByTestId('gravity-rail')).getByRole('button', { name: /detail.gravity.film/ }),
   );
   const player = screen.getByTestId('gravity-film-video') as HTMLVideoElement;
+  expect(mockMedia).toHaveBeenLastCalledWith(seed, { tokenId: 47, film: true });
   expect(player.preload).toBe('none');
   fireEvent.click(screen.getByRole('button', { name: 'detail.gravity.freeze' }));
   expect(Math.floor(60 * player.currentTime)).toBe(158);

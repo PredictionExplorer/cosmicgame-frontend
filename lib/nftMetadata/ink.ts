@@ -28,6 +28,15 @@ export interface InkFilms {
   image?: InkImage;
 }
 
+export interface GravityRequest {
+  tokenId: number;
+  film: boolean;
+}
+
+export function hasRequestedGravity(data: InkFilms | null | undefined, want: GravityRequest) {
+  return data?.gravity?.id === want.tokenId && (!want.film || !!data.gravity.film);
+}
+
 const MANIFEST_PATH = 'metadata/assets.json';
 const REQUEST_TIMEOUT_MS = 8_000;
 const FILM_ASSETS = [
@@ -187,17 +196,40 @@ async function readManifest(
  */
 export async function fetchInkFilms(
   seed: string | number,
-  { signal, published }: { signal?: AbortSignal; published?: number } = {},
+  {
+    signal,
+    published,
+    gravity,
+  }: { signal?: AbortSignal; published?: number; gravity?: GravityRequest } = {},
 ): Promise<InkFilms | null> {
   const normalized = normalizeInkSeed(seed);
   if (!normalized) throw new InkFilmsError('Invalid ink film seed');
   const url = getSeedPackageUrl(normalized, MANIFEST_PATH);
+  let result: InkFilms | null;
   try {
-    return await readManifest(url, signal, published);
+    result = await readManifest(url, signal, published);
   } catch (error) {
     signal?.throwIfAborted();
     const fallback = mediaFailoverUrl(url);
     if (!(error instanceof InkFilmsError) || !error.retryable || !fallback) throw error;
     return readManifest(fallback, signal, published);
   }
+
+  // During replication an index can arrive before its seed directory. A valid
+  // older manifest is still useful for Ink. Check the second origin only when
+  // the focused Gravity link asks for something this copy does not have.
+  if (!gravity || hasRequestedGravity(result, gravity)) return result;
+  const other = mediaFailoverUrl(url);
+  if (!other) return result;
+  try {
+    const newer = await readManifest(other, signal, published);
+    if (
+      newer?.gravity?.id === gravity.tokenId &&
+      (result?.gravity?.id !== gravity.tokenId || newer.gravity.film)
+    )
+      return result ? { ...result, gravity: newer.gravity } : newer;
+  } catch {
+    signal?.throwIfAborted();
+  }
+  return result;
 }
