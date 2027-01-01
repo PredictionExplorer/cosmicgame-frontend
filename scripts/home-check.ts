@@ -13,6 +13,7 @@ const deploymentId = process.env.EXPECTED_DEPLOYMENT_ID;
 async function check(locale: string, host: typeof APP_HOST | typeof LANDING_HOST) {
   const prefix = locale === routing.defaultLocale ? '' : '/' + locale;
   const url = host + (prefix || '/');
+  const file = host === LANDING_HOST ? `${locale}/landing-site.html` : `${locale}.html`;
   // Public domains only. Never follow an unexpected redirect or fetch an event-supplied URL.
   async function fetchHtml() {
     const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(12_000) });
@@ -22,9 +23,7 @@ async function check(locale: string, host: typeof APP_HOST | typeof LANDING_HOST
   }
   for (let attempt = 0; ; attempt++) {
     try {
-      const html = live
-        ? await fetchHtml()
-        : await readFile(`.next/server/app/${locale}/landing-site.html`, 'utf8');
+      const html = live ? await fetchHtml() : await readFile(`.next/server/app/${file}`, 'utf8');
       const dom = new JSDOM(html);
       try {
         checkHomeDocument(
@@ -50,9 +49,7 @@ async function check(locale: string, host: typeof APP_HOST | typeof LANDING_HOST
 async function main() {
   if (live && !/^dpl_[a-zA-Z0-9]+$/.test(deploymentId ?? ''))
     throw new Error('Set EXPECTED_DEPLOYMENT_ID to the production deployment ID');
-  // CI's plain build has no wallet settings. The configured app is exercised
-  // by Playwright before merge and on the public origin after release.
-  const hosts = live ? ([LANDING_HOST, APP_HOST] as const) : ([LANDING_HOST] as const);
+  const hosts = [LANDING_HOST, APP_HOST] as const;
   for (const locale of routing.locales) {
     await Promise.all(hosts.map((host) => check(locale, host)));
     process.stdout.write(

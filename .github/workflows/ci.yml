@@ -76,8 +76,32 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      - name: Build
-        run: npm run build
+      # Keep the build and the browser shards on the same public test
+      # settings. All chain and API reads stay on the runner.
+      - name: Build against the local fixture service
+        env: &fixture-settings
+          HARNESS_E2E: '0'
+          PLAYWRIGHT_FIXTURE_SERVER: '1'
+          NEXT_PUBLIC_NETWORK: mainnet
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8099/api/cosmicgame
+          NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8099/rpc
+          NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: cosmic-ci-local
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --import tsx e2e/fixture-server.ts &
+          fixture=$!
+          trap 'kill "$fixture" 2>/dev/null || true' EXIT
+          curl -fs --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 \
+            "$NEXT_PUBLIC_API_URL/statistics/dashboard" -o /dev/null || {
+              echo "::error::The fixture service did not start."
+              exit 1
+            }
+          npm run build 2>&1 | tee "$RUNNER_TEMP/home-build.log"
+          if grep -Fq '[apiCallRequired]' "$RUNNER_TEMP/home-build.log"; then
+            echo "::error::A required build-time API read failed. Check the fixture service."
+            exit 1
+          fi
 
       # The resolved <head> of every prerendered page: og:image, og:url,
       # twitter:site and the other fields a shallow metadata merge can drop.
@@ -86,7 +110,7 @@ jobs:
       - name: Enforce share metadata
         run: npm run seo:share-check
 
-      - name: Reconcile the prerendered homepage in every locale
+      - name: Verify both prerendered homepages in every locale
         run: npm run home:check
 
       - name: Enforce app, landing and reading page bundle budgets
@@ -125,17 +149,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-    env:
-      # The harness tier has its own job below (it needs Docker, Go, and the
-      # sibling repos); this job runs the mocked-API projects only.
-      HARNESS_E2E: '0'
-      PLAYWRIGHT_FIXTURE_SERVER: '1'
-      # The injected test wallet uses Arbitrum One; Playwright routes mock the
-      # local API and RPC traffic. These are public test settings for this job.
-      NEXT_PUBLIC_NETWORK: mainnet
-      NEXT_PUBLIC_API_URL: http://127.0.0.1:8099/api/cosmicgame
-      NEXT_PUBLIC_RPC_URL: http://127.0.0.1:8099/rpc
-      NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: cosmic-ci-local
+    env: *fixture-settings
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
