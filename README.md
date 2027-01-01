@@ -246,7 +246,11 @@ Every override is a debt with a reason and a retirement condition:
 
 ### Testing
 
-Unit tests use Jest with React Testing Library. E2E tests use Playwright against Desktop Chrome and Mobile Chrome viewports, plus a full-stack **harness tier** that runs the real contracts on a local chain with the real indexer/API (see [docs/harness.md](docs/harness.md)).
+Unit tests use Jest with React Testing Library. Playwright covers desktop and mobile Chrome and mobile WebKit. The full-stack [harness tier](docs/harness.md) runs the contracts on a local chain with the real indexer and API.
+
+The browser matrix runs in Microsoft's Playwright image. When updating Playwright,
+match the image tag to the locked `@playwright/test` version and update the image
+digest in `.github/workflows/ci.yml`. The package-manager tests check this pairing.
 
 ```bash
 npm run test              # unit tests
