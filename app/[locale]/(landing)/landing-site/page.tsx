@@ -11,7 +11,6 @@ import { CosmicCouncil } from '@/components/landing-v2/CosmicCouncil';
 import { RECIPIENT_SERIES } from '@/components/landing-v2/featured-art';
 import { Expressions } from '@/components/landing-v2/Expressions';
 import { HallOfFame } from '@/components/landing-v2/HallOfFame';
-import { IntroFilm } from '@/components/landing-v2/CycleMedia';
 import { Hero } from '@/components/landing-v2/Hero';
 import { LandingFAQ } from '@/components/landing-v2/LandingFAQ';
 import { PublicGoods } from '@/components/landing-v2/PublicGoods';
@@ -52,7 +51,6 @@ export default async function LandingPage({ params }: PageProps) {
       <HallOfFame hall={content.hall} report={report} />
       <TheCycle cycle={content.cycle} tracks={content.tracks.eth} />
       <AllocationTracks tracks={content.tracks} />
-      <IntroFilm />
       <TheArt art={content.art}>
         <Expressions />
       </TheArt>

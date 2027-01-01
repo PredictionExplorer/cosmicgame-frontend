@@ -38,13 +38,34 @@ export function checkHomeDocument(
   );
   const main = doc.querySelector('main');
   assert(main && main.querySelector('h1')?.textContent?.trim(), 'Missing home heading');
+  const films = doc.querySelectorAll('#film');
   if (host === APP_HOST) {
     assert(
-      main.querySelector('#make-gesture') && !main.querySelector('#hall'),
+      main.querySelector('#make-gesture') && !main.querySelector('#hall') && !films.length,
       'Expected the Observatory',
     );
     return;
   }
+  const film = films[0];
+  assert(
+    films.length === 1 &&
+      film &&
+      film.compareDocumentPosition(main) & main.DOCUMENT_POSITION_FOLLOWING,
+    'Expected one opening film before the project',
+  );
+  assert(
+    film.querySelector(
+      'picture source[media="(orientation: portrait)"][srcset$="genesis-portrait.webp"]',
+    ) &&
+      film.querySelector(
+        'picture img[src$="genesis-wide.webp"][fetchpriority="high"][loading="eager"]',
+      ),
+    'Missing responsive film poster',
+  );
+  assert(
+    main.id === 'main' && film.querySelector('a[href="#main"]')?.textContent?.trim(),
+    'Missing direct link from the film to the project',
+  );
   const app = APP_HOST + prefix;
   assert(main.querySelector(`a[href="${app}"]`), 'Missing localized app link');
   assert(

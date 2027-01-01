@@ -4,6 +4,7 @@ import { landingContentEn } from '@/content/landing';
 
 import { Hero } from '@/components/landing-v2/Hero';
 import { HallOfFame } from '@/components/landing-v2/HallOfFame';
+import { IntroFilm } from '@/components/landing-v2/IntroFilm';
 import { routing } from '@/i18n/routing';
 import { archivedReport } from '@/lib/landing/readRecipients';
 
@@ -28,14 +29,17 @@ describe('public home release checks', () => {
   function landing() {
     const doc = documentFor(LANDING_HOST);
     const { container } = render(
-      <main>
-        <Hero
-          hero={landingContentEn.hero}
-          report={archivedReport}
-          hallTitle={landingContentEn.hall.heading}
-        />
-        <HallOfFame hall={landingContentEn.hall} report={archivedReport} />
-      </main>,
+      <>
+        <IntroFilm />
+        <main id="main">
+          <Hero
+            hero={landingContentEn.hero}
+            report={archivedReport}
+            hallTitle={landingContentEn.hall.heading}
+          />
+          <HallOfFame hall={landingContentEn.hall} report={archivedReport} />
+        </main>
+      </>,
     );
     doc.body.append(container.cloneNode(true));
     return doc;
@@ -46,6 +50,19 @@ describe('public home release checks', () => {
 
   it('reconciles the actual components with no collection response', () => {
     expect(() => verify(landing())).not.toThrow();
+  });
+
+  it('rejects a misplaced opening film, missing poster or a jump past the project', () => {
+    const doc = landing();
+    const film = doc.querySelector('#film')!;
+    const link = film.querySelector('a')!;
+    link.setAttribute('href', '#art');
+    expect(() => verify(doc)).toThrow(/direct link/);
+    link.setAttribute('href', '#main');
+    film.querySelector('picture source')!.remove();
+    expect(() => verify(doc)).toThrow(/poster/);
+    doc.body.append(film);
+    expect(() => verify(doc)).toThrow(/opening film/);
   });
 
   it('detects an old deployment behind an alias even with healthy HTML', () => {
@@ -59,6 +76,7 @@ describe('public home release checks', () => {
     expect(() => checkHomeDocument(doc, routing.defaultLocale, '', APP_HOST)).toThrow(/canonical/);
     doc.querySelector('link')!.href = APP_HOST;
     doc.querySelector('#hall')!.remove();
+    doc.querySelector('#film')!.remove();
     expect(() => checkHomeDocument(doc, routing.defaultLocale, '', APP_HOST)).toThrow(
       /Observatory/,
     );

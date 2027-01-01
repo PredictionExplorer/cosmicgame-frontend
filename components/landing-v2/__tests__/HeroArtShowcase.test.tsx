@@ -118,13 +118,13 @@ describe('<HeroArtShowcase />', () => {
     });
   });
 
-  it('prioritizes the opening work without waiting for the API', () => {
+  it('loads the bundled first work lazily and reserves high priority for the film poster', () => {
     render(<HeroArtShowcase {...props} />);
 
     expect(screen.getByTestId('hero-art-showcase')).toBeInTheDocument();
     expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);
-    expect(currentImage()).toHaveAttribute('loading', 'eager');
-    expect(currentImage()).toHaveAttribute('fetchpriority', 'high');
+    expect(currentImage()).toHaveAttribute('loading', 'lazy');
+    expect(currentImage()).not.toHaveAttribute('fetchpriority', 'high');
     expect(currentImage().srcset).toContain('signature-24-1920.webp 1920w');
     fireEvent.error(currentImage());
     expectArtwork(24, RECIPIENT_SERIES[0].imageSrc);

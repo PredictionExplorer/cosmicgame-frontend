@@ -73,25 +73,27 @@ function useSectionInView(enabled: boolean): LandingSectionAnchor | null {
 }
 
 /**
- * True once the landing hero has scrolled out of view, and always off the
- * home page. Until the observer reports, the hero counts as visible: the
- * server render and the first paint match, and the hero's own button is
- * the one in view.
+ * The app action joins the header once its counterpart has scrolled above
+ * it. Being below the viewport during the opening film does not count.
  */
 function usePastHero(onHome: boolean): boolean {
-  const [heroVisible, setHeroVisible] = useState(true);
+  const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
     if (!onHome || typeof IntersectionObserver === 'undefined') return undefined;
-    const hero = document.querySelector('[aria-labelledby="landing-headline"]');
-    if (!hero) return undefined;
+    const actions = document.getElementById('landing-actions');
+    if (!actions) return undefined;
     const observer = new IntersectionObserver(
-      ([entry]) => setHeroVisible(!!entry?.isIntersecting),
+      ([entry]) =>
+        setPastHero(actions.getBoundingClientRect().bottom <= (entry?.rootBounds?.top ?? 0)),
       { rootMargin: '-64px 0px 0px 0px' },
     );
-    observer.observe(hero);
+    observer.observe(actions);
+    // A direct jump from the film to a lower section can skip the hero entirely.
+    const film = document.getElementById('film');
+    if (film) observer.observe(film);
     return () => observer.disconnect();
   }, [onHome]);
-  return !onHome || !heroVisible;
+  return !onHome || pastHero;
 }
 
 interface LandingHeaderProps {

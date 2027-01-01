@@ -90,7 +90,7 @@ describe('Landing chrome', () => {
     expect(open).not.toHaveAttribute('target');
   });
 
-  it('leaves "Open the app" to the hero until it scrolls away on the home page', () => {
+  it('adds "Open the app" only after the introduction, including a jump from the film', () => {
     let report: (entries: Array<{ isIntersecting: boolean }>) => void = () => {};
     const observe = jest.fn();
     Object.defineProperty(window, 'IntersectionObserver', {
@@ -108,13 +108,20 @@ describe('Landing chrome', () => {
         <main id="main" tabIndex={-1}>
           <section aria-labelledby="landing-headline">
             <h1 id="landing-headline">Hero</h1>
+            <div id="landing-actions">Project actions</div>
           </section>
         </main>
       </LandingShell>,
     );
     const banner = screen.getByRole('banner');
+    const bounds = jest.spyOn(screen.getByText('Project actions'), 'getBoundingClientRect');
+    bounds.mockReturnValue({ bottom: 1800 } as DOMRect);
+    act(() => report([{ isIntersecting: false }]));
+    expect(within(banner).queryByRole('link', { name: 'nav.cta.openApp' })).toBeNull();
+    bounds.mockReturnValue({ bottom: 600 } as DOMRect);
     act(() => report([{ isIntersecting: true }]));
     expect(within(banner).queryByRole('link', { name: 'nav.cta.openApp' })).toBeNull();
+    bounds.mockReturnValue({ bottom: -30 } as DOMRect);
     act(() => report([{ isIntersecting: false }]));
     expect(within(banner).getByRole('link', { name: 'nav.cta.openApp' })).toBeInTheDocument();
     delete (window as { IntersectionObserver?: unknown }).IntersectionObserver;
