@@ -70,15 +70,36 @@ it('reads the exact ID on chain and converts the guarded image to a cacheable sm
   expect(thumbnail).toMatchObject({ format: 'webp', width: 384, height: 192 });
 });
 
-it('rasterizes small on-chain art without fetching external files or serving markup', async () => {
-  const inline = (content: string) => {
-    const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">' + content + '</svg>';
-    const image = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
-    return (
-      'data:application/json;base64,' + Buffer.from(JSON.stringify({ image })).toString('base64')
+function inline(content: string, size = 32) {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
+    content +
+    '</svg>';
+  const image = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+  return (
+    'data:application/json;base64,' + Buffer.from(JSON.stringify({ image })).toString('base64')
+  );
+}
+
+it('renders distinct narrow and wide Realm letters instead of missing-font squares', async () => {
+  const realm = WALLET_NFT_COLLECTIONS.find((item) => item.name === 'Realm')!;
+  async function inkWidth(text: string) {
+    mockReadContract.mockResolvedValueOnce(
+      inline(`<text x="10" y="90" font-family="Georgia" font-size="32px">${text}</text>`, 200),
     );
-  };
+    const response = await request('4', realm.address);
+    expect(response.status).toBe(200);
+    const { info } = await sharp(Buffer.from(await response.arrayBuffer()))
+      .trim()
+      .toBuffer({ resolveWithObject: true });
+    return info.width;
+  }
+  const narrow = await inkWidth('iii');
+  expect(narrow).toBeGreaterThan(4);
+  expect(await inkWidth('WWW')).toBeGreaterThan(narrow * 2);
+});
+
+it('rasterizes small on-chain art without fetching external files or serving markup', async () => {
   mockReadContract.mockResolvedValueOnce(inline('<rect width="16" height="16"/>'));
   const response = await request();
   expect(response.status).toBe(200);

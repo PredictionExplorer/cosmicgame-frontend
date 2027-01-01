@@ -94,6 +94,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV || '',
   },
   reactStrictMode: true,
+  // Fontconfig opens these files natively, outside Next's JS file tracing.
+  outputFileTracingIncludes: {
+    '/api/wallet-nft/**': ['./assets/fonts/realm/*'],
+  },
   /**
    * `next/jest` only transforms node_modules listed here. @formatjs ships
    * ESM-only and is parsed by the i18n catalog-integrity suite

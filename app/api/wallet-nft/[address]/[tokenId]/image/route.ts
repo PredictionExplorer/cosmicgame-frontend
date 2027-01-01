@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+
 import sharp from 'sharp';
 import { createPublicClient, erc721Abi, http } from 'viem';
 import { arbitrum } from 'viem/chains';
@@ -20,6 +22,13 @@ function miss(status: 400 | 404 | 502) {
     status,
     headers: { 'Cache-Control': 'public, max-age=60, s-maxage=300' },
   });
+}
+
+// The serverless Linux image has no system fonts. Configure fontconfig
+// before librsvg's first render, including cold starts that draw an Arbibot.
+// An explicit configuration supplied by the host still takes precedence.
+if (process.platform === 'linux') {
+  process.env.FONTCONFIG_FILE ??= join(process.cwd(), 'assets/fonts/realm/fonts.conf');
 }
 
 const JSON_PREFIX = 'data:application/json;base64,';
