@@ -29,6 +29,16 @@ const CURRENT_TIME_ROUTE = '**/api/cosmicgame/time/current';
 const CYCLE_FINALIZATION_TIME_ROUTE = '**/api/cosmicgame/rounds/current/time';
 const DASHBOARD_ROUTE = '**/api/cosmicgame/statistics/dashboard';
 
+/** Chromium can revise its own estimate during a run. Choose the actual motion policy under test. */
+async function setArtConnection(page: Page, effectiveType: '3g' | '4g', saveData = false) {
+  await page.addInitScript(
+    (connection) => {
+      Object.defineProperty(navigator, 'connection', { value: connection });
+    },
+    { effectiveType, saveData },
+  );
+}
+
 /** Sample the decoded frame, so changing captions alone cannot pass a chapter transition. */
 async function sampleFilmFrame(film: Locator, seconds: number) {
   return film.evaluate(async (video: HTMLVideoElement, time) => {
@@ -458,28 +468,41 @@ test.describe('Landing page @ cosmicsignature.com', () => {
   test('loads the scene poster before the film and pauses the film off screen', async ({
     page,
   }) => {
+    await setArtConnection(page, '4g');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    let posterRequested = false;
     let releasePoster!: () => void;
     const posterGate = new Promise<void>((resolve) => {
       releasePoster = resolve;
     });
     await page.route('**/genesis-*.webp', async (route) => {
+      posterRequested = true;
       await posterGate;
       await route.continue();
     });
     const intro = page.getByTestId('intro-film');
+    const poster = intro.locator('picture img');
     const film = intro.locator('video');
     try {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.01 });
       await expect(intro).not.toBeInViewport();
-      await intro.scrollIntoViewIfNeeded();
-      // The scene has hydrated, but its poster is still in flight.
+      // Wait for hydration and font layout above this lazy scene before scrolling.
       await expect(intro.getByRole('button', { name: introFilm.play })).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      await intro.scrollIntoViewIfNeeded();
+      await expect(poster).toBeInViewport();
+      await expect.poll(() => posterRequested).toBe(true);
+      await expect(poster).toHaveJSProperty('complete', false);
       await expect(film).toHaveCount(0);
     } finally {
       releasePoster();
     }
+    await expect(poster).toHaveJSProperty('complete', true);
+    await poster.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(film).toHaveCount(1);
     await expect
       .poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime))
       .toBeGreaterThan(0);
@@ -588,12 +611,38 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(intro.getByText(introFilm.signatureTitle, { exact: true })).toBeInViewport();
   });
 
+  test('a slow connection keeps the poster until the visitor plays the film', async ({ page }) => {
+    await setArtConnection(page, '3g');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const requests: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().endsWith('.mp4')) requests.push(request.url());
+    });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const intro = page.getByTestId('intro-film');
+    const play = intro.getByRole('button', { name: introFilm.play });
+    await expect(play).toBeVisible();
+    await expect(page.getByTestId('hero-art-showcase')).toHaveAttribute('data-rotating', 'false');
+    await intro.scrollIntoViewIfNeeded();
+    const poster = intro.locator('picture img');
+    await expect(poster).toBeInViewport();
+    await expect(poster).toHaveJSProperty('complete', true);
+    await poster.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(intro.getByRole('link', { name: introFilm.continue })).toBeVisible();
+    const film = intro.locator('video');
+    await expect(film).toHaveCount(0);
+    expect(requests).toEqual([]);
+    await Promise.all([page.waitForRequest('**/genesis-*.mp4'), play.click()]);
+    await expect(film).toHaveJSProperty('paused', false);
+    await expect
+      .poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime))
+      .toBeGreaterThan(0);
+  });
+
   test('serves a static scene when data saving is enabled or the film is unavailable', async ({
     page,
   }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
-    });
+    await setArtConnection(page, '4g', true);
     await page.route('**/genesis-*.mp4', (route) => route.abort());
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const intro = page.getByTestId('intro-film');

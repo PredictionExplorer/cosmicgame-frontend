@@ -251,6 +251,8 @@ Unit tests use Jest with React Testing Library. Playwright covers desktop and mo
 The browser matrix runs in Microsoft's Playwright image. When updating Playwright,
 match the image tag to the locked `@playwright/test` version and update the image
 digest in `.github/workflows/ci.yml`. The package-manager tests check this pairing.
+CI rejects focused tests and fails if a test passes only on retry. The retry
+captures a trace and video for the workflow's diagnostic artifacts.
 
 ```bash
 npm run test              # unit tests
