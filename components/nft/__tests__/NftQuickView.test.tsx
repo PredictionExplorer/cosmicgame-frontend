@@ -120,7 +120,7 @@ describe('NftQuickView', () => {
         collectionTraits={collectionTraits}
       />,
     );
-    expect(mockUseInkFilms).toHaveBeenCalledWith('a7');
+    expect(mockUseInkFilms).toHaveBeenCalledWith('a7', undefined);
     expect(mockUseInkFilms.mock.calls.every(([seed]) => seed === 'a7')).toBe(true);
     expect(screen.queryByTestId('ink-film-video')).toBeNull();
     const quickView = screen.getByTestId('nft-quick-view');
@@ -168,7 +168,7 @@ describe('NftQuickView', () => {
     expect(previousFilm).toHaveAttribute('src', inkFilms.films[2]!.url);
 
     rerender(<NftQuickView {...props} tokenId={7} />);
-    expect(mockUseInkFilms).toHaveBeenLastCalledWith('a7');
+    expect(mockUseInkFilms).toHaveBeenLastCalledWith('a7', undefined);
     expect(previousFilm).not.toBeInTheDocument();
     expect(screen.queryByTestId('ink-film-dialog')).toBeNull();
     fireEvent.click(screen.getByRole('radio', { name: 'detail.ink.trigger' }));

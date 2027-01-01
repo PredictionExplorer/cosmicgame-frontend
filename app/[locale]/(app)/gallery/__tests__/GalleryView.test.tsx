@@ -398,7 +398,7 @@ describe('GalleryView', () => {
 
     fireEvent.click(screen.getByLabelText('Quick view of Cosmic Signature #000001'));
     expect(mockUseInkFilms.mock.calls.every(([seed]) => seed === 'a1')).toBe(true);
-    expect(mockUseInkFilms).toHaveBeenCalledWith('a1');
+    expect(mockUseInkFilms).toHaveBeenCalledWith('a1', undefined);
     expect(screen.queryByRole('radio', { name: 'detail.ink.trigger' })).toBeNull();
     expect(document.querySelector('video')).toBeNull();
 
