@@ -27,6 +27,7 @@ export interface PulseBarProps {
   lastGestureAge?: string | null;
   /** The connected wallet is the Last Signer: said once, in the first viewport. */
   youHoldLatest?: boolean;
+  market?: ReactNode;
   className?: string;
 }
 
@@ -94,6 +95,7 @@ export function PulseBar({
   gestureCount,
   lastGestureAge = null,
   youHoldLatest = false,
+  market,
   className,
 }: PulseBarProps) {
   const t = useTranslations('home');
@@ -117,7 +119,7 @@ export function PulseBar({
       node: (
         <span
           data-testid="pulse-gesture-count"
-          className="type-label tabular-nums text-muted-foreground"
+          className="type-label whitespace-nowrap tabular-nums text-muted-foreground"
         >
           {gestureCount == null ? (
             <ValuePending ch={10} />
@@ -144,7 +146,7 @@ export function PulseBar({
     <div
       data-testid="home-deck-header"
       className={cn(
-        'grid min-w-0 gap-x-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start',
+        'grid min-w-0 gap-x-4 md:grid-cols-[minmax(0,1fr)_auto] sm:items-start',
         className,
       )}
     >
@@ -197,19 +199,17 @@ export function PulseBar({
         <p
           data-testid="pulse-intro"
           data-intro={intro}
-          className="type-body-sm mt-3 max-w-[var(--measure-lede)] text-muted-foreground sm:col-span-2"
+          className="type-body-sm mt-3 max-w-[var(--measure-lede)] text-muted-foreground md:col-span-2"
         >
           {t(`deck.introByPhase.${intro}`)}
         </p>
       )}
-      {/* The route to the walkthrough: under the facts on phones, and from sm
-          centred on the H1's first line, so it stays with the title when the
-          facts wrap under it. On desktop it reads short, which keeps the strip
-          on one line at 1280px and the method selector in the 1280x720 first
-          viewport. */}
-      <div className="mt-2 flex items-center sm:col-start-2 sm:row-start-1 sm:mt-0">
+      {/* Keep price and walkthrough beside the title when space allows.
+          On phones the short link shares the row with the swap control. */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 md:col-start-2 md:row-start-1 md:mt-0">
+        {market}
         {/* An empty strut one display line tall sets the row's height. */}
-        <span aria-hidden className="type-display-sm h-[1lh] w-0 max-sm:hidden" />
+        <span aria-hidden className="type-display-sm h-[1lh] w-0 max-md:hidden" />
         <Link
           href="/how-it-works"
           data-testid="home-deck-how-it-works"
@@ -218,8 +218,12 @@ export function PulseBar({
             TOUCH_TARGET_TEXT_LINK_CLASS,
           )}
         >
-          <span className="lg:hidden">{t('deck.newHere')}</span>
-          <span className="max-lg:hidden">{t('deck.howItWorks')}</span>
+          <span className={cn('lg:hidden', market && 'max-[28rem]:hidden')}>
+            {t('deck.newHere')}
+          </span>
+          <span className={market ? 'min-[28rem]:max-lg:hidden' : 'max-lg:hidden'}>
+            {t('deck.howItWorks')}
+          </span>
           <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </div>

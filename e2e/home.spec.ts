@@ -1,8 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const CST_UNISWAP_SWAP_URL =
-  'https://app.uniswap.org/swap?chain=arbitrum&inputCurrency=NATIVE&outputCurrency=0xAD91843e6A58Ba560F577E676986AFb1dba6FBA0';
-
 /**
  * End-to-end tests for the dApp home at app.cosmicsignature.com.
  *
@@ -79,12 +76,22 @@ test.describe('dApp home page @ app.cosmicsignature.com', () => {
     await expect(guide.locator('[aria-current="step"]')).toHaveCount(1);
   });
 
-  test('links to trade CST on Uniswap', async ({ page }) => {
+  test('opens the on-site swap from the Observatory and its story', async ({ page }) => {
+    const market = page.locator('#cst-market');
+    await market.click();
+    const dialog = page.getByRole('dialog', { name: 'Swap ETH and CST' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('Uniswap v4', { exact: true })).toBeVisible();
+    await dialog.getByRole('textbox', { name: 'You pay' }).fill('1e3');
+    await expect(dialog.getByText(/positive amount/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'Reverse swap direction' }).click();
+    await expect(dialog.getByRole('textbox')).toHaveValue('');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
     const story = await openDisclosure(page, 'home-story-section');
-    const tradeLink = story.getByRole('link', { name: 'Trade CST on Uniswap' });
-    await ensureVisible(tradeLink);
-    await expect(tradeLink).toBeVisible();
-    await expect(tradeLink).toHaveAttribute('href', CST_UNISWAP_SWAP_URL);
+    await story.getByRole('button', { name: 'Swap ETH and CST' }).click();
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('leads with the pulse bar and its stable H1', async ({ page }) => {

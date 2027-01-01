@@ -7,9 +7,10 @@ import { reportError } from '@/utils/errors';
  * Fetches token USD price from CoinGecko. Use for ETH or other supported token IDs.
  * @param tokenId - CoinGecko token ID (default: 'ethereum')
  */
-export function useTokenPrice(tokenId = 'ethereum'): number {
+export function useTokenPrice(tokenId = 'ethereum', enabled = true): number {
   const [marketPrice, setMarketPrice] = useState(0);
   useEffect(() => {
+    if (!enabled) return;
     const getMarketPrice = async () => {
       try {
         const res = await axios.get(
@@ -21,6 +22,6 @@ export function useTokenPrice(tokenId = 'ethereum'): number {
       }
     };
     getMarketPrice();
-  }, [tokenId]);
+  }, [tokenId, enabled]);
   return marketPrice;
 }

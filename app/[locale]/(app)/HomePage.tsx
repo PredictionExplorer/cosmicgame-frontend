@@ -18,6 +18,7 @@ import { CyclePhaseGuide, PHASE_GUIDE_LINK_CLASS } from '@/components/home/Cycle
 import { CycleResultsLink } from '@/components/winnings/CycleResultsLink';
 import { GestureMessageChat } from '@/components/home/GestureMessageChat';
 import { deriveFeedSystemEvents } from '@/components/home/deck/feedSystemEvents';
+import { CstMarket, useSwapDialog } from '@/components/home/swap/CstMarket';
 import { ActionDock } from '@/components/home/observatory/ActionDock';
 import { AllocationLedger } from '@/components/home/observatory/AllocationLedger';
 import {
@@ -56,6 +57,7 @@ import { useOwnGestureOverlay } from '@/hooks/useOwnGestureOverlay';
 import { usePositionMoment } from '@/hooks/usePositionMoment';
 import { useLatestSignatures } from '@/hooks/useLatestSignatures';
 import { useTabTitleCountdown } from '@/hooks/useTabTitleCountdown';
+import { useCstPrice } from '@/hooks/useCstPrice';
 import { useTokenPrice } from '@/hooks/useTokenPrice';
 import {
   trackChatJoinCtaClicked,
@@ -294,7 +296,12 @@ const HomePage = ({
     offset,
     initialTimingSample: coherentInitialTimingSample,
   });
-  const ethUsdPrice = useTokenPrice();
+  // Keep the clock and the swap on one ETH/USD snapshot. The original
+  // ETH-only source still works if the CST reference is unavailable.
+  const market = useCstPrice();
+  const { openSwap, dialog } = useSwapDialog(market);
+  const fallbackEthUsd = useTokenPrice('ethereum', market.isError);
+  const ethUsdPrice = market.data?.ethUsd ?? fallbackEthUsd;
 
   // Attention settings (chime, alert before finalization, tab-title
   // countdown) are opt-in per browser: nothing sounds or notifies until the
@@ -641,6 +648,8 @@ const HomePage = ({
   if (dashboardFailed && !dashboardData) {
     return (
       <PageShell variant="data" backdrop="subtle">
+        <CstMarket onOpen={openSwap} market={market} />
+        {dialog}
         <ErrorState
           title={t('error.title')}
           message={t('error.message')}
@@ -680,6 +689,7 @@ const HomePage = ({
         <ControlDesk
           header={
             <PulseBar
+              market={<CstMarket onOpen={openSwap} market={market} />}
               cycleNumber={cycleNumber ?? null}
               phase={cycleState.phase}
               gestureCount={data?.CurNumBids ?? null}
@@ -748,6 +758,7 @@ const HomePage = ({
                 onSubmit={() => void handleGesture('panel')}
                 onSelectGestureType={handleSelectGestureType}
                 variant="card"
+                onOpenSwap={openSwap}
                 cycleSpend={cycleSpend}
                 onGoToFinalize={scrollToClock}
                 messageFocusRequest={messageFocusRequest}
@@ -847,7 +858,7 @@ const HomePage = ({
         <AllocationsDisclosure className="mt-10" reserveEth={reserveEth}>
           <AllocationLedger data={data} />
         </AllocationsDisclosure>
-        <HomeStory />
+        <HomeStory onOpenSwap={openSwap} />
       </PageShell>
 
       {/* The one persistent quick-action surface: routes to the gesture
@@ -903,9 +914,14 @@ const HomePage = ({
             onSelectGestureType={handleSelectGestureType}
             cycleSpend={cycleSpend}
             variant="sheet"
+            onOpenSwap={() => {
+              setGestureSheetOpen(false);
+              openSwap();
+            }}
           />
         </SheetContent>
       </Sheet>
+      {dialog}
     </>
   );
 };

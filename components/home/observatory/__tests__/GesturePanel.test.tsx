@@ -33,10 +33,6 @@ jest.mock('../../../nft/PaginationRWLKGrid', () => ({
   ),
 }));
 
-jest.mock('../../../common/UniswapTradeButton', () => ({
-  UniswapTradeButton: () => <a href="https://app.uniswap.org">Uniswap</a>,
-}));
-
 const NBSP = String.fromCharCode(160);
 
 const makeForm = (overrides: Partial<GesturePanelFormState> = {}): GesturePanelFormState => ({
@@ -376,6 +372,19 @@ describe('GesturePanel', () => {
     expect(within(rows).getByTestId('panel-cst-metric-reward')).toHaveTextContent(
       /home\.form\.reward\.previewTitle.*100\.00 CST/,
     );
+  });
+
+  it('opens the Observatory swap from the CST method without navigating away', () => {
+    const onOpenSwap = jest.fn();
+    render(
+      <GesturePanel
+        {...baseProps}
+        form={makeForm({ gestureType: 'CST' })}
+        onOpenSwap={onOpenSwap}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'home.swap.title' }));
+    expect(onOpenSwap).toHaveBeenCalledTimes(1);
   });
 
   it('shows the CST economics as reward, cost and a signed net', () => {

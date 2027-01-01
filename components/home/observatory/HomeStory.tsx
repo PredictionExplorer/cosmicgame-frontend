@@ -1,8 +1,6 @@
 import { ArrowRight, Images } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { SiteLink } from '@/components/layout/SiteLink';
-import { CST_UNISWAP_SWAP_URL } from '@/config/uniswap';
 import { Link } from '@/i18n/navigation';
 import { CstTokenIcon, GestureIcon, PublicGoodsIcon } from '@/lib/conceptIcons';
 import { TOUCH_TARGET_TEXT_LINK_CLASS } from '@/lib/touch-target';
@@ -22,6 +20,7 @@ const LINK_CLASS = cn(
 );
 
 export interface HomeStoryProps {
+  onOpenSwap: () => void;
   className?: string;
 }
 
@@ -30,9 +29,8 @@ export interface HomeStoryProps {
  * and where the reserve goes, as three short notes behind a native
  * disclosure at the end of the page. The artwork itself hangs on the desk.
  */
-export function HomeStory({ className }: HomeStoryProps) {
+export function HomeStory({ className, onOpenSwap }: HomeStoryProps) {
   const t = useTranslations('home');
-  const tNav = useTranslations('nav');
   return (
     <DeskDisclosure
       testId="home-story-section"
@@ -73,9 +71,10 @@ export function HomeStory({ className }: HomeStoryProps) {
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
           {/* CST pays for Gestures; where to get it is part of the story. */}
-          <SiteLink href={CST_UNISWAP_SWAP_URL} kind="external" className={LINK_CLASS}>
-            {tNav('ecosystem.uniswap.defaultLabel')}
-          </SiteLink>
+          <button type="button" aria-haspopup="dialog" onClick={onOpenSwap} className={LINK_CLASS}>
+            {t('swap.title')}
+            <ArrowRight className="size-3.5" aria-hidden />
+          </button>
         </div>
       </div>
     </DeskDisclosure>

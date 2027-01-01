@@ -25,6 +25,20 @@ beforeEach(() => {
 });
 
 describe('useTokenPrice', () => {
+  it('waits for the primary reference to fail before fetching a fallback', async () => {
+    mockedAxios.get.mockResolvedValue({ data: { ethereum: { usd: 2500 } } });
+    const { result, rerender } = renderHook(
+      (enabled: boolean) => useTokenPrice('ethereum', enabled),
+      {
+        initialProps: false,
+      },
+    );
+    expect(mockedAxios.get).not.toHaveBeenCalled();
+    rerender(true);
+    await waitFor(() => expect(result.current).toBe(2500));
+    expect(mockedAxios.get).toHaveBeenCalledTimes(1);
+  });
+
   describe('default behaviour (ethereum)', () => {
     it('returns 0 as the initial price', async () => {
       mockedAxios.get.mockReturnValue(new Promise(() => {}));

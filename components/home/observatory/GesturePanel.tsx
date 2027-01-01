@@ -2,12 +2,11 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { formatEther, zeroAddress } from 'viem';
-import { ArrowRight, ChevronDown, PenLine, Settings2 } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, ChevronDown, PenLine, Settings2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { protocolFacts } from '@/content/protocol-facts';
 
-import { UniswapTradeButton } from '@/components/common/UniswapTradeButton';
 import { needsNftSelection, NftShortcut } from '@/components/nft/NftAttachmentPicker';
 import PaginationRWLKGrid from '@/components/nft/PaginationRWLKGrid';
 import { Amount } from '@/components/ui/amount';
@@ -132,6 +131,7 @@ export interface GesturePanelProps {
   /** True once the finalization clock has ended. */
   cycleTimerEnded: boolean;
   onSubmit: () => void;
+  onOpenSwap?: () => void;
   /** Method switch that also resets any picked RandomWalk token. */
   onSelectGestureType: (value: string) => void;
   /**
@@ -201,6 +201,7 @@ export function GesturePanel({
   cycleTimerEnded,
   onSubmit,
   onSelectGestureType,
+  onOpenSwap,
   variant = 'card',
   cycleSpend = null,
   onGoToFinalize,
@@ -833,7 +834,18 @@ export function GesturePanel({
           <h2 id={`gesture-panel-title-${variant}`} className="type-heading-3 text-foreground">
             {t('form.title')}
           </h2>
-          {!loading && gestureType === 'CST' && <UniswapTradeButton variant="compact" />}
+          {!loading && gestureType === 'CST' && onOpenSwap && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              aria-haspopup="dialog"
+              onClick={onOpenSwap}
+            >
+              <ArrowLeftRight aria-hidden />
+              {t('swap.title')}
+            </Button>
+          )}
         </header>
         {decision}
         {action}

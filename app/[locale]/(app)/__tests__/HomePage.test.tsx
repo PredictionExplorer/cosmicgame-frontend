@@ -357,8 +357,8 @@ jest.mock('../../../../components/nft/PaginationRWLKGrid', () => ({
   ),
 }));
 
-jest.mock('../../../../components/common/UniswapTradeButton', () => ({
-  UniswapTradeButton: () => <a href="https://app.uniswap.org">Uniswap</a>,
+jest.mock('@/hooks/useCstPrice', () => ({
+  useCstPrice: () => ({ data: { cstUsd: 0.2516, ethUsd: 2000 } }),
 }));
 
 jest.mock('../../../../utils/errors', () => ({
@@ -587,6 +587,11 @@ describe('HomePage', () => {
     );
     expect(screen.getByTestId('pulse-last-gesture')).toHaveTextContent(
       /home\.ticker\.age\.seconds/,
+    );
+    expect(within(header).getByTestId('cst-price')).toHaveTextContent('$0.2516');
+    expect(within(header).getByRole('button', { name: /home\.swap\.open/ })).toHaveAttribute(
+      'aria-haspopup',
+      'dialog',
     );
     expect(within(header).getByRole('link', { name: /home\.deck\.newHere/ })).toHaveAttribute(
       'href',
