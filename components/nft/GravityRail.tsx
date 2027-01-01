@@ -1,6 +1,5 @@
 'use client';
 
-import { type RefObject } from 'react';
 import { ArrowUpRight, Camera, ChevronDown, Film, Pause } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -21,14 +20,7 @@ interface RailProps {
   selected: GravityPhoto;
   moving: boolean;
   select: (next: GravityView) => void;
-  player: RefObject<HTMLVideoElement | null>;
-}
-
-/** Seek inside a frame. A film opened with reduced motion may have no metadata yet. */
-export function holdExposure(video: HTMLVideoElement, frame: number) {
-  video.pause();
-  if (video.readyState === 0) video.preload = 'metadata';
-  video.currentTime = (frame + 0.5) / 60;
+  pauseAt: (seconds: number) => void;
 }
 
 function FileLink({ href, children }: { href: string; children: string }) {
@@ -45,7 +37,7 @@ function FileLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-export function GravityRail({ set, selected, moving, select, player }: RailProps) {
+export function GravityRail({ set, selected, moving, select, pauseAt }: RailProps) {
   const t = useTranslations('detail.gravity');
   const locale = useLocale();
 
@@ -87,9 +79,7 @@ export function GravityRail({ set, selected, moving, select, player }: RailProps
               type="button"
               size="sm"
               variant="outline"
-              onClick={() => {
-                if (player.current) holdExposure(player.current, film.apexFrame);
-              }}
+              onClick={() => pauseAt((film.apexFrame + 0.5) / 60)}
             >
               <Pause aria-hidden />
               {t('freeze')}
