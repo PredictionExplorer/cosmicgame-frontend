@@ -2,7 +2,7 @@ import { filmClock, galleryFilm, runningTimes } from '../galleryFilms';
 
 const seed = '0x' + '7'.repeat(64);
 describe('the gallery film programme', () => {
-  it('offers the film for this seed, with the same Ink order as the player', () => {
+  it('offers the film for this seed, with the same Ink order as the viewer', () => {
     const films = runningTimes({
       [seed]: { light: 30.03, short: 30.03, medium: 119.7, slow: 302, gravity: 59 },
     });
