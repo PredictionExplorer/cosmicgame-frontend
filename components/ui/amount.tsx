@@ -8,7 +8,7 @@ import {
   type AmountInput,
   type AmountOptions,
   type AmountUnit,
-} from '@/utils/format';
+} from '@/utils/format/numbers';
 import { cn } from '@/lib/utils';
 
 export interface AmountProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {

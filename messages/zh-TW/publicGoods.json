@@ -5,9 +5,16 @@
     "due": "本週期應轉入",
     "dueCaption": "目前週期儲備的 {percent}",
     "inVault": "金庫現存",
-    "retrieved": "累計已取回",
     "beneficiaryNote": "<guild>Protocol Guild</guild> 是資助以太坊核心貢獻者的集體機制。",
     "forwardNote": "任何人都可以把金庫餘額轉撥給 Protocol Guild，只需支付 Gas 費。"
+  },
+  "guild": {
+    "forwarded": "已轉撥給 Protocol Guild",
+    "transfers": "{count, plural, other {# 筆轉撥}}",
+    "latest": "最近一筆轉撥",
+    "history": "檢視轉撥紀錄",
+    "unavailable": "目前無法取得轉撥總額",
+    "scope": "總額只計入從公共財金庫轉撥給 Protocol Guild 的 ETH。"
   },
   "ledger": {
     "contributions": "資助紀錄",

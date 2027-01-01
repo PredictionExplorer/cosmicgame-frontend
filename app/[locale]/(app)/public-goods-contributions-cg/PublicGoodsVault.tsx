@@ -8,10 +8,13 @@ import { protocolFacts } from '@/content/protocol-facts';
 
 import { OUTBOUND_LINKS } from '@/config/siteNav';
 import { useContractAddresses } from '@/contexts/ContractAddressesContext';
+import { useCharityWithdrawals } from '@/hooks/useApiQuery';
+import { summarizeGuildTransfers } from '@/lib/protocolGuild';
 import type { DashboardInfo } from '@/services/api';
 import { toFiniteNumber } from '@/utils/finiteNumber';
 import { formatPercent } from '@/utils/format';
 import { ForwardVaultFunds } from '@/components/donations/ForwardVaultFunds';
+import { GuildTransferSummary } from '@/components/donations/GuildTransferSummary';
 import { useVaultBalance, vaultBalanceEth } from '@/components/donations/useVaultBalance';
 import { VaultAddressRow } from '@/components/donations/VaultAddressRow';
 import { SiteLink } from '@/components/layout/SiteLink';
@@ -45,6 +48,7 @@ export function PublicGoodsVault({ dashboard, loading }: PublicGoodsVaultProps) 
   const headingId = useId();
   const chainBalance = useVaultBalance(charity);
   const inVault = vaultBalanceEth(chainBalance, toFiniteNumber(dashboard?.CharityBalanceEth));
+  const transfers = useCharityWithdrawals();
 
   const percent = toFiniteNumber(dashboard?.CharityPercentage);
   const reserve = toFiniteNumber(dashboard?.CosmicGameBalanceEth);
@@ -59,6 +63,11 @@ export function PublicGoodsVault({ dashboard, loading }: PublicGoodsVaultProps) 
 
   const figures: PageHeaderFigure[] = [
     {
+      id: 'inVault',
+      label: t('vault.inVault'),
+      value: inVault === undefined ? <Skeleton className="h-7 w-28" /> : eth(inVault),
+    },
+    {
       id: 'due',
       label: t('vault.due'),
       value: eth(due),
@@ -66,17 +75,6 @@ export function PublicGoodsVault({ dashboard, loading }: PublicGoodsVaultProps) 
         percent !== null
           ? t('vault.dueCaption', { percent: formatPercent(percent, locale) })
           : undefined,
-    },
-    {
-      id: 'inVault',
-      label: t('vault.inVault'),
-      // The chain's reading once it answers; a skeleton while it is being read.
-      value: inVault === undefined ? <Skeleton className="h-7 w-28" /> : eth(inVault),
-    },
-    {
-      id: 'retrieved',
-      label: t('vault.retrieved'),
-      value: eth(toFiniteNumber(dashboard?.MainStats?.SumWithdrawals)),
     },
   ];
 
@@ -104,15 +102,23 @@ export function PublicGoodsVault({ dashboard, loading }: PublicGoodsVaultProps) 
           ),
         })}
       </p>
-      {charity ? <VaultAddressRow address={charity} className="mb-2" /> : null}
-      <PageHeaderFigures figures={figures} className="mt-0 sm:mt-0" />
-      {charity && typeof inVault === 'number' && inVault > 0 ? (
-        <ForwardVaultFunds
-          vaultAddress={charity}
-          note={t('vault.forwardNote')}
-          className="mt-6 max-w-xl"
+      <div className="grid items-start gap-5 border-t border-rule py-6 lg:grid-cols-[5fr_7fr] lg:gap-10">
+        <GuildTransferSummary
+          host="app"
+          summary={transfers.isLoading ? undefined : summarizeGuildTransfers(transfers.data)}
         />
-      ) : null}
+        <div className="min-w-0 border-rule-faint max-lg:border-t max-lg:pt-5 lg:border-s lg:ps-10">
+          <PageHeaderFigures figures={figures} className="mt-0 sm:mt-0" />
+          {charity && typeof inVault === 'number' && inVault > 0 ? (
+            <ForwardVaultFunds
+              vaultAddress={charity}
+              note={t('vault.forwardNote')}
+              className="mt-6 max-w-xl"
+            />
+          ) : null}
+        </div>
+      </div>
+      {charity ? <VaultAddressRow address={charity} /> : null}
     </section>
   );
 }

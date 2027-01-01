@@ -5,9 +5,16 @@
     "due": "Due from this cycle",
     "dueCaption": "{percent} of the Cycle Reserve so far",
     "inVault": "In the vault now",
-    "retrieved": "Retrieved so far",
     "beneficiaryNote": "<guild>Protocol Guild</guild> funds the contributors who maintain Ethereum’s core protocol.",
     "forwardNote": "Anyone can forward the vault’s balance to Protocol Guild; it costs only gas."
+  },
+  "guild": {
+    "forwarded": "Forwarded to Protocol Guild",
+    "transfers": "{count, plural, one {# transfer} other {# transfers}}",
+    "latest": "Last transfer",
+    "history": "View transfers",
+    "unavailable": "Transfer total unavailable",
+    "scope": "Only ETH sent from the Public Goods Vault to Protocol Guild counts toward this total."
   },
   "ledger": {
     "contributions": "Contributions",

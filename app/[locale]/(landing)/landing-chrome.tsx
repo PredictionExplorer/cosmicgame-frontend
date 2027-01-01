@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 
 import { getLandingContent } from '@/content/landing';
 
@@ -29,6 +29,9 @@ export async function LandingChrome({
   // components here only reach the small chrome set — scoping keeps the
   // full ~300 KB catalog out of the marketing HTML.
   const chromeMessages = pickMessages(await getMessages({ locale }), LANDING_CHROME_NAMESPACES);
+  // Share just the transfer figure with the app, leaving wallet and form copy out.
+  const publicGoods = await getTranslations({ locale, namespace: 'publicGoods' });
+  chromeMessages.publicGoods = { guild: publicGoods.raw('guild') };
   return (
     <NextIntlClientProvider messages={chromeMessages}>
       <LandingShell footer={<LandingFooter />} sections={sections}>

@@ -19,6 +19,7 @@ import {
   ETHDonationSchema,
   safeValidate,
   safeValidateListSample,
+  validateList,
 } from './schemas';
 import type {
   CharityWithdrawal,
@@ -27,6 +28,7 @@ import type {
   DonatedERC20Token,
   NFTDonationStatsEntry,
 } from './types';
+import { parseVaultTransfers, VAULT_TRANSFERS_PATH } from './vaultTransfers';
 
 function toFiniteNumber(v: unknown): number {
   if (typeof v === 'number' && Number.isFinite(v)) return v;
@@ -230,16 +232,14 @@ export function get_charity_voluntary(opts?: ApiRequestOptions): Promise<ETHDona
   }, []);
 }
 
-/** Fetches charity withdrawal records (funds sent to the charity address). */
+/** A failed read must not be published as zero ETH forwarded from the vault. */
 export function get_charity_withdrawals(opts?: ApiRequestOptions): Promise<CharityWithdrawal[]> {
-  return apiCall(async () => {
-    const { data } = await apiGet(getAPIUrl('donations/charity/withdrawals'), opts);
-    return safeValidateListSample(
-      CharityWithdrawalSchema,
-      flattenTxArray<CharityWithdrawal>(data.CharityWithdrawals),
-      'charityWithdrawals',
-    ) as CharityWithdrawal[];
-  }, []);
+  return apiCallRequired(async () => {
+    const { data } = await apiGet(getAPIUrl(VAULT_TRANSFERS_PATH), opts);
+    const rows = parseVaultTransfers(data);
+    validateList(CharityWithdrawalSchema, rows, 'charityWithdrawals');
+    return rows;
+  });
 }
 
 /** Fetches donated NFTs with normalized field names (optionally paged). */

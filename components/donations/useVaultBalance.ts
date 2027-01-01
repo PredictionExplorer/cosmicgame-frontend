@@ -24,6 +24,8 @@ export function useVaultBalance(vault: string | null | undefined) {
     queryFn: () => publicClient!.getBalance({ address: vault as Address }),
     enabled,
     staleTime: 15_000,
+    // Match the transfer ledger when someone else forwards the balance.
+    refetchInterval: 60_000,
   });
   return { query, enabled };
 }

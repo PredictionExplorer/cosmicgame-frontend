@@ -45,8 +45,13 @@ async function getRouteSeeds(route: SeoSummaryRoute): Promise<QuerySeedEntry[]> 
       return seed(['namedNFTs'], readNamedNfts);
     case 'used-rwlk-nfts':
       return seed(['usedRWLKNFTs'], readUsedRwlkNfts);
-    case 'public-goods-contributions-cg':
-      return seed(['charityCGDeposits'], readPublicGoodsDeposits);
+    case 'public-goods-contributions-cg': {
+      const [deposits, transfers] = await Promise.all([
+        seed(['charityCGDeposits'], readPublicGoodsDeposits),
+        seed(['charityWithdrawals'], readPublicGoodsRetrievals),
+      ]);
+      return [...deposits, ...transfers];
+    }
     case 'public-goods-contributions-voluntary':
       return seed(['charityVoluntary'], readVoluntaryPublicGoods);
     case 'public-goods-retrievals':

@@ -1,13 +1,17 @@
+import { protocolFacts } from '@/content/protocol-facts';
+
 import { checkA11y, fireEvent, render, screen } from '@/test-utils';
 
 import CharityCGDeposits from '../CharityCGDeposits';
 
 const mockUseCharityCGDeposits = jest.fn();
+const mockTransfers = jest.fn();
 const mockUseDashboardInfo = jest.fn();
 const mockRefetch = jest.fn();
 
 jest.mock('@/hooks/useApiQuery', () => ({
   useCharityCGDeposits: (...args: unknown[]) => mockUseCharityCGDeposits(...args),
+  useCharityWithdrawals: () => mockTransfers(),
   useDashboardInfo: (...args: unknown[]) => mockUseDashboardInfo(...args),
 }));
 
@@ -52,6 +56,7 @@ function withDeposits(
 beforeEach(() => {
   jest.clearAllMocks();
   mockUseDashboardInfo.mockReturnValue({ data: undefined });
+  mockTransfers.mockReturnValue({ data: [], isLoading: false });
   withDeposits([]);
 });
 
@@ -106,13 +111,42 @@ describe('CharityCGDeposits', () => {
       expect(vault).toHaveTextContent('retrieved for Protocol Guild');
     });
 
-    it("shows the live cycle's share, the balance and what has been retrieved", () => {
+    it('distinguishes the pending share, the balance and completed Guild transfers', () => {
       mockUseDashboardInfo.mockReturnValue({ data: dashboard, isLoading: false });
+      mockTransfers.mockReturnValue({
+        data: [
+          {
+            EvtLogId: 17,
+            TxHash: '0xabc',
+            TimeStamp: 1_798_773_988,
+            DestinationAddr: protocolFacts.publicGoodsBeneficiary.address,
+            Amount: '6289380583046606926',
+            AmountEth: 6.289380583046607,
+          },
+        ],
+      });
       render(<CharityCGDeposits header={HEADER} />);
       expect(figure('Due from this cycle')).toHaveTextContent('0.70');
       expect(figure('Due from this cycle')).toHaveTextContent('7% of the Cycle Reserve so far');
       expect(figure('In the vault now')).toHaveTextContent('0.50');
-      expect(figure('Retrieved so far')).toHaveTextContent('0.40');
+      const guild = figure('Forwarded to Protocol Guild');
+      expect(guild).toHaveTextContent('6.2894 ETH');
+      expect(guild).toHaveTextContent('1 transfer');
+      expect(guild).toHaveTextContent('Last transfer Jan 1, 2027');
+      expect(guild?.querySelector('data')).toHaveAttribute('value', '6.289380583046606926');
+      expect(screen.getByRole('link', { name: 'View transfers' })).toHaveAttribute(
+        'href',
+        '/public-goods-retrievals',
+      );
+    });
+
+    it('never credits an all-recipient dashboard amount when the ledger failed', () => {
+      mockUseDashboardInfo.mockReturnValue({ data: dashboard, isLoading: false });
+      mockTransfers.mockReturnValue({ data: undefined, isLoading: false, isError: true });
+      render(<CharityCGDeposits header={HEADER} />);
+      expect(figure('Forwarded to Protocol Guild')).toHaveTextContent('Transfer total unavailable');
+      expect(figure('Forwarded to Protocol Guild')?.querySelector('data')).toBeNull();
+      expect(figure('In the vault now')).toHaveTextContent('0.50');
     });
 
     it('marks a figure it could not read as unavailable, never 0', () => {
@@ -127,6 +161,7 @@ describe('CharityCGDeposits', () => {
 
     it('holds each figure with a placeholder while the dashboard loads', () => {
       mockUseDashboardInfo.mockReturnValue({ data: undefined, isLoading: true });
+      mockTransfers.mockReturnValue({ data: undefined, isLoading: true });
       const { container } = render(<CharityCGDeposits header={HEADER} />);
       const vault = screen.getByRole('region', { name: 'formats.address.known.publicGoods' });
       expect(vault.querySelectorAll('[data-slot="skeleton"]').length).toBe(3);

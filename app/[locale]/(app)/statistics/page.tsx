@@ -41,7 +41,7 @@ export default async function Page({ params }: PageProps) {
   const url = localeHref(APP_ORIGIN, '/statistics', locale);
 
   return (
-    <PageMessages namespaces={['contracts', 'statistics', 'tables']}>
+    <PageMessages namespaces={['contracts', 'publicGoods', 'statistics', 'tables']}>
       <>
         <JsonLd
           data={[

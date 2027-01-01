@@ -946,6 +946,49 @@ describe('server-rendered page headers', () => {
       expect(chip).toHaveAttribute('href', `/user/${address}`);
     });
 
+    it('tracks Guild receipts with the ledger and separates any other beneficiary', async () => {
+      const transfer = {
+        DestinationAddr: protocolFacts.publicGoodsBeneficiary.address,
+        Amount: '1000000000000000001',
+        AmountEth: 1,
+        TimeStamp: 1_786_100_000,
+        EvtLogId: 11,
+        TxHash: '0xabc',
+      };
+      mockPublicGoodsRetrievals.mockResolvedValue([transfer]);
+      const header = await PublicDataRouteSeoSummary({ route: 'public-goods-retrievals' });
+      const view = render(header);
+      expect(figureValue('totalEth').closest('div')).toHaveTextContent(
+        'Forwarded to Protocol Guild',
+      );
+      expect(figureValue('totalEth').querySelector('data')).toHaveAttribute(
+        'value',
+        '1.000000000000000001',
+      );
+      mockLists.retrievals = {
+        data: [
+          transfer,
+          {
+            ...transfer,
+            EvtLogId: 12,
+            DestinationAddr: WALLET_B,
+            TimeStamp: transfer.TimeStamp + 1,
+          },
+        ],
+        isLoading: false,
+      };
+      view.rerender(await PublicDataRouteSeoSummary({ route: 'public-goods-retrievals' }));
+      expect(figureValue('totalEth')).toHaveTextContent('2.0000 ETH');
+      expect(figureValue('totalEth').closest('div')).toHaveTextContent(
+        'Forwarded to Protocol Guild 1.0000 ETH',
+      );
+      expect(figureValue('records')).toHaveTextContent('2');
+      expect(within(figureValue('beneficiary') as HTMLElement).getByRole('link')).toHaveAttribute(
+        'href',
+        `/user/${WALLET_B}`,
+      );
+    });
+
     it('names the latest Public Goods beneficiary from the retrievals', async () => {
       mockPublicGoodsRetrievals.mockResolvedValue([
         { AmountEth: 1, TimeStamp: 100, DestinationAddr: WALLET_B },

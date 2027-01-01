@@ -148,7 +148,7 @@ export const LANDING_STRUCTURE = {
     cardTableRows: [
       { id: 'contributors', value: '170+' },
       { id: 'enforcement' },
-      { id: 'recipient', value: 'pg.eth' },
+      { id: 'recipient', value: protocolFacts.publicGoodsBeneficiary.name },
     ],
     ctaHref: 'https://protocol-guild.readthedocs.io',
   },

@@ -10,7 +10,6 @@ import { UnknownValue } from '@/components/ui/unknown-value';
 import {
   useCharityCGDeposits,
   useCharityVoluntary,
-  useCharityWithdrawals,
   useClaimHistory,
   useDonationsNFTList,
   useMarketingRewards,
@@ -35,8 +34,7 @@ export type RefillSource =
   | 'namedNfts'
   | 'usedRwlkNfts'
   | 'publicGoodsDeposits'
-  | 'voluntaryPublicGoods'
-  | 'publicGoodsRetrievals';
+  | 'voluntaryPublicGoods';
 
 interface ListRead {
   data: readonly object[] | null | undefined;
@@ -98,9 +96,6 @@ function PublicGoodsDepositsFigure(props: MeasureProps) {
 function VoluntaryPublicGoodsFigure(props: MeasureProps) {
   return <MeasuredFigure read={useCharityVoluntary()} {...props} />;
 }
-function PublicGoodsRetrievalsFigure(props: MeasureProps) {
-  return <MeasuredFigure read={useCharityWithdrawals()} {...props} />;
-}
 
 const SOURCE_FIGURES: Record<RefillSource, (props: MeasureProps) => ReactElement> = {
   roundList: RoundListFigure,
@@ -111,7 +106,6 @@ const SOURCE_FIGURES: Record<RefillSource, (props: MeasureProps) => ReactElement
   usedRwlkNfts: UsedRwlkNftsFigure,
   publicGoodsDeposits: PublicGoodsDepositsFigure,
   voluntaryPublicGoods: VoluntaryPublicGoodsFigure,
-  publicGoodsRetrievals: PublicGoodsRetrievalsFigure,
 };
 
 /**

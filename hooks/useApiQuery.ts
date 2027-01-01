@@ -883,6 +883,8 @@ export function useCharityWithdrawals() {
     queryKey: ['charityWithdrawals'],
     queryFn: ({ signal }) => api.get_charity_withdrawals({ signal }),
     staleTime: 60_000,
+    // A confirmed forward can take another block to appear in the index.
+    refetchInterval: 60_000,
   });
 }
 

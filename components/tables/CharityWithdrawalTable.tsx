@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import { protocolFacts } from '@/content/protocol-facts';
 
+import { transferWei } from '@/lib/protocolGuild';
 import { sameAddress } from '@/utils/format';
 import { AddressChip } from '@/components/ui/address-chip';
 import { Amount } from '@/components/ui/amount';
@@ -51,7 +52,7 @@ const CharityWithdrawalTable = ({ list, ...state }: CharityWithdrawalTableProps)
     (row: CharityWithdrawal): PhoneRecordContent => ({
       title: <KindValue kind="datetime" value={row.TimeStamp} txHash={row.TxHash} year="always" />,
       titleEnd: (
-        <Amount value={row.AmountEth} unit="ETH" context="table" unitClassName="text-subtle" />
+        <Amount value={transferWei(row)} unit="ETH" context="table" unitClassName="text-subtle" />
       ),
       details: [destination(row)],
     }),
@@ -82,7 +83,7 @@ const CharityWithdrawalTable = ({ list, ...state }: CharityWithdrawalTableProps)
         id: 'amount',
         kind: 'amount',
         header: t('columns.amountEth'),
-        value: (row) => row.AmountEth,
+        value: transferWei,
         showUnit: false,
         sortable: true,
         phone: 'omit',

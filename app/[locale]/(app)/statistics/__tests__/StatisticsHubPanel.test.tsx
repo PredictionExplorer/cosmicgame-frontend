@@ -1,5 +1,7 @@
 import userEvent from '@testing-library/user-event';
 
+import { protocolFacts } from '@/content/protocol-facts';
+import { guild } from '@/messages/en/publicGoods.json';
 import statisticsMessages from '@/messages/en/statistics.json';
 
 import { render, screen, within, checkA11y } from '@/test-utils';
@@ -11,10 +13,12 @@ import { createDashboardInfo } from '../test-support/statisticsTestFixtures';
 const mockUseDashboardInfo = jest.fn();
 const mockUseCTStatistics = jest.fn();
 const mockUseGestureFrequency = jest.fn();
+const mockUseVaultTransfers = jest.fn();
 
 jest.mock('../../../../../hooks/useApiQuery', () => ({
   useDashboardInfo: (...args: unknown[]) => mockUseDashboardInfo(...args),
   useCTStatistics: (...args: unknown[]) => mockUseCTStatistics(...args),
+  useCharityWithdrawals: () => mockUseVaultTransfers(),
   // lexicon-allow-start: the hook name mirrors the backend route
   useBidFrequency: (...args: unknown[]) => mockUseGestureFrequency(...args),
   // lexicon-allow-end
@@ -41,12 +45,24 @@ function baseQueryState() {
 }
 
 const { hub, metrics, groups, navigation } = statisticsMessages;
+const guildTransfer = {
+  DestinationAddr: protocolFacts.publicGoodsBeneficiary.address.toLowerCase(),
+  EvtLogId: 1,
+  TxHash: `0x${'a'.repeat(64)}`,
+  TimeStamp: 1_800_000_000,
+  Amount: '1250000000000000001',
+  AmountEth: 1.25,
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
   mockDashboard();
   mockUseCTStatistics.mockReturnValue({ data: { TotalSupplyEth: 55707.11 }, isLoading: false });
   mockUseGestureFrequency.mockReturnValue({ data: [], isLoading: false, isError: false });
+  mockUseVaultTransfers.mockReturnValue({
+    data: [guildTransfer, { ...guildTransfer, EvtLogId: 2, Amount: undefined, AmountEth: 2.25 }],
+    isLoading: false,
+  });
 });
 
 describe('StatisticsHubPanel', () => {
@@ -193,6 +209,59 @@ describe('StatisticsHubPanel', () => {
       .getByRole('heading', { name: groups.publicGoods.label })
       .closest('div')!.parentElement!;
     expect(within(publicGoods).queryByText(metrics.totalContributedEth.label)).toBeNull();
+  });
+
+  it('links the exact Guild total to the transfer ledger without repeating the same total', () => {
+    render(<StatisticsHubPanel />);
+    const link = screen.getByRole('link', { name: /Forwarded to Protocol Guild 3\.5000\sETH/ });
+    expect(link).toHaveAttribute('href', '/public-goods-retrievals');
+    expect(link.querySelector('data')).toHaveAttribute('value', '3.500000000000000001');
+    expect(link.closest('dd')).toHaveTextContent('2 transfers');
+    expect(screen.getByText(guild.scope)).toBeInTheDocument();
+    expect(screen.queryByText(metrics.totalPublicGoodsRetrieved.label)).toBeNull();
+  });
+
+  it('keeps the all-recipient total separate when another address also received ETH', () => {
+    mockUseVaultTransfers.mockReturnValue({
+      data: [
+        guildTransfer,
+        {
+          ...guildTransfer,
+          DestinationAddr: `0x${'b'.repeat(40)}`,
+          EvtLogId: 2,
+          Amount: undefined,
+          AmountEth: 2.25,
+        },
+      ],
+    });
+    render(<StatisticsHubPanel />);
+    expect(
+      screen.getByRole('link', { name: /Forwarded to Protocol Guild 1\.2500\sETH/ }).closest('dd'),
+    ).toHaveTextContent('1 transfer');
+    expect(
+      screen.getByRole('link', { name: /Total Public Goods retrieved 3\.5000\sETH/ }),
+    ).toHaveAttribute('href', '/public-goods-retrievals');
+  });
+
+  it('omits the link when no ETH has reached the Guild', () => {
+    mockUseVaultTransfers.mockReturnValue({ data: [] });
+    render(<StatisticsHubPanel />);
+    const row = screen.getAllByText(guild.forwarded)[0]!.parentElement!;
+    expect(row).toHaveTextContent('0.0000 ETH');
+    expect(row).toHaveTextContent('0 transfers');
+    expect(within(row).queryByRole('link')).toBeNull();
+  });
+
+  it('keeps the dashboard visible while transfers load or fail without reporting a zero', () => {
+    mockUseVaultTransfers.mockReturnValue({ isLoading: true });
+    const { rerender } = render(<StatisticsHubPanel />);
+    const row = screen.getAllByText(guild.forwarded)[0]!.parentElement!;
+    expect(row.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
+    mockUseVaultTransfers.mockReturnValue({ isLoading: false, isError: true });
+    rerender(<StatisticsHubPanel />);
+    expect(row).toHaveTextContent(guild.unavailable);
+    expect(row).not.toHaveTextContent('0.0000 ETH');
+    expect(within(row).queryByRole('link')).toBeNull();
   });
 
   it('shows an unread figure as unavailable, never as 0', () => {

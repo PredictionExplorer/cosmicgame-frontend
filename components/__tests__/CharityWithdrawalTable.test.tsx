@@ -54,6 +54,7 @@ describe('CharityWithdrawalTable', () => {
             TimeStamp: 1701346718,
             DateTime: '2023-11-30T12:18:38Z',
             DestinationAddr: address.toLowerCase(),
+            Amount: '1000000000000000001',
             AmountEth: 1,
           },
         ]}
@@ -62,6 +63,7 @@ describe('CharityWithdrawalTable', () => {
     // In the ledger's cell and in the phone record alike.
     expect(screen.getAllByText(name)).toHaveLength(2);
     expect(screen.getAllByTitle(`${name} · ${address}`)).toHaveLength(2);
+    expect(screen.getAllByTitle(/1\.000000000000000001/)).toHaveLength(2);
   });
 
   test('external links have rel="noopener noreferrer"', () => {

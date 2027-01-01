@@ -5,18 +5,18 @@ import { cn } from '@/lib/utils';
 import { SiteLink } from '@/components/layout/SiteLink';
 import { buttonVariants } from '@/components/ui/button';
 
+import { LandingGuildTransfers } from './LandingGuildTransfers';
 import { LandingSection, SectionHeading } from './SectionHeading';
 import styles from './Landing.module.css';
 
 /**
- * Public Goods: the argument on the left, the one figure on the right with
- * its facts as spec rows, and the tax note as a footnote under it (legal
- * copy that should be read, not weighed like the pitch).
+ * Lead with what reached the Guild. The current allocation rate is a
+ * separate protocol parameter, never a proxy for receipts.
  */
 export function PublicGoods({ publicGoods }: { publicGoods: LandingContent['publicGoods'] }) {
   const { card, cta } = publicGoods;
   return (
-    <LandingSection labelledBy="landing-public-goods-heading">
+    <LandingSection id="public-goods" labelledBy="landing-public-goods-heading">
       <div className={styles.twoUp}>
         <div>
           <SectionHeading
@@ -38,10 +38,15 @@ export function PublicGoods({ publicGoods }: { publicGoods: LandingContent['publ
         </div>
 
         <div className={styles.figurePanel}>
-          <p className="type-label text-subtle">{card.label}</p>
-          <p className="type-figure-xl mt-3">{card.percentage}</p>
-          <p className="type-body-md mt-3 text-muted-foreground">{card.description}</p>
+          <LandingGuildTransfers />
           <dl className={styles.specRows}>
+            <div className={styles.specRow}>
+              <dt className="type-label text-subtle">{card.label}</dt>
+              <dd className="type-figure-sm">
+                {card.percentage}
+                <span className="sr-only"> {card.description}</span>
+              </dd>
+            </div>
             {card.tableRows.map((row) => (
               <div key={row.label} className={styles.specRow}>
                 <dt className="type-label text-subtle">{row.label}</dt>

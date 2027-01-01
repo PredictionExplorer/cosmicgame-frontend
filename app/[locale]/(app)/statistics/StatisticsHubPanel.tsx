@@ -4,19 +4,22 @@ import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { protocolFacts } from '@/content/protocol-facts';
+
 import { Link } from '@/i18n/navigation';
+import { summarizeGuildTransfers } from '@/lib/protocolGuild';
 import { cn } from '@/lib/utils';
 import { toFiniteNumber } from '@/utils/finiteNumber';
-import { formatAmount } from '@/utils/format';
+import { formatAmount, sameAddress } from '@/utils/format';
 import { useFormat } from '@/hooks/useFormat';
 import { useHydrated } from '@/hooks/useHydrated';
-import { useCTStatistics, useDashboardInfo } from '@/hooks/useApiQuery';
+import { useCharityWithdrawals, useCTStatistics, useDashboardInfo } from '@/hooks/useApiQuery';
 import type { DashboardInfo } from '@/services/api/types';
 import { Amount } from '@/components/ui/amount';
 import { DateTime, useTimeZoneLabel } from '@/components/ui/date-time';
 import { ErrorState } from '@/components/ui/error-state';
 import { LiveStatus } from '@/components/ui/live-status';
-import { SkeletonDetailRows, SkeletonTable } from '@/components/ui/skeleton';
+import { Skeleton, SkeletonDetailRows, SkeletonTable } from '@/components/ui/skeleton';
 import { UnknownValue } from '@/components/ui/unknown-value';
 import { SiteLink } from '@/components/layout/SiteLink';
 import { SectionShell } from '@/components/statistics/SectionShell';
@@ -151,6 +154,7 @@ const RELATED_LINKS = [
 const StatisticsHubPanel = () => {
   const t = useTranslations('statistics');
   const tCommon = useTranslations('common');
+  const tGoods = useTranslations('publicGoods');
   const format = useFormat();
   const hydrated = useHydrated();
   const dashboard = useDashboardInfo();
@@ -158,6 +162,7 @@ const StatisticsHubPanel = () => {
   const data = hydrated ? dashboard.data : undefined;
   const isLoading = !hydrated || dashboard.isLoading;
   const ctStatistics = useCTStatistics();
+  const transfers = useCharityWithdrawals();
   const cstSupply = ctStatistics.isLoading
     ? undefined
     : toFiniteNumber(ctStatistics.data?.TotalSupplyEth);
@@ -186,6 +191,15 @@ const StatisticsHubPanel = () => {
   }
 
   const main = data.MainStats;
+  const guild = summarizeGuildTransfers(transfers.data);
+  // A separate all-recipient figure adds information only if another address received ETH.
+  const showAllRecipients =
+    guild !== null &&
+    transfers.data?.some(
+      (row) =>
+        row.AmountEth > 0 &&
+        !sameAddress(row.DestinationAddr, protocolFacts.publicGoodsBeneficiary.address),
+    );
   const unknown = <UnknownValue label={tCommon('status.unavailable')} />;
   const figures = sectionFigures(data, cstSupply, t, unknown, format.locale);
   // Spec-sheet figures sit in a column, so ETH keeps its 4 digits for zero too ("0.0000 ETH").
@@ -347,6 +361,23 @@ const StatisticsHubPanel = () => {
 
           <StatisticsGroup title={t('groups.publicGoods.label')}>
             <StatisticsItem
+              title={tGoods('guild.forwarded')}
+              value={
+                transfers.isLoading ? (
+                  <>
+                    <Skeleton as="span" className="inline-block h-4 w-24" />
+                    <span className="sr-only">{tCommon('status.loading')}</span>
+                  </>
+                ) : guild ? (
+                  <Amount value={guild.totalWei} unit="ETH" context="table" />
+                ) : (
+                  <UnknownValue label={tGoods('guild.unavailable')} />
+                )
+              }
+              caption={guild ? tGoods('guild.transfers', { count: guild.count }) : undefined}
+              href={ledger('/public-goods-retrievals', guild?.count)}
+            />
+            <StatisticsItem
               title={metric('publicGoodsBalance')}
               value={eth(data.CharityBalanceEth)}
             />
@@ -362,12 +393,14 @@ const StatisticsHubPanel = () => {
               caption={countCaption('hub.contributionCount', data.NumVoluntaryDonations)}
               href={ledger('/public-goods-contributions-voluntary', data.NumVoluntaryDonations)}
             />
-            <StatisticsItem
-              title={metric('totalPublicGoodsRetrieved')}
-              value={eth(main.SumWithdrawals)}
-              caption={countCaption('hub.retrievalCount', main.NumWithdrawals)}
-              href={ledger('/public-goods-retrievals', main.NumWithdrawals)}
-            />
+            {showAllRecipients ? (
+              <StatisticsItem
+                title={metric('totalPublicGoodsRetrieved')}
+                value={eth(main.SumWithdrawals)}
+                caption={countCaption('hub.retrievalCount', main.NumWithdrawals)}
+                href={ledger('/public-goods-retrievals', main.NumWithdrawals)}
+              />
+            ) : null}
             <StatisticsItem
               title={metric('attachedNfts')}
               value={count(data.NumDonatedNFTs)}
@@ -398,10 +431,13 @@ const StatisticsHubPanel = () => {
               'cstGestures',
               'randomWalkNftsUsed',
               'namedTokens',
+            ].map(definition),
+            { term: tGoods('guild.forwarded'), definition: tGoods('guild.scope') },
+            ...[
               'publicGoodsBalance',
               'protocolContributions',
               'voluntaryContributions',
-              'totalPublicGoodsRetrieved',
+              ...(showAllRecipients ? ['totalPublicGoodsRetrieved'] : []),
               'attachedNfts',
             ].map(definition),
           ]}

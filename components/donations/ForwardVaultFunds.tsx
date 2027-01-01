@@ -54,6 +54,7 @@ export function ForwardVaultFunds({
       onConfirmed: async () => {
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: [VAULT_BALANCE_QUERY_KEY] }),
+          queryClient.invalidateQueries({ queryKey: ['charityWithdrawals'] }),
           queryClient.invalidateQueries({ queryKey: ['dashboardInfo'] }),
         ]);
       },

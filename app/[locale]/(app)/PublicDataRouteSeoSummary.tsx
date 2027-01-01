@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { isAddress, zeroAddress } from 'viem';
+import { zeroAddress } from 'viem';
 
 import { protocolFacts } from '@/content/protocol-facts';
 
@@ -30,6 +30,8 @@ import {
   FINALIZED_INDEX_LINKS,
 } from './allocation-finalized/finalizedIndexSummary';
 import { ContributionFigure } from './eth-contribution/ContributionFigure';
+import { TransferFigures } from './public-goods-retrievals/TransferFigures';
+import { transferOverview } from './public-goods-retrievals/transferOverview';
 import { DashboardFigure } from './DashboardFigure';
 import { dashboardSeed } from './dashboardMetrics';
 import { PublicDataFigureRefill, type RefillSource } from './PublicDataFigureRefill';
@@ -227,19 +229,11 @@ interface FigureSpec {
 }
 
 interface RouteFigures {
+  /** A complete live figure row driven by the ledger query. */
+  facts?: ReactNode;
   figures: FigureSpec[];
   /** The reads the figures were built from; the snapshot is dated by those that resolved. */
   reads: readonly TimedRead<unknown>[];
-}
-
-/** The row with the newest `TimeStamp`, or null. */
-function latestRow<T extends { TimeStamp?: unknown }>(rows: readonly T[]): T | null {
-  let latest: T | null = null;
-  for (const row of rows) {
-    const ts = toFiniteNumber(row.TimeStamp) ?? 0;
-    if (latest === null || ts > (toFiniteNumber(latest.TimeStamp) ?? 0)) latest = row;
-  }
-  return latest;
 }
 
 async function getRouteFigures(
@@ -583,47 +577,26 @@ async function getRouteFigures(
       };
     }
     case 'public-goods-retrievals': {
-      const withdrawals = await readPublicGoodsRetrievals();
-      const rows = withdrawals.data;
-      const latest = rows && latestRow(rows);
-      const beneficiary =
-        latest && typeof latest.DestinationAddr === 'string' && isAddress(latest.DestinationAddr)
-          ? latest.DestinationAddr
-          : null;
-      // Named when it is the vault's documented beneficiary; any other address reads as hex.
-      const { name: beneficiaryName, address: beneficiaryAddress } =
-        protocolFacts.publicGoodsBeneficiary;
+      const transfers = await readPublicGoodsRetrievals();
+      const t = await getTranslations({ locale, namespace: 'publicGoods' });
       return {
-        reads: [withdrawals],
-        figures: [
-          { key: 'totalEth', value: fromList(rows, 'publicGoodsRetrievals', { kind: 'ethSum' }) },
-          { key: 'records', value: fromList(rows, 'publicGoodsRetrievals', { kind: 'count' }) },
-          {
-            key: 'latest',
-            value: fromList(rows, 'publicGoodsRetrievals', { kind: 'latest' }),
-            size: 'md',
-            date: true,
-          },
-          {
-            key: 'beneficiary',
-            value:
-              rows === null ? null : beneficiary === null ? (
-                NONE_YET
-              ) : (
-                // A figure like its neighbours: the name (or hex) as figure text,
-                // linked to the address, not a small chip.
-                <AddressChip
-                  address={beneficiary}
-                  variant="plain"
-                  showCopy={false}
-                  label={sameAddress(beneficiary, beneficiaryAddress) ? beneficiaryName : undefined}
-                  className="type-figure-md"
-                />
-              ),
-            hasTooltip: true,
-            size: 'md',
-          },
-        ],
+        reads: [transfers],
+        figures: [],
+        facts: (
+          <TransferFigures
+            initial={transferOverview(transfers.data)}
+            labels={{
+              forwarded: t('guild.forwarded'),
+              scope: t('guild.scope'),
+              totalEth: copy('cards.totalEth.label'),
+              records: copy('cards.records.label'),
+              latest: copy('cards.latest.label'),
+              beneficiary: copy('cards.beneficiary.label'),
+              beneficiaryInfo: copy('cards.beneficiary.tooltip'),
+              none,
+            }}
+          />
+        ),
       };
     }
   }
@@ -669,7 +642,7 @@ export async function PublicDataRouteSeoSummary({
   const prefix = `publicData.routes.${route}`;
   const definition = routeDefinitions[route];
   const heading = t(`${prefix}.heading`);
-  const { figures, reads } = await getRouteFigures(
+  const { figures, reads, facts } = await getRouteFigures(
     route,
     locale,
     (key) => t(`${prefix}.${key}`),
@@ -778,6 +751,7 @@ export async function PublicDataRouteSeoSummary({
       titleId={`${route}-heading`}
       subtitle={t(`${prefix}.description`)}
       figures={headerFigures}
+      facts={facts}
       actions={actions}
       tabs={tabs}
       meta={

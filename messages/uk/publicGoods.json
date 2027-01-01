@@ -5,9 +5,16 @@
     "due": "Належить із цього циклу",
     "dueCaption": "{percent} Резерву циклу на цей момент",
     "inVault": "Зараз у сховищі",
-    "retrieved": "Забрано загалом",
     "beneficiaryNote": "<guild>Protocol Guild</guild> — колективний механізм фінансування розробників ядра Ethereum.",
     "forwardNote": "Будь-хто може переслати залишок сховища до Protocol Guild; це коштує лише газ."
+  },
+  "guild": {
+    "forwarded": "Перераховано Protocol Guild",
+    "transfers": "{count, plural, one {# переказ} few {# перекази} many {# переказів} other {# переказу}}",
+    "latest": "Останній переказ",
+    "history": "Переглянути перекази",
+    "unavailable": "Сума переказів недоступна",
+    "scope": "У цій сумі враховано лише перекази ETH зі сховища суспільних благ до Protocol Guild."
   },
   "ledger": {
     "contributions": "Внески",

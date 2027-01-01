@@ -13,6 +13,7 @@
  *                         bid/current_special_winners
  *                         user/info/{addr}
  *                         cst/list/all
+ *                         donations/charity/withdrawals
  *                         prizes/history/global, prizes/history/by_user/…
  *                         staking/cst/staked_tokens/{all,by_user/…}
  *                         staking/randomwalk/staked_tokens/{all,by_user/…}
@@ -62,9 +63,12 @@ import {
 import { reportError } from '@/utils/errors';
 import { normalizeGestureCstCreditFields } from '@/utils/gestureCstCredit';
 
+import { assertApiBody, flattenTx, flattenTxArray } from './payload';
 import { RATE_LIMIT_RETRIES, TOO_MANY_REQUESTS, rateLimitDelayMs, waitMs } from './rateLimit';
 import { ApiReadError } from './readError';
 import type { RoundInfo } from './types';
+
+export { flattenTx, flattenTxArray };
 
 /** True when the failed request was aimed at our Cosmic Game or main NFT API (not arbitrary third-party URLs). */
 function isConfiguredBackendRequest(cfg: InternalAxiosRequestConfig | undefined): boolean {
@@ -330,32 +334,6 @@ export const getMainAPIUrl = (url: string) => {
   return `${base}/${path}`;
 };
 
-/** Hoists nested `Tx` fields (EvtLogId, BlockNum, TxHash, etc.) to the top level of a record. */
-export const flattenTx = (item: unknown) => {
-  if (!item || typeof item !== 'object') return item;
-  const obj = item as Record<string, unknown>;
-  if (obj.Tx && typeof obj.Tx === 'object') {
-    const Tx = obj.Tx as Record<string, unknown>;
-    const { Tx: _Tx, ...rest } = obj;
-    return {
-      ...rest,
-      EvtLogId: Tx.EvtLogId,
-      BlockNum: Tx.BlockNum,
-      TxId: Tx.TxId,
-      TxHash: Tx.TxHash,
-      TimeStamp: Tx.TimeStamp,
-      DateTime: Tx.DateTime,
-    };
-  }
-  return item;
-};
-
-/** Applies {@link flattenTx} to every element of an array, returning `[]` for non-array input. */
-export const flattenTxArray = <T>(items: unknown): T[] => {
-  if (!Array.isArray(items)) return [] as T[];
-  return items.map((item) => flattenTx(item)) as T[];
-};
-
 /**
  * Maps Go bid records (`BidType`, `EthPriceEth`, `CstPriceEth`) to frontend gesture fields.
  * Backend bid_type: 0 = ETH, 1 = RandomWalk, 2 = CST.
@@ -522,24 +500,9 @@ export const normalizeFieldNamesArray = (items: unknown) => {
   return items.map((item) => normalizeFieldNames(item));
 };
 
-/**
- * Checks the backend response envelope for soft errors.
- * The Go API returns `{ status: 1, error: "" }` on success and
- * `{ status: 0, error: "..." }` on logical failure (still HTTP 200).
- * Throws with the backend message when the response signals failure.
- */
+/** Reject API failures reported in the body of an otherwise successful HTTP response. */
 export function assertApiEnvelope(response: AxiosResponse): void {
-  const body = response.data;
-  if (body && typeof body === 'object' && !Array.isArray(body)) {
-    if ('status' in body && body.status !== undefined && Number(body.status) !== 1) {
-      const msg =
-        typeof body.error === 'string' && body.error ? body.error : 'API returned an error';
-      throw new Error(msg);
-    }
-    if ('error' in body && typeof body.error === 'string' && body.error) {
-      throw new Error(body.error);
-    }
-  }
+  assertApiBody(response.data);
 }
 
 /**

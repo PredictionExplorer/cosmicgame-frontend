@@ -221,22 +221,47 @@ describe('donations API', () => {
   });
 
   describe('get_charity_withdrawals', () => {
-    it('calls correct endpoint', async () => {
-      mockedAxios.get.mockResolvedValue({ data: { CharityWithdrawals: [] } });
-      await get_charity_withdrawals();
+    it('reads the vault ledger and preserves exact wei alongside transaction fields', async () => {
+      const transfer = {
+        DestinationAddr: '0xdddd576bAF106bAAe54bDE40BCac602bB4a7cf79',
+        Amount: '3097243478907992429',
+        AmountEth: 3.0972434789079926,
+      };
+      mockedAxios.get.mockResolvedValue({
+        data: { status: 1, error: '', CharityWithdrawals: [{ ...transfer, Tx: TX }] },
+      });
+      expect(await get_charity_withdrawals()).toEqual([{ ...transfer, ...TX }]);
       expect(mockedAxios.get).toHaveBeenCalledWith(
         expect.stringMatching(/donations.*charity.*withdrawals/),
       );
     });
 
-    it('returns empty array on 400', async () => {
-      mockedAxios.get.mockRejectedValue(make400());
+    it('reports an empty history only when the API returns an empty list', async () => {
+      mockedAxios.get.mockResolvedValue({ data: { CharityWithdrawals: [] } });
       expect(await get_charity_withdrawals()).toEqual([]);
+    });
+
+    it.each([
+      null,
+      {},
+      { CharityWithdrawals: null },
+      { CharityWithdrawals: {} },
+      { CharityWithdrawals: [{ Tx: TX }] },
+      { status: 0, CharityWithdrawals: [] },
+      { error: 'database unavailable', CharityWithdrawals: [] },
+    ])('rejects an unusable ledger (%j)', async (data) => {
+      mockedAxios.get.mockResolvedValue({ data });
+      await expect(get_charity_withdrawals()).rejects.toThrow();
+    });
+
+    it.each([400, 403, 404])('preserves HTTP %i instead of reporting zero', async (status) => {
+      mockedAxios.get.mockRejectedValue({ isAxiosError: true, response: { status } });
+      await expect(get_charity_withdrawals()).rejects.toMatchObject({ status });
     });
 
     it('throws on network error', async () => {
       mockedAxios.get.mockRejectedValue(new Error('fail'));
-      await expect(get_charity_withdrawals()).rejects.toThrow('Network response was not OK');
+      await expect(get_charity_withdrawals()).rejects.toThrow('fail');
     });
   });
 
