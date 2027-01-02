@@ -3,6 +3,7 @@ import { ArrowDown } from 'lucide-react';
 import type { LandingContent } from '@/content/landing';
 
 import type { RecipientReport } from '@/lib/landing/recipients';
+import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { PhrasedText } from '@/components/ui/phrased-text';
 
@@ -38,21 +39,21 @@ export function Hero({
               <PhrasedText>{hero.headlineAccent}</PhrasedText>
             </span>
           </h1>
-          <p className={cn('type-body-md text-muted-foreground sm:type-lede', styles.subhead)}>
-            {hero.subhead}
-          </p>
-          <div id="landing-actions" className={styles.actions}>
-            <OpenAppLink variant="commit" size="xl" />
-            {/* A link that reads as one: it takes the view and focus to the cycle below. */}
-            <SectionLink
-              section={hero.secondaryCta.href.replace(/^#/, '')}
-              className="link-quiet type-body-sm sm:type-body-md inline-flex min-h-11 items-center gap-1.5 font-medium text-foreground"
-            >
-              {hero.secondaryCta.label}
-              <ArrowDown aria-hidden className="size-4 text-subtle" />
-            </SectionLink>
-          </div>
-          <HeroArtShowcase art={hero.art} report={report} hallTitle={hallTitle} />
+          <HeroArtShowcase art={hero.art} report={report} hallTitle={hallTitle}>
+            <p className={cn('type-body-md text-muted-foreground sm:type-lede', styles.subhead)}>
+              {hero.subhead}
+            </p>
+            <div id="landing-actions" className={styles.actions}>
+              <SectionLink
+                section={hero.artCta.href.replace(/^#/, '')}
+                className={buttonVariants({ variant: 'commit', size: 'xl' })}
+              >
+                {hero.artCta.label}
+                <ArrowDown aria-hidden className="size-4" />
+              </SectionLink>
+              <OpenAppLink variant="quiet" size="lg" className="px-0 font-medium sm:text-base" />
+            </div>
+          </HeroArtShowcase>
         </div>
       </div>
     </section>

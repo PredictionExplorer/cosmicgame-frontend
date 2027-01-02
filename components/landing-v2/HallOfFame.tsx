@@ -32,6 +32,7 @@ import { tabsListVariants, tabsTriggerVariants } from '@/components/ui/tabs-vari
 
 import { PORTRAITS } from './featured-art';
 import { AllocationValue, RecipientHighlight, RecipientLink } from './Recipient';
+import { SectionLink } from './SectionLink';
 import { LandingSection } from './SectionHeading';
 import { useSignatureLabel } from './signatureLabel';
 import { showcaseSources } from './showcase-art';
@@ -283,6 +284,15 @@ export function HallOfFame({
             ))}
           </div>
         </div>
+      </div>
+      <div className={styles.invitation}>
+        <p className="type-body-md text-muted-foreground">{hall.introduction}</p>
+        <SectionLink
+          section="cycle"
+          className="link-quiet type-label inline-flex min-h-11 items-center gap-2 text-primary"
+        >
+          {hall.cycleLink} <ArrowRight aria-hidden className="size-4" />
+        </SectionLink>
       </div>
       <ol className={styles.profiles} key={metric}>
         {leaders.map((recipient) => (

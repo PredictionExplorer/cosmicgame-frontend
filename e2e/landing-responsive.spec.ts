@@ -2,7 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 import { getLandingContent } from '../content/landing';
+import { artwork, expressions } from '../messages/en/landing.json';
 
+import { serveFilm } from './local-art-film';
 import {
   collectOverflowViolations,
   formatOverflowViolations,
@@ -68,6 +70,110 @@ test.describe('Landing responsive regressions', () => {
 
   test.beforeEach(async ({ page }) => {
     await mockLandingApi(page);
+  });
+
+  test('follows a selected work from comparison and zoom through its animation to the guide', async ({
+    page,
+  }) => {
+    const videos: string[] = [];
+    await page.route('**/images/new/cosmicsignature/**', (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (pathname.endsWith('.mp4')) {
+        videos.push(pathname);
+        return serveFilm(route);
+      }
+      return route.fulfill({
+        path: 'public/images/landing/signature-57.webp',
+        contentType: 'image/webp',
+      });
+    });
+    await page.goto('/');
+    const enter = page.getByTestId('intro-film').getByRole('link');
+    await page.locator('#film button').first().waitFor();
+    await enter.click();
+    const headline = page.locator('#landing-headline');
+    await expect(headline).toBeFocused();
+    expect(await headline.evaluate((el) => el.matches(':focus-visible'))).toBe(false);
+    const hero = page.getByTestId('hero-art-showcase');
+    const art = hero.getByTestId('hero-art-link');
+    const spot = page.getByTestId('featured-recipient');
+    const first = await spot.locator('a[href*="/user/"]').getAttribute('href');
+    await expect(art).toHaveAttribute('href', /\/detail\/23\?gravity=syzygy$/);
+    for (const [label, suffix] of [
+      [expressions.ink, '/23?ink=image'],
+      [expressions.light, '/23'],
+      [expressions.title, '/23?gravity=syzygy'],
+    ] as const) {
+      const button = hero.getByRole('button', { name: label, exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      expect((await art.getAttribute('href'))?.endsWith(suffix)).toBe(true);
+      await expect(spot.locator('a[href*="/user/"]')).toHaveAttribute('href', first!);
+    }
+    const trigger = hero.getByRole('button', { name: artwork.enlarge });
+    await trigger.click();
+    const dialog = page.getByRole('dialog');
+    const region = dialog.getByRole('region');
+    await expect(region).toBeVisible();
+    await expect(dialog.getByRole('heading')).toContainText(
+      'Double eclipse · Recorded step 713,360',
+    );
+    await page.keyboard.press('+');
+    await expect(region).toHaveAttribute('data-zoomed', 'true');
+    await expect
+      .poll(() =>
+        region.evaluate((n) => n.scrollWidth > n.clientWidth || n.scrollHeight > n.clientHeight),
+      )
+      .toBe(true);
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('link')).toHaveAttribute('href', /\/23\?gravity=syzygy$/);
+    await page.keyboard.press('0');
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('link')).toHaveAttribute('href', /\/57\?gravity=slingshot$/);
+    await expect(dialog.getByRole('heading')).toContainText('Slingshot · Recorded step 203,183');
+    await dialog.getByRole('button', { name: expressions.ink, exact: true }).click();
+    await expect(dialog.getByRole('heading')).toContainText(expressions.inkLine);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(art).toHaveAttribute('href', /\/57\?ink=image$/);
+    await expect(spot.locator('a[href*="/user/"]')).not.toHaveAttribute('href', first!);
+
+    await page.locator('#landing-actions a[href="#art"]').click();
+    const section = page.locator('#art');
+    await expect(page.locator('#landing-art-heading')).toBeFocused();
+    await expect(section.locator('figure a').first()).toHaveAttribute('href', /\/detail\/57$/);
+    await section.locator('summary').filter({ hasText: artwork.question }).click();
+    await expect(
+      section.locator('details[open]').filter({ hasText: artwork.question }),
+    ).toContainText('1,760,000');
+    await expect(section.locator('video')).toHaveCount(0);
+    expect(videos).toEqual([]);
+    await section.getByRole('button', { name: artwork.playAnimation }).click();
+    const video = section.locator('video');
+    await expect
+      .poll(() => video.evaluate((n: HTMLVideoElement) => n.currentTime))
+      .toBeGreaterThan(0);
+    const timeline = section.getByRole('slider', { name: artwork.seek });
+    await timeline.focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('ArrowLeft');
+    await expect
+      .poll(() =>
+        video.evaluate(
+          (v: HTMLVideoElement) => v.paused && !v.seeking && v.currentTime > v.duration - 1,
+        ),
+      )
+      .toBe(true);
+    expect(new Set(videos)).toEqual(
+      new Set([
+        '/images/new/cosmicsignature/0x7df5e0ba6194375eb61373957010113588235381653eece5e6de9972947b1710.mp4',
+      ]),
+    );
+    await section.getByRole('link', { name: artwork.guide }).click();
+    await expect(page).toHaveURL(/\/learn\/three-body-nft-art$/);
+    await expect(page.locator('main h1')).toBeVisible();
+    await expect(page.locator('#film')).toHaveCount(0);
   });
 
   for (const viewport of VIEWPORTS) {

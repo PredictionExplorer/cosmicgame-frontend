@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { bareSeed } from '@/utils/urls';
+
 import { LANDING_FETCH_TIMEOUT_MS, landingApiUrl, timeoutSignal } from './landing-cycle-data';
 
 /** How many of the newest Signatures the landing reads once per visit. */
@@ -31,14 +33,41 @@ export interface LandingShowcase {
 }
 
 function isShowcaseToken(token: ListedToken): boolean {
-  return Number.isFinite(token.TokenId) && token.Seed !== undefined && String(token.Seed) !== '';
+  return (
+    Number.isSafeInteger(token?.TokenId) &&
+    token.TokenId >= 0 &&
+    (typeof token.Seed === 'string' || typeof token.Seed === 'number') &&
+    /^[0-9a-f]{1,64}$/.test(bareSeed(token.Seed))
+  );
 }
 
-function toShowcaseToken({ Tx, ...token }: ListedToken): LandingShowcaseToken {
+function toShowcaseToken({
+  TokenId,
+  Seed,
+  TokenName,
+  RoundNum,
+  Staked,
+  Tx,
+}: ListedToken): LandingShowcaseToken {
+  // Only the curated list supplies image URLs. A collection record supplies
+  // identifiers and captions, never an override for a bundled file.
   const imprintedAt = Tx?.TimeStamp;
-  return typeof imprintedAt === 'number' && imprintedAt > 0
-    ? { ...token, ImprintedAt: imprintedAt }
-    : token;
+  return {
+    TokenId,
+    Seed,
+    TokenName: typeof TokenName === 'string' ? TokenName : undefined,
+    RoundNum:
+      typeof RoundNum === 'number' && Number.isSafeInteger(RoundNum) && RoundNum >= 0
+        ? RoundNum
+        : undefined,
+    Staked: Staked === true,
+    ImprintedAt:
+      typeof imprintedAt === 'number' &&
+      imprintedAt > 0 &&
+      Number.isFinite(new Date(imprintedAt * 1000).valueOf())
+        ? imprintedAt
+        : undefined,
+  };
 }
 
 async function fetchShowcase(): Promise<LandingShowcase> {

@@ -127,7 +127,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(h1).toContainText(hero.headlineAccent);
   });
 
-  test('hero primary CTA opens the app home', async ({ page }) => {
+  test('hero keeps a direct route to the app home', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const cta = page
       .locator('[aria-labelledby="landing-headline"]')
@@ -242,7 +242,10 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(spot.locator('data')).toHaveCount(3);
     await art.getByRole('button', { name: 'Next artwork' }).click();
     await expect(spot.locator('a[href*="/user/"]')).not.toHaveAttribute('href', first!);
-    await expect(art.getByTestId('hero-art-link')).toHaveAttribute('href', /\/detail\/57$/);
+    await expect(art.getByTestId('hero-art-link')).toHaveAttribute(
+      'href',
+      /\/detail\/57\?gravity=slingshot$/,
+    );
     await art.getByRole('button', { name: 'Previous artwork' }).click();
     await expect(spot.locator('a[href*="/user/"]')).toHaveAttribute('href', first!);
 
@@ -305,7 +308,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await session.detach();
     }
-    await expect(art).toHaveAttribute('href', /\/detail\/57$/);
+    await expect(art).toHaveAttribute('href', /\/detail\/57\?gravity=slingshot$/);
     await expect(spot).not.toHaveText(before);
     await expect(page).toHaveURL(/\/$/);
   });
@@ -799,7 +802,7 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     }
   });
 
-  test('hero secondary CTA scrolls to #cycle', async ({ page }) => {
+  test('the Hall of Fame links to the cycle explanation', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const secondary = page.getByRole('link', { name: /how a cycle works/i });
     await expect(secondary).toHaveAttribute('href', '#cycle');
@@ -852,6 +855,9 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#main$/);
     await expect(page.locator('#landing-headline')).toBeFocused();
+    expect(
+      await page.locator('#landing-headline').evaluate((el) => el.matches(':focus-visible')),
+    ).toBe(true);
     await expect(page.locator('#landing-headline')).toBeInViewport();
     await expect(page.getByRole('banner')).toBeInViewport();
     await expect(page.getByTestId('hero-art-link')).toBeInViewport({ ratio: 0.1 });
@@ -860,16 +866,24 @@ test.describe('Landing page @ cosmicsignature.com', () => {
     await expect(intro).toHaveCount(0);
   });
 
-  test('reaches the primary action by keyboard before the exhibit controls', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+  test('reaches the guide by keyboard immediately after comparing the three views', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/#main');
     const hero = page.locator('[aria-labelledby="landing-headline"]');
-    const primary = hero.getByRole('link', { name: 'Open the app', exact: true });
-    const firstControl = hero.getByRole('button').first();
-    const order = await primary.evaluate(
-      (node, other) => node.compareDocumentPosition(other as Node),
-      await firstControl.elementHandle(),
-    );
-    expect(order & 4 /* Node.DOCUMENT_POSITION_FOLLOWING */).toBeTruthy();
+    const lastView = hero.getByRole('group', { name: 'Choose a view' }).getByRole('button').last();
+    await lastView.focus();
+    await page.keyboard.press('Space');
+    await expect(lastView).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Tab');
+    const action = hero.getByRole('link', { name: getLandingContent('en').hero.artCta.label });
+    await expect(action).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#landing-art-heading')).toBeFocused();
+    await expect(
+      page.getByRole('slider', { name: 'Explore the animation timeline' }),
+    ).toBeVisible();
   });
 
   test('opens the FAQ with what a participant does, not with a denial', async ({ page }) => {
@@ -893,6 +907,24 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       await expect(intro).toBeInViewport({ ratio: 0.95 });
       await expect(page.getByTestId('hero-art-link')).not.toBeInViewport();
       await expect(page.getByTestId('hero-art-link')).not.toHaveAttribute('aria-keyshortcuts');
+      const views = page
+        .getByTestId('hero-art-showcase')
+        .getByRole('group', { name: 'Choose a view' });
+      await expect(views.getByRole('link')).toHaveCount(3);
+      await expect(views.getByRole('link', { name: 'Light' })).toHaveAttribute(
+        'href',
+        /\/detail\/23$/,
+      );
+      await expect(views.getByRole('link', { name: 'Ink' })).toHaveAttribute(
+        'href',
+        /\/detail\/23\?ink=image$/,
+      );
+      await expect(views.getByRole('link', { name: 'Gravity' })).toHaveAttribute(
+        'href',
+        /\/detail\/23\?gravity=syzygy$/,
+      );
+      await expect(page.locator('#art input[type="range"]')).toBeHidden();
+      await expect(page.locator('#art a[href="/learn/three-body-nft-art"]')).toBeVisible();
       await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
       await expect(page.locator('#hall h3')).toHaveCount(3);
       await expect(page.locator('#hall [role="radiogroup"]')).toBeHidden();

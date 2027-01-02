@@ -48,7 +48,7 @@ export function Expressions() {
     <section
       id="expressions"
       aria-labelledby="expressions-title"
-      className="mb-[var(--section-gap)] scroll-mt-[calc(var(--section-gap)+var(--header-height)-var(--sticky-offset))] border-b border-rule-faint pb-[calc(var(--section-gap)*0.75)]"
+      className="mt-[var(--section-gap)] border-t border-rule-faint pt-[calc(var(--section-gap)*0.75)]"
     >
       <SectionHeading
         headingId="expressions-title"

@@ -26,7 +26,11 @@ function focusTargetOf(section: HTMLElement): HTMLElement {
  */
 export function jumpToSection(
   id: string,
-  { focus, hash = id }: { focus?: HTMLElement | null; hash?: string } = {},
+  {
+    focus,
+    hash = id,
+    focusVisible,
+  }: { focus?: HTMLElement | null; hash?: string; focusVisible?: boolean } = {},
 ): boolean {
   const section = document.getElementById(id);
   if (!section) return false;
@@ -36,6 +40,10 @@ export function jumpToSection(
   if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) {
     target.setAttribute('tabindex', '-1');
   }
-  target.focus({ preventScroll: true });
+  // WebKit otherwise draws the keyboard indicator after a tap on a fragment
+  // link. Browsers without this optional focus hint keep their native behavior.
+  const options: FocusOptions & { focusVisible?: boolean } = { preventScroll: true };
+  if (focusVisible !== undefined) options.focusVisible = focusVisible;
+  target.focus(options);
   return true;
 }

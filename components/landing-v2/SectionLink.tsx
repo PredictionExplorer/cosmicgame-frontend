@@ -21,7 +21,8 @@ export function followSectionLink(event: MouseEvent<HTMLAnchorElement>, id: stri
   if (isModifiedClick(event)) return false;
   if (!document.getElementById(id)) return false;
   event.preventDefault();
-  return jumpToSection(id);
+  // Keyboard and assistive activations have no click count.
+  return jumpToSection(id, { focusVisible: event.detail === 0 });
 }
 
 export interface SectionLinkProps {

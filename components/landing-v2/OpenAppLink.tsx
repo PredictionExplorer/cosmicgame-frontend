@@ -11,8 +11,7 @@ import { cn } from '@/lib/utils';
  * everywhere (`nav.cta.openApp`). It crosses hosts in the same tab, so it
  * carries a forward arrow, not the new-tab arrow. Renders on the server (the
  * landing hero and footer) and inside client components (the landing header).
- * The hero uses the commit gradient for its primary action; other placements
- * use the solid primary or an outline.
+ * The opening exhibit uses a quiet link alongside the art guide.
  */
 export function OpenAppLink({
   size = 'md',
@@ -20,8 +19,7 @@ export function OpenAppLink({
   className,
 }: {
   size?: 'md' | 'lg' | 'xl';
-  /** `commit` for the hero; `outline` where the page's own primary action should lead. */
-  variant?: 'default' | 'outline' | 'commit';
+  variant?: 'default' | 'outline' | 'commit' | 'quiet';
   className?: string;
 }) {
   const t = useTranslations('nav');

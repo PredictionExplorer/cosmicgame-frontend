@@ -9,6 +9,7 @@ import { Anchoring } from '@/components/landing-v2/Anchoring';
 import { ClosingBand } from '@/components/landing-v2/ClosingBand';
 import { CosmicCouncil } from '@/components/landing-v2/CosmicCouncil';
 import { RECIPIENT_SERIES } from '@/components/landing-v2/featured-art';
+import { ExhibitSelection } from '@/components/landing-v2/ExhibitSelection';
 import { Expressions } from '@/components/landing-v2/Expressions';
 import { HallOfFame } from '@/components/landing-v2/HallOfFame';
 import { Hero } from '@/components/landing-v2/Hero';
@@ -47,13 +48,15 @@ export default async function LandingPage({ params }: PageProps) {
 
   return (
     <main id="main" tabIndex={-1} className={styles.page}>
-      <Hero hero={content.hero} report={report} hallTitle={content.hall.heading} />
-      <HallOfFame hall={content.hall} report={report} />
+      <ExhibitSelection>
+        <Hero hero={content.hero} report={report} hallTitle={content.hall.heading} />
+        <HallOfFame hall={content.hall} report={report} />
+        <TheArt art={content.art}>
+          <Expressions />
+        </TheArt>
+      </ExhibitSelection>
       <TheCycle cycle={content.cycle} tracks={content.tracks.eth} />
       <AllocationTracks tracks={content.tracks} />
-      <TheArt art={content.art}>
-        <Expressions />
-      </TheArt>
       <PublicGoods publicGoods={content.publicGoods} />
       <Anchoring anchoring={content.anchoring} showcase={content.art.showcase} />
       <LandingPair>

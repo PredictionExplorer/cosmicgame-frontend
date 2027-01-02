@@ -24,13 +24,15 @@ export interface LandingHeroContent {
   readonly eyebrow: string;
   readonly headlineLead: string;
   readonly headlineAccent: string;
-  /** The loop in one breath: what a visitor does and what happens at zero. */
+  /** A first invitation to explore the work. */
   readonly subhead: string;
-  readonly secondaryCta: LandingLink;
+  readonly artCta: LandingLink;
   readonly art: LandingHeroArtContent;
 }
 
 export interface LandingHallContent {
+  readonly cycleLink: string;
+  readonly introduction: string;
   readonly heading: string;
   readonly description: string;
   readonly note: string;

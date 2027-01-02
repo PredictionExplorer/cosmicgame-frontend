@@ -28,11 +28,11 @@ export const landingTextVi = {
 
   hero: {
     eyebrow: 'Giao thức nghệ thuật tạo sinh trên chuỗi · Arbitrum',
-    headlineLead: 'Vươn lên dẫn đầu.',
-    headlineAccent: 'Để lại dấu ấn.',
+    headlineLead: 'Một quỹ đạo.',
+    headlineAccent: 'Ba góc nhìn.',
     subhead:
-      'Mỗi nét bút bằng ETH hoặc CST kéo dài thời gian và đưa bạn lên vị trí Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ để nhận ETH, CST và NFT nghệ thuật.',
-    secondaryCtaLabel: 'Xem cách tham gia',
+      'Mỗi NFT Cosmic Signature bắt đầu từ một seed trên Arbitrum. Đổi góc nhìn để theo dõi cùng ba vật thể chuyển động.',
+    artCtaLabel: 'Cách tạo hình',
     art: {
       viewAriaLabel: 'Xem Cosmic Signature {tokenLabel} trong ứng dụng',
       artworkAlt: 'Cosmic Signature {tokenLabel} — tác phẩm tạo sinh ba vật thể tất định',
@@ -41,6 +41,9 @@ export const landingTextVi = {
   },
 
   hall: {
+    introduction:
+      'Mỗi nét bút bằng ETH hoặc CST kéo dài thời gian và đưa bạn lên vị trí Người ký gần nhất. Khi đồng hồ về 0, Người ký gần nhất được ưu tiên hoàn tất chu kỳ để nhận ETH, CST và NFT nghệ thuật.',
+    cycleLink: 'Xem cách tham gia',
     heading: 'Bảng vinh danh',
     description:
       'Bạn có thể trở thành Quán quân Bền bỉ nếu giữ vị trí dẫn đầu lâu nhất chỉ với một nét bút. Người giữ danh hiệu đó liên tục lâu nhất trở thành Chiến binh Thời gian.',
@@ -70,9 +73,9 @@ export const landingTextVi = {
 
   art: {
     eyebrow: 'Nghệ thuật',
-    heading: 'Bài toán ba vật thể trở thành nghệ thuật trên chuỗi.',
+    heading: 'Một triệu bước trong 30 giây.',
     description:
-      'Seed của NFT được lưu trên chuỗi, còn hình ảnh và video được tạo ngoài chuỗi. Tái tạo cần cùng seed, đúng phiên bản và cấu hình bộ kết xuất, cùng công cụ tương thích. Chỉ có cùng seed không bảo đảm kết quả giống nhau giữa các phiên bản.',
+      'Phát hoạt ảnh Ánh sáng của Signature bạn đã chọn. Dừng ở bất kỳ thời điểm nào để xem ba quỹ đạo tạo nên hình ảnh.',
     showcase: {
       viewAriaLabel: 'Xem Cosmic Signature {tokenLabel}',
       artworkAlt: 'Tác phẩm Cosmic Signature {tokenLabel}',
@@ -81,31 +84,31 @@ export const landingTextVi = {
     stages: {
       seed: {
         title: 'Seed',
-        body: 'Một mã băm 32 byte được suy ra từ dữ liệu trên chuỗi — thông tin khối và các precompile ArbSys — rồi đưa vào một RNG SHA3-256.',
+        body: 'Mã ngắn dưới hình là một phần của seed 32 byte được ghi trên Arbitrum. Để tái tạo tác phẩm, bạn cần seed đầy đủ, đúng phiên bản và cấu hình của trình kết xuất, cùng phần mềm tương thích.',
       },
       simulation: {
         title: 'Mô phỏng',
-        body: 'Một trăm nghìn cấu hình ứng viên chạy qua bộ tích phân symplectic Yoshida bậc 4, mỗi cấu hình một triệu bước vật lý.',
+        body: 'Hãy quan sát một vật thể đổi hướng dưới lực hút của hai vật thể còn lại. Bộ kết xuất thử 100.000 cấu hình ban đầu và dùng bộ tích phân Yoshida bậc 4 để tính một triệu bước cho mỗi cấu hình.',
       },
       selection: {
         title: 'Chọn lọc',
-        body: 'Xếp hạng Borda theo đặc tính quỹ đạo tạo danh sách ngắn, sau đó một bước đánh giá tính thẩm mỹ của hình ảnh chọn kết quả.',
+        body: 'Quỹ đạo nào sẽ trở thành tác phẩm? Bộ kết xuất xếp hạng các quỹ đạo theo từng đặc tính chuyển động, tổng hợp thứ hạng bằng phương pháp Borda rồi đánh giá hình ảnh của các quỹ đạo lọt vào danh sách cuối.',
       },
       camera: {
         title: 'Máy quay',
-        body: 'Máy quay di chuyển chậm theo quỹ đạo elip, tạo hiệu ứng thị sai và chiều sâu điện ảnh cho chuyển động của ba vật thể.',
+        body: 'Hãy nhìn nơi hai vệt sáng giao nhau. Khi máy quay di chuyển chậm theo đường elip, vệt ở gần dịch chuyển so với vệt ở xa. Hiệu ứng thị sai này tạo chiều sâu cho hình ảnh.',
       },
       color: {
         title: 'Màu sắc',
-        body: 'Bảng màu dùng không gian cảm nhận OKLCh với sắc độ và khoảng cách màu biến đổi. Bộ kết xuất hiện tại không cố định góc cách đều giữa màu của ba vật thể.',
+        body: 'Hãy so sánh màu của ba vệt sáng. Bộ kết xuất thay đổi sắc độ, độ sáng và độ bão hòa trên bảng màu OKLCh liên tục. Ba màu có thể gần nhau hoặc tương phản rõ rệt.',
       },
       'spectral-render': {
         title: 'Kết xuất quang phổ',
-        body: 'Sáu mươi tư dải bước sóng từ 380 đến 700 nanomet kết xuất các vệt quỹ đạo với độ dày phụ thuộc vận tốc và độ sâu trường ảnh.',
+        body: 'Bạn có thể lần theo một nét mảnh cho đến khi nó mở rộng thành dải sáng. Độ dày thay đổi theo tốc độ của vật thể. Bộ kết xuất kết hợp 64 dải bước sóng từ 380 đến 700 nanomet và điều chỉnh độ sâu trường ảnh.',
       },
       signature: {
         title: 'Signature',
-        body: 'Ánh xạ tông màu, hiệu ứng phát sáng và xử lý màu hoàn thiện hình ảnh. Kích thước, thời lượng và định dạng phụ thuộc vào phiên bản và cấu hình bộ kết xuất.',
+        body: 'Hãy chú ý quầng sáng dịu quanh một vệt sáng rõ nét. Bộ kết xuất cân bằng vùng sáng và vùng tối, thêm quầng sáng rồi tinh chỉnh màu sắc. Ảnh tĩnh và hoạt ảnh cùng bắt nguồn từ một chuyển động.',
       },
     },
     facts: {

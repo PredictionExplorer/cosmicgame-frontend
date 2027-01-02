@@ -1,9 +1,10 @@
-import { render } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import { landingContentEn } from '@/content/landing';
 
 import { Hero } from '@/components/landing-v2/Hero';
 import { HallOfFame } from '@/components/landing-v2/HallOfFame';
+import { TheArt } from '@/components/landing-v2/TheArt';
 import { IntroFilm } from '@/components/landing-v2/IntroFilm';
 import { routing } from '@/i18n/routing';
 import { archivedReport } from '@/lib/landing/readRecipients';
@@ -11,6 +12,7 @@ import { archivedReport } from '@/lib/landing/readRecipients';
 import { APP_HOST, LANDING_HOST, checkHomeDocument } from '../home-check-core';
 
 jest.mock('@/components/landing-v2/useLandingShowcaseTokens', () => ({
+  ...jest.requireActual('@/components/landing-v2/useLandingShowcaseTokens'),
   useLandingShowcaseTokens: () => ({ tokens: [], status: 'failed' }),
 }));
 
@@ -28,7 +30,7 @@ function documentFor(host: string) {
 describe('public home release checks', () => {
   function landing() {
     const doc = documentFor(LANDING_HOST);
-    const { container } = render(
+    doc.body.innerHTML = renderToStaticMarkup(
       <>
         <IntroFilm />
         <main id="main">
@@ -38,10 +40,10 @@ describe('public home release checks', () => {
             hallTitle={landingContentEn.hall.heading}
           />
           <HallOfFame hall={landingContentEn.hall} report={archivedReport} />
+          <TheArt art={landingContentEn.art} />
         </main>
       </>,
     );
-    doc.body.append(container.cloneNode(true));
     return doc;
   }
 
@@ -63,6 +65,30 @@ describe('public home release checks', () => {
     expect(() => verify(doc)).toThrow(/poster/);
     doc.body.append(film);
     expect(() => verify(doc)).toThrow(/opening film/);
+  });
+
+  it('rejects a wrong camera, missing direct view or wrong recipient before hydration', () => {
+    const doc = landing();
+    const art = doc.querySelector('[data-testid="hero-art-link"]')!;
+    const correct = art.getAttribute('href')!;
+    art.setAttribute('href', correct.replace('syzygy', 'eclipse'));
+    expect(() => verify(doc)).toThrow(/opening artwork/);
+    art.setAttribute('href', correct);
+    const recipient = doc.querySelector('[data-testid="featured-recipient"] a[href*="/user/"]')!;
+    const profile = recipient.getAttribute('href')!;
+    recipient.setAttribute('href', doc.querySelector('#hall h3 a')!.getAttribute('href')!);
+    expect(() => verify(doc)).toThrow(/opening recipient/);
+    recipient.setAttribute('href', profile);
+    doc.querySelector('[data-testid="hero-art-showcase"] a[href$="?ink=image"]')!.remove();
+    expect(() => verify(doc)).toThrow(/view link/);
+  });
+
+  it('requires the art introduction and an internal link to the local guide', () => {
+    const doc = landing();
+    doc
+      .querySelector('#art a[href*="/learn/"]')!
+      .setAttribute('href', '/other/learn/three-body-nft-art');
+    expect(() => verify(doc)).toThrow(/localized guide/);
   });
 
   it('detects an old deployment behind an alias even with healthy HTML', () => {

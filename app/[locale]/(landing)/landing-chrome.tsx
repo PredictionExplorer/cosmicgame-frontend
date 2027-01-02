@@ -4,6 +4,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 
 import { getLandingContent } from '@/content/landing';
 
+import { RECIPIENT_SERIES } from '@/components/landing-v2/featured-art';
 import { LandingFooter } from '@/components/landing-v2/LandingFooter';
 import type { AppLocale } from '@/i18n/routing';
 import { LANDING_CHROME_NAMESPACES, pickMessages } from '@/lib/i18n/clientMessages';
@@ -35,7 +36,18 @@ export async function LandingChrome({
   // full ~300 KB catalog out of the marketing HTML.
   const chromeMessages = pickMessages(await getMessages({ locale }), LANDING_CHROME_NAMESPACES);
   // Share just the transfer figure with the app, leaving wallet and form copy out.
-  const publicGoods = await getTranslations({ locale, namespace: 'publicGoods' });
+  const [publicGoods, detail] = await Promise.all([
+    getTranslations({ locale, namespace: 'publicGoods' }),
+    getTranslations({ locale, namespace: 'detail' }),
+  ]);
+  // Share only the viewer controls and the captions of the exhibited photographs.
+  const cameras = RECIPIENT_SERIES.map((piece) => piece.photograph);
+  chromeMessages.detail = {
+    viewer: detail.raw('viewer'),
+    gravity: Object.fromEntries(
+      (['step', ...cameras] as const).map((key) => [key, detail(`gravity.${key}`)]),
+    ),
+  };
   chromeMessages.publicGoods = { guild: publicGoods.raw('guild') };
   return (
     <NextIntlClientProvider messages={chromeMessages}>

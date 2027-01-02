@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
+import { getLandingContent } from '../content/landing';
+
 import { LOCALE_PREFIXES } from './locale-fixtures';
 import { MOBILE_AUDIT_SAMPLE_TEXT, mockMobileAuditApi } from './mobile-audit-fixtures';
 
@@ -96,7 +98,9 @@ test.describe('LCP text paints from server HTML without JavaScript', () => {
       .poll(() => poster.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
     const heading = page.locator('main h1').first();
-    const subhead = page.locator('main h1 + p').first();
+    const subhead = page.locator('main').getByText(getLandingContent('en').hero.subhead, {
+      exact: true,
+    });
     await expect(heading).toBeVisible();
     expect(await isHiddenByOpacity(heading)).toBe(false);
     await expect(subhead).toBeVisible();

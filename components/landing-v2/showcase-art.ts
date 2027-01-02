@@ -1,7 +1,13 @@
-import { bareSeed, getAssetsUrl, getThumbUrl, getWebImageUrl } from '@/utils/urls';
+import {
+  bareSeed,
+  getAssetsUrl,
+  getSeedPackageUrl,
+  getThumbUrl,
+  getWebImageUrl,
+} from '@/utils/urls';
 import { ART_WIDTH, type ArtSource } from '@/components/ui/art-frame';
 
-import { FEATURED_LANDING_ART } from './featured-art';
+import { exhibitWork, FEATURED_LANDING_ART, FILM_SIGNATURE } from './featured-art';
 import type { LandingShowcaseToken } from './useLandingShowcaseTokens';
 
 /*
@@ -37,10 +43,13 @@ export function showcaseArtworks(
   tokens: readonly LandingShowcaseToken[],
   series: readonly ShowcaseArtwork[] = FEATURED_LANDING_ART,
 ): readonly ShowcaseArtwork[] {
-  const featuredIds = new Set<number>(series.map((art) => art.TokenId));
-  const live = tokens
-    .filter((token) => !featuredIds.has(token.TokenId) && token.Seed !== undefined)
-    .map((token) => ({ ...token, Seed: bareSeed(token.Seed!) }));
+  const seen = new Set<number>(series.map((art) => art.TokenId));
+  const live: ShowcaseArtwork[] = [];
+  for (const token of tokens) {
+    if (seen.has(token.TokenId) || token.Seed == null) continue;
+    seen.add(token.TokenId);
+    live.push({ ...token, Seed: bareSeed(token.Seed) });
+  }
   const featured = series.map((art) => {
     const record = tokens.find(
       (token) =>
@@ -80,4 +89,50 @@ export function showcaseSources(artwork: ShowcaseArtwork): readonly ArtSource[] 
 /** The 30-second animation of the simulation, 3456 × 2234 H.264. */
 export function showcaseAnimation(artwork: ShowcaseArtwork): string {
   return getAssetsUrl(`cosmicsignature/0x${bareSeed(artwork.Seed)}.mp4`);
+}
+
+/** All three views use the selected token's original seed. The first
+ * photograph is the alignment from #23, distinct from its eclipse cover. */
+export const VIEWS = ['gravity', 'light', 'ink'] as const;
+export type ArtworkView = (typeof VIEWS)[number];
+
+export function viewQuery(artwork: ShowcaseArtwork, view: ArtworkView) {
+  if (view === 'light') return '';
+  if (view === 'ink') return '?ink=image';
+  return '?gravity=' + (exhibitWork(artwork)?.photograph ?? 'cover');
+}
+
+export function viewSources(artwork: ShowcaseArtwork, view: ArtworkView): readonly ArtSource[] {
+  if (view === 'light') return showcaseSources(artwork);
+  const fromFilm = artwork.TokenId === FILM_SIGNATURE.TokenId;
+  const bundled = exhibitWork(artwork);
+  const local = `/images/landing/signature-${artwork.TokenId}-${view}`;
+  const stem = view === 'ink' ? 'ember' : gravityStem(artwork);
+  const file = (size: string) => getSeedPackageUrl(artwork.Seed, `images/web/${stem}_${size}.webp`);
+  const preview = {
+    width: view === 'ink' ? 640 : 864,
+    src: bundled ? local + '.webp' : file(view === 'ink' ? 'preview' : 'card'),
+  };
+  const width = view === 'ink' ? ART_WIDTH : 1728;
+  const large = {
+    width,
+    src: fromFilm && bundled ? `${local}-${width}.webp` : file(view === 'ink' ? 'full' : 'preview'),
+  };
+  return [[preview, large], [preview], [large]];
+}
+
+function gravityStem(work: ShowcaseArtwork) {
+  const photo = exhibitWork(work)?.photograph;
+  return photo ? 'gravity_' + photo : 'gravity';
+}
+
+export function zoomSources(work: ShowcaseArtwork, view: ArtworkView): readonly ArtSource[] {
+  const sources = viewSources(work, view);
+  // Ink already includes the original in its normal responsive set.
+  if (view === 'ink') return sources;
+  const full =
+    view === 'gravity'
+      ? getSeedPackageUrl(work.Seed, `images/web/${gravityStem(work)}_full.webp`)
+      : getWebImageUrl(work.Seed);
+  return [full, ...sources];
 }

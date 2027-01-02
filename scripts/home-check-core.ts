@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import credits from '../lib/landing/arbitrum-credits.json';
 import { HALL_SIZE } from '../lib/landing/recipients';
 
 export const LANDING_HOST = 'https://cosmicsignature.com';
@@ -68,15 +69,44 @@ export function checkHomeDocument(
   );
   const app = APP_HOST + prefix;
   assert(main.querySelector(`a[href="${app}"]`), 'Missing localized app link');
+  const opening = app + '/detail/23';
+  const exhibit = main.querySelector('[data-testid="hero-art-showcase"]');
   assert(
-    main.querySelector(`[data-testid="hero-art-link"][href^="${app}/detail/"] img[src]`),
-    'Missing opening artwork',
+    exhibit &&
+      exhibit.querySelector(
+        `[data-testid="hero-art-link"][href="${opening}?gravity=syzygy"] img[src$="/signature-23-gravity.webp"]`,
+      ),
+    'Missing the opening artwork from the film',
+  );
+  // Every medium and the route into the guide must work in the raw response,
+  // even if a script fails to load or an external media server is down.
+  for (const suffix of ['?gravity=syzygy', '', '?ink=image']) {
+    assert(
+      exhibit.querySelector(`[role="group"] a[href="${opening}${suffix}"]`)?.textContent?.trim(),
+      'Missing opening view link',
+    );
+  }
+  const chapter = main.querySelector('#art');
+  assert(
+    main.querySelector('#landing-actions a[href="#art"]') &&
+      chapter?.querySelector(`figure a[href="${opening}"] img[src$="/signature-23.webp"]`) &&
+      chapter.querySelector('details summary') &&
+      chapter.querySelector(`a[href="${prefix}/learn/three-body-nft-art"]`)?.textContent?.trim(),
+    'Missing art chapter or localized guide',
   );
   const spot = main.querySelector('[data-testid="featured-recipient"]');
   const original = spot?.querySelector(`a[href^="${app}/user/"]`)?.getAttribute('href');
   assert(
     spot && original && /^0x[0-9a-f]{40}$/i.test(original.slice((app + '/user/').length)),
     'Missing original recipient',
+  );
+  const owner = Object.entries(credits).find(([, history]) =>
+    history.some((credit) => credit.tokens.some((id) => id === 23)),
+  )?.[0];
+  assert.equal(
+    original.toLowerCase(),
+    (app + '/user/' + owner).toLowerCase(),
+    'Wrong opening recipient',
   );
   const featured = valuesIn(spot);
   const cards = main.querySelectorAll('#hall ol > li');

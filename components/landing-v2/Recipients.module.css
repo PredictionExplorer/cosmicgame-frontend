@@ -181,6 +181,18 @@
   }
 }
 
+.invitation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+.invitation p {
+  max-width: 74ch;
+}
+
 .profiles {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
