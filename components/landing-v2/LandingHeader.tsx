@@ -138,7 +138,7 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
     : [];
   // A home section chosen in the sheet: reached once the sheet has closed,
   // so focus lands on its heading instead of returning to the menu button.
-  const pendingSection = useRef<string | null>(null);
+  const pendingSection = useRef<{ id: string; focusVisible: boolean } | null>(null);
   const locatedId = location.route?.id;
   const headerId = locatedId ? (HEADER_PARENT[locatedId] ?? locatedId) : undefined;
   const locale = useLocale();
@@ -268,7 +268,7 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
                 if (!section) return;
                 pendingSection.current = null;
                 event.preventDefault();
-                jumpToSection(section);
+                jumpToSection(section.id, { focusVisible: section.focusVisible });
               }}
             >
               <ul className="flex flex-col">
@@ -285,7 +285,10 @@ export function LandingHeader({ sections }: LandingHeaderProps) {
                       onClick={(event) => {
                         if ('section' in link && link.section && !isModifiedClick(event)) {
                           event.preventDefault();
-                          pendingSection.current = link.section;
+                          pendingSection.current = {
+                            id: link.section,
+                            focusVisible: event.detail === 0,
+                          };
                         }
                         setMenuOpen(false);
                       }}

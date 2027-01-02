@@ -542,7 +542,7 @@ export const LANDING_HEADER_LINKS: readonly LandingHeaderLink[] = [
 ];
 
 /** The landing home's in-page sections, linked from the landing header in page order. */
-export const LANDING_SECTION_ANCHORS = ['hall', 'cycle', 'tracks', 'art'] as const;
+export const LANDING_SECTION_ANCHORS = ['hall', 'art', 'cycle', 'tracks'] as const;
 export type LandingSectionAnchor = (typeof LANDING_SECTION_ANCHORS)[number];
 
 /** Suggestions on both 404 pages, after its Observatory and Gallery buttons. */

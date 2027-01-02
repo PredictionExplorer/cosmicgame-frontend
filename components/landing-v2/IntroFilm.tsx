@@ -6,7 +6,9 @@ import { useTranslations } from 'next-intl';
 
 import { Wordmark } from '@/components/layout/Wordmark';
 import { cn } from '@/lib/utils';
+import { useSignatureLabel } from '@/components/ui/signature-label';
 
+import { FILM_SIGNATURE } from './featured-art';
 import { SectionLink } from './SectionLink';
 import { useArtMotionAllowed, useHydrated, useOnScreen } from './useArtMotion';
 import styles from './IntroFilm.module.css';
@@ -37,6 +39,7 @@ function timestamp(seconds: number) {
 
 export function IntroFilm() {
   const t = useTranslations('landing.introFilm');
+  const work = useSignatureLabel().text({ tokenId: FILM_SIGNATURE.TokenId });
   const screen = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -185,13 +188,13 @@ export function IntroFilm() {
       <div className={styles.lower}>
         <div className={styles.story} key={current.title} aria-hidden="true">
           <p className={styles.title}>{t(current.title)}</p>
-          <p className={styles.caption}>{t(current.body)}</p>
+          <p className={styles.caption}>{t(current.body, { work })}</p>
         </div>
         {/* The narrative is available in full to assistive technology, independent of playback. */}
         <div className="sr-only">
           {CHAPTERS.map((entry) => (
             <p key={entry.title}>
-              {t(entry.title)} {t(entry.body)}
+              {t(entry.title)} {t(entry.body, { work })}
             </p>
           ))}
         </div>

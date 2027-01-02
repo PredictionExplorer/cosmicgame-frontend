@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import type { LandingContent } from '@/content/landing';
 
 import { cn } from '@/lib/utils';
-import { Steps } from '@/components/ui/steps';
+import { SiteLink } from '@/components/layout/SiteLink';
 
+import { OrbitOutcome } from './OrbitOutcome';
 import { ArtAnimationPlate } from './ArtAnimationPlate';
 import { ImprintedFigure } from './ImprintedFigure';
 import { LandingSection, SectionHeading } from './SectionHeading';
@@ -12,29 +15,41 @@ import styles from './Landing.module.css';
 
 interface TheArtProps {
   art: LandingContent['art'];
-  /** The comparison opens this chapter so #art and keyboard focus reach it first. */
+  /** A second work lets visitors compare the three views side by side. */
   children?: ReactNode;
 }
 
-/**
- * The Art, following the film: a Signature and the animation of its
- * simulation on a plate that stays in view while the seven stages of the
- * pipeline scroll beside it, then the collection's figures in one strip.
- */
+/** Follow the visitor's chosen Signature from the exhibition into its recorded motion. */
 export function TheArt({ art, children }: TheArtProps) {
   const seed = art.stages[0];
+  const t = useTranslations('landing.artwork');
   return (
     <LandingSection
       id="art"
       labelledBy="landing-art-heading"
-      className="scroll-mt-[calc(var(--header-height)-var(--sticky-offset))]"
+      className={cn(
+        'scroll-mt-[calc(var(--header-height)-var(--sticky-offset))]',
+        styles.artChapter,
+      )}
     >
-      {children}
       <SectionHeading
         eyebrow={art.eyebrow}
         heading={art.heading}
         headingId="landing-art-heading"
-        description={art.description}
+        description={
+          <>
+            <span className={styles.scriptedControl}>{art.playbackHint}</span>
+            <noscript>{art.description}</noscript>
+            <SiteLink
+              kind="internal"
+              prefetch="intent"
+              href="/learn/three-body-nft-art"
+              className="link-quiet mt-1 flex min-h-11 w-fit max-w-full items-center gap-2 text-primary type-title"
+            >
+              {t('guide')} <ArrowRight aria-hidden className="size-4 shrink-0" />
+            </SiteLink>
+          </>
+        }
         layout="split"
       />
 
@@ -45,16 +60,27 @@ export function TheArt({ art, children }: TheArtProps) {
             viewAriaLabel={art.showcase.viewAriaLabel}
             seedLabel={seed?.title ?? ''}
           />
+          <OrbitOutcome />
         </div>
-        <Steps
-          className={styles.stages}
-          stepLabel={(n) => `${art.stageLabel} ${n}`}
-          items={art.stages.map((stage) => ({
-            id: stage.number,
-            title: stage.title,
-            body: <p>{stage.body}</p>,
-          }))}
-        />
+        <div className={styles.stages}>
+          <ol>
+            {art.stages.map((stage, i) => (
+              <li key={stage.number}>
+                <details open={i === 0}>
+                  <summary>
+                    <span className="type-label text-subtle tabular-nums">
+                      <span className="sr-only">{art.stageLabel} </span>
+                      {stage.number}
+                    </span>
+                    <h3 className="type-heading-3">{stage.title}</h3>
+                    <ChevronDown aria-hidden className="size-4 text-subtle" />
+                  </summary>
+                  <p className="type-body-sm text-muted-foreground">{stage.body}</p>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
       <dl className={styles.figureStrip}>
@@ -67,6 +93,7 @@ export function TheArt({ art, children }: TheArtProps) {
           </div>
         ))}
       </dl>
+      {children}
     </LandingSection>
   );
 }

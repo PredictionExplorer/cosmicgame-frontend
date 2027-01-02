@@ -27,17 +27,21 @@
   word-break: auto-phrase;
 }
 
+/* Match the site ring when a keyboard reader follows a chapter link. */
+.page :is(h1, h2)[tabindex='-1']:focus-visible {
+  outline-style: solid;
+}
+
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 
 .hero {
   position: relative;
   isolation: isolate;
-  padding-top: clamp(1.25rem, 3vw, 3.25rem);
-  background: hsl(var(--art-ground));
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+  background: hsl(var(--background));
 }
 
-/* The art's black ground reaches the edge of the screen. The only wash
-   sits behind the copy, so every pixel of the work keeps its true color. */
+/* Keep the glow behind the copy, away from the work. */
 .hero::before {
   content: '';
   position: absolute;
@@ -65,9 +69,9 @@
   grid-template-areas:
     'eyebrow'
     'headline'
+    'art'
     'subhead'
     'actions'
-    'art'
     'spotlight';
 }
 
@@ -89,12 +93,21 @@
 .headline {
   grid-area: headline;
   margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
-  font-size: clamp(2.125rem, 10.65vw, 4rem);
+  font-size: clamp(2.25rem, 11.5vw, 4rem);
 }
 
 .headlineAccent {
   display: block;
   color: hsl(var(--secondary));
+}
+
+.headlineAccent:is(:lang(en), :lang(uk), :lang(vi)) {
+  font-family: 'Iowan Old Style', Baskerville, 'Palatino Linotype', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 
 html:is(:lang(zh), :lang(ja)) .headline {
@@ -103,7 +116,7 @@ html:is(:lang(zh), :lang(ja)) .headline {
 
 .subhead {
   grid-area: subhead;
-  max-width: 46ch;
+  max-width: 37ch;
   margin-top: clamp(0.75rem, 2vw, 1.75rem);
   text-wrap: pretty;
 }
@@ -122,6 +135,7 @@ html:is(:lang(zh), :lang(ja)) .headline {
 }
 
 .heroGrid .showcase {
+  container: exhibit / inline-size;
   grid-area: art;
   min-width: 0;
   margin: 1rem auto 0;
@@ -144,7 +158,7 @@ html:is(:lang(zh), :lang(ja)) .headline {
 
 @media (width >= 48rem) {
   .heroGrid {
-    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
     grid-template-rows: 1fr auto auto auto auto 1fr auto;
     grid-template-areas:
       '. art'
@@ -154,7 +168,7 @@ html:is(:lang(zh), :lang(ja)) .headline {
       'actions art'
       '. art'
       'spotlight spotlight';
-    column-gap: clamp(1rem, 2vw, 2.25rem);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
   }
 
   .heroGrid .showcase {
@@ -164,7 +178,7 @@ html:is(:lang(zh), :lang(ja)) .headline {
   }
 
   .headline {
-    font-size: clamp(2.25rem, 4.85vw, 4.25rem);
+    font-size: clamp(2.375rem, 5vw, 4.75rem);
   }
 
   html:is(:lang(zh), :lang(ja), :lang(uk), :lang(vi)) .headline {
@@ -181,60 +195,119 @@ html:is(:lang(zh), :lang(ja)) .headline {
   }
 }
 
-@media (width < 40rem) {
-  .heroGrid .wallLabel {
-    padding-top: 0.375rem;
+.viewPicker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.625rem, 1.25vw, 1.5rem);
+  margin-top: 0.5rem;
+}
+.viewPicker :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(0.625rem, 1vw, 1rem);
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-block: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--rule));
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+}
+.viewPicker img {
+  width: clamp(3.75rem, 5.75vw, 5.5rem);
+  height: auto;
+  aspect-ratio: var(--art-ratio);
+  border-radius: var(--radius-edge);
+  object-fit: contain;
+  background: hsl(var(--art-ground));
+  box-shadow: var(--art-edge);
+}
+.viewPicker :is(button, a):is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--primary));
+}
+.viewPicker [aria-pressed='true'] {
+  box-shadow: 0 1px hsl(var(--primary));
+}
+@media (40rem <= width < 62rem) {
+  .viewPicker {
+    margin-top: 0.25rem;
   }
-}
-
-/* Compact, direct selection of the curated works. Small screens keep the
-   previous/next pair, with the same full-size art and focus targets. */
-.previews {
-  display: none;
-}
-
-@media (width >= 72rem) and (scripting: enabled) {
-  .previews {
-    display: flex;
+  .viewPicker :is(button, a) {
+    flex-direction: column;
     gap: 0.375rem;
-  }
-  .previews button {
-    position: relative;
-    width: clamp(3rem, 3.8vw, 3.5rem);
-    min-height: 2.75rem;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-  }
-
-  .previews img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--art-ratio);
-    object-fit: contain;
-    background: hsl(var(--art-ground));
-    border-radius: var(--radius-edge);
-    box-shadow: var(--art-edge);
-  }
-
-  .previews button:is(:hover, :focus-visible) img {
-    box-shadow: var(--art-edge-active);
-  }
-
-  .previews button[aria-pressed='true']::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: hsl(var(--primary));
-  }
-
-  .showcase .wallControls {
-    margin-top: 0;
-    column-gap: 0.25rem;
+    padding-block: 0.5rem;
   }
 }
-
+@media (width < 40rem) {
+  .hero {
+    padding-top: 1rem;
+  }
+  .headline {
+    margin-top: 0.625rem;
+  }
+  .heroGrid .showcase {
+    margin-top: 0.875rem;
+  }
+  .viewPicker {
+    margin-top: 0;
+    gap: 0.5rem;
+  }
+  .viewPicker :is(button, a) {
+    min-height: 3.375rem;
+    padding-block: 0.5rem;
+    justify-content: center;
+    gap: clamp(0.25rem, 1.5vw, 0.625rem);
+    font-size: clamp(0.8125rem, 3.9vw, 1rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .viewPicker img {
+    width: clamp(1.75rem, 9.75vw, 3.25rem);
+  }
+  .viewPicker span {
+    min-width: 0;
+  }
+  .heroGrid .subhead {
+    max-width: 42ch;
+    margin-top: 1rem;
+  }
+  .actions {
+    margin-top: 0.75rem;
+  }
+}
+@media (width<26rem) {
+  .viewPicker:is(:lang(uk), :lang(vi)) :is(button, a) {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+.showcase .wallControls {
+  margin-top: 0;
+  column-gap: 0.125rem;
+}
+.heroGrid .wallLabel {
+  align-items: center;
+  padding-top: 0.6rem;
+}
+.heroGrid .actions > a:first-child svg {
+  color: inherit;
+}
+@media (width < 40rem) {
+  .heroGrid .wallControls > a {
+    display: none;
+  }
+}
+@media (width < 23rem) {
+  .heroGrid .wallControls {
+    gap: 0;
+  }
+  .heroGrid .wallLabelText a {
+    font-size: 0.875rem;
+  }
+}
 @media (width < 40rem), (48rem <= width < 60rem) {
   .heroGrid .actions > a:first-child {
     height: 3rem;
@@ -243,9 +316,9 @@ html:is(:lang(zh), :lang(ja)) .headline {
   }
 }
 
-@media (width < 26rem), (48rem <= width < 60rem) {
+@media (width < 26rem), (48rem <= width < 69rem) {
   .heroGrid .actions {
-    column-gap: 0.75rem;
+    column-gap: 0.875rem;
   }
   .heroGrid .actions > a {
     font-size: 0.875rem;
@@ -253,6 +326,21 @@ html:is(:lang(zh), :lang(ja)) .headline {
   }
 }
 
+@media (48rem <= width < 52rem) {
+  .heroGrid .actions > a:first-child {
+    padding-inline: 0.625rem;
+  }
+  .heroGrid .actions {
+    column-gap: 0.65rem;
+  }
+  .heroGrid .actions > a:last-child svg {
+    display: none;
+  }
+  .heroGrid .subhead {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
 @media (width < 22.5rem) {
   .heroGrid .actions {
     column-gap: 0.5rem;
@@ -271,6 +359,15 @@ html:is(:lang(zh), :lang(ja)) .headline {
 
 .heroGrid .wallControls {
   margin-inline-end: 0;
+}
+
+/* A stand-alone exhibit action gets a full finger target, including on a
+   touch tablet. Logical sizes take precedence over the inline-link minimum. */
+@media (pointer: coarse) {
+  :is(.heroGrid, .artChapter) :is(button, a:not([aria-hidden])) {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
 }
 
 /* ── Art plates and wall labels ───────────────────────────────────────── */
@@ -308,12 +405,33 @@ html:is(:lang(zh), :lang(ja)) .headline {
   margin-inline-end: -0.5rem;
 }
 
+/* Use the width of the actual plate, also narrow on a split tablet layout.
+   Keep the record on one line below the title and controls wherever possible. */
+@container exhibit (width < 31rem) {
+  .heroGrid .wallLabel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 0.375rem;
+    padding-top: 0.25rem;
+  }
+  .wallLabelText {
+    display: contents;
+  }
+  .wallLabelText > p {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .heroGrid .wallControls {
+    grid-area: 1 / 2;
+  }
+}
+
 /*
  * Controls that only work with JavaScript are not offered without it; the
  * gallery link then ends the row, flush with the plate.
  */
 @media (scripting: none) {
-  .scriptedControl {
+  .scriptedControl,
+  .animationLabel .scriptedControl {
     display: none;
   }
 
@@ -356,41 +474,76 @@ html:is(:lang(zh), :lang(ja)) .headline {
   position: relative;
 }
 
-/*
- * Set in the gap above the wall label, so it appears and goes without moving
- * anything: the sparse opening frames of the animation read as progress.
- */
 .animationProgress {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(100% + 0.375rem);
-  height: 1px;
-  overflow: hidden;
-  background: var(--rule-faint);
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: linear-gradient(
+      to right,
+      hsl(var(--primary)) var(--progress),
+      hsl(var(--rule)) var(--progress)
+    )
+    center / 100% 3px no-repeat;
+  accent-color: hsl(var(--primary));
+  cursor: pointer;
 }
-
-.animationProgress::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: hsl(var(--muted-foreground));
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left center;
+.animationProgress::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: hsl(var(--primary));
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .animationProgress::after {
-    transition: transform var(--duration-base) linear;
-  }
+.animationProgress::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: none;
+  border-radius: 50%;
+  background: hsl(var(--primary));
 }
-
+.animationLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 0.625rem;
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  min-height: 2.75rem;
+}
+.timeline button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  padding: 0;
+}
+.timeline input {
+  min-width: 0;
+}
+.timeline output {
+  white-space: nowrap;
+}
+.animationIdentity {
+  display: flex;
+  gap: 0.25rem 1rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+}
 /* ── The Art ──────────────────────────────────────────────────────────── */
 
+.artChapter {
+  padding-top: clamp(1.75rem, 3.25vw, 3rem);
+}
 .artLayout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 2rem + 2vw, 4rem);
-  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
 }
 
 .artPlate {
@@ -399,6 +552,58 @@ html:is(:lang(zh), :lang(ja)) .headline {
 
 .stages {
   min-width: 0;
+}
+.stages li,
+.outcome {
+  border-top: 1px solid hsl(var(--rule));
+}
+.stages li:last-child,
+.outcome {
+  border-bottom: 1px solid hsl(var(--rule));
+}
+.stages summary,
+.outcome summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.875rem;
+  cursor: pointer;
+  list-style: none;
+}
+.stages summary::-webkit-details-marker,
+.outcome summary::-webkit-details-marker {
+  display: none;
+}
+.stages summary svg,
+.outcome summary svg {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+.stages details[open] svg,
+.outcome[open] summary svg {
+  transform: rotate(180deg);
+}
+.stages summary > span {
+  width: 1.75rem;
+  flex-shrink: 0;
+}
+.stages details p {
+  padding: 0 1.25rem 1.25rem 2.75rem;
+  text-wrap: pretty;
+}
+.stages summary:hover h3,
+.outcome summary:hover {
+  color: hsl(var(--primary));
+}
+.outcome {
+  margin-top: 1.25rem;
+}
+.outcome[open] {
+  padding-bottom: 0.375rem;
+}
+.outcome p {
+  max-width: 60ch;
+  text-wrap: pretty;
 }
 
 @media (width >= 64rem) {
@@ -412,6 +617,74 @@ html:is(:lang(zh), :lang(ja)) .headline {
     position: sticky;
     top: calc(4rem + env(safe-area-inset-top, 0px) + 2rem);
     align-self: start;
+  }
+}
+
+@media (width>=64rem) and (height<50rem) {
+  .artChapter {
+    padding-top: 1.5rem;
+  }
+  .artChapter .splitLede {
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-bottom: 0;
+  }
+  .artChapter h2 {
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+  }
+  .artLayout {
+    margin-top: 1.125rem;
+  }
+  .animationStage {
+    width: min(100%, max(26rem, calc((100svh - 20rem) * 3456 / 2234)));
+    margin-inline: auto;
+  }
+}
+@media (width<64rem) and (width>=38rem) {
+  .artPlate {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+  .artLayout .stages {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+}
+@media (width<64rem) and (height<32rem) and (width>=40rem) {
+  .artChapter h2 {
+    font-size: 1.75rem;
+  }
+  .artLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (width < 40rem) {
+  .artChapter .splitHeading {
+    row-gap: 0.875rem;
+  }
+  .artChapter .splitLede {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .artLayout {
+    margin-top: 1rem;
+  }
+}
+@media (height < 40rem) and (width < 40rem) {
+  .artChapter {
+    padding-top: 1rem;
+  }
+  .artChapter h2 {
+    font-size: 1.75rem;
+    margin-top: 0.5rem;
+  }
+  .artChapter .splitHeading {
+    row-gap: 0.5rem;
+  }
+  .artLayout {
+    margin-top: 0.5rem;
   }
 }
 

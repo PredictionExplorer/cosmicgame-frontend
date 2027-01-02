@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -9,6 +8,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type RefObject,
+  type ReactNode,
 } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X, ZoomIn, ZoomOut } from 'lucide-react';
@@ -35,10 +35,17 @@ export interface ArtLightboxProps {
   onOpenChange: (open: boolean) => void;
   /** The artwork's sources, full size first. */
   sources: readonly ArtSource[];
+  /** An optional original to request only when the visitor zooms into the preview. */
+  zoomSources?: readonly ArtSource[];
+  /** A collection may offer other views and works without leaving the dialog. */
+  controls?: ReactNode;
+  onStep?: (direction: 1 | -1) => void;
   /** Alt text composed from the token's traits. */
   alt: string;
   /** The viewer's title: the name, or "Cosmic Signature #000025". */
   title: string;
+  /** Optional short caption of the selected view, outside the artwork. */
+  caption?: string;
   /** Caption of the unavailable state. */
   unavailableLabel: string;
   /**
@@ -94,21 +101,24 @@ export function ArtLightbox({
   open,
   onOpenChange,
   sources,
+  zoomSources,
+  controls,
+  onStep,
   alt,
   title,
+  caption,
   unavailableLabel,
   returnFocusRef,
 }: ArtLightboxProps) {
   const t = useTranslations('detail');
   const tCommon = useTranslations('common');
-  const hintId = useId();
-  const chain = useArtSourceChain(sources);
   const regionRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const focalPoint = useRef<FocalPoint | null>(null);
   const drag = useRef<DragState | null>(null);
   const [zoomWidth, setZoomWidth] = useState<number | null>(null);
   const zoomed = zoomWidth !== null;
+  const chain = useArtSourceChain(zoomed && zoomSources ? zoomSources : sources);
 
   const zoomIn = (point?: { clientX: number; clientY: number }) => {
     const region = regionRef.current;
@@ -151,7 +161,15 @@ export function ArtLightbox({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === '+' || event.key === '=') {
+    if (
+      !zoomed &&
+      onStep &&
+      !event.shiftKey &&
+      (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    ) {
+      event.preventDefault();
+      onStep(event.key === 'ArrowRight' ? 1 : -1);
+    } else if (event.key === '+' || event.key === '=') {
       event.preventDefault();
       zoomIn();
     } else if (event.key === '-' || event.key === '0') {
@@ -217,7 +235,6 @@ export function ArtLightbox({
           )}
         />
         <DialogPrimitive.Content
-          aria-describedby={hintId}
           onKeyDown={handleKeyDown}
           onCloseAutoFocus={(event) => {
             const target = returnFocusRef?.current;
@@ -234,8 +251,16 @@ export function ArtLightbox({
           data-testid="art-lightbox"
         >
           <div className="flex shrink-0 items-center gap-2 px-[var(--gutter)] pb-2 pt-[max(env(safe-area-inset-top),0.75rem)]">
-            <DialogPrimitive.Title className="min-w-0 flex-1 truncate type-label text-muted-foreground">
-              {title}
+            <DialogPrimitive.Title
+              aria-live={onStep ? 'polite' : undefined}
+              className="min-w-0 flex-1 type-label text-muted-foreground"
+            >
+              <span className={cn('block truncate', caption && 'text-foreground font-medium')}>
+                {title}
+              </span>
+              {caption ? (
+                <span className="type-caption mt-0.5 block text-pretty">{caption}</span>
+              ) : null}
             </DialogPrimitive.Title>
             {chain.source ? (
               <Button
@@ -263,9 +288,9 @@ export function ArtLightbox({
             </DialogPrimitive.Close>
           </div>
 
-          <p id={hintId} className="sr-only">
+          <DialogPrimitive.Description className="sr-only">
             {zoomed ? t('viewer.panHint') : t('viewer.zoomHint')}
-          </p>
+          </DialogPrimitive.Description>
 
           {chain.source ? (
             // The pannable region: focusable so the arrow keys scroll it, and
@@ -313,6 +338,11 @@ export function ArtLightbox({
               <PendingPlate label={unavailableLabel} alt={alt} className="max-h-full w-auto" />
             </div>
           )}
+          {controls ? (
+            <div className="shrink-0" onClickCapture={fit}>
+              {controls}
+            </div>
+          ) : null}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

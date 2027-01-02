@@ -28,11 +28,11 @@ export const landingTextZhHk = {
 
   hero: {
     eyebrow: '程序化鏈上藝術協議 · Arbitrum',
-    headlineLead: '落筆領先，',
-    headlineAccent: '留下你的印記。',
+    headlineLead: '同一條軌道，',
+    headlineAccent: '三種視角。',
     subhead:
-      '以 ETH 或 CST 落筆，便會成為最後署名者，延長倒數時間。倒數歸零時，你仍是最後署名者嗎？你可優先收官，完成後即可獲配 ETH、CST 及獨一無二的藝術 NFT。',
-    secondaryCtaLabel: '了解週期如何運作',
+      '每枚 Cosmic Signature NFT 都源自記錄在 Arbitrum 上的種子。轉換視角，跟着同一組天體的軌跡。',
+    artCtaLabel: '細看創作過程',
     art: {
       viewAriaLabel: '在應用程式中查看 Cosmic Signature {tokenLabel}',
       artworkAlt: 'Cosmic Signature {tokenLabel} —— 確定性三體生成藝術作品',
@@ -41,6 +41,9 @@ export const landingTextZhHk = {
   },
 
   hall: {
+    introduction:
+      '以 ETH 或 CST 落筆，便會成為最後署名者，延長倒數時間。倒數歸零時，你仍是最後署名者嗎？你可優先收官，完成後即可獲配 ETH、CST 及獨一無二的藝術 NFT。',
+    cycleLink: '了解週期如何運作',
     heading: '榮譽榜',
     description:
       '單次落筆後保持領先最久的參與者就是堅守冠軍。連續保持堅守冠軍身份最久的參與者就是時之勇士。',
@@ -70,9 +73,10 @@ export const landingTextZhHk = {
 
   art: {
     eyebrow: '藝術',
-    heading: '三體軌跡，由鏈上種子\u200B生成。',
+    heading: '30 秒，百萬步。',
     description:
       '每枚 Cosmic Signature NFT 都呈現牛頓引力下的三體運動。種子記錄在鏈上，圖像與影片在鏈下渲染。重現結果須配合對應的渲染器版本、設定與兼容工具鏈核對。',
+    playbackHint: '播放所選簽名作品的光帶動畫。隨時暫停，看看三條軌跡如何交織成畫。',
     showcase: {
       viewAriaLabel: '查看 Cosmic Signature {tokenLabel}',
       artworkAlt: 'Cosmic Signature 作品 {tokenLabel}',
@@ -81,31 +85,31 @@ export const landingTextZhHk = {
     stages: {
       seed: {
         title: '種子',
-        body: '從鏈上數據——區塊資訊與 ArbSys 預編譯——派生出 32 字節哈希，再送入 SHA3-256 RNG。',
+        body: '圖像下方的短碼是種子的一部分。完整的種子有 32 字節，記錄在 Arbitrum 上。重現作品需要完整種子、原版渲染器、相同設定和兼容的軟件。',
       },
       simulation: {
         title: '模擬',
-        body: '十萬組候選構型分別透過四階 Yoshida 辛積分器演算，每組推進 1,000,000 個物理步。',
+        body: '看看一個天體如何在另外兩個天體的引力下轉彎。渲染器從十萬組初始條件出發，以四階 Yoshida 辛積分器為每組演算一百萬步。',
       },
       selection: {
         title: '篩選',
-        body: 'Borda 排序綜合混沌度與等邊性建立候選名單，再透過圖像層面的審美檢查篩選。',
+        body: '哪條軌道會成為作品？渲染器按多項運動特徵分別排名，再用 Borda 法綜合名次，最後檢視入選軌道呈現為圖像時的效果。',
       },
       camera: {
         title: '鏡頭',
-        body: '鏡頭沿緩慢的橢圓軌跡漂移，為每幅簽名作品中的三體之舞帶來電影般的視差。',
+        body: '看看兩條軌跡交疊的位置。鏡頭沿着橢圓緩緩移動，近處的軌跡會相對遠處的軌跡移動。這種視差為畫面帶來深度。',
       },
       color: {
         title: '色彩',
-        body: '連續的 OKLCh 感知調色方案調整色相與其他色彩屬性，不把三個天體固定為等間隔色相。',
+        body: '比較三條軌跡的顏色。渲染器在連續的 OKLCh 調色板上調整色相、明度和彩度，令三種顏色有時相近，有時對比鮮明。',
       },
       'spectral-render': {
         title: '光譜渲染',
-        body: '從 380 至 700 納米劃分 64 個波長區間，以隨速度變化的線寬和景深渲染軌跡。',
+        body: '沿着一條細線，看它如何展開成光帶。線條的粗幼隨天體的速度改變。渲染器將 380 至 700 納米的光分為 64 個波長區間，合成圖像時再用景深控制清晰的範圍。',
       },
       signature: {
         title: '簽名',
-        body: '軌跡經過色調、輝光等後期處理，生成靜態圖像和動畫；最終外觀與輸出格式取決於渲染器版本及設定。',
+        body: '留意明亮軌跡邊緣的柔光。渲染器平衡明暗、加入輝光，再調整色彩，完成作品。靜態圖像和動畫都源於同一段運動。',
       },
     },
     facts: {

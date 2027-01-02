@@ -68,7 +68,7 @@ const GESTURE_HREF = `${APP_ORIGIN}/#make-gesture`;
 
 export const LANDING_STRUCTURE = {
   hero: {
-    secondaryCtaHref: '#cycle',
+    artCtaHref: '#art',
   },
   cycle: {
     steps: [
@@ -164,7 +164,7 @@ export const LANDING_STRUCTURE = {
   },
 } as const satisfies {
   readonly hero: {
-    readonly secondaryCtaHref: string;
+    readonly artCtaHref: string;
   };
   readonly cycle: {
     readonly steps: readonly LandingStageStructure[];
@@ -260,7 +260,7 @@ export type LandingText = {
     readonly headlineLead: string;
     readonly headlineAccent: string;
     readonly subhead: string;
-    readonly secondaryCtaLabel: string;
+    readonly artCtaLabel: string;
     readonly art: LandingHeroArtContent;
   };
   readonly cycle: {
@@ -276,6 +276,7 @@ export type LandingText = {
     readonly eyebrow: string;
     readonly heading: string;
     readonly description: string;
+    readonly playbackHint: string;
     readonly showcase: LandingArtShowcaseContent;
     readonly stageLabel: string;
     readonly stages: {

@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { formatId } from '@/utils/format/ids';
+import { mediaFailoverUrl } from '@/utils/urls';
 import { classifyHref } from '@/config/siteNav';
 import { APP_ORIGIN, localizeCrossHostHref } from '@/lib/hostRouting';
 import { cn } from '@/lib/utils';
@@ -13,7 +14,7 @@ import { shortSeed } from '@/components/reading/signaturePlates';
 import { ART_PLATE_CLASS, ArtFrame, WallLabelMeta } from '@/components/ui/art-frame';
 import { Button } from '@/components/ui/button';
 
-import { FEATURED_LANDING_ART } from './featured-art';
+import { useSelectedWork } from './ExhibitSelection';
 import { showcaseAnimation, showcaseSources, type ShowcaseArtwork } from './showcase-art';
 import { useSignatureLabel } from './signatureLabel';
 import { useOnScreen } from './useArtMotion';
@@ -58,35 +59,52 @@ interface ArtAnimationPlateProps {
  * every screen: the animation opens on a nearly empty black frame, so it
  * never replaces the still by itself. "Play the animation" fetches the video
  * (about 3 MB, never requested before), fades it in over the still once it
- * is actually playing, and shows its progress as a hairline under the plate
- * with the elapsed time in the wall label. It plays once, pauses while the
+ * is actually playing, and lets the reader scrub to a single frame.
+ * Seeking first loads the clip paused at that position. It plays once, pauses while the
  * plate is off screen, and crossfades back to the still when it ends; a
- * failed start keeps the still and withdraws the control.
+ * failed start tries the other media server, then offers a manual retry.
  */
-export function ArtAnimationPlate({
+export function ArtAnimationPlate(props: ArtAnimationPlateProps) {
+  const artwork = useSelectedWork();
+  return <Animation key={artwork.TokenId} artwork={artwork} {...props} />;
+}
+
+function Animation({
+  artwork,
   artworkAlt,
   viewAriaLabel,
   seedLabel,
-}: ArtAnimationPlateProps) {
+}: ArtAnimationPlateProps & { artwork: ShowcaseArtwork }) {
   const locale = useLocale();
   const t = useTranslations('landing.artwork');
   const label = useSignatureLabel();
-  const artwork: ShowcaseArtwork = FEATURED_LANDING_ART[1];
   const tokenLabel = formatId(artwork.TokenId);
 
   const plateRef = useRef<HTMLAnchorElement>(null);
   const onScreen = useOnScreen(plateRef);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [intent, setIntent] = useState<Intent>('idle');
-  const [failed, setFailed] = useState(false);
+  const pendingSeek = useRef<number | null>(null);
+  const primary = showcaseAnimation(artwork);
+  const [source, setSource] = useState<string | null>(primary);
   // True from the first frame of a run until it ends: the plate then shows
   // the video, playing or held on the visitor's pause.
   const [started, setStarted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(ANIMATION_SECONDS);
 
-  const mountVideo = !failed && intent !== 'idle';
+  const mountVideo = source !== null && intent !== 'idle';
   const shouldPlay = mountVideo && intent === 'play' && onScreen;
+
+  const tryNextSource = useCallback(() => {
+    // Error events and the rejected play() promise can describe the same failure.
+    // Repeating this transition for a single URL must never skip the mirror.
+    const next = source === primary ? mediaFailoverUrl(primary) : null;
+    pendingSeek.current ??= videoRef.current?.currentTime || null;
+    setSource(next);
+    setStarted(false);
+    if (!next) setIntent('idle');
+  }, [source, primary, setStarted, setIntent]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -95,25 +113,41 @@ export function ArtAnimationPlate({
       video.pause();
       return undefined;
     }
-    const startTimer = window.setTimeout(() => setFailed(true), ANIMATION_START_TIMEOUT_MS);
+    const startTimer = window.setTimeout(tryNextSource, ANIMATION_START_TIMEOUT_MS);
     const playing = () => window.clearTimeout(startTimer);
     video.addEventListener('playing', playing, { once: true });
+    let active = true;
     const result = video.play() as Promise<void> | undefined;
-    result?.catch(() => setFailed(true));
+    result?.catch(() => {
+      if (active) tryNextSource();
+    });
     return () => {
+      active = false;
       window.clearTimeout(startTimer);
       video.removeEventListener('playing', playing);
     };
-  }, [shouldPlay]);
+  }, [shouldPlay, tryNextSource]);
 
   const play = () => {
+    if (source === null) {
+      pendingSeek.current = null;
+      setSource(primary);
+    }
     if (intent === 'ended' && videoRef.current) videoRef.current.currentTime = 0;
     if (intent === 'ended' || intent === 'idle') setElapsed(0);
     setIntent('play');
   };
 
+  const seek = (requested: number) => {
+    const seconds = Math.max(0, Math.min(requested, duration - 1 / 60));
+    setIntent('pause');
+    setElapsed(seconds);
+    const video = videoRef.current;
+    if (video && video.readyState >= 1) video.currentTime = seconds;
+    else pendingSeek.current = seconds;
+  };
+
   const showVideo = started && (intent === 'play' || intent === 'pause');
-  const running = intent === 'play' || intent === 'pause';
   const detailHref = localizeCrossHostHref(`${APP_ORIGIN}/detail/${artwork.TokenId}`, locale);
   const progress = duration > 0 ? Math.min(1, elapsed / duration) : 0;
 
@@ -139,7 +173,8 @@ export function ArtAnimationPlate({
           {mountVideo ? (
             <video
               ref={videoRef}
-              src={showcaseAnimation(artwork)}
+              key={source}
+              src={source}
               muted
               playsInline
               preload="auto"
@@ -149,14 +184,21 @@ export function ArtAnimationPlate({
               onLoadedMetadata={(event) => {
                 const seconds = event.currentTarget.duration;
                 if (Number.isFinite(seconds) && seconds > 0) setDuration(seconds);
+                if (pendingSeek.current !== null) {
+                  event.currentTarget.currentTime = pendingSeek.current;
+                  pendingSeek.current = null;
+                }
               }}
-              onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)}
+              onSeeked={() => setStarted(true)}
+              onTimeUpdate={(event) => {
+                if (pendingSeek.current === null) setElapsed(event.currentTarget.currentTime);
+              }}
               onEnded={() => {
                 setIntent('ended');
                 setStarted(false);
                 setElapsed(duration);
               }}
-              onError={() => setFailed(true)}
+              onError={tryNextSource}
               className={cn(
                 'absolute inset-0 z-[1] size-full object-contain',
                 styles.animation,
@@ -165,16 +207,56 @@ export function ArtAnimationPlate({
             />
           ) : null}
         </SiteLink>
-        {running && started ? (
-          <div
-            aria-hidden="true"
-            className={styles.animationProgress}
-            style={{ '--progress': progress } as CSSProperties}
-          />
-        ) : null}
       </div>
-      <figcaption className={styles.wallLabel}>
-        <div className={styles.wallLabelText}>
+      <figcaption className={styles.animationLabel}>
+        <div className={cn(styles.timeline, styles.scriptedControl)}>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            loading={intent === 'play' && !started}
+            aria-label={
+              intent === 'play'
+                ? t('pauseAnimation')
+                : intent === 'pause'
+                  ? t('resumeAnimation')
+                  : intent === 'ended'
+                    ? t('replayAnimation')
+                    : t('playAnimation')
+            }
+            onClick={() => (intent === 'play' ? setIntent('pause') : play())}
+          >
+            {intent === 'play' ? (
+              <Pause aria-hidden fill="currentColor" strokeWidth={0} />
+            ) : (
+              <Play aria-hidden fill="currentColor" strokeWidth={0} />
+            )}
+          </Button>
+          {source === null ? (
+            <p role="status" className="type-body-sm text-muted-foreground">
+              {t('animationUnavailable')}
+            </p>
+          ) : (
+            <>
+              <input
+                type="range"
+                className={styles.animationProgress}
+                aria-label={t('seek')}
+                min={0}
+                max={duration}
+                step={0.1}
+                value={elapsed}
+                aria-valuetext={clockTime(elapsed) + ' / ' + clockTime(duration)}
+                onChange={(event) => seek(event.currentTarget.valueAsNumber)}
+                style={{ '--progress': progress * 100 + '%' } as CSSProperties}
+              />
+              <output aria-hidden="true" className="type-caption tabular-nums text-subtle">
+                {clockTime(elapsed)} / {clockTime(duration)}
+              </output>
+            </>
+          )}
+        </div>
+        <div className={styles.animationIdentity}>
           <SiteLink
             href={detailHref}
             kind={classifyHref(detailHref, 'landing')}
@@ -184,43 +266,13 @@ export function ArtAnimationPlate({
           >
             {label.title(artwork)}
           </SiteLink>
-          <WallLabelMeta items={label.meta(artwork)} />
+          <WallLabelMeta items={label.meta(artwork)} className="me-0 pe-0" />
           {/* The seed on a line of its own: on a phone it never breaks the facts line. */}
           <p className="type-caption mt-0.5 flex items-baseline gap-1.5 text-subtle">
             {seedLabel}
             <span className="type-hash">{shortSeed(artwork.Seed)}</span>
           </p>
         </div>
-        {failed ? null : (
-          <div className={cn(styles.wallControls, styles.scriptedControl)}>
-            {running && started ? (
-              <span aria-hidden="true" className="type-caption tabular-nums text-subtle">
-                {clockTime(elapsed)} / {clockTime(duration)}
-              </span>
-            ) : null}
-            {running ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                loading={intent === 'play' && !started}
-                onClick={() => (intent === 'play' ? setIntent('pause') : play())}
-                aria-label={intent === 'play' ? t('pauseAnimation') : t('resumeAnimation')}
-              >
-                {intent === 'play' ? (
-                  <Pause aria-hidden fill="currentColor" strokeWidth={0} />
-                ) : (
-                  <Play aria-hidden fill="currentColor" strokeWidth={0} />
-                )}
-              </Button>
-            ) : (
-              <Button type="button" variant="ghost" size="sm" onClick={play}>
-                <Play aria-hidden fill="currentColor" strokeWidth={0} />
-                {intent === 'ended' ? t('replayAnimation') : t('playAnimation')}
-              </Button>
-            )}
-          </div>
-        )}
       </figcaption>
     </figure>
   );

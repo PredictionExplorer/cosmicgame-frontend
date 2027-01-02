@@ -21,38 +21,40 @@ describe('<Hero />', () => {
     expect(heading).toHaveTextContent(hero.headlineAccent);
   });
 
-  it('explains the gesture, who can finalize first, and the assets involved', () => {
+  it('explains the NFT and invites a comparison before explaining participation', () => {
     render(<Hero {...props} />);
     expect(screen.getByText(hero.subhead)).toBeInTheDocument();
-    expect(hero.subhead).toMatch(/ETH or CST gesture adds time/);
-    expect(hero.subhead).toMatch(/Last Signer can finalize the cycle first/);
-    expect(hero.subhead).toMatch(/ETH, CST and unique art NFTs/);
+    expect(hero.subhead).toMatch(/NFT.*seed.*Arbitrum/);
+    expect(hero.subhead).toMatch(/three bodies/);
+    const { introduction } = landingContentEn.hall;
+    expect(introduction).toMatch(/ETH or CST gesture adds time/);
+    expect(introduction).toMatch(/Last Signer can finalize the cycle first/);
+    expect(introduction).toMatch(/ETH, CST and unique art NFTs/);
   });
 
-  it('opens the app home as its primary action in the same tab', () => {
+  it('keeps the app home accessible in the same tab', () => {
     render(<Hero {...props} />);
     const primaryCta = screen.getByRole('link', { name: 'nav.cta.openApp' });
     expect(primaryCta).toHaveAttribute('href', 'https://app.cosmicsignature.com');
     expect(primaryCta).not.toHaveAttribute('target');
-    expect(primaryCta.className).toMatch(/bg-signature-gradient/);
-    expect(primaryCta).toHaveClass('h-14');
+    expect(primaryCta.className).not.toMatch(/bg-signature-gradient/);
   });
 
-  it('offers a quiet second action to the cycle explainer', () => {
+  it('puts the art explanation first', () => {
     render(<Hero {...props} />);
-    const secondaryCta = screen.getByRole('link', { name: 'How a cycle works' });
-    expect(secondaryCta).toHaveAttribute('href', '#cycle');
-    expect(secondaryCta.className).not.toMatch(/bg-signature-gradient/);
+    const artCta = screen.getByRole('link', { name: hero.artCta.label });
+    expect(artCta).toHaveAttribute('href', '#art');
+    expect(artCta.className).toMatch(/bg-signature-gradient/);
   });
 
-  it('reads headline, lede and actions before the exhibit and its controls', () => {
+  it('offers the three views first and a direct path from the work to its guide', () => {
     const { container } = render(<Hero {...props} />);
     const inOrder = [
       screen.getByRole('heading', { level: 1 }),
-      screen.getByText(hero.subhead),
-      screen.getByRole('link', { name: 'nav.cta.openApp' }),
-      screen.getByRole('link', { name: hero.secondaryCta.label }),
       screen.getByTestId('hero-art-showcase'),
+      screen.getByText(hero.subhead),
+      screen.getByRole('link', { name: hero.artCta.label }),
+      screen.getByRole('link', { name: 'nav.cta.openApp' }),
     ];
     for (let index = 1; index < inOrder.length; index += 1) {
       expect(
@@ -79,11 +81,11 @@ describe('<Hero />', () => {
   it('connects the art to a recipient, their total allocations and the Hall of Fame', () => {
     render(<Hero {...props} />);
     const feature = screen.getByTestId('featured-recipient');
-    expect(feature).toHaveTextContent('30.9378 ETH');
-    expect(feature).toHaveTextContent('10,000 CST');
+    expect(feature).toHaveTextContent('3.5397 ETH');
+    expect(feature).toHaveTextContent('25,000 CST');
     expect(feature.querySelector('a[href*="/user/"]')).toHaveAttribute(
       'href',
-      expect.stringContaining('0xA169'),
+      expect.stringContaining('0x7406'),
     );
     expect(screen.getByRole('link', { name: 'Hall of Fame' })).toHaveAttribute('href', '#hall');
   });

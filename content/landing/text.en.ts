@@ -24,11 +24,11 @@ export const landingTextEn = {
 
   hero: {
     eyebrow: 'Generative art · Arbitrum',
-    headlineLead: 'Take the lead.',
-    headlineAccent: 'Make your mark.',
+    headlineLead: 'One orbit.',
+    headlineAccent: 'Three views.',
     subhead:
-      'Each ETH or CST gesture adds time to a shared clock and makes you the Last Signer. At zero, the Last Signer can finalize the cycle first and receive ETH, CST and unique art NFTs.',
-    secondaryCtaLabel: 'How a cycle works',
+      'Each Cosmic Signature NFT starts with a seed on Arbitrum. Switch views to follow the same three bodies in motion.',
+    artCtaLabel: 'How it’s made',
     art: {
       viewAriaLabel: 'View Cosmic Signature {tokenLabel} in the app',
       artworkAlt: 'Cosmic Signature {tokenLabel} — deterministic three-body generative artwork',
@@ -37,6 +37,9 @@ export const landingTextEn = {
   },
 
   hall: {
+    introduction:
+      'Each ETH or CST gesture adds time to a shared clock and makes you the Last Signer. At zero, the Last Signer can finalize the cycle first and receive ETH, CST and unique art NFTs.',
+    cycleLink: 'How a cycle works',
     heading: 'Hall of Fame',
     description:
       'You can become Endurance Champion with a single gesture if it keeps you in the lead the longest. Hold that title for the longest uninterrupted stretch to become Chrono-Warrior.',
@@ -66,9 +69,11 @@ export const landingTextEn = {
 
   art: {
     eyebrow: 'The Art',
-    heading: 'Three-body physics. Art from an on-chain seed.',
+    heading: 'A million steps in 30 seconds.',
     description:
       'Every Cosmic Signature NFT visualizes three celestial bodies orbiting under Newtonian gravity. Its seed is recorded on-chain; an open-source renderer creates the image off-chain. Reproduction uses that seed, the matching renderer revision and configuration, and a compatible toolchain.',
+    playbackHint:
+      'Play the Light animation of your chosen Signature. Pause anywhere to see how three paths build up the image.',
     showcase: {
       viewAriaLabel: 'View Cosmic Signature {tokenLabel}',
       artworkAlt: 'Cosmic Signature artwork {tokenLabel}',
@@ -77,31 +82,31 @@ export const landingTextEn = {
     stages: {
       seed: {
         title: 'Seed',
-        body: 'A 32-byte hash is derived from on-chain data — block information and ArbSys precompiles — then fed into a SHA3-256 RNG.',
+        body: 'The short code beneath the image is part of a 32-byte seed recorded on Arbitrum. To recreate the work, use the full seed, the original renderer version and settings, and compatible software.',
       },
       simulation: {
         title: 'Simulation',
-        body: 'One hundred thousand candidate configurations run through a 4th-order Yoshida symplectic integrator at one million physics steps each.',
+        body: 'Watch one body turn as the other two pull on it. The renderer tests 100,000 starting arrangements, calculating a million steps for each with a fourth-order Yoshida integrator.',
       },
       selection: {
         title: 'Selection',
-        body: 'A Borda ranking of orbital measures creates a shortlist; an image-space aesthetic check guides the final selection.',
+        body: 'Which orbit becomes the artwork? The renderer ranks each one by several measures of motion, combines the rankings with the Borda method and checks how the finalists look as images.',
       },
       camera: {
         title: 'Camera',
-        body: 'A slow elliptical camera drift gives each Signature a cinematic parallax through the three-body dance.',
+        body: 'Look where two trails cross. As the camera moves slowly along an ellipse, the nearer trail shifts against the one behind it. That shift gives the image depth.',
       },
       color: {
         title: 'Color',
-        body: 'A continuous perceptual palette varies hue and other color properties in OKLCh; the bodies do not have a fixed hue separation.',
+        body: 'Compare the colors of the three trails. The renderer varies hue, lightness and chroma in a continuous OKLCh palette, so the colors can sit close together or far apart.',
       },
       'spectral-render': {
         title: 'Spectral render',
-        body: 'Sixty-four wavelength bins from 380 to 700 nanometers render the orbit trails with velocity-dependent thickness and depth of field.',
+        body: 'Follow a fine line into a broad ribbon. Its width changes with the body’s speed. Sixty-four wavelength bins span 380 to 700 nanometers. Depth of field brings some paths into sharper focus than others.',
       },
       signature: {
         title: 'Signature',
-        body: 'Tonemapping, bloom, and color grading finish the image. The renderer can produce high-resolution images and animated views; output depends on its selected configuration.',
+        body: 'Look for the soft glow around a bright trail. The renderer balances light and shadow, adds that glow and adjusts the colors to finish the work. The same motion underlies the still and the animation.',
       },
     },
     facts: {

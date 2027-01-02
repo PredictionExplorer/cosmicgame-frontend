@@ -87,9 +87,9 @@ function buildLandingContent(text: LandingText, locale: AppLocale): LandingConte
       headlineLead: text.hero.headlineLead,
       headlineAccent: text.hero.headlineAccent,
       subhead: text.hero.subhead,
-      secondaryCta: {
-        label: text.hero.secondaryCtaLabel,
-        href: LANDING_STRUCTURE.hero.secondaryCtaHref,
+      artCta: {
+        label: text.hero.artCtaLabel,
+        href: LANDING_STRUCTURE.hero.artCtaHref,
       },
       art: text.hero.art,
     },
@@ -110,6 +110,7 @@ function buildLandingContent(text: LandingText, locale: AppLocale): LandingConte
       eyebrow: text.art.eyebrow,
       heading: text.art.heading,
       description: text.art.description,
+      playbackHint: text.art.playbackHint,
       showcase: text.art.showcase,
       stageLabel: text.art.stageLabel,
       stages: LANDING_STRUCTURE.art.stages.map((stage) => ({

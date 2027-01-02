@@ -57,6 +57,31 @@ describe('useLandingShowcaseTokens', () => {
     expect(result.current.tokens.map((token) => token.TokenId)).toEqual([3]);
   });
 
+  it('accepts only valid identifiers and keeps media paths under local control', async () => {
+    respond({
+      CosmicSignatureTokenList: [
+        {
+          TokenId: 5,
+          Seed: '0x' + 'aB'.repeat(32),
+          imageSrc: 'https://other.invalid/art.png',
+          Tx: { TimeStamp: 1e99 },
+        },
+        { TokenId: 4, Seed: '../../another-directory' },
+        { TokenId: 3, Seed: 'ab'.repeat(33) },
+        { TokenId: 2.5, Seed: 'aa' },
+        { TokenId: -1, Seed: 'aa' },
+        null,
+      ],
+    });
+    const { result } = renderHook(() => useLandingShowcaseTokens());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.tokens).toHaveLength(1);
+    const [work] = result.current.tokens;
+    expect(work?.TokenId).toBe(5);
+    expect(work).not.toHaveProperty('imageSrc');
+    expect(work?.ImprintedAt).toBeUndefined();
+  });
+
   it('asks again on the next mount after a failure, never keeping it for the session (V044)', async () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('down'));
     const first = renderHook(() => useLandingShowcaseTokens());
@@ -128,6 +153,7 @@ describe('imprintedCount', () => {
 describe('showcase art helpers', () => {
   it('puts the bundled featured pieces first, then the collection, without repeats', () => {
     const artworks = showcaseArtworks([
+      { TokenId: 50, Seed: '0xABC' },
       { TokenId: 50, Seed: '0xABC' },
       { TokenId: 23, Seed: FEATURED_LANDING_ART[0].Seed, TokenName: 'Named', Staked: true },
     ]);
