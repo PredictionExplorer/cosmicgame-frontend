@@ -361,6 +361,8 @@ export default async function LearnArticlePage({ params }: PageProps) {
       <div className={cn(READING_TEXT_EDGE_CLASS, 'reading-grid')}>
         <div>
           <ReadingContents
+            key={article.slug}
+            resource={article.slug === 'three-body-nft-art' ? 'art-guide' : 'guide'}
             entries={entries}
             copy={articleUi.contents}
             articleId={ARTICLE_ID}

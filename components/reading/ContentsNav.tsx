@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ListTree } from 'lucide-react';
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { findEntry, flattenContents, type ContentsCopy, type ContentsEntry } from './contents';
 import { ContentsList, ContentsRail } from './ContentsRail';
 import { prefersReducedMotion } from './scrolling';
+import { observeStudy, type StudyResource } from './study';
 import { useReadingPosition, type ReadingPosition } from './useReadingPosition';
 
 interface SheetProps {
@@ -121,6 +122,7 @@ function ContentsSheet({ entries, copy, position }: SheetProps) {
 }
 
 export interface ReadingContentsProps {
+  resource?: StudyResource;
   entries: readonly ContentsEntry[];
   copy: ContentsCopy;
   /** The id of the article whose position and progress the contents follow. */
@@ -139,6 +141,7 @@ export interface ReadingContentsProps {
  * Contents button with its bottom sheet.
  */
 export function ReadingContents({
+  resource,
   entries,
   copy,
   articleId,
@@ -147,6 +150,11 @@ export function ReadingContents({
   railFooter,
 }: ReadingContentsProps) {
   const position = useReadingPosition(flattenContents(entries), articleId, anchorId);
+  useEffect(() => {
+    const article = document.getElementById(articleId);
+    if (article && resource) return observeStudy(article, resource);
+    return undefined;
+  }, [articleId, resource]);
   return (
     <>
       <ContentsRail

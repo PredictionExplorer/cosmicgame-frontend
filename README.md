@@ -75,6 +75,7 @@ The app serves two hosts from one codebase: the marketing site (`cosmicsignature
 | `npm run test:e2e:headed`    | Run E2E tests in headed browser                                          |
 | `npm run analyze`            | Production build with bundle analyzer                                    |
 | `npm run bundle:budget`      | Check initial JavaScript budgets for both homepages and reading pages    |
+| `npm run analytics:landing`  | Read production Web Analytics and save a private landing-page report     |
 | `npm run home:check`         | Check both homepages in every locale after a production build            |
 | `npm run contracts:generate` | Regenerate typed ABIs from `contracts/*.json`                            |
 | `npm run lexicon:scan`       | Enforce the banned-vocabulary lexicon in every locale's copy             |
@@ -84,6 +85,13 @@ The app serves two hosts from one codebase: the marketing site (`cosmicsignature
 | `npm run i18n:check`         | `i18n:strict` + `terminology:check` + `lexicon:scan` (pre-push runs it)  |
 | `npm run white-paper:pdf`    | Regenerate the per-locale white-paper PDFs (pandoc + tectonic)           |
 | `npm run llms:build`         | Regenerate AI-facing docs from current localized site content            |
+
+## Homepage engagement
+
+[Landing analytics](docs/landing-analytics.md) explains how the homepage measures
+film playback, intentional artwork exploration and in-depth reading. Run
+`npm run analytics:landing` with Vercel access to produce a local report. The
+report is outside the web root and never goes into a deployment.
 
 ## Homepage release checks
 

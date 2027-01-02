@@ -504,6 +504,7 @@ export default async function WhitePaperPage({ params }: PageProps) {
       <div className={cn(READING_TEXT_EDGE_CLASS, 'reading-grid')}>
         <div className="lg:row-span-4">
           <ReadingContents
+            resource="white-paper"
             entries={entries}
             copy={contentsCopy}
             articleId={ARTICLE_ID}

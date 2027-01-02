@@ -8,6 +8,7 @@ import { formatId } from '@/utils/format/ids';
 import { mediaFailoverUrl } from '@/utils/urls';
 import { classifyHref } from '@/config/siteNav';
 import { APP_ORIGIN, localizeCrossHostHref } from '@/lib/hostRouting';
+import { milestone } from '@/lib/landing/engagement';
 import { cn } from '@/lib/utils';
 import { SiteLink } from '@/components/layout/SiteLink';
 import { shortSeed } from '@/components/reading/signaturePlates';
@@ -85,6 +86,7 @@ function Animation({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [intent, setIntent] = useState<Intent>('idle');
   const pendingSeek = useRef<number | null>(null);
+  const manualPlay = useRef(false);
   const primary = showcaseAnimation(artwork);
   const [source, setSource] = useState<string | null>(primary);
   // True from the first frame of a run until it ends: the plate then shows
@@ -129,6 +131,7 @@ function Animation({
   }, [shouldPlay, tryNextSource]);
 
   const play = () => {
+    manualPlay.current = true;
     if (source === null) {
       pendingSeek.current = null;
       setSource(primary);
@@ -139,6 +142,7 @@ function Animation({
   };
 
   const seek = (requested: number) => {
+    manualPlay.current = false;
     const seconds = Math.max(0, Math.min(requested, duration - 1 / 60));
     setIntent('pause');
     setElapsed(seconds);
@@ -180,7 +184,11 @@ function Animation({
               preload="auto"
               aria-hidden="true"
               tabIndex={-1}
-              onPlaying={() => setStarted(true)}
+              onPlaying={() => {
+                setStarted(true);
+                if (manualPlay.current) milestone('art', 'animation');
+                manualPlay.current = false;
+              }}
               onLoadedMetadata={(event) => {
                 const seconds = event.currentTarget.duration;
                 if (Number.isFinite(seconds) && seconds > 0) setDuration(seconds);
@@ -189,7 +197,10 @@ function Animation({
                   pendingSeek.current = null;
                 }
               }}
-              onSeeked={() => setStarted(true)}
+              onSeeked={() => {
+                setStarted(true);
+                if (intent === 'pause') milestone('art', 'seek');
+              }}
               onTimeUpdate={(event) => {
                 if (pendingSeek.current === null) setElapsed(event.currentTarget.currentTime);
               }}

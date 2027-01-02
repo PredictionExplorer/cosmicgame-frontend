@@ -1,6 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
 import Script from 'next/script';
-import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { CompanionFontFaces } from '@/components/theme/CompanionFontFaces';
@@ -15,6 +14,7 @@ import { apiBaseUrls } from '@/lib/serverRotation';
 import { GA_TRACKING_ID } from '@/utils/analytics';
 
 import { Analytics } from './analytics';
+import { VercelAnalytics } from './web-analytics';
 
 import '@/styles/global.css';
 

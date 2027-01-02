@@ -39,7 +39,7 @@ export const privacyCopyZh = {
         {
           id: 'usage',
           subtitle: '使用数据',
-          text: '我们统计网站的使用情况：浏览的页面、页面加载速度、来源网站，以及访问所在的国家或地区、浏览器与设备类型。执行这些统计的分析服务列在<privacyServices>我们使用的服务</privacyServices>中。',
+          text: '我们统计网站的使用情况：浏览的页面、页面加载速度、来源网站，以及访问所在的国家或地区、浏览器与设备类型。执行这些统计的分析服务列在<privacyServices>我们使用的服务</privacyServices>中。我们统计首页短片的播放情况、主动查看作品的操作，以及指南和白皮书的访问情况。我们根据文章在使用期间的可见时间和阅读进度估算阅读情况。浏览器报告已完成的步骤及其先后顺序。这些事件不含钱包地址或个人标识符。',
         },
       ],
     },
@@ -169,8 +169,8 @@ export const privacyCopyZh = {
         data: '请求日志中的 IP 地址与浏览器信息',
       },
       vercelAnalytics: {
-        purpose: '统计页面浏览量并衡量页面速度，不使用 Cookie',
-        data: '浏览的页面、来源网站、国家或地区、浏览器与设备类型',
+        purpose: '统计访问、播放、作品互动和阅读进度，并衡量页面速度，不使用 Cookie',
+        data: '浏览的页面、事件类别、操作类型、语言、来源网站、国家或地区、浏览器与设备类型',
       },
       googleAnalytics: {
         purpose: '衡量访问者如何使用网站',
@@ -229,6 +229,8 @@ export const privacyCopyZh = {
       themeStorage: '在本网站记住你的配色',
       attention: '记住你的收官前提醒与声音设置',
       artMotion: '记住你已暂停实验版首页的作品动画',
+      landingVisit:
+        '在当前标签页保存最近一次事件的时间和已完成的步骤，以免重复统计。间隔 30 分钟后重新计算访问次数。',
       quizProgress: '保存进行中的测验，查看参考资料后可以继续作答',
       quizBest: '记住你在每套测验中的最佳成绩',
       wallet: '记住你连接过的钱包，以便应用重新连接',

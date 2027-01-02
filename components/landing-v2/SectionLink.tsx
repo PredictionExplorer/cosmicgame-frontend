@@ -3,6 +3,7 @@
 import type { MouseEvent, ReactNode } from 'react';
 
 import { jumpToSection } from '@/lib/jumpToSection';
+import { milestone } from '@/lib/landing/engagement';
 
 /** A click the browser should handle itself: a new tab, a new window, a download. */
 export function isModifiedClick(event: MouseEvent): boolean {
@@ -28,17 +29,20 @@ export function followSectionLink(event: MouseEvent<HTMLAnchorElement>, id: stri
 export interface SectionLinkProps {
   /** The id of a section on this page. */
   section: string;
+  measure?: 'process' | 'skip';
   className?: string;
   children: ReactNode;
 }
 
 /** A link to a section on this page that takes keyboard focus there with the view. */
-export function SectionLink({ section, className, children }: SectionLinkProps) {
+export function SectionLink({ section, className, children, measure }: SectionLinkProps) {
   return (
     <a
       href={`#${section}`}
       className={className}
-      onClick={(event) => followSectionLink(event, section)}
+      onClick={(event) => {
+        if (followSectionLink(event, section) && measure) milestone(measure);
+      }}
     >
       {children}
     </a>

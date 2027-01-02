@@ -36,6 +36,7 @@ import { useEffect, type ReactNode } from 'react';
 
 import { usePathname } from '@/i18n/navigation';
 import { publicPathname } from '@/lib/hostRouting';
+import { observeLanding } from '@/lib/landing/engagement';
 import ErrorBoundary from '@/components/layout/ErrorBoundary';
 import { IntroFilm } from '@/components/landing-v2/CycleMedia';
 import { LandingHeader, type LandingSectionLabels } from '@/components/landing-v2/LandingHeader';
@@ -58,6 +59,11 @@ export function LandingShell({
   sections?: LandingSectionLabels;
 }) {
   const home = publicPathname(usePathname()) === '/';
+
+  useEffect(() => {
+    if (home) return observeLanding();
+    return undefined;
+  }, [home]);
 
   useEffect(() => {
     installGlobalErrorHandlers();

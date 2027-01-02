@@ -42,6 +42,10 @@ process.env.NEXT_PUBLIC_VERCEL_ENV = process.env.NEXT_PUBLIC_VERCEL_ENV || 'prev
 
 expect.extend(toHaveNoViolations);
 
+// The ESM browser SDK is exercised with the real Next.js build in Playwright.
+// Unit tests assert its public track() calls without sending analytics.
+jest.mock('@vercel/analytics', () => ({ track: jest.fn() }));
+
 // Provide IntersectionObserver for jsdom (used by Next.js Link prefetching
 // and various in-view animation hooks). jsdom doesn't ship one.
 type IntersectionCallback = (

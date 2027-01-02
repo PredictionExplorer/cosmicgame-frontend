@@ -21,6 +21,7 @@
     "build": "next build",
     "analyze": "ANALYZE=true next build",
     "bundle:budget": "tsx scripts/bundle-budget.ts",
+    "analytics:landing": "tsx scripts/landing-analytics.ts",
     "contracts:generate": "wagmi generate",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
