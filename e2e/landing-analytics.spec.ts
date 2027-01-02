@@ -21,6 +21,28 @@ async function names(page: Page) {
   return (await events(page)).map((event) => event.name);
 }
 
+/** Wait for the real player to buffer through the end. In headless Linux
+ * WebKit the first playing event can precede the media range requests. */
+async function startPlayback(page: Page, fromLastChapter = false) {
+  const film = page.getByTestId('intro-film');
+  const button = fromLastChapter ? introFilm.signatureTitle : introFilm.play;
+  await film.getByRole('button', { name: button, exact: true }).click();
+  const video = film.locator('video');
+  await expect
+    .poll(() =>
+      video.evaluate((v: HTMLVideoElement) => {
+        const buf = v.buffered;
+        return (
+          buf.length > 0 &&
+          buf.end(buf.length - 1) >= v.duration - 0.05 &&
+          v.currentTime > 0 &&
+          !v.seeking
+        );
+      }),
+    )
+    .toBe(true);
+}
+
 async function openGuide(page: Page) {
   await page.locator('#landing-actions a[href="#art"]').click();
   await page.locator('#art a[href$="/learn/three-body-nft-art"]').click();
@@ -48,7 +70,7 @@ test.describe('Landing engagement', () => {
     await page.goto('/?address=never-report&wallet=never-report');
     await expect.poll(() => names(page)).toEqual([MILESTONES.visit]);
     const film = page.getByTestId('intro-film');
-    await film.getByRole('button', { name: introFilm.play, exact: true }).click();
+    await startPlayback(page);
     await expect.poll(() => names(page), { timeout: 22000 }).toContain(MILESTONES.almost);
     await expect(film.getByRole('button', { name: introFilm.replay, exact: true })).toBeVisible();
     await film.getByRole('link', { name: introFilm.continue }).click();
@@ -126,9 +148,10 @@ test.describe('Landing engagement', () => {
   }) => {
     await page.goto('/');
     const film = page.getByTestId('intro-film');
-    await film.getByRole('button', { name: introFilm.play, exact: true }).click();
+    // Start at 8.5 seconds without playing any earlier frames. Only the final
+    // four seconds can count, independent of network and runner speed.
+    await startPlayback(page, true);
     await expect.poll(() => names(page)).toContain(MILESTONES.start);
-    await film.getByRole('button', { name: introFilm.signatureTitle }).click();
     await expect(film.getByRole('button', { name: introFilm.replay })).toBeVisible();
     await film.locator('a').click();
     await page
