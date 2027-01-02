@@ -2,6 +2,7 @@ import { networkConfig } from '@/config/networks';
 import { LOCALE_COOKIE_NAME } from '@/i18n/localeCookie';
 import { THEME_COOKIE_NAME, THEME_STORAGE_KEY } from '@/lib/theme/config';
 import { GA_TRACKING_ID } from '@/utils/analytics';
+import { VISIT_STORAGE_KEY } from '@/lib/landing/milestones';
 
 /**
  * What the site actually loads and stores, so the privacy policy lists it
@@ -111,6 +112,7 @@ export const PRIVACY_STORAGE_IDS = [
   'themeStorage',
   'attention',
   'artMotion',
+  'landingVisit',
   'quizProgress',
   'quizBest',
   'wallet',
@@ -175,6 +177,13 @@ const STORAGE: Record<PrivacyStorageId, PrivacyStorageEntry & { readonly active:
     names: [ART_MOTION_STORAGE_KEY],
     kind: 'browser',
     lifetime: 'untilCleared',
+    active: true,
+  },
+  landingVisit: {
+    id: 'landingVisit',
+    names: [VISIT_STORAGE_KEY],
+    kind: 'browser',
+    lifetime: 'untilTabClosed',
     active: true,
   },
   quizProgress: {

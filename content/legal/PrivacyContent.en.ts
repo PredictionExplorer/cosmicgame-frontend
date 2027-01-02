@@ -40,7 +40,7 @@ export const privacyCopyEn = {
         {
           id: 'usage',
           subtitle: 'Usage data',
-          text: 'We measure how the site is used: the pages viewed, how quickly they load, the referring site, and the country, browser and device type of a visit. The analytics services that do this are listed under <privacyServices>Services we use</privacyServices>.',
+          text: 'We measure page views, load speed, referring site, country, browser and device type. We also count film playback, interactions with artwork and visits to guides and the white paper. The browser uses active time and reading progress to report which milestones were reached and in what order. These events contain no wallet address or personal identifier. The providers are listed under <privacyServices>Services we use</privacyServices>.',
         },
       ],
     },
@@ -148,8 +148,9 @@ export const privacyCopyEn = {
         data: 'Your IP address and browser details, in request logs',
       },
       vercelAnalytics: {
-        purpose: 'Counts page views and measures page speed, without cookies',
-        data: 'Pages viewed, referring site, country, browser and device type',
+        purpose:
+          'Counts visits, playback, artwork interactions and reading milestones, and measures page speed without cookies',
+        data: 'Pages viewed, event category, action type, language, referring site, country, browser and device type',
       },
       googleAnalytics: {
         purpose: 'Measures how visitors use the site',
@@ -209,6 +210,8 @@ export const privacyCopyEn = {
       themeStorage: 'Remembers your palette on this site',
       attention: 'Remembers your finalization alert and sound settings',
       artMotion: 'Remembers that you paused the artwork on the experimental home',
+      landingVisit:
+        'Keeps the latest event time and completed steps in this tab to avoid double counting. A gap of 30 minutes starts a new visit.',
       quizProgress:
         'Keeps a quiz attempt in progress, so you can return to it after reading a reference',
       quizBest: 'Remembers your best score on each quiz',

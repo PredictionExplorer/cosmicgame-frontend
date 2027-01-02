@@ -39,7 +39,7 @@ export const privacyCopyZhHk = {
         {
           id: 'usage',
           subtitle: '使用數據',
-          text: '我們統計網站的使用情況：瀏覽的頁面、頁面載入速度、來源網站，以及瀏覽所在的國家或地區、瀏覽器與裝置類型。執行這些統計的分析服務列於<privacyServices>我們使用的服務</privacyServices>。',
+          text: '我們統計網站的使用情況：瀏覽的頁面、頁面載入速度、來源網站，以及瀏覽所在的國家或地區、瀏覽器與裝置類型。執行這些統計的分析服務列於<privacyServices>我們使用的服務</privacyServices>。我們統計主頁短片的播放情況、主動瀏覽作品的操作，以及指南和白皮書的瀏覽次數。我們按使用期間文章在畫面上顯示的時間和閱讀進度估算閱讀情況。瀏覽器會傳送已完成的步驟及其次序。這些事件不含錢包地址或個人識別碼。',
         },
       ],
     },
@@ -169,8 +169,8 @@ export const privacyCopyZhHk = {
         data: '請求記錄中的 IP 地址與瀏覽器資訊',
       },
       vercelAnalytics: {
-        purpose: '統計頁面瀏覽次數並量度頁面速度，不使用 Cookie',
-        data: '瀏覽的頁面、來源網站、國家或地區、瀏覽器與裝置類型',
+        purpose: '統計瀏覽、播放、作品互動和閱讀進度，並量度頁面速度，不使用 Cookie',
+        data: '瀏覽的頁面、事件類別、操作類型、語言、來源網站、國家或地區、瀏覽器和裝置類型',
       },
       googleAnalytics: {
         purpose: '量度訪客如何使用網站',
@@ -229,6 +229,8 @@ export const privacyCopyZhHk = {
       themeStorage: '在本網站記住你的配色',
       attention: '記住你的收官前提示與聲音設定',
       artMotion: '記住你已暫停實驗版主頁的作品動畫',
+      landingVisit:
+        '在目前分頁保留最近一次事件的時間和已完成的步驟，以免重複計算。相隔 30 分鐘後視為新一次瀏覽。',
       quizProgress: '保存進行中的測驗，查看參考資料後可以繼續作答',
       quizBest: '記住你在每套測驗中的最佳成績',
       wallet: '記住你連接過的錢包，讓應用程式可以重新連接',

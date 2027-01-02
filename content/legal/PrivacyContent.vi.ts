@@ -40,7 +40,7 @@ export const privacyCopyVi = {
         {
           id: 'usage',
           subtitle: 'Dữ liệu sử dụng',
-          text: 'Chúng tôi đo cách trang web được sử dụng: các trang được xem, tốc độ tải trang, trang dẫn đến, cùng quốc gia, trình duyệt và loại thiết bị của lượt truy cập. Các dịch vụ phân tích làm việc này được liệt kê tại <privacyServices>Dịch vụ chúng tôi sử dụng</privacyServices>.',
+          text: 'Chúng tôi đo cách trang web được sử dụng: các trang được xem, tốc độ tải trang, trang dẫn đến, cùng quốc gia, trình duyệt và loại thiết bị của lượt truy cập. Các dịch vụ phân tích làm việc này được liệt kê tại <privacyServices>Dịch vụ chúng tôi sử dụng</privacyServices>. Chúng tôi đếm lượt phát phim trên trang chủ, các thao tác chủ động với tác phẩm và lượt mở hướng dẫn hoặc sách trắng. Chúng tôi ước tính mức độ đọc dựa trên thời gian văn bản hiển thị trong lúc bạn dùng trang và vị trí bạn đã đọc đến. Trình duyệt báo các mốc đã đạt và thứ tự của chúng. Các sự kiện này không chứa địa chỉ ví hay mã nhận dạng cá nhân.',
         },
       ],
     },
@@ -171,8 +171,9 @@ export const privacyCopyVi = {
         data: 'Địa chỉ IP và thông tin trình duyệt của bạn, trong nhật ký yêu cầu',
       },
       vercelAnalytics: {
-        purpose: 'Đếm lượt xem trang và đo tốc độ trang, không dùng cookie',
-        data: 'Trang được xem, trang dẫn đến, quốc gia, trình duyệt và loại thiết bị',
+        purpose:
+          'Đếm lượt truy cập, lượt phát, tương tác với tác phẩm và các mốc đọc, đồng thời đo tốc độ trang mà không dùng cookie',
+        data: 'Trang đã xem, nhóm sự kiện, loại thao tác, ngôn ngữ, trang dẫn đến, quốc gia, trình duyệt và loại thiết bị',
       },
       googleAnalytics: {
         purpose: 'Đo cách khách truy cập sử dụng trang web',
@@ -232,6 +233,8 @@ export const privacyCopyVi = {
       themeStorage: 'Ghi nhớ bảng màu của bạn trên trang này',
       attention: 'Ghi nhớ cài đặt nhắc nhở và âm thanh của bạn',
       artMotion: 'Ghi nhớ rằng bạn đã tạm dừng chuyển động của tác phẩm trên trang chủ thử nghiệm',
+      landingVisit:
+        'Giữ thời gian của sự kiện gần nhất và các bước đã hoàn tất trong thẻ này để tránh đếm trùng. Sau 30 phút không có sự kiện, hệ thống tính một lượt truy cập mới.',
       quizProgress: 'Giữ lượt trắc nghiệm đang làm dở, để bạn tiếp tục sau khi đọc phần tham khảo',
       quizBest: 'Ghi nhớ kết quả tốt nhất của bạn ở mỗi bài trắc nghiệm',
       wallet: 'Ghi nhớ ví bạn đã kết nối để ứng dụng có thể kết nối lại',

@@ -45,6 +45,7 @@ export function Hero({
             </p>
             <div id="landing-actions" className={styles.actions}>
               <SectionLink
+                measure="process"
                 section={hero.artCta.href.replace(/^#/, '')}
                 className={buttonVariants({ variant: 'commit', size: 'xl' })}
               >

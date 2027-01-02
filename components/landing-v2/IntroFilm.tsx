@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useSignatureLabel } from '@/components/ui/signature-label';
 
 import { FILM_SIGNATURE } from './featured-art';
+import { observeFilm } from './film-viewing';
 import { SectionLink } from './SectionLink';
 import { useArtMotionAllowed, useHydrated, useOnScreen } from './useArtMotion';
 import styles from './IntroFilm.module.css';
@@ -62,6 +63,11 @@ export function IntroFilm() {
     ended || failed || (hydrated && !mounted && (intent === 'manual' || !motionAllowed));
   const visibleChapter = mounted && hasFrame ? chapter : 0;
   const current = CHAPTERS[visibleChapter]!;
+
+  useEffect(() => {
+    if (mounted && film.current) return observeFilm(film.current, DURATION);
+    return undefined;
+  }, [mounted]);
 
   useEffect(() => {
     const video = film.current;
@@ -154,6 +160,7 @@ export function IntroFilm() {
       {mounted ? (
         <video
           ref={film}
+          data-playback={automatic ? 'auto' : 'manual'}
           className={cn(styles.video, hasFrame && styles.visible)}
           muted
           playsInline
@@ -179,7 +186,11 @@ export function IntroFilm() {
 
       <div className={styles.masthead}>
         <Wordmark size="lg" className={styles.wordmark} />
-        <SectionLink section="main" className={styles.skip}>
+        <SectionLink
+          section="main"
+          className={styles.skip}
+          measure={showContinue ? undefined : 'skip'}
+        >
           {showContinue ? t('continue') : t('skip')}
           <ArrowDown size={15} aria-hidden />
         </SectionLink>

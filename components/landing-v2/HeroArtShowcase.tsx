@@ -20,6 +20,7 @@ import { formatId, shortHex } from '@/utils/format/ids';
 import { formatAmount } from '@/utils/format/numbers';
 import { classifyHref } from '@/config/siteNav';
 import { APP_ORIGIN, localizeCrossHostHref } from '@/lib/hostRouting';
+import { milestone } from '@/lib/landing/engagement';
 import { cn } from '@/lib/utils';
 import { SiteLink } from '@/components/layout/SiteLink';
 import {
@@ -225,6 +226,7 @@ export function HeroArtShowcase({
     // Give the visitor time to compare the same paths across all three views.
     setPaused(true);
     if (nextIndex === index && nextView === view) return;
+    milestone('art', nextIndex === index ? nextView : 'work');
     setPrevious(motionAllowed ? { artwork: current, view } : null);
     setIndex(nextIndex);
     setView(nextView);
@@ -388,7 +390,10 @@ export function HeroArtShowcase({
                 work={current}
                 view={view}
                 base={detailBase}
-                onOpen={() => setPaused(true)}
+                onOpen={() => {
+                  setPaused(true);
+                  milestone('art', 'enlarge');
+                }}
                 onStep={step}
                 onSelect={select}
                 onView={(nextView) => select(index, nextView)}

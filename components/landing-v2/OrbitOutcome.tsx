@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { SiteLink } from '@/components/layout/SiteLink';
 import { APP_ORIGIN, localizeCrossHostHref } from '@/lib/hostRouting';
+import { milestone } from '@/lib/landing/engagement';
 import { formatCount } from '@/utils/format/numbers';
 
 import { useSelectedWork } from './ExhibitSelection';
@@ -36,7 +37,13 @@ function Outcome({ work }: { work: ShowcaseArtwork }) {
     };
   }, [open, work, result]);
   return (
-    <details className={styles.outcome} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <details
+      className={styles.outcome}
+      onToggle={(event) => {
+        setOpen(event.currentTarget.open);
+        if (event.currentTarget.open) milestone('art', 'outcome');
+      }}
+    >
       <summary className="type-title">
         {t('question')}
         <ChevronDown aria-hidden className="size-4 shrink-0" />

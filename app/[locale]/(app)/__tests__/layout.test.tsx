@@ -230,10 +230,14 @@ describe('RootDocument Vercel Analytics contract', () => {
   );
   const bodyMatch = documentSource.match(/<body>([\s\S]*?)<\/body>/);
 
-  it('imports the Analytics component from @vercel/analytics/next', () => {
-    expect(documentSource).toMatch(
-      /import\s*\{\s*Analytics\s+as\s+VercelAnalytics\s*\}\s*from\s*'@vercel\/analytics\/next'/,
+  it('uses a client boundary to sanitize events in the shared Vercel Analytics component', () => {
+    expect(documentSource).toContain("import { VercelAnalytics } from './web-analytics'");
+    const source = readFileSync(
+      resolvePath(__dirname, '..', '..', '..', 'web-analytics.tsx'),
+      'utf8',
     );
+    expect(source).toContain("import { Analytics } from '@vercel/analytics/next'");
+    expect(source).toContain('<Analytics beforeSend={beforeAnalytics} />');
   });
 
   it('imports the SpeedInsights component from @vercel/speed-insights/next', () => {
