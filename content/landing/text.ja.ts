@@ -75,6 +75,8 @@ export const landingTextJa = {
     eyebrow: 'アート',
     heading: '100万ステップを30秒で。',
     description:
+      'NFTのシードはオンチェーンに保存され、画像と動画はオフチェーンで生成されます。再現には同じシード、適切なレンダラーの版と設定、互換性のあるツールが必要です。シードだけで異なる版の出力まで一致するとは限りません。',
+    playbackHint:
       '選んだシグネチャーの「光」のアニメーションを再生します。好きなところで止めて、三本の軌跡が一枚の絵になる様子をご覧ください。',
     showcase: {
       viewAriaLabel: 'Cosmic Signature {tokenLabel}を見る',

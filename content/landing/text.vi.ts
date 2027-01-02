@@ -75,6 +75,8 @@ export const landingTextVi = {
     eyebrow: 'Nghệ thuật',
     heading: 'Một triệu bước trong 30 giây.',
     description:
+      'Seed của NFT được lưu trên chuỗi, còn hình ảnh và video được tạo ngoài chuỗi. Tái tạo cần cùng seed, đúng phiên bản và cấu hình bộ kết xuất, cùng công cụ tương thích. Chỉ có cùng seed không bảo đảm kết quả giống nhau giữa các phiên bản.',
+    playbackHint:
       'Phát hoạt ảnh Ánh sáng của Signature bạn đã chọn. Dừng ở bất kỳ thời điểm nào để xem ba quỹ đạo tạo nên hình ảnh.',
     showcase: {
       viewAriaLabel: 'Xem Cosmic Signature {tokenLabel}',

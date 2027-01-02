@@ -193,6 +193,7 @@ describe('<TheArt />', () => {
     expect(container.querySelector('video')).toBeNull();
     expect(container.querySelector('[src$=".mp4"]')).toBeNull();
     expect(play).not.toHaveBeenCalled();
+    expect(screen.getByText(art.playbackHint)).toHaveClass('scriptedControl');
     expect(screen.getByRole('button', { name: 'landing.artwork.playAnimation' })).toBeVisible();
   });
 

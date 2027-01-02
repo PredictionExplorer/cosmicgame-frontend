@@ -73,7 +73,9 @@ export const landingTextZh = {
   art: {
     eyebrow: '艺术',
     heading: '30 秒，百万步。',
-    description: '播放所选签名作品的光带动画。随时暂停，看看三条轨迹如何交织成画。',
+    description:
+      '每枚 Cosmic Signature NFT 都呈现牛顿引力下的三体运动。种子记录在链上，图像与视频在链下渲染。使用对应的渲染器版本、配置与兼容工具链，才能核对复现结果。',
+    playbackHint: '播放所选签名作品的光带动画。随时暂停，看看三条轨迹如何交织成画。',
     showcase: {
       viewAriaLabel: '查看 Cosmic Signature {tokenLabel}',
       artworkAlt: 'Cosmic Signature 作品 {tokenLabel}',

@@ -38,7 +38,8 @@ export function TheArt({ art, children }: TheArtProps) {
         headingId="landing-art-heading"
         description={
           <>
-            {art.description}
+            <span className={styles.scriptedControl}>{art.playbackHint}</span>
+            <noscript>{art.description}</noscript>
             <SiteLink
               kind="internal"
               prefetch="intent"

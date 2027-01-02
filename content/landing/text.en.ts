@@ -71,6 +71,8 @@ export const landingTextEn = {
     eyebrow: 'The Art',
     heading: 'A million steps in 30 seconds.',
     description:
+      'Every Cosmic Signature NFT visualizes three celestial bodies orbiting under Newtonian gravity. Its seed is recorded on-chain; an open-source renderer creates the image off-chain. Reproduction uses that seed, the matching renderer revision and configuration, and a compatible toolchain.',
+    playbackHint:
       'Play the Light animation of your chosen Signature. Pause anywhere to see how three paths build up the image.',
     showcase: {
       viewAriaLabel: 'View Cosmic Signature {tokenLabel}',

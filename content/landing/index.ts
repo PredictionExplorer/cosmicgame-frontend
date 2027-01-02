@@ -110,6 +110,7 @@ function buildLandingContent(text: LandingText, locale: AppLocale): LandingConte
       eyebrow: text.art.eyebrow,
       heading: text.art.heading,
       description: text.art.description,
+      playbackHint: text.art.playbackHint,
       showcase: text.art.showcase,
       stageLabel: text.art.stageLabel,
       stages: LANDING_STRUCTURE.art.stages.map((stage) => ({

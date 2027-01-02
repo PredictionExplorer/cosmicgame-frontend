@@ -923,7 +923,10 @@ test.describe('Landing page @ cosmicsignature.com', () => {
         'href',
         /\/detail\/23\?gravity=syzygy$/,
       );
+      const chapter = getLandingContent('en').art;
       await expect(page.locator('#art input[type="range"]')).toBeHidden();
+      await expect(page.locator('#art noscript')).toContainText(chapter.description);
+      await expect(page.getByText(chapter.playbackHint, { exact: true })).toBeHidden();
       await expect(page.locator('#art a[href="/learn/three-body-nft-art"]')).toBeVisible();
       await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
       await expect(page.locator('#hall h3')).toHaveCount(3);

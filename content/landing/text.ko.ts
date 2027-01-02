@@ -73,6 +73,8 @@ export const landingTextKo = {
     eyebrow: '아트',
     heading: '30초에 담은 100만 단계',
     description:
+      'NFT 시드는 온체인에 저장되고 이미지와 영상은 오프체인에서 생성됩니다. 재현하려면 같은 시드, 해당 렌더러 버전과 설정, 호환되는 도구가 필요합니다. 시드만 같다고 서로 다른 버전의 결과가 동일하다는 보장은 없습니다.',
+    playbackHint:
       '선택한 시그니처의 빛 애니메이션을 재생해 보세요. 원하는 순간에 멈추면 세 궤적이 한 장의 그림을 이루는 과정을 볼 수 있습니다.',
     showcase: {
       viewAriaLabel: 'Cosmic Signature {tokenLabel} 보기',

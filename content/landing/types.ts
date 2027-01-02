@@ -73,6 +73,7 @@ export interface LandingArtContent {
   readonly eyebrow: string;
   readonly heading: string;
   readonly description: string;
+  readonly playbackHint: string;
   readonly showcase: LandingArtShowcaseContent;
   readonly stageLabel: string;
   readonly stages: readonly LandingStage[];
