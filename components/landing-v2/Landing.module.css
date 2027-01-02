@@ -361,6 +361,15 @@ html:is(:lang(zh), :lang(ja)) .headline {
   margin-inline-end: 0;
 }
 
+/* A stand-alone exhibit action gets a full finger target, including on a
+   touch tablet. Logical sizes take precedence over the inline-link minimum. */
+@media (pointer: coarse) {
+  :is(.heroGrid, .artChapter) :is(button, a:not([aria-hidden])) {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+}
+
 /* ── Art plates and wall labels ───────────────────────────────────────── */
 
 .showcase,

@@ -181,6 +181,24 @@ test.describe('Landing responsive regressions', () => {
       await page.setViewportSize(viewport);
       await openLanding(page);
 
+      if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+        const targets = page.locator(
+          ':is([aria-labelledby="landing-headline"], #art) :is(a:not([aria-hidden]), button, summary, input[type="range"]):visible',
+        );
+        const small = await targets.evaluateAll((items) =>
+          items
+            .filter((item) => {
+              const { height, width } = item.getBoundingClientRect();
+              return height < 44 || width < 44;
+            })
+            .map((item) => item.getAttribute('aria-label') || item.textContent?.trim()),
+        );
+        expect(
+          small,
+          'Standalone exhibit controls should be at least 44 px on touch devices.',
+        ).toEqual([]);
+      }
+
       const timer = page.getByRole('timer');
       await expect(timer).toHaveAttribute('aria-live', 'off');
       // Named by its heading; the duration reads as text, to the minute.
