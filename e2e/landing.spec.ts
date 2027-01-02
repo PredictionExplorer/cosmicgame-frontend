@@ -925,7 +925,10 @@ test.describe('Landing page @ cosmicsignature.com', () => {
       );
       const chapter = getLandingContent('en').art;
       await expect(page.locator('#art input[type="range"]')).toBeHidden();
-      await expect(page.locator('#art noscript')).toContainText(chapter.description);
+      const summary = page.locator('#art noscript');
+      await expect(summary).toBeVisible();
+      // The default text matcher skips noscript nodes even when scripting is off.
+      await expect(summary).toHaveText(chapter.description, { useInnerText: true });
       await expect(page.getByText(chapter.playbackHint, { exact: true })).toBeHidden();
       await expect(page.locator('#art a[href="/learn/three-body-nft-art"]')).toBeVisible();
       await expect(page.getByTestId('featured-recipient').locator('data')).toHaveCount(3);
